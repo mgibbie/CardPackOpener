@@ -12,7 +12,7 @@ out('OpenSkyMountain', W, 'field', 60, 60, 'Redland', 'a mountain with a lake on
 out('SeginCamp', W, 'field', 50, 40, 'Segin', 'a black fort in the gold grass, violet light, and music one feels in the ground', at=(-190, -232),
     shape='a square of spikes with one gate S; the road goes round its W side', places=['Segin Squad\'s Base'])
 out('WestCanyon', W, 'field', 50, 40, 'Redland', 'a canyon bent like a horseshoe with a fall at its back', at=(-190, -272),
-    shape='one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it', places=['Segin Squad\'s Base'])
+    shape='one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it')
 out('WestRoad', W, 'field', 60, 22, 'Redland', 'the end of the road: a fence, a cliff, and nothing but air beyond', at=(-195, -142),
     shape='a long shelf under a low cliff with one cave mouth, the road from its NW to its E end', places=[W1])
 out('WestCoast', W, 'field', 60, 32, 'Redshore', 'a red cliff, a strip of sand, and a door in the rock with four words on it', at=(-255, -142),

@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-154 maps, 59 under the sky and 95 inside, on 104 plans; 52 necks for 26 chokes. Sizes in tiles, a screen is 15 x 10.
+165 maps, 64 under the sky and 101 inside, on 111 plans; 57 necks for 26 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -445,20 +445,23 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 ### WEST PROVINCE
 
-10 maps, 9 under the sky.
+13 maps, 11 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | WestMills | 60 x 50 | three windmills on a river, turning over red dust; a river from NW to SE, a mill at each of its bends, one road with two bridges | E AreaTwoOrchard, W OpenSkyMountain, S WestRoad, N SeginCamp | 6 | 7 `bombirdier` to SeginCamp |
 | OpenSkyMountain | 60 x 60 | a mountain with a lake on its head, and boulders that come down to meet you; three great shelves on one another, the flights of steps on the other side each time, a round lake on the top | E WestMills | 6 | - |
 | SeginCamp | 50 x 40 | a black fort in the gold grass, violet light, and music one feels in the ground; a square of spikes with one gate S; the road goes round its W side | S WestMills, N WestCanyon | 7 | - |
-| WestCanyon | 50 x 40 | a canyon bent like a horseshoe with a fall at its back; one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it | S SeginCamp, N Cascarrafa | 7 | 15 `kofu` to Cascarrafa; 16 `larry` to asado-south |
+| WestCanyon | 50 x 40 | a canyon bent like a horseshoe with a fall at its back; one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it | S SeginCamp, N Cascarrafa, N AsadoEast | 7 | 15 `kofu` to Cascarrafa; 16 `larry` to AsadoEast |
 | WestRoad | 60 x 22 | the end of the road: a fence, a cliff, and nothing but air beyond; a long shelf under a low cliff with one cave mouth, the road from its NW to its E end | N WestMills, W WestCoast, door AlfornadaCavernPit | 6 | 17 `quaking` to cavern-north |
 | WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to sea-west; 23 dondozo to SixCoast |
 | WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
-| MoorSouth | 70 x 44 | a grey moor with walls that nobody mends, and wind; a cross of roads between dry walls, a mere SW, a low hill NE | S Cascarrafa, N RiverMoor, E Terraces | 14 | - |
+| MoorSouth | 70 x 44 | a grey moor with walls that nobody mends, and wind; a cross of roads between dry walls, a mere SW, a low hill NE | S Cascarrafa, N RiverMoor, E Terraces, W Cliffs | 14 | - |
 | RiverMoor | 60 x 50 | a broad river that turns under ruins, mist on the far bank; a river along the N, ruins W, one road S to E | S MoorSouth, E Medali | 14 | 15 `kofu` to Medali; 22 `eri` to lake-shore |
 | Terraces | 50 x 50 | a smooth white tower with a shut steel door, all alone on the moor; three steps of rock down from the NE, the tower on a flat place S | E DalizapaWest, W MoorSouth | 14 | - |
+| Cliffs | 60 x 50 | wind that never stops, and a ringed hill with a hole in it; a ringed hill E of the middle with a mouth in its S face, the road round its foot | E MoorSouth, W RoundBay, S AsadoEast, door ColonnadeHollow | 14 | 16 `larry` to AsadoEast; 22 `eri` to lake-bridge |
+| RoundBay | 40 x 50 | a bay as round as a plate, a fall at its back; a round bay in the NW with sand round it, a shelf with a fall E of it, the road S | E Cliffs, W PortoMarinada | 14 | 23 `dondozo` to sea-bay |
+| ColonnadeHollow | 40 x 40 | pillars of rock that hold up nothing but the sky; a round hall with a ring of pillars, sun in the middle, a pool behind | door Cliffs | 14 | - |
 
 ### EAST PROVINCE
 
@@ -529,7 +532,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Cascarrafa | 70 x 50 | water that runs down through a white city, and blue roofs under palms; three terraces one on the other, a fountain on the top one, its water down two falls to a pool; houses round the foot | S WestCanyon, N MoorSouth, door Cascarrafa_Gym, door Cascarrafa_Mart, door Cascarrafa_Deli, door Cascarrafa_Boutique, door Cascarrafa_TilersHouse, door Cascarrafa_RibbonHouse | 14 | 16 `larry` to asado-east |
+| Cascarrafa | 70 x 50 | water that runs down through a white city, and blue roofs under palms; three terraces one on the other, a fountain on the top one, its water down two falls to a pool; houses round the foot | S WestCanyon, N MoorSouth, W AsadoEast, door Cascarrafa_Gym, door Cascarrafa_Mart, door Cascarrafa_Deli, door Cascarrafa_Boutique, door Cascarrafa_TilersHouse, door Cascarrafa_RibbonHouse | 14 | 16 `larry` to AsadoEast |
 | Cascarrafa_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Cascarrafa_Basin, door Cascarrafa | 14 | - |
 | Cascarrafa_Basin | 24 x 20 | a floor of white blocks with water on three sides; a square floor in a basin, a rail round it, the way in S | door Cascarrafa_Gym | 14 | - |
 | Cascarrafa_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Cascarrafa | 14 | - |
@@ -553,6 +556,28 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Medali_NorthFlat | 11 x 9 | a narrow room with a balcony over the street | door Medali | 15 | - |
 | Medali_SouthFlat | 11 x 9 | a narrow room with a balcony over the street | door Medali | 15 | - |
 | Medali_CooksHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Medali | 15 | - |
+
+### ASADO DESERT
+
+2 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| AsadoEast | 60 x 50 | sand between walls of red rock, and broken pillars in a row; three islands of red rock with lanes of sand between, a ruin N, the watch tower E | E Cascarrafa, S WestCanyon, W AsadoWest, N Cliffs | 16 | - |
+| AsadoWest | 60 x 60 | a ring of tracks as wide as a street, going round and round one rock; a round plain with one great rock in the middle, red cliffs on all sides, ribs in the sand | E AsadoEast, N PortoMarinada | 16 | - |
+
+### PORTO MARINADA
+
+6 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| PortoMarinada | 40 x 40 | gulls, ropes, and a voice from the hall that counts up and up; a hall in the middle, a quay W of it with boats, a basin S, the lighthouse N | E RoundBay, S AsadoWest, door PortoMarinada_Auction, door PortoMarinada_Deli, door PortoMarinada_Supply, door PortoMarinada_QuayFlat, door PortoMarinada_FishersHouse | 14 | 16 `larry` to AsadoWest; 23 `dondozo` to sea-port |
+| PortoMarinada_Auction | 24 x 20 | a stone floor wet from ice, a desk, a hammer, and hands in the air; a stone floor with stalls on both sides and the block N, the way in S | door PortoMarinada | 14 | - |
+| PortoMarinada_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door PortoMarinada | 14 | - |
+| PortoMarinada_Supply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door PortoMarinada | 14 | - |
+| PortoMarinada_QuayFlat | 11 x 9 | a narrow room with a balcony over the street | door PortoMarinada | 14 | - |
+| PortoMarinada_FishersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door PortoMarinada | 14 | - |
 
 ### Choices that are the owner's
 

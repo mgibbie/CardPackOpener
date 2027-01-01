@@ -81,7 +81,8 @@
  ],
  "exits": [
   {"side": "down", "from": 15, "to": 17},
-  {"side": "up", "from": 53, "to": 58}
+  {"side": "up", "from": 53, "to": 58},
+  {"side": "left", "from": 21, "to": 23}
  ],
  "people": [
   {"x": 33, "y": 16, "who": "WOMAN_5", "faces": "up"},
