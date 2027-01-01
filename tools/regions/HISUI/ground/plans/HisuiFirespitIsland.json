@@ -7,8 +7,8 @@
  "shelves": [
   [[9, 10], [9, 16], [14, 16], [14, 28], [18, 28], [18, 30], [37, 30], [37, 28], [41, 28], [41, 13], [38, 13], [38, 10]],
   [[9, 10], [9, 15], [14, 15], [14, 27], [18, 27], [18, 29], [37, 29], [37, 27], [41, 27], [41, 13], [38, 13], [38, 10]],
-  [[17, 12], [17, 22], [21, 22], [21, 24], [33, 24], [33, 22], [36, 22], [36, 12]],
-  [[17, 12], [17, 21], [21, 21], [21, 23], [33, 23], [33, 21], [36, 21], [36, 12]]
+  [[17, 12], [17, 24], [33, 24], [33, 22], [36, 22], [36, 12]],
+  [[17, 12], [17, 23], [33, 23], [33, 21], [36, 21], [36, 12]]
  ],
  "stamps": [
   {"what": "volcano", "x": 22, "y": 13},
@@ -89,10 +89,10 @@
   "ww~~~bbb..TT..CmmCmmmmmmmmmmmmmmmmmmCmmmmCmmmmmmbbbb~~~w",
   "ww~~~bbb..TT..CmmCmmmmmmmmmmmmmmmmmmCmmmmCmmmmmmmbbb~~~~",
   "w~~~~bb..,,,TTCmmCmmmmmmmmmmmmmmmmmmCmmmmCmmmmmmmbbbbb~~",
-  "~~~~~bb,,,,,TTCmmCCCCCmmmmmmmmmmmCCCCmmmmCmmmmmmmbbbbb~~",
-  "~~~bbTT,,,,,,,CmmCCCCCmmmmlllmmmmCCCCmmmmCmmmmmmmmbb~~~~",
-  "~~~bbTT,,,,,,.CmmmmmmCCSSCCCCCCCCCmmmmmmmCmmmmmmmmmm~~~~",
-  "~~~~bb......TTCmmmmmmCCSSCCCCCCCCCmmmmmmmCmmmmmmmmmm~~ww",
+  "~~~~~bb,,,,,TTCmmCmmmmmmmmmmmmmmmCCCCmmmmCmmmmmmmbbbbb~~",
+  "~~~bbTT,,,,,,,CmmCmmmmmmmmlllmmmmCCCCmmmmCmmmmmmmmbb~~~~",
+  "~~~bbTT,,,,,,.CmmCCCCCCSSCCCCCCCCCmmmmmmmCmmmmmmmmmm~~~~",
+  "~~~~bb......TTCmmCCCCCCSSCCCCCCCCCmmmmmmmCmmmmmmmmmm~~ww",
   "w~~~bb......TTCmmmmmmmmmmmlllmmmmmmmmmmmmCmmmmmmmmmm~~ww",
   "w~~~~bb.......CmmmmmmmmmmlllllmmmmmmmmmmmCmmmmmmmmmm~~~w",
   "ww~~~bb.....TTCCCCCmmmmmmmllllmmmmmmmCCCCCmm:::mmmmbb~~w",
