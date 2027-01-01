@@ -14,8 +14,8 @@
   [[20, 30], [20, 35], [28, 35], [28, 34], [41, 34], [41, 25], [26, 25], [26, 28], [24, 28], [24, 30]]
  ],
  "stamps": [
-  {"what": "waterfall", "x": 2, "y": 3},
-  {"what": "waterfall", "x": 11, "y": 3},
+  {"what": "waterfall, 2 wide and 4 high", "x": 2, "y": 3},
+  {"what": "waterfall, 2 wide and 4 high", "x": 11, "y": 3},
   {"what": "rocks under a fall", "x": 12, "y": 8},
   {"what": "rocks under a fall", "x": 0, "y": 8},
   {"what": "cave mouth", "door": [7, 6], "name": "lower-mouth"},

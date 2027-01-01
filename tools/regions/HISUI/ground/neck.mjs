@@ -62,7 +62,7 @@ for (const a of ATLAS.maps) {
 	for (const j of a.joins) {
 		const to = nameOf.get(j.map), tiles = border(j.side, j.from, j.to).filter(p => g.open([m, ...p]) || isWet(p));
 		if (!tiles.length) fail(`the way ${j.side} to ${to} is shut on its whole width`);
-		ends.push({ to, side: j.side, tiles, wet: tiles.length > 0 && tiles.every(isWet) });
+		ends.push({ to, side: j.side, tiles, wet: tiles.length > 0 && tiles.every(isWet), down: j.road === 'ledges one jumps down' && j.side === 'up', off: j.road === 'ledges one jumps down' && j.side !== 'up' });     // down: one comes in there and never goes out
 	}
 	for (const r of a.rivers || []) {
 		const to = nameOf.get(r.map), tiles = border(r.side, r.from, r.to).filter(isWet), e = { to, side: r.side, river: true, tiles, wet: true, open: Math.max(opens(to), r.step ? stepOf(r.step) : 0) };
@@ -98,6 +98,8 @@ for (const a of ATLAS.maps) {
 		if (!miss.length) continue;
 		const rides = [WET, CLIFF].map(n => [n, g.flood(nothing(n + 1), start([e]))]);
 		for (const o of miss) {
+			if (e.off) { look(`${label(e)} is over ledges: one only jumps off there, so nobody comes from it to ${label(o)}`); continue; }
+			if (o.down) { look(`${label(o)} is over ledges: one only comes down there, and nobody goes up from ${label(e)}`); continue; }
 			const ride = rides.find(([, r]) => reached(r, o))?.[0];
 			if (!ride && faces.length && !knows) { look(`nobody can walk from ${label(e)} to ${label(o)}; a face may lie between them, and this flood.mjs cannot climb`); lost++; }
 			else if (!ride) { fail(`nobody can get from ${label(e)} to ${label(o)}, not even with the rides`); lost++; }

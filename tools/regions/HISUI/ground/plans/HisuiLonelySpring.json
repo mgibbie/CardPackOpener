@@ -18,7 +18,7 @@
   {"what": "crate", "x": 1, "y": 11},
   {"what": "crate", "x": 1, "y": 12},
   {"what": "order box", "x": 8, "y": 12},
-  {"what": "waterfall", "x": 21, "y": 9},
+  {"what": "waterfall, 2 wide and 3 high", "x": 21, "y": 9},
   {"what": "small boulder", "x": 20, "y": 13},
   {"what": "small boulder", "x": 23, "y": 12},
   {"what": "pebbles", "x": 23, "y": 14},

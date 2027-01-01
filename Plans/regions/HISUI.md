@@ -169,6 +169,7 @@ PC (only the PC writes here):
 MAC (only the MAC writes here):
 - 2026-12-31: `kit/land.py`, a painter on top of `kit/draw.py`: ragged patches, rivers, roads and slid woods; `finish()` takes size, sheet and exits from the atlas, clears the grass under stamps, shuts the edge outside the ways and names the spots and doors that are missing.
 - 2026-12-31: `tools/mapkit/climbs.py`, the optional word `"climbs": [[x, y, x, y]]` of a plan: the foot and the top of a ROCK CLIMB inside one map, so that the checks count the shelf as reached. Outside that new file only two hooks: one import and one call in `checks.py`, one name in the `KEYS` of `plan.py`. A plan without the word is checked as before. Test: `overworld/tests/map_climbs_test.mjs`.
+- 2026-12-31: `tools/regions/HISUI/ground/neck.mjs` knows the one border of the atlas with the road `ledges one jumps down` (CLAMBERCLAW CLIFFS down to CELESTICA TRAIL): that nobody goes up there is told as a look, no fault. Two small places: two fields `down` and `off` of a join, and the two lines that read them.
 
 ## How to draw Hisui
 
