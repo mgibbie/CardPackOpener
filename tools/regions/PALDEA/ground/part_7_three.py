@@ -25,7 +25,6 @@ neck('klawf', 'AreaThree', 'Artazon', 'a rockfall KLAWF brought down, across the
 wait('artazon-north', 'Artazon', E1, 'brassius', 'up', 50, 3, WHITE, 'the north gate')
 neck('brassius', 'Artazon', 'artazon-north', 'BRASSIUS\' new statue lies on its cart in the gate', width=3)
 later('AreaThree', E1, 'brassius', 'through ARTAZON and its north gate, the same choke')
-later('StonyCliffs', 'South Province, Area Five', 'klawf', 'S to the lakes and over their stone bridge E, the same choke')
 
 shared('Artazon', A, 'Gym', 'GYM')
 MAPS[full('Artazon_Gym')]['places'] = ['Artazon']

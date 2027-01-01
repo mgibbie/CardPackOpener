@@ -319,7 +319,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                     for c in four: M.g[c[1]][c[0]] = grow
                     continue
                 if M.g[y][x] in clear: M.g[y][x] = under(x, y)
-                s.append(st(plug, x, y)); cover.add((x, y))
+                s.append(st('bush' if plug == 'small boulder' and 'bush' in big and M.g[y][x] in '.,f' else plug, x, y)); cover.add((x, y))
     for y in range(1, M.h):                                               # a crown has its picture over plain ground only
         for x in range(M.w):
             if M.g[y][x] in crowns and M.g[y - 1][x] in clear.replace(',', '').replace('f', ''): M.g[y - 1][x] = under(x, y - 1)

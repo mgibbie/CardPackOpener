@@ -23,6 +23,7 @@
   "emerald secondary gTileset_PaldeaRuins": {"tiles":367,"0x02":"3-4 50-51","0x10":"30-49 183-202","0x15":"182","0x21":"140-161 203-240","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"269"},
   "emerald secondary gTileset_PaldeaShrine": {"tiles":182,"0x65":"105-107","0x69":"112 118"},
   "emerald secondary gTileset_PaldeaStony": {"tiles":447,"0x02":"3-4 50-51","0x10":"30-49","0x13":"194-199","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"164 183 186"},
+  "emerald secondary gTileset_PaldeaSwamp": {"tiles":392,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
   "emerald secondary gTileset_PaldeaValley": {"tiles":323,"0x02":"3-4 50-51","0x10":"30-49","0x13":"167-174","0x38":"90-91","0x39":"88-89","0x3B":"83-87"}
  }
 }

@@ -2,16 +2,16 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-82 maps, 27 under the sky and 55 inside, on 63 plans; 28 joins, 61 doors, 24 necks for 14 chokes, 21 sets.
+86 maps, 31 under the sky and 55 inside, on 67 plans; 33 joins, 61 doors, 26 necks for 14 chokes, 22 sets.
 
 ## Ways that wait for land without maps
 
 - `sea-capo`: PaldeaCaboPoco, left 35 to 37, water; after `dondozo` to South Paldean Sea. between two reefs in the SW corner
-- `area-five`: PaldeaValleyLakes, right 27 to 28, trodden earth; after `klawf` to South Province, Area Five. the stone bridge E; fallen red rocks on its far end
 - `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
 - `west-bridge`: PaldeaAreaTwoOrchard, left 20 to 22, white stone stairs; after `katy` to West Province, Area One. the west bridge over the river
 - `sea-four`: PaldeaAreaFourBeach, down 30 to 32, water; after `dondozo` to South Paldean Sea. between two reefs off the beach
 - `artazon-north`: PaldeaArtazon, up 50 to 52, white stone stairs; after `brassius` to East Province, Area One. the north gate
+- `sea-five`: PaldeaSecludedBeach, down 14 to 16, water; after `dondozo` to East Paldean Sea. between two reefs off the white sand
 
 ## Chokes
 
@@ -22,9 +22,9 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 5 `treasure`: StairRoad `choke-treasure-south` (3 wide, border): a guard of the Academy on the land bridge; Mesagoza `choke-treasure-west` (3 wide, border): a guard of the Academy at the west gate
 - 6 `katy`: Valley `choke-katy-south` (3 wide, border): a farm gate across the track W; AreaTwoOrchard `choke-katy` (3 wide, border): an olive as big as a cart, wedged between the walls of the bridge; AreaTwoSouth `choke-katy-river` (3 wide, border): a farm gate on the causeway
 - 8 `giacomo`: ValleyLakes `choke-giacomo-south` (3 wide, border): a loudspeaker cart chained across the road; Mesagoza `choke-giacomo-east` (3 wide, border): loudspeaker carts chained across the middle of the bridge
-- 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge; AreaThree `choke-klawf` (3 wide, border): a rockfall KLAWF brought down, across the road before the west gate
+- 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge; AreaThree `choke-klawf` (3 wide, border): a rockfall KLAWF brought down, across the road before the west gate; StonyCliffs `choke-klawf-canyon` (3 wide, border): fallen red rocks where the road goes down between the trees
 - 10 `brassius`: Artazon `choke-brassius` (3 wide, border): BRASSIUS' new statue lies on its cart in the gate
-- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
+- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 - 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
@@ -35,7 +35,7 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sheets/paldea_*.json. `python -B tools/mapkit letters` and `stamps` show what each has.
 
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
-- `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill, AreaFourBeach.
+- `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill, AreaFourBeach, SecludedBeach.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
 - `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
@@ -53,8 +53,9 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaOrchard`: SOUTH PROVINCE, AREAS TWO and FOUR: olives in rows, stubble fields, dry walls, rivers under stone bridges. On it: AreaTwo, AreaTwoSouth, AreaTwoOrchard, AreaFourLakes.
 - `PaldeaCortondo`: CORTONDO: white and ochre houses on two terraces, a mill, barrels of olives. On it: Cortondo, Cortondo_OliveRun.
 - `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym, Artazon_Gym.
-- `PaldeaStony`: SOUTH PROVINCE, AREA THREE: stony green steps, red cliffs full of holes, old columns. On it: AreaThree, StonyCliffs, StonyPlateau.
+- `PaldeaStony`: SOUTH PROVINCE, AREA THREE: stony green steps, red cliffs full of holes, old columns. On it: AreaThree, StonyCliffs, StonyPlateau, FiveCanyon, SpiralMountain.
 - `PaldeaArtazon`: ARTAZON: white walls with painted flowers, beds in three colours, statues. On it: Artazon, Artazon_Pen.
+- `PaldeaSwamp`: SOUTH PROVINCE, AREA FIVE, the swamp: water like cold tea, mud, plank walks, bare trees. On it: FiveSwamp.
 
 ## Choices that are the owner's, and what stands here
 
@@ -78,12 +79,12 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaInletBeach** (field, 32 x 30, `PaldeaHeadland`, opens after step 1). Remember: a black mouth in the cliff with the sea running into it. Shape: a cove between two heads, its beach drawn up to the cave like a tongue.
   - joins: down to CABO_POCO, 24 to 26, offset 20, pale sand; right to POCO_PATH, 18 to 22, offset 0, ledges one jumps down
   - doors: `grotto-mouth` to INLET_GROTTO `way-out`
-  - holds: the ledges one jumps down from POCO PATH at its E side; the cave's mouth in the N, a runnel of sea water beside it; one way on besides the cave: the canyon S; wild: WIGLETT and WINGULL on the sand, tall dune grass
+  - holds: only here on this sheet: the cave the sea runs into; the ledges one jumps down from POCO PATH at its E side; the cave's mouth in the N, a runnel of sea water beside it; one way on besides the cave: the canyon S; wild: WIGLETT and WINGULL on the sand, tall dune grass
   - spots: `landing`, `ride-fallen`
   - seams: LIGHTHOUSE_HILL: the cliff over the cove, trees on top
 - **PaldeaPocoPath** (field, 30 x 30, `PaldeaHeadland`, opens after step 1). Remember: the white rail along the edge, and the lighthouse far up the road. Shape: a lane in two lazy bends on a headland, the sea cliff to its E, a slope of broom to its W.
   - joins: down to CABO_POCO, 21 to 23, offset -12, trodden earth; left to INLET_BEACH, 18 to 22, offset 0, ledges one jumps down; up to LIGHTHOUSE_HILL, 12 to 14, offset -2, trodden earth
-  - holds: the lane from NEMONA's gate N, 3 wide, with a white rail where the cliff drops to the sea in the E; yellow flowers and broom, three fields of tall grass beside the lane, umbrella pines on the land side; the broken edge in the N: fallen cliff, planks [the open form]; a place to jump down W to the cove; TM and a hidden thing off the lane; wild: HOPPIP, FLETCHLING, SCATTERBUG, LECHONK, TAROUNTULA, PAWMI; rare CHYINMUNK, PUPSEA in tall grass
+  - holds: only here on this sheet: the white rail and the broom; the lane from NEMONA's gate N, 3 wide, with a white rail where the cliff drops to the sea in the E; yellow flowers and broom, three fields of tall grass beside the lane, umbrella pines on the land side; the broken edge in the N: fallen cliff, planks [the open form]; a place to jump down W to the cove; TM and a hidden thing off the lane; wild: HOPPIP, FLETCHLING, SCATTERBUG, LECHONK, TAROUNTULA, PAWMI; rare CHYINMUNK, PUPSEA in tall grass
   - spots: `choke-grotto`, `edge-view`, `nemona`
 
 ### S3. the houses of CABO POCO
@@ -110,7 +111,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaLighthouseHill** (field, 36 x 36, `PaldeaHeadland`, opens after step 2). Remember: a white lighthouse with two dishes, alone on the highest ledge. Shape: three low terraces that climb to the NE, the lane round their foot.
   - joins: down to POCO_PATH, 14 to 16, offset 2, trodden earth; up to VALLEY, 15 to 17, offset -30, trodden earth
   - doors: `lighthouse-door` to LIGHTHOUSE_LAB `mat`; `grotto-top` to INLET_GROTTO `top`
-  - holds: the lighthouse on the top terrace in the NE, one flight of steps to it, room for a battle before its door; the hole where the grotto comes out, in the W under a low cliff; the lane from the S border round the foot of the terraces to the gap in the rail in the N; TM096 behind the tower, NUGGET on a side ledge; wild: the same as on the lane, tall grass on the lower two terraces
+  - holds: only here on this sheet: the lighthouse; the lighthouse on the top terrace in the NE, one flight of steps to it, room for a battle before its door; the hole where the grotto comes out, in the W under a low cliff; the lane from the S border round the foot of the terraces to the gap in the rail in the N; TM096 behind the tower, NUGGET on a side ledge; wild: the same as on the lane, tall grass on the lower two terraces
   - spots: `arven`, `arven-door`, `choke-arven1`, `choke-nemona6`, `tower-ladder`
   - seams: INLET_BEACH: the cliff over the cove, trees on top; VALLEY_RUINS: the sea cliff of the headland
 - **PaldeaInletGrotto** (cave, 40 x 40, `PaldeaInlet`, opens after step 1). Remember: a shaft of sunlight on a ring of pillars, and under it somebody who is hurt. Shape: the sea's own hall with a pool, a great chamber, and three ledges up its W wall to a hole of daylight.
@@ -144,7 +145,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `center`, `choke-nemona2`, `choke-treasure-south`, `nemona`
   - water over the border: left 1 to 5, water that runs on, beside an open road
 - **PaldeaValleyLakes** (field, 60 x 50, `PaldeaValley`, opens after step 3). Remember: a waterfall that comes over the north cliff into three ponds, one below the other. Shape: three ponds like a string of beads from N to SE, meadows between them.
-  - joins: left to VALLEY, 34 to 39, offset 20, grass; down to VALLEY_RUINS, 22 to 27, offset 0, grass; up to STONY_CLIFFS, 45 to 47, offset 10, trodden earth
+  - joins: left to VALLEY, 34 to 39, offset 20, grass; down to VALLEY_RUINS, 22 to 27, offset 0, grass; up to STONY_CLIFFS, 45 to 47, offset 10, trodden earth; right to FIVE_CANYON, 27 to 28, offset 0, trodden earth
   - holds: only here on this sheet: the ponds and the fall; three ponds, each with an islet, joined by short streams; the fall in the N cliff; a road E to the stone bridge and its rocks, one N to the gap in the cliff; reeds and lily pads, tall grass at two shores; LUXURY BALL and a TM on islets, by SURF; wild: BUIZEL, CHEWTLE, PSYDUCK, SURSKIT, FLAMIGO, TADBULB; rare FLOATOY in the water
   - spots: `choke-giacomo-south`, `choke-klawf-lakes`, `fall-foot`, `islet`
 - **PaldeaValleyRuins** (field, 50 x 30, `PaldeaRuins`, opens after step 3). Remember: a square of old columns before a shut door in the cliff. Shape: a tongue of meadow between a river mouth and a beach, the ruin on its back.
@@ -414,7 +415,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - water over the border: up 50 to 54, water that runs on, beside an open road
 - **PaldeaAreaFourBeach** (field, 60 x 40, `PaldeaHeadland`, opens after step 6). Remember: the first warm sand of the west, and a mountain with its door shut by fallen rock. Shape: a bow of sand under a low cliff, a mountain at its W end, reefs in the water.
   - joins: up to AREA_FOUR_LAKES, 20 to 26, offset 0, trodden earth
-  - holds: a low cliff with one flight of steps, sand below it; the mountain W with a cave mouth behind fallen rock; reefs, and a gap between two of them; TM078, a WATER STONE; wild: PHANPY, NUMEL, CACNEA, SALAZZLE, NACLI, TOEDSCOOL, PRIMEAPE, RUFFLET; rare KANGALOOP
+  - holds: only here on this sheet: the long bow of sand and the shut mountain; a low cliff with one flight of steps, sand below it; the mountain W with a cave mouth behind fallen rock; reefs, and a gap between two of them; TM078, a WATER STONE; wild: PHANPY, NUMEL, CACNEA, SALAZZLE, NACLI, TOEDSCOOL, PRIMEAPE, RUFFLET; rare KANGALOOP
   - spots: `cavern`, `choke-dondozo-sea`
   - seams: VALLEY: the wooded back of the valley's W hill
 
@@ -422,7 +423,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 
 - **PaldeaAreaThree** (field, 60 x 40, `PaldeaStony`, opens after step 8). Remember: the red wall of the crater along the whole N side, and under it a red CENTER. Shape: a stony meadow under the crater wall, a road that climbs NE and then runs straight E.
   - joins: left to MESAGOZA, 24 to 26, offset 0, white stone stairs; down to STONY_CLIFFS, 28 to 33, offset 0, trodden earth; right to ARTAZON, 22 to 24, offset 0, white stone stairs
-  - holds: the bridge from MESAGOZA, 3 wide, comes in at the W edge; trees along the bank, no landing for swimmers; the crater wall along the N, ruins under it; a CENTER N of the road, a pond S of it; the road to ARTAZON, 3 wide before the gate; the road S to the cliffs; wild: GROWLITHE, SHINX, LITLEO, FLETCHINDER, ROOKIDEE, SKIDDO, PAWMI, YUNGOOS, SLAKOTH, SHROOMISH, MAKUHITA, GULPIN, SPOINK; GOOMY and BASCULIN in the pond; rare KITLING
+  - holds: only here on this sheet: the crater wall and the CENTER; the bridge from MESAGOZA, 3 wide, comes in at the W edge; trees along the bank, no landing for swimmers; the crater wall along the N, ruins under it; a CENTER N of the road, a pond S of it; the road to ARTAZON, 3 wide before the gate; the road S to the cliffs; wild: GROWLITHE, SHINX, LITLEO, FLETCHINDER, ROOKIDEE, SKIDDO, PAWMI, YUNGOOS, SLAKOTH, SHROOMISH, MAKUHITA, GULPIN, SPOINK; GOOMY and BASCULIN in the pond; rare KITLING
   - spots: `center`, `choke-klawf`
 - **PaldeaArtazon** (city, 60 x 50, `PaldeaArtazon`, opens after step 9). Remember: a great white shell on a round plaza, and beds of red, yellow and violet on all sides. Shape: a round plaza with four streets; a hedge maze N, the GYM S, a pool SW, a lawn of sunflowers SE.
   - joins: left to AREA_THREE, 22 to 24, offset 0, white stone stairs
@@ -434,13 +435,13 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### V2. the STONY CLIFFS
 
 - **PaldeaStonyCliffs** (field, 60 x 60, `PaldeaStony`, opens after step 8). Remember: red cliffs full of holes, shaped like a C, and a ring of bare ground in its arms. Shape: three ledges in the shape of a C that opens W, a bare ring in the middle with a cave mouth over it.
-  - joins: down to VALLEY_LAKES, 35 to 37, offset -10, trodden earth; up to AREA_THREE, 28 to 33, offset 0, trodden earth; right to STONY_PLATEAU, 34 to 39, offset 10, grass
-  - holds: ledges of red rock in the shape of a C, flights of steps between them; the bare ring in the middle where KLAWF comes to eat, a cave mouth over it; the road from the lakes in the S, the road N, the way E to the plateau; a watch tower; TM080, TM055, a MOON STONE; wild: KLAWF, NACLI, RUFFLET, SWABLU, ZANGOOSE, SEVIPER, BAGON, AXEW, CHARCADET, TINKATINK, BRONZOR, STUNKY, STANTLER; rare BIRBIE
-  - spots: `klawf`, `tower`
+  - joins: down to VALLEY_LAKES, 35 to 37, offset -10, trodden earth; up to AREA_THREE, 28 to 33, offset 0, trodden earth; right to STONY_PLATEAU, 34 to 39, offset 10, grass; down to FIVE_CANYON, 53 to 55, offset 50, trodden earth
+  - holds: only here on this sheet: the C of ledges and KLAWF's ring; ledges of red rock in the shape of a C, flights of steps between them; the bare ring in the middle where KLAWF comes to eat, a cave mouth over it; the road from the lakes in the S, the road N, the way E to the plateau; a watch tower; TM080, TM055, a MOON STONE; wild: KLAWF, NACLI, RUFFLET, SWABLU, ZANGOOSE, SEVIPER, BAGON, AXEW, CHARCADET, TINKATINK, BRONZOR, STUNKY, STANTLER; rare BIRBIE
+  - spots: `choke-klawf-canyon`, `klawf`, `tower`
   - seams: MESAGOZA: the moat of the city and the back of the cliffs; ARTAZON: the back of the cliffs, trees of the town
 - **PaldeaStonyPlateau** (field, 40 x 40, `PaldeaStony`, opens after step 8). Remember: high bare ground with one ruin, and nothing S of it but air. Shape: a bare shelf, a ring of columns, a drop on every side.
   - joins: left to STONY_CLIFFS, 24 to 29, offset -10, grass
-  - holds: a bare shelf with a ring of old columns; the drop S and E; TM157; wild: VIGOROTH, DROWZEE, DUNSPARCE, SKIPLOOM, DEERLING, TOEDSCOOL, HAPPINY; rare KITLING
+  - holds: only here on this sheet: the ring of columns; a bare shelf with a ring of old columns; the drop S and E; TM157; wild: VIGOROTH, DROWZEE, DUNSPARCE, SKIPLOOM, DEERLING, TOEDSCOOL, HAPPINY; rare KITLING
   - spots: `ruin`
   - seams: ARTAZON: the drop from the plateau, trees of the town under it
 
@@ -469,3 +470,28 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaArtazon_GardenersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 9). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
   - doors: `mat` to ARTAZON `gardeners-house-door`
   - holds: the shared room
+
+### W1. the canyon and the swamp
+
+- **PaldeaFiveCanyon** (field, 60 x 50, `PaldeaStony`, opens after step 9). Remember: a river between two red blocks, and a lake with one green island where it gets out. Shape: two red blocks N with a river between them, a bridge, a lake SE.
+  - joins: left to VALLEY_LAKES, 27 to 28, offset 0, trodden earth; up to STONY_CLIFFS, 3 to 5, offset -50, trodden earth; right to SPIRAL_MOUNTAIN, 25 to 30, offset 0, grass; down to FIVE_SWAMP, 20 to 25, offset 0, grass
+  - holds: only here on this sheet: the river between two blocks; the road from the lakes, 2 wide, comes in W; two red blocks, a river between them, a stone bridge; a lake SE with an island, TM011 on it; a watch tower on the E block, TM073; wild: STANTLER, LARVITAR, ZANGOOSE, SEVIPER, STARAPTOR, LUXIO, AXEW, PAWNIARD, TALONFLAME, LITLEO, KLAWF; CHEWTLE and GOOMY in the water; rare TALKOO
+  - spots: `tower`
+  - seams: SECLUDED_BEACH: the long wall over the beach
+- **PaldeaFiveSwamp** (field, 50 x 50, `PaldeaSwamp`, opens after step 9). Remember: plank walks over water like cold tea, and trees that gave up. Shape: five dark pools tied together with plank walks, one dry rim E.
+  - joins: up to FIVE_CANYON, 20 to 25, offset 0, grass; right to SECLUDED_BEACH, 16 to 21, offset 0, grass
+  - holds: dark pools, mud, plank walks over them; a CENTER on the dry rim E, near the way to the beach; TM051, TM050; wild: SLOWPOKE, CROAGUNK, SHROOMISH, MUDBRAY, CRABRAWLER, CLODSIRE, SCATTERBUG; BARBOACH and SHELLOS in the pools; rare FINJOY
+  - spots: `center`
+
+### W2. SPIRAL MOUNTAIN and the SECLUDED BEACH
+
+- **PaldeaSpiralMountain** (field, 50 x 50, `PaldeaStony`, opens after step 9). Remember: a hill like a snail's house: the path goes round it three times. Shape: three shelves on one another, each flight of steps on the other side.
+  - joins: left to FIVE_CANYON, 25 to 30, offset 0, grass
+  - holds: only here on this sheet: the path that winds round; one path that goes round three times; old columns and a view at the top; TM141; wild: EEVEE, SKIPLOOM, MAKUHITA, NACLSTACK, RALTS, SNOM, DEINO; rare TALKOO
+  - spots: `top`
+  - seams: SECLUDED_BEACH: the foot of the hill, trees over the cliff
+- **PaldeaSecludedBeach** (field, 30 x 28, `PaldeaHeadland`, opens after step 9). Remember: white sand that no road sign admits to. Shape: a pocket of sand between two cliffs.
+  - joins: left to FIVE_SWAMP, 16 to 21, offset 0, grass
+  - holds: only here on this sheet: the pocket of sand between two cliffs; a pocket of white sand; reefs, a gap between two of them; TM035; wild: SANDYGAST, WIGLETT, ARROKUDA; rare FINJOY
+  - spots: `choke-dondozo-sea`, `sand`
+  - seams: FIVE_CANYON: the long wall over the beach; SPIRAL_MOUNTAIN: the foot of the hill, trees over the cliff
