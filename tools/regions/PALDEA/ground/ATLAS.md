@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-120 maps, 46 under the sky and 74 inside, on 86 plans; 48 joins, 83 doors, 39 necks for 20 chokes, 31 sets.
+134 maps, 54 under the sky and 80 inside, on 97 plans; 58 joins, 91 doors, 48 necks for 24 chokes, 36 sets.
 
 ## Ways that wait for land without maps
 
@@ -14,10 +14,15 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - `cascarrafa-south`: PaldeaWestCanyon, up 30 to 32, trodden earth; after `kofu` to Cascarrafa. the south gate of CASCARRAFA
 - `asado-south`: PaldeaWestCanyon, up 5 to 7, trodden earth; after `larry` to Asado Desert. the road into the sand
 - `sea-west`: PaldeaWestCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two reefs
-- `inlet`: PaldeaEastShelf, up 30 to 32, trodden earth; after `iono` to East Province, Area Three. the road over the inlet
-- `cape`: PaldeaLevincia, up 20 to 22, trodden earth; after `iono` to East Province, Area Three. the swing bridge to the green cape
 - `sea-beach`: PaldeaEastBeach, right 30 to 32, water; after `dondozo` to East Paldean Sea. between two reefs off the long beach
 - `sea-pier`: PaldeaLevincia, right 30 to 32, water; after `dondozo` to East Paldean Sea. the gap in the sea wall behind the pier
+- `north-two`: PaldeaSkylineCoast, up 14 to 16, trodden earth; after `ortega` to North Province, Area Two. the bridge N, a chain across it
+- `sea-cape`: PaldeaSkylineCoast, right 24 to 26, water; after `dondozo` to East Paldean Sea. between two reefs under the cape
+- `tagtree-north`: PaldeaTagtreeThicket, up 12 to 14, trodden earth; after `ryme` to Glaseado South field. the stair to the snow
+- `north-one`: PaldeaTagtreeThicket, up 46 to 48, trodden earth; after `ortega` to North Province, Area One. the path N
+- `dalizapa-north`: PaldeaDalizapaWest, up 40 to 42, trodden earth; after `ryme` to Glaseado South field. the stair to the snow
+- `medali-east`: PaldeaDalizapaWest, left 11 to 13, trodden earth; after `kofu` to Medali. the E gate of MEDALI
+- `west-three`: PaldeaDalizapaWest, left 27 to 32, grass; after `None` to West Province, Area Three. the meadows of the west
 
 ## Chokes
 
@@ -33,10 +38,14 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 10 `brassius`: Artazon `choke-brassius` (3 wide, border): BRASSIUS' new statue lies on its cart in the gate
 - 11 `mela`: EastSlopes `choke-mela` (3 wide, border): Schedar's fire barrels across the road
 - 12 `iono`: EastShelf `choke-iono-inlet` (3 wide, border): a chain across the road: the quarry blasts, and only a badge from LEVINCIA gets one through; Levincia `choke-iono` (3 wide, border): the swing bridge stands open
-- 15 `kofu`: WestCanyon `choke-kofu` (3 wide, border): the city's south gate is down: everybody is at the market
+- 13 `orthworm`: Quarry `choke-orthworm` (3 wide, border): the road has sunk: a step two tiles high
+- 14 `atticus`: Zapapico `choke-atticus` (3 wide, border): the crew's bamboo fence and a ditch of sludge; TagtreeThicket `choke-atticus-wood` (3 wide, border): the crew's bamboo fence and a ditch of sludge
+- 15 `kofu`: WestCanyon `choke-kofu` (3 wide, border): the city's south gate is down: everybody is at the market; DalizapaWest `choke-kofu-east` (3 wide, border): a jam of food carts before the E gate
 - 16 `larry`: WestCanyon `choke-larry` (3 wide, border): a League warden at the edge of the sand: something tears round in there
 - 17 `quaking`: AreaFourBeach `choke-quaking-foot` (1 wide, door): rock that fell in the mouth when the ground shook; quiet ground lets the diggers clear it; WestRoad `choke-quaking` (1 wide, door): the road ends at a cliff, a gap lies before the mouth; WestCoast `choke-quaking-shrine` (1 wide, door): the old door over the sand: its post is out of reach but for a glider
-- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back; WestCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; EastBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; Levincia `choke-dondozo-sea` (3 wide, border): the harbour's boom lies across the gap
+- 19 `ryme`: TagtreeThicket `choke-ryme-snow` (3 wide, border): the avalanche watch has roped the stair off; DalizapaWest `choke-ryme-pass` (3 wide, border): the avalanche watch has roped the stair off
+- 21 `ortega`: SkylineCoast `choke-ortega-east` (3 wide, border): RUCHBAH SQUAD's chain across the road N; TagtreeThicket `choke-ortega-wood` (3 wide, border): RUCHBAH SQUAD's third toll house
+- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back; WestCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; EastBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; Levincia `choke-dondozo-sea` (3 wide, border): the harbour's boom lies across the gap; SkylineCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 - 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
@@ -49,7 +58,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill, AreaFourBeach, SecludedBeach.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse, Alfornada_PottersHouse, Alfornada_GlazersHouse, Alfornada_ShepherdsHouse, Levincia_NorthTower, Levincia_StreamTower, Levincia_BoltTower, Levincia_SouthTower.
+- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse, Alfornada_PottersHouse, Alfornada_GlazersHouse, Alfornada_ShepherdsHouse, Levincia_NorthTower, Levincia_StreamTower, Levincia_BoltTower, Levincia_SouthTower, Zapapico_MinersHouse, Zapapico_CollectorsHouse.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
 - `PaldeaInLab`: the laboratory in the lighthouse: grey slabs, steel, a dead screen. On it: LighthouseLab.
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
@@ -57,7 +66,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
 - `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave, WestCoast_IcerendShrine.
 - `PaldeaMesagoza`: MESAGOZA: honey stone, orange and blue roofs, paving, a moat. On it: Mesagoza, MesagozaStair, Mesagoza_Court.
-- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery, Levincia_Supermarket, Levincia_Deli, Levincia_Boutique.
+- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery, Levincia_Supermarket, Levincia_Deli, Levincia_Boutique, Zapapico_Mart.
 - `PaldeaAcademy`: the ACADEMY under the red wall of the crater. On it: Academy, Academy_Schoolyard, League_Roof.
 - `PaldeaInSchool`: the ACADEMY inside: cream walls, panels of cherry wood, boards, green carpets. On it: Academy_Hall, Academy_Upstairs, Academy_AceCourt, Academy_DirectorsOffice, Academy_Cafeteria, Academy_Store, Academy_Classroom, Academy_StaffRoom, Academy_BiologyLab, Academy_ArtRoom, Academy_HomeEconomics, Academy_NurseOffice, Academy_YourRoom, Academy_PennysRoom.
 - `PaldeaLeague`: the shelf of the LEAGUE: white paving, clipped hedges, cypresses, the red wall behind. On it: League.
@@ -74,9 +83,14 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaRedland`: WEST PROVINCE, AREA ONE: gold grass, red dust, ochre cliffs, windmills. On it: WestMills, OpenSkyMountain, WestCanyon, WestRoad.
 - `PaldeaSegin`: the camp of SEGIN SQUAD: dark tents, violet light, loudspeakers. On it: SeginCamp.
 - `PaldeaRedshore`: the red coast of WEST PROVINCE, AREA ONE. On it: WestCoast.
-- `PaldeaEastland`: EAST PROVINCE, AREAS ONE and TWO: cool green slopes, grey cliffs, a long beach. On it: EastSlopes, EastBeach, EastShelf.
+- `PaldeaEastland`: EAST PROVINCE, AREAS ONE and TWO: cool green slopes, grey cliffs, a long beach. On it: EastSlopes, EastBeach, EastShelf, SkylineCoast.
 - `PaldeaSchedar`: the camp of SCHEDAR SQUAD: red tents, fire barrels, a gully. On it: EastGully.
 - `PaldeaLevincia`: LEVINCIA: glass towers with screens, neon shops, blue halls on a pier, water between stone quays. On it: Levincia, Levincia_Studio.
+- `PaldeaQuarry`: EAST PROVINCE, AREA THREE, and ZAPAPICO: tan quarry steps, scaffolds, rails, brick houses. On it: Quarry, SpiralMountain2, Zapapico.
+- `PaldeaMine`: the mines of EAST PROVINCE, AREA THREE: yellow rock, props, trucks, lanterns. On it: QuarryMine.
+- `PaldeaTagtree`: TAGTREE THICKET and the camp of NAVI SQUAD: a dark wood, trunks daubed with bright paws. On it: TagtreeThicket, NaviCamp.
+- `PaldeaHighpass`: DALIZAPA PASSAGE: pale rock, patches of snow, hot springs under steam. On it: DalizapaEast, DalizapaWest.
+- `PaldeaColdcave`: the caves under the high pass: grey rock, warm pale water, blue crystals. On it: DalizapaCave, MedaliCave.
 
 ## Choices that are the owner's, and what stands here
 
@@ -579,7 +593,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### Z2. AREA TWO and the long beach
 
 - **PaldeaEastShelf** (field, 70 x 50, `PaldeaEastland`, opens after step 11). Remember: two green shelves with a river between them, and one bridge. Shape: a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S.
-  - joins: down to EAST_SLOPES, 20 to 22, offset 0, trodden earth; right to LEVINCIA, 24 to 26, offset -20, trodden earth
+  - joins: down to EAST_SLOPES, 20 to 22, offset 0, trodden earth; right to LEVINCIA, 24 to 26, offset -20, trodden earth; up to QUARRY, 30 to 32, offset 10, trodden earth
   - holds: a CENTER by the road; a river W to E, one bridge; a mesa and a ruin N of it; the road E to LEVINCIA, 3 wide; the road N over the inlet; TM035, TM023, a FIRE STONE; wild: GROWLITHE, TAUROS, SKIDDO, SHROODLE, PACHIRISU, MAGNEMITE, DEDENNE, TADBULB, KILOWATTREL; BUIZEL, AZUMARILL in the river; rare SELKID, AVEDEN
   - spots: `center`, `choke-iono-inlet`, `ruin`
   - seams: EAST_BEACH: the low cliff over the beach
@@ -592,11 +606,11 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### Z3. LEVINCIA
 
 - **PaldeaLevincia** (village, 60 x 70, `PaldeaLevincia`, opens after step 11). Remember: a pier bent like a bow with five blue halls on it, and lightning on a wall of glass. Shape: two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side.
-  - joins: left to EAST_SHELF, 44 to 46, offset 20, trodden earth
+  - joins: left to EAST_SHELF, 44 to 46, offset 20, trodden earth; up to SKYLINE_COAST, 20 to 22, offset 0, trodden earth
   - doors: `gym-door` to LEVINCIA_GYM `mat`; `supermarket-door` to LEVINCIA_SUPERMARKET `mat`; `deli-door` to LEVINCIA_DELI `mat`; `boutique-door` to LEVINCIA_BOUTIQUE `mat`; `north-tower-door` to LEVINCIA_NORTH_TOWER `mat`; `stream-tower-door` to LEVINCIA_STREAM_TOWER `mat`; `bolt-tower-door` to LEVINCIA_BOLT_TOWER `mat`; `south-tower-door` to LEVINCIA_SOUTH_TOWER `mat`
   - holds: the N quarter: a CENTER, two towers, shops, the gate to the cape; a canal with a bridge and an island in its middle; the S quarter: the GYM and its court, a CENTER, towers; the pier with five blue halls, the gap in the sea wall
   - spots: `center-north`, `center-south`, `choke-dondozo-sea`, `choke-iono`, `iono`, `island`, `pier`
-  - seams: EAST_BEACH: the sea wall of the city
+  - seams: EAST_BEACH: the sea wall of the city; QUARRY: the wood behind the city
 - **PaldeaLevincia_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 11). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
   - doors: `field-door` to LEVINCIA_STUDIO `mat`; `mat` to LEVINCIA `gym-door`
   - holds: a desk, a screen, the BALL in the floor, a door in the N wall
@@ -629,6 +643,83 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaLevincia_SouthTower** (house, 11 x 9, `PaldeaInHomes`, opens after step 11). Remember: a narrow room with a balcony over the street.
   - doors: `mat` to LEVINCIA `south-tower-door`
   - holds: the shared flat
+
+### A5. AREA THREE
+
+- **PaldeaQuarry** (field, 60 x 60, `PaldeaQuarry`, opens after step 12). Remember: a bite taken out of a mountain, tan steps with scaffolds on them. Shape: a horseshoe of two rock steps open to the S, a river along the S edge.
+  - joins: down to EAST_SHELF, 20 to 22, offset -10, trodden earth; right to SKYLINE_COAST, 33 to 38, offset -10, grass; up to SPIRAL_MOUNTAIN_2, 2 to 7, offset 0, grass; left to ZAPAPICO, 39 to 44, offset 20, grass; left to TAGTREE_THICKET, 12 to 14, offset -40, trodden earth
+  - doors: `mine-mouth` to QUARRY_MINE `foot`; `mine-top` to QUARRY_MINE `top`
+  - holds: a horseshoe of two rock steps, scaffolds, rails, trucks; two mouths of the mine; a CENTER on the floor; the river S with its bridge; the high road W to TAGTREE, 3 wide; TM168, TM094, a SUN STONE; wild: NACLI, ROLYCOLY, BRONZOR, MUDBRAY, ORTHWORM, VAROOM, CAPSAKID, TINKATINK, CHARCADET, PAWNIARD; SLOWPOKE in the river; rare PROTOWATT, MOBIPUP, TERRABBIT
+  - spots: `center`, `choke-orthworm`, `floor`
+  - seams: LEVINCIA: the wood behind the city
+- **PaldeaSkylineCoast** (field, 50 x 50, `PaldeaEastland`, opens after step 12). Remember: the green cape, and from its edge a million lights of LEVINCIA. Shape: a green cape, high ground N, the sea along the E.
+  - joins: down to LEVINCIA, 20 to 22, offset 0, trodden earth; left to QUARRY, 43 to 48, offset 10, grass
+  - holds: the road from the bridge of LEVINCIA; high ground N with a watch tower, the view; the road N, chained, 3 wide; TM108, a DAWN STONE; wild: SUNFLORA, MASQUERAIN, LILLIGANT, VESPIQUEN, KILOWATTREL, FLAMIGO, TOXEL, LUXIO; FINIZEN, PELIPPER; rare PROTOWATT
+  - spots: `choke-dondozo-sea`, `choke-ortega-east`, `view`
+  - seams: SPIRAL_MOUNTAIN_2: the high ground of the cape
+
+### A6. the spiral and ZAPAPICO
+
+- **PaldeaSpiralMountain2** (field, 60 x 50, `PaldeaQuarry`, opens after step 12). Remember: a hill like a snail's shell, and a wind that wants your hat. Shape: three rock rings one on the other, each with its steps on another side, a river N.
+  - joins: down to QUARRY, 2 to 7, offset 0, grass
+  - holds: three rings, one on the other, steps S, W and E; a river N; TM086 on the top; TM106; wild: LYCANROC, STONJOURNER, FLETCHINDER, RUFFLET, VULLABY, GLIGAR, RHYHORN, TORKOAL, SCYTHER; rare MOBIPUP, TERRABBIT
+  - spots: `top`
+  - seams: SKYLINE_COAST: the high ground of the cape; TAGTREE_THICKET: the thicket, no way through
+- **PaldeaZapapico** (village, 30 x 30, `PaldeaQuarry`, opens after step 12). Remember: brick and coal dust, and the great wheel turning over all of it. Shape: one yard of earth under a pit wheel, houses along its N and S.
+  - joins: right to QUARRY, 19 to 24, offset -20, grass; left to DALIZAPA_EAST, 14 to 16, offset 0, trodden earth
+  - doors: `mart-door` to ZAPAPICO_MART `mat`; `miners-house-door` to ZAPAPICO_MINERS_HOUSE `mat`; `collectors-house-door` to ZAPAPICO_COLLECTORS_HOUSE `mat`
+  - holds: the pit wheel NW; a CENTER, a MART, two houses; coal heaps, trucks on rails; the fence across the road W, 3 wide
+  - spots: `center`, `choke-atticus`, `wheel`
+  - seams: TAGTREE_THICKET: the thicket, no way through
+- **PaldeaZapapico_Mart** (shop, 13 x 10, `PaldeaInShop`, opens after step 12). Remember: boxes to the ceiling, and in the window the thing everybody wants.
+  - doors: `mat` to ZAPAPICO `mart-door`
+  - holds: the shared shop
+- **PaldeaZapapico_MinersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 12). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to ZAPAPICO `miners-house-door`
+  - holds: the shared room
+- **PaldeaZapapico_CollectorsHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 12). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to ZAPAPICO `collectors-house-door`
+  - holds: the shared room
+
+### A9. the mine and MEDALI CAVE
+
+- **PaldeaQuarryMine** (cave, 50 x 50, `PaldeaMine`, opens after step 12). Remember: holes as wide as a house, and something of steel that goes from one to the next. Shape: three halls one over the other, props between them, a shelf NE.
+  - doors: `foot` to QUARRY `mine-mouth`; `top` to QUARRY `mine-top`
+  - holds: three halls, holes in the floor of the middle one; pit props, trucks, lanterns; a shelf NE with the upper mouth; TM126, TM045; wild: DIGLETT, DUGTRIO, ROLYCOLY, NACLI, GLIMMET, MAKUHITA, SABLEYE, MEDITITE; rare TERRABBIT
+  - spots: `orthworm`
+- **PaldeaMedaliCave** (cave, 40 x 30, `PaldeaColdcave`, opens after step 14). Remember: a short way under a long hill, polished by a hundred years of boots. Shape: one S of floor from E to W, a pool in its bend.
+  - doors: `east` to DALIZAPA_WEST `medali-cave`
+  - holds: one way from E to W; TM006; wild: DIGLETT, TAUROS, SNEASEL, HARIYAMA, DUDUNSPARCE, BRONZONG; rare SCRATCHET
+  - spots: `bend`
+
+### A7. TAGTREE THICKET
+
+- **PaldeaTagtreeThicket** (field, 70 x 60, `PaldeaTagtree`, opens after step 13). Remember: black trees, and on every trunk a paw that glows blue or pink. Shape: three clearings in dense wood strung on one path, a lake NE, a river across.
+  - joins: right to QUARRY, 52 to 54, offset 40, trodden earth; left to NAVI_CAMP, 26 to 31, offset 10, grass; down to DALIZAPA_EAST, 10 to 12, offset -20, trodden earth
+  - holds: painted trees along the path; a CENTER on the E side; a river with one bridge, a lake NE; three ways shut: S to the pass, N to the snow, N to the coast; TM074, TM128; wild: GRAFAIAI, SHROODLE, FOONGUS, AMOONGUSS, GASTLY, HAUNTER, MUNCHLAX, STANTLER, NOIBAT, KIRLIA; rare NECTURINE, MIASMITE, TANCOON
+  - spots: `center`, `choke-atticus-wood`, `choke-ortega-wood`, `choke-ryme-snow`, `lake`
+  - seams: SPIRAL_MOUNTAIN_2: the thicket, no way through; ZAPAPICO: the thicket, no way through
+- **PaldeaNaviCamp** (field, 50 x 40, `PaldeaTagtree`, opens after step 13). Remember: violet tents in a wood that is painted from top to bottom. Shape: a square of spikes in a clearing, its gate E.
+  - joins: right to TAGTREE_THICKET, 16 to 21, offset -10, grass
+  - holds: a wall of spikes, one gate E; violet tents, green light, a stage; ATTICUS on the stage
+  - spots: `atticus`, `gate`
+
+### A8. DALIZAPA PASSAGE
+
+- **PaldeaDalizapaEast** (field, 60 x 40, `PaldeaHighpass`, opens after step 14). Remember: hot springs smoking between patches of snow. Shape: a pass under a cliff, three springs in a row S of the road.
+  - joins: right to ZAPAPICO, 14 to 16, offset 0, trodden earth; up to TAGTREE_THICKET, 30 to 32, offset 20, trodden earth; left to DALIZAPA_WEST, 20 to 25, offset 0, grass
+  - doors: `cave-east` to DALIZAPA_CAVE `east`
+  - holds: three springs under steam; a mouth in the N cliff; a CENTER by the road; TM105, TM115; wild: SKUNTANK, GOTHORITA, GABITE, FROSLASS, SNEASEL, HARIYAMA, ESPEON, UMBREON; rare COMETEOR, SCRATCHET
+  - spots: `center`, `springs`
+- **PaldeaDalizapaWest** (field, 60 x 40, `PaldeaHighpass`, opens after step 14). Remember: the top of the pass: snow on both sides, and the whole west below. Shape: a pass under a cliff that parts for a stair N, a ruin S.
+  - joins: right to DALIZAPA_EAST, 20 to 25, offset 0, grass
+  - doors: `cave-west` to DALIZAPA_CAVE `west`; `medali-cave` to MEDALI_CAVE `east`
+  - holds: two mouths in the N cliff; the stair N, roped off; a ruin S; the E gate of MEDALI, 3 wide; the meadows SW; TM031, a SHINY STONE; wild: COPPERAJAH, KILOWATTREL, MORGREM, BANETTE, GLACEON, BLISSEY, WUGTRIO, DRIFBLIM; rare COMETEOR, SCRATCHET
+  - spots: `choke-kofu-east`, `choke-ryme-pass`, `ruin`
+- **PaldeaDalizapaCave** (cave, 40 x 40, `PaldeaColdcave`, opens after step 14). Remember: a warm pool in a cold cave, blue light in its steam. Shape: a ring of floor round a pool, a room E, a tunnel W.
+  - doors: `east` to DALIZAPA_EAST `cave-east`; `west` to DALIZAPA_WEST `cave-west`
+  - holds: a pool in the middle; a room E with an ICE STONE; TM101; wild: GABITE, MEDICHAM, MISDREAVUS, SABLEYE, NOIBAT, FRIGIBAX, HATTREM; rare COMETEOR
+  - spots: `pool`
 
 ### X1. AREA SIX and ALFORNADA
 

@@ -71,7 +71,8 @@
   {"what": "small boulder", "x": 58, "y": 69}
  ],
  "exits": [
-  {"side": "left", "from": 44, "to": 46}
+  {"side": "left", "from": 44, "to": 46},
+  {"side": "up", "from": 20, "to": 22}
  ],
  "people": [
   {"x": 21, "y": 12, "who": "GIRL_2", "faces": "down"},

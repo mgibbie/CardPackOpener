@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_DALIZAPA_WEST","spots":{"ruin":[32,28],"medali-sign":[4,9],"west-sign":[3,26],"snow-sign":[44,12],"pass-sign":[55,20]},"doors":{"cave-west":{"at":[[28,9]],"from":"up"},"medali-cave":{"at":[[6,7]],"from":"up"}},"areas":{"choke-ryme-pass":[40,0,42,0],"choke-kofu-east":[0,11,0,13]},"edges":{"east":{"from":20,"to":25}}}

@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-120 maps, 46 under the sky and 74 inside, on 86 plans; 39 necks for 20 chokes. Sizes in tiles, a screen is 15 x 10.
+134 maps, 54 under the sky and 80 inside, on 97 plans; 48 necks for 24 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -459,14 +459,18 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 ### EAST PROVINCE
 
-4 maps, 4 under the sky.
+8 maps, 7 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | EastSlopes | 60 x 50 | a great green slope, a tower on its brow, and the sea behind it; a cross of roads on a slope, one broad hill NE, a small one SW, a pond SE | S Artazon, W EastGully, E EastBeach, N EastShelf | 10 | 11 `mela` to EastShelf |
 | EastBeach | 40 x 50 | a beach so long that one cannot see who stands at its other end; grass W, sand in a long bow, the sea E; a low cliff over the N end | W EastSlopes | 10 | 23 `dondozo` to sea-beach |
 | EastGully | 50 x 40 | a red fort at the bottom of a gully, fire in every barrel; a gully under a cliff, a square of spikes in it, the road round its E side | E EastSlopes | 10 | - |
-| EastShelf | 70 x 50 | two green shelves with a river between them, and one bridge; a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S | S EastSlopes, E Levincia | 11 | 12 `iono` to inlet |
+| EastShelf | 70 x 50 | two green shelves with a river between them, and one bridge; a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S | S EastSlopes, E Levincia, N Quarry | 11 | 12 `iono` to Quarry |
+| Quarry | 60 x 60 | a bite taken out of a mountain, tan steps with scaffolds on them; a horseshoe of two rock steps open to the S, a river along the S edge | S EastShelf, E SkylineCoast, N SpiralMountain2, W Zapapico, W TagtreeThicket, door QuarryMine | 12 | 13 `orthworm` to TagtreeThicket |
+| SpiralMountain2 | 60 x 50 | a hill like a snail's shell, and a wind that wants your hat; three rock rings one on the other, each with its steps on another side, a river N | S Quarry | 12 | - |
+| SkylineCoast | 50 x 50 | the green cape, and from its edge a million lights of LEVINCIA; a green cape, high ground N, the sea along the E | S Levincia, W Quarry | 12 | 21 `ortega` to north-two; 23 `dondozo` to sea-cape |
+| QuarryMine | 50 x 50 | holes as wide as a house, and something of steel that goes from one to the next; three halls one over the other, props between them, a shelf NE | door Quarry | 12 | - |
 
 ### LEVINCIA
 
@@ -474,7 +478,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Levincia | 60 x 70 | a pier bent like a bow with five blue halls on it, and lightning on a wall of glass; two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side | W EastShelf, door Levincia_Gym, door Levincia_Supermarket, door Levincia_Deli, door Levincia_Boutique, door Levincia_NorthTower, door Levincia_StreamTower, door Levincia_BoltTower, door Levincia_SouthTower | 11 | 12 `iono` to cape; 23 `dondozo` to sea-pier |
+| Levincia | 60 x 70 | a pier bent like a bow with five blue halls on it, and lightning on a wall of glass; two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side | W EastShelf, N SkylineCoast, door Levincia_Gym, door Levincia_Supermarket, door Levincia_Deli, door Levincia_Boutique, door Levincia_NorthTower, door Levincia_StreamTower, door Levincia_BoltTower, door Levincia_SouthTower | 11 | 12 `iono` to SkylineCoast; 23 `dondozo` to sea-pier |
 | Levincia_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Levincia_Studio, door Levincia | 11 | - |
 | Levincia_Studio | 24 x 20 | a white floor between two neon signs, and somewhere a camera that is running; a deck over the water in a rail, a court of paving, the way in S | door Levincia_Gym | 11 | - |
 | Levincia_Supermarket | 13 x 10 | boxes to the ceiling, and everything in them cheaper than yesterday | door Levincia | 11 | - |
@@ -484,6 +488,37 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Levincia_StreamTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
 | Levincia_BoltTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
 | Levincia_SouthTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+
+### ZAPAPICO
+
+4 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Zapapico | 30 x 30 | brick and coal dust, and the great wheel turning over all of it; one yard of earth under a pit wheel, houses along its N and S | E Quarry, W DalizapaEast, door Zapapico_Mart, door Zapapico_MinersHouse, door Zapapico_CollectorsHouse | 12 | 14 `atticus` to DalizapaEast |
+| Zapapico_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Zapapico | 12 | - |
+| Zapapico_MinersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Zapapico | 12 | - |
+| Zapapico_CollectorsHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Zapapico | 12 | - |
+
+### TAGTREE THICKET
+
+2 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| TagtreeThicket | 70 x 60 | black trees, and on every trunk a paw that glows blue or pink; three clearings in dense wood strung on one path, a lake NE, a river across | E Quarry, W NaviCamp, S DalizapaEast | 13 | 14 `atticus` to DalizapaEast; 19 `ryme` to tagtree-north; 21 `ortega` to north-one |
+| NaviCamp | 50 x 40 | violet tents in a wood that is painted from top to bottom; a square of spikes in a clearing, its gate E | E TagtreeThicket | 13 | - |
+
+### DALIZAPA PASSAGE
+
+4 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| DalizapaEast | 60 x 40 | hot springs smoking between patches of snow; a pass under a cliff, three springs in a row S of the road | E Zapapico, N TagtreeThicket, W DalizapaWest, door DalizapaCave | 14 | - |
+| DalizapaWest | 60 x 40 | the top of the pass: snow on both sides, and the whole west below; a pass under a cliff that parts for a stair N, a ruin S | E DalizapaEast, door DalizapaCave, door MedaliCave | 14 | 19 `ryme` to dalizapa-north; 15 `kofu` to medali-east |
+| DalizapaCave | 40 x 40 | a warm pool in a cold cave, blue light in its steam; a ring of floor round a pool, a room E, a tunnel W | door DalizapaEast, door DalizapaWest | 14 | - |
+| MedaliCave | 40 x 30 | a short way under a long hill, polished by a hundred years of boots; one S of floor from E to W, a pool in its bend | door DalizapaWest | 14 | - |
 
 ### Choices that are the owner's
 
