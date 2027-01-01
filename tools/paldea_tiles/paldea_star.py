@@ -170,6 +170,17 @@ def stage():
     return star(c, 71.5, 52, 11, 'y', 'd')
 
 
+def fire():
+    """an iron barrel with a fire in it, 1 x 2"""
+    c = Canvas(16, 32, STAR)
+    c.box(2, 16, 13, 31, 'K', '3').v_line(3, 17, 30, '2').v_line(4, 17, 30, '1').h_line(3, 12, 21, 'K').h_line(3, 12, 26, 'K').rect(3, 16, 12, 18, 'k').rect(6, 23, 9, 24, 'x')
+    for x, top in ((4, 11), (5, 8), (6, 5), (7, 2), (8, 4), (9, 7), (10, 6), (11, 11)):
+        c.v_line(x, top, 17, 'b').v_line(x, top + 4, 17, 'x').dot(x, top, 'c')
+    for x, top in ((6, 12), (7, 10), (8, 11), (9, 13)):
+        c.v_line(x, top, 17, 'g')
+    return c
+
+
 def put(s):
     fence(s, 'Z', 'star', spikes, 'spiked wall of the camp', 'lawn')
     s.thing('camp gate', [Layer(gate(), 'star')], 3, on=True, open_=[(x, y) for x in (2, 3, 4) for y in range(5)])

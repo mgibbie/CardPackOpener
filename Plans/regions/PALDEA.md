@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-106 maps, 40 under the sky and 66 inside, on 80 plans; 34 necks for 18 chokes. Sizes in tiles, a screen is 15 x 10.
+120 maps, 46 under the sky and 74 inside, on 86 plans; 39 necks for 20 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -419,7 +419,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Artazon | 60 x 50 | a great white shell on a round plaza, and beds of red, yellow and violet on all sides; a round plaza with four streets; a hedge maze N, the GYM S, a pool SW, a lawn of sunflowers SE | W AreaThree, door Artazon_Gym, door Artazon_Bakery, door Artazon_Deli, door Artazon_Mart, door Artazon_PaintersHouse, door Artazon_GardenersHouse | 9 | 10 `brassius` to artazon-north |
+| Artazon | 60 x 50 | a great white shell on a round plaza, and beds of red, yellow and violet on all sides; a round plaza with four streets; a hedge maze N, the GYM S, a pool SW, a lawn of sunflowers SE | W AreaThree, N EastSlopes, door Artazon_Gym, door Artazon_Bakery, door Artazon_Deli, door Artazon_Mart, door Artazon_PaintersHouse, door Artazon_GardenersHouse | 9 | 10 `brassius` to EastSlopes |
 | Artazon_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Artazon_Pen, door Artazon | 9 | - |
 | Artazon_Pen | 24 x 20 | a fenced lawn with a gap for every SUNFLORA that has run off; a fenced lawn between beds, one gate in the S | door Artazon_Gym | 9 | - |
 | Artazon_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Artazon | 9 | - |
@@ -456,6 +456,34 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | WestRoad | 60 x 22 | the end of the road: a fence, a cliff, and nothing but air beyond; a long shelf under a low cliff with one cave mouth, the road from its NW to its E end | N WestMills, W WestCoast, door AlfornadaCavernPit | 6 | 17 `quaking` to cavern-north |
 | WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to sea-west; 23 dondozo to SixCoast |
 | WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
+
+### EAST PROVINCE
+
+4 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| EastSlopes | 60 x 50 | a great green slope, a tower on its brow, and the sea behind it; a cross of roads on a slope, one broad hill NE, a small one SW, a pond SE | S Artazon, W EastGully, E EastBeach, N EastShelf | 10 | 11 `mela` to EastShelf |
+| EastBeach | 40 x 50 | a beach so long that one cannot see who stands at its other end; grass W, sand in a long bow, the sea E; a low cliff over the N end | W EastSlopes | 10 | 23 `dondozo` to sea-beach |
+| EastGully | 50 x 40 | a red fort at the bottom of a gully, fire in every barrel; a gully under a cliff, a square of spikes in it, the road round its E side | E EastSlopes | 10 | - |
+| EastShelf | 70 x 50 | two green shelves with a river between them, and one bridge; a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S | S EastSlopes, E Levincia | 11 | 12 `iono` to inlet |
+
+### LEVINCIA
+
+10 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Levincia | 60 x 70 | a pier bent like a bow with five blue halls on it, and lightning on a wall of glass; two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side | W EastShelf, door Levincia_Gym, door Levincia_Supermarket, door Levincia_Deli, door Levincia_Boutique, door Levincia_NorthTower, door Levincia_StreamTower, door Levincia_BoltTower, door Levincia_SouthTower | 11 | 12 `iono` to cape; 23 `dondozo` to sea-pier |
+| Levincia_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Levincia_Studio, door Levincia | 11 | - |
+| Levincia_Studio | 24 x 20 | a white floor between two neon signs, and somewhere a camera that is running; a deck over the water in a rail, a court of paving, the way in S | door Levincia_Gym | 11 | - |
+| Levincia_Supermarket | 13 x 10 | boxes to the ceiling, and everything in them cheaper than yesterday | door Levincia | 11 | - |
+| Levincia_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Levincia | 11 | - |
+| Levincia_Boutique | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Levincia | 11 | - |
+| Levincia_NorthTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+| Levincia_StreamTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+| Levincia_BoltTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+| Levincia_SouthTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
 
 ### Choices that are the owner's
 

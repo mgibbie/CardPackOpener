@@ -2,19 +2,22 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-106 maps, 40 under the sky and 66 inside, on 80 plans; 43 joins, 74 doors, 34 necks for 18 chokes, 28 sets.
+120 maps, 46 under the sky and 74 inside, on 86 plans; 48 joins, 83 doors, 39 necks for 20 chokes, 31 sets.
 
 ## Ways that wait for land without maps
 
 - `sea-capo`: PaldeaCaboPoco, left 35 to 37, water; after `dondozo` to South Paldean Sea. between two reefs in the SW corner
 - `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
 - `sea-four`: PaldeaAreaFourBeach, down 30 to 32, water; after `dondozo` to South Paldean Sea. between two reefs off the beach
-- `artazon-north`: PaldeaArtazon, up 50 to 52, white stone stairs; after `brassius` to East Province, Area One. the north gate
 - `sea-five`: PaldeaSecludedBeach, down 14 to 16, water; after `dondozo` to East Paldean Sea. between two reefs off the white sand
 - `sea-six`: PaldeaSixCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two tall islets
 - `cascarrafa-south`: PaldeaWestCanyon, up 30 to 32, trodden earth; after `kofu` to Cascarrafa. the south gate of CASCARRAFA
 - `asado-south`: PaldeaWestCanyon, up 5 to 7, trodden earth; after `larry` to Asado Desert. the road into the sand
 - `sea-west`: PaldeaWestCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two reefs
+- `inlet`: PaldeaEastShelf, up 30 to 32, trodden earth; after `iono` to East Province, Area Three. the road over the inlet
+- `cape`: PaldeaLevincia, up 20 to 22, trodden earth; after `iono` to East Province, Area Three. the swing bridge to the green cape
+- `sea-beach`: PaldeaEastBeach, right 30 to 32, water; after `dondozo` to East Paldean Sea. between two reefs off the long beach
+- `sea-pier`: PaldeaLevincia, right 30 to 32, water; after `dondozo` to East Paldean Sea. the gap in the sea wall behind the pier
 
 ## Chokes
 
@@ -28,10 +31,12 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 8 `giacomo`: ValleyLakes `choke-giacomo-south` (3 wide, border): a loudspeaker cart chained across the road; Mesagoza `choke-giacomo-east` (3 wide, border): loudspeaker carts chained across the middle of the bridge
 - 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge; AreaThree `choke-klawf` (3 wide, border): a rockfall KLAWF brought down, across the road before the west gate; StonyCliffs `choke-klawf-canyon` (3 wide, border): fallen red rocks where the road goes down between the trees
 - 10 `brassius`: Artazon `choke-brassius` (3 wide, border): BRASSIUS' new statue lies on its cart in the gate
+- 11 `mela`: EastSlopes `choke-mela` (3 wide, border): Schedar's fire barrels across the road
+- 12 `iono`: EastShelf `choke-iono-inlet` (3 wide, border): a chain across the road: the quarry blasts, and only a badge from LEVINCIA gets one through; Levincia `choke-iono` (3 wide, border): the swing bridge stands open
 - 15 `kofu`: WestCanyon `choke-kofu` (3 wide, border): the city's south gate is down: everybody is at the market
 - 16 `larry`: WestCanyon `choke-larry` (3 wide, border): a League warden at the edge of the sand: something tears round in there
 - 17 `quaking`: AreaFourBeach `choke-quaking-foot` (1 wide, door): rock that fell in the mouth when the ground shook; quiet ground lets the diggers clear it; WestRoad `choke-quaking` (1 wide, door): the road ends at a cliff, a gap lies before the mouth; WestCoast `choke-quaking-shrine` (1 wide, door): the old door over the sand: its post is out of reach but for a glider
-- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back; WestCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
+- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back; WestCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; EastBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; Levincia `choke-dondozo-sea` (3 wide, border): the harbour's boom lies across the gap
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 - 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
@@ -44,7 +49,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill, AreaFourBeach, SecludedBeach.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse, Alfornada_PottersHouse, Alfornada_GlazersHouse, Alfornada_ShepherdsHouse.
+- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse, Alfornada_PottersHouse, Alfornada_GlazersHouse, Alfornada_ShepherdsHouse, Levincia_NorthTower, Levincia_StreamTower, Levincia_BoltTower, Levincia_SouthTower.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
 - `PaldeaInLab`: the laboratory in the lighthouse: grey slabs, steel, a dead screen. On it: LighthouseLab.
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
@@ -52,14 +57,14 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
 - `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave, WestCoast_IcerendShrine.
 - `PaldeaMesagoza`: MESAGOZA: honey stone, orange and blue roofs, paving, a moat. On it: Mesagoza, MesagozaStair, Mesagoza_Court.
-- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery.
+- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery, Levincia_Supermarket, Levincia_Deli, Levincia_Boutique.
 - `PaldeaAcademy`: the ACADEMY under the red wall of the crater. On it: Academy, Academy_Schoolyard, League_Roof.
 - `PaldeaInSchool`: the ACADEMY inside: cream walls, panels of cherry wood, boards, green carpets. On it: Academy_Hall, Academy_Upstairs, Academy_AceCourt, Academy_DirectorsOffice, Academy_Cafeteria, Academy_Store, Academy_Classroom, Academy_StaffRoom, Academy_BiologyLab, Academy_ArtRoom, Academy_HomeEconomics, Academy_NurseOffice, Academy_YourRoom, Academy_PennysRoom.
 - `PaldeaLeague`: the shelf of the LEAGUE: white paving, clipped hedges, cypresses, the red wall behind. On it: League.
 - `PaldeaInLeague`: the LEAGUE inside: lilac stone, violet panels, gold. On it: League_Hall, League_InterviewRoom, League_BattleRoom.
 - `PaldeaOrchard`: SOUTH PROVINCE, AREAS TWO and FOUR: olives in rows, stubble fields, dry walls, rivers under stone bridges. On it: AreaTwo, AreaTwoSouth, AreaTwoOrchard, AreaFourLakes.
 - `PaldeaCortondo`: CORTONDO: white and ochre houses on two terraces, a mill, barrels of olives. On it: Cortondo, Cortondo_OliveRun.
-- `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym, Artazon_Gym, Alfornada_Gym.
+- `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym, Artazon_Gym, Alfornada_Gym, Levincia_Gym.
 - `PaldeaStony`: SOUTH PROVINCE, AREA THREE: stony green steps, red cliffs full of holes, old columns. On it: AreaThree, StonyCliffs, StonyPlateau, FiveCanyon, SpiralMountain.
 - `PaldeaArtazon`: ARTAZON: white walls with painted flowers, beds in three colours, statues. On it: Artazon, Artazon_Pen.
 - `PaldeaSwamp`: SOUTH PROVINCE, AREA FIVE, the swamp: water like cold tea, mud, plank walks, bare trees. On it: FiveSwamp.
@@ -69,6 +74,9 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaRedland`: WEST PROVINCE, AREA ONE: gold grass, red dust, ochre cliffs, windmills. On it: WestMills, OpenSkyMountain, WestCanyon, WestRoad.
 - `PaldeaSegin`: the camp of SEGIN SQUAD: dark tents, violet light, loudspeakers. On it: SeginCamp.
 - `PaldeaRedshore`: the red coast of WEST PROVINCE, AREA ONE. On it: WestCoast.
+- `PaldeaEastland`: EAST PROVINCE, AREAS ONE and TWO: cool green slopes, grey cliffs, a long beach. On it: EastSlopes, EastBeach, EastShelf.
+- `PaldeaSchedar`: the camp of SCHEDAR SQUAD: red tents, fire barrels, a gully. On it: EastGully.
+- `PaldeaLevincia`: LEVINCIA: glass towers with screens, neon shops, blue halls on a pier, water between stone quays. On it: Levincia, Levincia_Studio.
 
 ## Choices that are the owner's, and what stands here
 
@@ -484,12 +492,13 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to MESAGOZA, 24 to 26, offset 0, white stone stairs; down to STONY_CLIFFS, 28 to 33, offset 0, trodden earth; right to ARTAZON, 22 to 24, offset 0, white stone stairs
   - holds: only here on this sheet: the crater wall and the CENTER; the bridge from MESAGOZA, 3 wide, comes in at the W edge; trees along the bank, no landing for swimmers; the crater wall along the N, ruins under it; a CENTER N of the road, a pond S of it; the road to ARTAZON, 3 wide before the gate; the road S to the cliffs; wild: GROWLITHE, SHINX, LITLEO, FLETCHINDER, ROOKIDEE, SKIDDO, PAWMI, YUNGOOS, SLAKOTH, SHROOMISH, MAKUHITA, GULPIN, SPOINK; GOOMY and BASCULIN in the pond; rare KITLING
   - spots: `center`, `choke-klawf`
+  - seams: EAST_GULLY: the crater wall on one side, its back on the other
 - **PaldeaArtazon** (city, 60 x 50, `PaldeaArtazon`, opens after step 9). Remember: a great white shell on a round plaza, and beds of red, yellow and violet on all sides. Shape: a round plaza with four streets; a hedge maze N, the GYM S, a pool SW, a lawn of sunflowers SE.
-  - joins: left to AREA_THREE, 22 to 24, offset 0, white stone stairs
+  - joins: left to AREA_THREE, 22 to 24, offset 0, white stone stairs; up to EAST_SLOPES, 50 to 52, offset 20, white stone stairs
   - doors: `gym-door` to ARTAZON_GYM `mat`; `bakery-door` to ARTAZON_BAKERY `mat`; `deli-door` to ARTAZON_DELI `mat`; `mart-door` to ARTAZON_MART `mat`; `painters-house-door` to ARTAZON_PAINTERS_HOUSE `mat`; `gardeners-house-door` to ARTAZON_GARDENERS_HOUSE `mat`
   - holds: the round plaza with the great shell; the hedge maze N, TM026 in its heart; the GYM and the court S, the CENTER W of the plaza; a pool SW, sunflowers SE, statues; the north gate, 3 wide
   - spots: `brassius`, `center`, `choke-brassius`
-  - seams: STONY_CLIFFS: the back of the cliffs, trees of the town; STONY_PLATEAU: the drop from the plateau, trees of the town under it
+  - seams: STONY_CLIFFS: the back of the cliffs, trees of the town; STONY_PLATEAU: the drop from the plateau, trees of the town under it; EAST_GULLY: the back of the gully, trees of the town
 
 ### V2. the STONY CLIFFS
 
@@ -554,6 +563,72 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: only here on this sheet: the pocket of sand between two cliffs; a pocket of white sand; reefs, a gap between two of them; TM035; wild: SANDYGAST, WIGLETT, ARROKUDA; rare FINJOY
   - spots: `choke-dondozo-sea`, `sand`
   - seams: FIVE_CANYON: the long wall over the beach; SPIRAL_MOUNTAIN: the foot of the hill, trees over the cliff
+
+### Z1. AREA ONE
+
+- **PaldeaEastSlopes** (field, 60 x 50, `PaldeaEastland`, opens after step 10). Remember: a great green slope, a tower on its brow, and the sea behind it. Shape: a cross of roads on a slope, one broad hill NE, a small one SW, a pond SE.
+  - joins: down to ARTAZON, 30 to 32, offset -20, white stone stairs; left to EAST_GULLY, 26 to 31, offset 10, grass; right to EAST_BEACH, 21 to 26, offset 0, grass; up to EAST_SHELF, 20 to 22, offset 0, trodden earth
+  - holds: the road from ARTAZON's north gate; a CENTER where the roads cross; a hill with a watch tower NE; the road N to AREA TWO, 3 wide; TM050, TM032; wild: HOUNDOUR, FLAAFFY, SHINX, TAUROS, DROWZEE, VENONAT, PHANPY, FLETCHINDER, LITLEO, PAWMO, CHARCADET; PSYDUCK, MARILL in the pond; rare AGNITE
+  - spots: `center`, `choke-mela`, `tower`
+- **PaldeaEastGully** (field, 50 x 40, `PaldeaSchedar`, opens after step 10). Remember: a red fort at the bottom of a gully, fire in every barrel. Shape: a gully under a cliff, a square of spikes in it, the road round its E side.
+  - joins: right to EAST_SLOPES, 16 to 21, offset -10, grass
+  - holds: a cliff along the N; a square wall of spikes, one gate S; red tents, fire barrels, a stage; MELA on the stage
+  - spots: `gate`, `mela`
+  - seams: ARTAZON: the back of the gully, trees of the town; AREA_THREE: the crater wall on one side, its back on the other
+
+### Z2. AREA TWO and the long beach
+
+- **PaldeaEastShelf** (field, 70 x 50, `PaldeaEastland`, opens after step 11). Remember: two green shelves with a river between them, and one bridge. Shape: a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S.
+  - joins: down to EAST_SLOPES, 20 to 22, offset 0, trodden earth; right to LEVINCIA, 24 to 26, offset -20, trodden earth
+  - holds: a CENTER by the road; a river W to E, one bridge; a mesa and a ruin N of it; the road E to LEVINCIA, 3 wide; the road N over the inlet; TM035, TM023, a FIRE STONE; wild: GROWLITHE, TAUROS, SKIDDO, SHROODLE, PACHIRISU, MAGNEMITE, DEDENNE, TADBULB, KILOWATTREL; BUIZEL, AZUMARILL in the river; rare SELKID, AVEDEN
+  - spots: `center`, `choke-iono-inlet`, `ruin`
+  - seams: EAST_BEACH: the low cliff over the beach
+- **PaldeaEastBeach** (field, 40 x 50, `PaldeaEastland`, opens after step 10). Remember: a beach so long that one cannot see who stands at its other end. Shape: grass W, sand in a long bow, the sea E; a low cliff over the N end.
+  - joins: left to EAST_SLOPES, 21 to 26, offset 0, grass
+  - holds: a long bow of sand, reefs; a low cliff N; TM049, TM071; wild: CRABRAWLER, SANDYGAST, WIGLETT, WATTREL, PINCURCHIN, SQUAWKABILLY; rare SCURLEY
+  - spots: `choke-dondozo-sea`, `sand`
+  - seams: EAST_SHELF: the low cliff over the beach; LEVINCIA: the sea wall of the city
+
+### Z3. LEVINCIA
+
+- **PaldeaLevincia** (village, 60 x 70, `PaldeaLevincia`, opens after step 11). Remember: a pier bent like a bow with five blue halls on it, and lightning on a wall of glass. Shape: two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side.
+  - joins: left to EAST_SHELF, 44 to 46, offset 20, trodden earth
+  - doors: `gym-door` to LEVINCIA_GYM `mat`; `supermarket-door` to LEVINCIA_SUPERMARKET `mat`; `deli-door` to LEVINCIA_DELI `mat`; `boutique-door` to LEVINCIA_BOUTIQUE `mat`; `north-tower-door` to LEVINCIA_NORTH_TOWER `mat`; `stream-tower-door` to LEVINCIA_STREAM_TOWER `mat`; `bolt-tower-door` to LEVINCIA_BOLT_TOWER `mat`; `south-tower-door` to LEVINCIA_SOUTH_TOWER `mat`
+  - holds: the N quarter: a CENTER, two towers, shops, the gate to the cape; a canal with a bridge and an island in its middle; the S quarter: the GYM and its court, a CENTER, towers; the pier with five blue halls, the gap in the sea wall
+  - spots: `center-north`, `center-south`, `choke-dondozo-sea`, `choke-iono`, `iono`, `island`, `pier`
+  - seams: EAST_BEACH: the sea wall of the city
+- **PaldeaLevincia_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 11). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
+  - doors: `field-door` to LEVINCIA_STUDIO `mat`; `mat` to LEVINCIA `gym-door`
+  - holds: a desk, a screen, the BALL in the floor, a door in the N wall
+  - spots: `desk`
+- **PaldeaLevincia_Studio** (roof, 24 x 20, `PaldeaLevincia`, opens after step 11). Remember: a white floor between two neon signs, and somewhere a camera that is running. Shape: a deck over the water in a rail, a court of paving, the way in S.
+  - doors: `mat` to LEVINCIA_GYM `field-door`
+  - holds: a paved floor, two neon signs, a rail
+  - spots: `middle`
+- **PaldeaLevincia_Supermarket** (shop, 13 x 10, `PaldeaInShop`, opens after step 11). Remember: boxes to the ceiling, and everything in them cheaper than yesterday.
+  - doors: `mat` to LEVINCIA `supermarket-door`
+  - holds: the shared shop
+- **PaldeaLevincia_Deli** (shop, 13 x 10, `PaldeaInShop`, opens after step 11). Remember: a counter under hams and strings of onions, and bread in baskets.
+  - doors: `mat` to LEVINCIA `deli-door`
+  - holds: the shared shop
+- **PaldeaLevincia_Boutique** (shop, 13 x 10, `PaldeaInShop`, opens after step 11). Remember: a mirror as tall as the wall, and rows of coats.
+  - doors: `mat` to LEVINCIA `boutique-door`
+  - holds: the shared shop
+
+### Z4. the flats of LEVINCIA
+
+- **PaldeaLevincia_NorthTower** (house, 11 x 9, `PaldeaInHomes`, opens after step 11). Remember: a narrow room with a balcony over the street.
+  - doors: `mat` to LEVINCIA `north-tower-door`
+  - holds: the shared flat
+- **PaldeaLevincia_StreamTower** (house, 11 x 9, `PaldeaInHomes`, opens after step 11). Remember: a narrow room with a balcony over the street.
+  - doors: `mat` to LEVINCIA `stream-tower-door`
+  - holds: the shared flat
+- **PaldeaLevincia_BoltTower** (house, 11 x 9, `PaldeaInHomes`, opens after step 11). Remember: a narrow room with a balcony over the street.
+  - doors: `mat` to LEVINCIA `bolt-tower-door`
+  - holds: the shared flat
+- **PaldeaLevincia_SouthTower** (house, 11 x 9, `PaldeaInHomes`, opens after step 11). Remember: a narrow room with a balcony over the street.
+  - doors: `mat` to LEVINCIA `south-tower-door`
+  - holds: the shared flat
 
 ### X1. AREA SIX and ALFORNADA
 

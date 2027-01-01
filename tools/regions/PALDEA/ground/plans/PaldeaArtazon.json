@@ -59,11 +59,11 @@
   {"what": "small boulder", "x": 59, "y": 26},
   {"what": "small boulder", "x": 59, "y": 27},
   {"what": "small boulder", "x": 59, "y": 28},
-  {"what": "small boulder", "x": 59, "y": 29},
-  {"what": "small boulder", "x": 53, "y": 0}
+  {"what": "small boulder", "x": 59, "y": 29}
  ],
  "exits": [
-  {"side": "left", "from": 22, "to": 24}
+  {"side": "left", "from": 22, "to": 24},
+  {"side": "up", "from": 50, "to": 52}
  ],
  "people": [
   {"x": 33, "y": 26, "who": "POKEFAN_F", "faces": "left"},
@@ -90,10 +90,10 @@
  "marks": {"center": [13, 22], "brassius": [33, 23]},
  "areas": {"choke-brassius": [50, 0, 52, 0]},
  "plan": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT###.TTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT###.TTTTTT",
-  "TT..TT...............hhhhhhhhhhhhhhhhhhh....TT....###.....TT",
-  "TT..TT..............hh.................hh...TT....###.....TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT###TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT###TTTTTTT",
+  "TTTTTT...............hhhhhhhhhhhhhhhhhhh....TT....###..TT.TT",
+  "TTTTTT..............hh.................hh...TT....###..TT.TT",
   "TT..rrrrrrrrrrrrr...h...................h..uu.yy..###..rr.TT",
   "TT..rrrrrrrrrrrrr...h...hhhhh...hhhhh...h..uu.yy..###..rr.TT",
   "TT..................h..hh.........h.hh..h..uu.yy..###..rr.TT",
@@ -112,16 +112,16 @@
   "TT......................###############...........###.....TT",
   "TT.....................################...........###.....TT",
   "TT.....................#################..........###.....TT",
-  "#######################################################.TTTT",
-  "#######################################################.TTTT",
+  "#######################################################...TT",
+  "#######################################################...TT",
   "#######################################################.....",
   "TT....................#################.............##......",
   "TT..................#####################...........##......",
   "TT..yyyyyy..........#####################...........##......",
   "TT..yyyyyy............#################..rrrr.......##......",
   "TT.....ppp..............###############..rrrr.......#####...",
-  "TT..pppppppp..........#################...................TT",
-  "TT..ppppppppp........##################..uuuu.............TT",
+  "TT..pppppppp..........#################.................TTTT",
+  "TT..ppppppppp........##################..uuuu...........TTTT",
   "TT..ppppppppp....########...........###..uuuu.............TT",
   ".ppppppppppppppp....................###........===========TT",
   ".ppppppppppppppp........uuuu.....uu.###..yyy...=.........=TT",
@@ -135,8 +135,8 @@
   "TT....................#################........=.........=TT",
   "TT....................#################........=.........=TT",
   "TT......TT............#################........=.........=TT",
-  "TTTT....TT............#################.uuuuu..=.........=TT",
-  "TTTT..................#################.uuuuu..===========TT",
+  "TT......TT............#################.uuuuu..=.........=TT",
+  "TT....................#################.uuuuu..===========TT",
   "..........................................................TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
