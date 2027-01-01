@@ -303,13 +303,12 @@ place Jubilife Village   kind town, ground LAYOUT_HISUI_JUBILIFE_VILLAGE, music 
 		"RISA. I want a hedge. A hedge that keeps people out and lets the wind in. They tell me there is a POKéMON made of nothing but hedge."
 	person town-m#n28-55 @28,55, faces up
 		"This is the seaside gate. The sea side is that side. I am asked more often than you would think."
-	person team-m#n47-40 @47,40, faces up
+	person team-m#n47-40 @47,40, faces up, here if not (wanda four and sky healed)
 		before wanda one: "ZEKE, mapmaker. WANDA, that is my wife, also a mapmaker. She never gets lost. She says it is the land that gets lost." "She went to the red marshes three days ago, to the valley where the river ends. If you get that far, tell her the soup is cold."
 		before wanda two: "By the river! Of course! And now she has gone to draw the COAST. The shingle beach, she wrote. I have put the soup back on."
 		before wanda three: "She WROTE to me! From the beach! And from there she has gone up the mountain, to the lonely spring. I am eating the soup now."
 		before wanda four: "The mountain as well? She says she took a wrong turning in autumn. She is looking for mushrooms in NATURE'S PANTRY, south of the HEIGHTS."
-		before sky healed: "Home! She came home! For one evening. We drew all night. Then she saw a white spot on the map, up in the north..."
-		then: "We are going together this time. To the old temple in the snow. Two who are lost are not lost, she says. They are TRAVELLING."
+		then: "Home! She came home! For one evening. We drew all night. Then she saw a white spot on the map, up in the north..."
 	person town-f#n51-13 @51,13, faces left
 		before bidoof one and bidoof two and bidoof three: "TSUMUGI. Something eats my fence. Not the vegetables. The FENCE. There are three of them, they hide in the alleys, and they are SMILING." "One is behind the training hall, one by your own house, and one up here past the studio."
 		before fence mended: "All three? And now they sit in the pasture and eat the COMMANDER's fence? HA! Here. With my compliments." ; give Rare Candy ; set fence mended

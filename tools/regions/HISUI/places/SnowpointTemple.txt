@@ -5,13 +5,13 @@ place Snowpoint Temple   kind route, ground LAYOUT_HISUI_SNOWPOINT_TEMPLE, music
 	sign @temple-post "SNOWPOINT TEMPLE." "THEY LOOK AT YOU. LOOK BACK."
 	person GAERIC gaeric#gate @gaeric, faces down, here if valley open and not braviary won
 		"I have been carrying my log round the temple for an hour. I do not go IN. Those statues look at a man, and then they look at the next one, and nobody SAYS anything!" "You have got to begin with the one that NOBODY is looking at. And then follow the eyes. SABI can do it in her sleep. Literally."
-	person ZEKE team-m#snow @zeke, faces right, here if wanda four
+	person ZEKE team-m#snow @zeke, faces right, here if wanda four and sky healed
 		before wanda home: "I have followed her. ME! I have never been further than the bridge. I have got the soup with me. It has gone cold nine times."
 		then: "Left is warm. Right is soup. That is all the map I need."
-	person WANDA team-f#snow @36,22, faces left, here if wanda four
+	person WANDA team-f#snow @36,22, faces left, here if wanda four and sky healed
 		before wanda home: "ZEKE? That IS ZEKE. But ZEKE is at home. So this is home. Then I have put it on the map in completely the wrong place."
 		then: "We are drawing it together now. He does the edges, and I do the middle. He says the edges are where one turns round."
-	scene At the end of the map   once, talk to ZEKE#snow, if wanda four and not wanda home
+	scene At the end of the map   once, talk to ZEKE#snow, if wanda four and sky healed and not wanda home
 		you walk to @35,23
 		ZEKE "There she IS! {player}! There she is! She is standing THERE! I daren't go any nearer, or else she will go off AGAIN!"
 		WANDA "I do not go off. I always only go to where there is nothing on the map yet. And now there is something everywhere. Look, {player}. All of it. It is full."
