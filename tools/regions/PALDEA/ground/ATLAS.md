@@ -2,19 +2,29 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-10 maps, 4 under the sky and 6 inside, on 10 plans; 4 joins, 7 doors, 7 necks for 5 chokes, 6 sets.
+22 maps, 9 under the sky and 13 inside, on 19 plans; 10 joins, 14 doors, 14 necks for 10 chokes, 11 sets.
 
 ## Ways that wait for land without maps
 
 - `sea-capo`: PaldeaCaboPoco, left 35 to 37, water; after `dondozo` to South Paldean Sea. between two reefs in the SW corner
-- `area-one`: PaldeaLighthouseHill, up 15 to 17, trodden earth; after `arven1` to South Province, Area One. the gap in the white rail where the lane goes down to the valley
+- `mesagoza`: PaldeaStairRoad, up 24 to 26, white stone stairs; after `nemona2` to Mesagoza. the causeway over the moat to the city's south gate
+- `area-two-south`: PaldeaStairRoad, left 20 to 24, grass; after `treasure` to South Province, Area Two. the green land bridge NW; a guard of the Academy until the Treasure Hunt
+- `area-four`: PaldeaValley, left 30 to 34, grass; after `katy` to South Province, Area Four. KATY's farmers keep the gate of the orchards shut
+- `area-five`: PaldeaValleyLakes, right 26 to 30, trodden earth; after `klawf` to South Province, Area Five. the stone bridge E; fallen red rocks on its far end
+- `area-three-south`: PaldeaValleyLakes, up 44 to 48, trodden earth; after `giacomo` to South Province, Area Three. the gap in the N cliff; a cart of SEGIN SQUAD stands in it
+- `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
 
 ## Chokes
 
 - 1 `nemona1`: CaboPoco `choke-nemona1` (3 wide, border): NEMONA's iron gate, shut; she stands before it
 - 2 `grotto`: CaboPoco `choke-grotto-canyon` (1 wide, border): fallen rock in the gap of a ledge that crosses the canyon; one hops down the ledge to the beach, never up; PocoPath `choke-grotto` (3 wide, border): the lane is gone where the cliff gave way; then planks lie over the gap; InletGrotto `choke-grotto-leap` (2 wide, door): a cleft before the last steps that the ride alone can leap, and not before it has eaten
 - 3 `arven1`: LighthouseHill `choke-arven1` (3 wide, border): ARVEN in the gap of the white rail
-- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
+- 4 `nemona2`: StairRoad `choke-nemona2` (3 wide, border): NEMONA in the middle of the causeway
+- 5 `treasure`: StairRoad `choke-treasure-south` (3 wide, border): a guard of the Academy on the land bridge
+- 6 `katy`: Valley `choke-katy-south` (3 wide, border): a farm gate across the track W
+- 8 `giacomo`: ValleyLakes `choke-giacomo-south` (3 wide, border): a loudspeaker cart chained across the road
+- 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge
+- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 
 ## The sets
@@ -24,9 +34,14 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: NOT DRAWN YET. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse.
+- `PaldeaInHomes`: NOT DRAWN YET. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_StudyHouse.
 - `PaldeaInVilla`: NOT DRAWN YET. On it: CaboPoco_NemonasHouse.
 - `PaldeaInLab`: NOT DRAWN YET. On it: LighthouseLab.
+- `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
+- `PaldeaLosPlatos`: LOS PLATOS: a bow of cobbles between cream houses, plane trees, a duck pond. On it: LosPlatos.
+- `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
+- `PaldeaShrine`: NOT DRAWN YET. On it: ValleyRuins_GrasswitherShrine.
+- `PaldeaInCafe`: NOT DRAWN YET. On it: LosPlatos_Cafe.
 
 ## Choices that are the owner's, and what stands here
 
@@ -80,11 +95,11 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### S2. the lighthouse and the grotto
 
 - **PaldeaLighthouseHill** (field, 36 x 36, `PaldeaHeadland`, opens after step 2). Remember: a white lighthouse with two dishes, alone on the highest ledge. Shape: three low terraces that climb to the NE, the lane round their foot.
-  - joins: down to POCO_PATH, 14 to 16, offset 2, trodden earth
+  - joins: down to POCO_PATH, 14 to 16, offset 2, trodden earth; up to VALLEY, 15 to 17, offset -30, trodden earth
   - doors: `lighthouse-door` to LIGHTHOUSE_LAB `mat`; `grotto-top` to INLET_GROTTO `top`
   - holds: the lighthouse on the top terrace in the NE, one flight of steps to it, room for a battle before its door; the hole where the grotto comes out, in the W under a low cliff; the lane from the S border round the foot of the terraces to the gap in the rail in the N; TM096 behind the tower, NUGGET on a side ledge; wild: the same as on the lane, tall grass on the lower two terraces
   - spots: `arven`, `arven-door`, `choke-arven1`, `choke-nemona6`, `tower-ladder`
-  - seams: INLET_BEACH: the cliff over the cove, trees on top
+  - seams: INLET_BEACH: the cliff over the cove, trees on top; VALLEY_RUINS: the sea cliff of the headland
 - **PaldeaInletGrotto** (cave, 40 x 40, `PaldeaInlet`, opens after step 1). Remember: a shaft of sunlight on a ring of pillars, and under it somebody who is hurt. Shape: the sea's own hall with a pool, a great chamber, and three ledges up its W wall to a hole of daylight.
   - doors: `top` to LIGHTHOUSE_HILL `grotto-top`; `way-out` to INLET_BEACH `grotto-mouth`
   - holds: S: the sea mouth with a pool; middle: the great chamber with pillars, light from a hole in the roof, the hurt ride lies in the light; W wall: three ledges up, steps between them; N: the hole of daylight; TM151 on a high shelf in the NE of the chamber, DUSK BALL, ULTRA BALL, REVIVE; wild: DIGLETT, PSYDUCK, HOUNDOUR, PAWNIARD, YUNGOOS, GUMSHOOS; rare REBBLE, PRIVATYKE in the pool
@@ -93,3 +108,61 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `mat` to LIGHTHOUSE_HILL `lighthouse-door`
   - holds: dusty desk, the great screen, shelves, a small bed and toys behind a curtain, MABOSSTIFF's basket; room for a battle in the middle
   - spots: `arven`, `drawing`, `screen`
+
+### S4. the valley and LOS PLATOS
+
+- **PaldeaValley** (field, 60 x 60, `PaldeaValley`, opens after step 3). Remember: a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS. Shape: a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E.
+  - joins: down to LIGHTHOUSE_HILL, 45 to 47, offset 30, trodden earth; up to LOS_PLATOS, 32 to 35, offset 20, trodden earth; right to VALLEY_LAKES, 14 to 19, offset -20, grass; right to VALLEY_RUINS, 41 to 46, offset 30, grass
+  - holds: only here on this sheet: the creek with its bridge; the road from ARVEN's gap N, round the W side of a pond, over the stone bridge, to the S end of LOS PLATOS; 3 wide; a creek from the NW corner to the SE, 3 to 5 wide, walked over by the bridge alone; four meadows of tall grass, one on each side of the creek at least; plane trees, olives on the W hill, a line of cypresses by the road; W hill with a spring and a small cave hole; E hill with a lookout; a sign where the tracks E part: lakes N, ruins S; TM, ZINC, hidden thing by the spring; wild: LECHONK, TAROUNTULA, PAWMI, HOPPIP, FLETCHLING, FIDOUGH, YUNGOOS, SKWOVET, SHINX, RALTS, AZURILL and WOOPER by the water; rare SPARRUFF, CUBBUG
+  - spots: `choke-katy-south`, `cramorant-view`, `spring`
+  - water over the border: right 50 to 53, water that runs on, beside an open road
+- **PaldeaLosPlatos** (village, 30 x 30, `PaldeaLosPlatos`, opens after step 3). Remember: a bow of cobbles round a duck pond, and a red CENTER under the plane trees. Shape: one street bent like a bow, a pond in its bend.
+  - joins: down to VALLEY, 12 to 15, offset -20, trodden earth; up to STAIR_ROAD, 17 to 20, offset -15, trodden earth
+  - doors: `grandmothers-house-door` to LOS_PLATOS_GRANDMOTHERS_HOUSE `mat`; `bakers-house-door` to LOS_PLATOS_BAKERS_HOUSE `mat`; `potters-house-door` to LOS_PLATOS_POTTERS_HOUSE `mat`; `farmers-house-door` to LOS_PLATOS_FARMERS_HOUSE `mat`; `cafe-door` to LOS_PLATOS_CAFE `mat`; `study-house-door` to LOS_PLATOS_STUDY_HOUSE `mat`
+  - holds: the street bent like a bow, 3 to 4 wide, from the S road to the N road; a square in the bend; the CENTER at the E end of the square, two free tiles before it; duck pond in the NW with benches, lily pads, a white fence; six cream houses, no two beside each other alike; the cafe with three parasols; orange trees, plane trees, pots, crates; the lookout wall in the N, towards the Academy; TM085
+  - spots: `center`, `lookout`, `nemona`
+
+### S5. the lakes, the ruins, the stair road
+
+- **PaldeaStairRoad** (field, 50 x 40, `PaldeaValley`, opens after step 3). Remember: three terraces with a cypress at each corner, and the white causeway to the city above them. Shape: three steps of a giant, the road crossing from side to side.
+  - joins: down to LOS_PLATOS, 32 to 35, offset 15, trodden earth
+  - holds: only here on this sheet: the terraces and the causeway; the road from LOS PLATOS up three terraces, a flight of steps in each face, each at another place; a CENTER at the foot of the causeway, room for a battle on the last terrace; the causeway N over a moat, 3 wide; a cliff-top track W to the land bridge; tall grass on the first two terraces; TM, HP UP on a ledge; wild: MASCHIFF, ROOKIDEE, MUDBRAY, LITLEO, SHROODLE, DEERLING; rare SPARRUFF
+  - spots: `center`, `choke-nemona2`, `choke-treasure-south`, `nemona`
+- **PaldeaValleyLakes** (field, 60 x 50, `PaldeaValley`, opens after step 3). Remember: a waterfall that comes over the north cliff into three ponds, one below the other. Shape: three ponds like a string of beads from N to SE, meadows between them.
+  - joins: left to VALLEY, 34 to 39, offset 20, grass; down to VALLEY_RUINS, 22 to 27, offset 0, grass
+  - holds: only here on this sheet: the ponds and the fall; three ponds, each with an islet, joined by short streams; the fall in the N cliff; a road E to the stone bridge and its rocks, one N to the gap in the cliff; reeds and lily pads, tall grass at two shores; LUXURY BALL and a TM on islets, by SURF; wild: BUIZEL, CHEWTLE, PSYDUCK, SURSKIT, FLAMIGO, TADBULB; rare FLOATOY in the water
+  - spots: `choke-giacomo-south`, `choke-klawf-lakes`, `fall-foot`, `islet`
+- **PaldeaValleyRuins** (field, 50 x 30, `PaldeaRuins`, opens after step 3). Remember: a square of old columns before a shut door in the cliff. Shape: a tongue of meadow between a river mouth and a beach, the ruin on its back.
+  - joins: left to VALLEY, 11 to 16, offset -30, grass; up to VALLEY_LAKES, 22 to 27, offset 0, grass
+  - doors: `grasswither-shrine-door` to VALLEY_RUINS_GRASSWITHER_SHRINE `mat`
+  - holds: a court of old paving under a low cliff, columns round it, some fallen; the door in the cliff; the arch where the track from the valley comes in; the river mouth in the E, a beach along the S; HP UP behind a column, TM in the court; wild: BRONZOR, DROWZEE, GREAVARD, TINKATINK in the grass between the columns; WIGLETT, CRABRAWLER on the sand
+  - spots: `choke-dondozo-mouth`, `choke-klawf-shrine`, `court`, `pillar`
+  - seams: LIGHTHOUSE_HILL: the sea cliff of the headland
+  - water over the border: left 20 to 23, water that runs on, beside an open road
+
+### S6. the rooms of LOS PLATOS and the shrine
+
+- **PaldeaLosPlatos_GrandmothersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 3). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to LOS_PLATOS `grandmothers-house-door`
+  - holds: a kitchen that is the whole house: table, tiled stove, a bed in the corner; shared by many houses, so nothing that is true of one alone
+- **PaldeaLosPlatos_BakersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 3). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to LOS_PLATOS `bakers-house-door`
+  - holds: the same room
+- **PaldeaLosPlatos_PottersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 3). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to LOS_PLATOS `potters-house-door`
+  - holds: the same room
+- **PaldeaLosPlatos_FarmersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 3). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to LOS_PLATOS `farmers-house-door`
+  - holds: the same room
+- **PaldeaLosPlatos_Cafe** (shop, 13 x 10, `PaldeaInCafe`, opens after step 3). Remember: a long counter with a coffee machine like an engine.
+  - doors: `mat` to LOS_PLATOS `cafe-door`
+  - holds: a counter with cups, three round tables, a board with the meals of the day
+  - spots: `keeper`
+- **PaldeaLosPlatos_StudyHouse** (house, 12 x 10, `PaldeaInHomes`, opens after step 3). Remember: a wall of maps of the crater, and a telescope that points at it.
+  - doors: `mat` to LOS_PLATOS `study-house-door`
+  - holds: maps of the crater on the wall, a telescope at the window, heaps of books
+  - spots: `scholar`
+- **PaldeaValleyRuins_GrasswitherShrine** (cave, 17 x 14, `PaldeaShrine`, opens after step 9). Remember: a pedestal in a ring of stakes, and nothing on it that one can see.
+  - doors: `mat` to VALLEY_RUINS `grasswither-shrine-door`
+  - holds: a round hollow, a ring of eight stakes, a pedestal; one look for all four shrines, the signs differ by script
+  - spots: `pedestal`

@@ -298,26 +298,38 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-10 maps, 4 under the sky and 6 inside, on 10 plans; 7 necks for 5 chokes. Sizes in tiles, a screen is 15 x 10.
+22 maps, 9 under the sky and 13 inside, on 19 plans; 14 necks for 10 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
 ### SOUTH PROVINCE
 
-10 maps, 4 under the sky.
+22 maps, 9 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | CaboPoco | 44 x 40 | NEMONA's villa with its pool and a court for battles above the sea, and one lane of white cobbles that leads to her gate; a green ledge on a pale cliff, one lane from its SW to its NE; a beach along the whole foot, a canyon of sand up its W side | N PocoPath, N InletBeach, door CaboPoco_YourHouse_1F, door CaboPoco_FishersHouse, door CaboPoco_NemonasHouse, ship to KANTO | start | 1 `nemona1` to PocoPath; 2 `grotto` to InletBeach; 23 `dondozo` to sea-capo |
 | InletBeach | 32 x 30 | a black mouth in the cliff with the sea running into it; a cove between two heads, its beach drawn up to the cave like a tongue | S CaboPoco, E PocoPath, door InletGrotto | 1 | - |
 | PocoPath | 30 x 30 | the white rail along the edge, and the lighthouse far up the road; a lane in two lazy bends on a headland, the sea cliff to its E, a slope of broom to its W | S CaboPoco, W InletBeach, N LighthouseHill | 1 | 2 `grotto` to LighthouseHill |
-| LighthouseHill | 36 x 36 | a white lighthouse with two dishes, alone on the highest ledge; three low terraces that climb to the NE, the lane round their foot | S PocoPath, door LighthouseLab, door InletGrotto | 2 | 25 `nemona6` to lighthouse-door; 3 `arven1` to area-one |
+| LighthouseHill | 36 x 36 | a white lighthouse with two dishes, alone on the highest ledge; three low terraces that climb to the NE, the lane round their foot | S PocoPath, N Valley, door LighthouseLab, door InletGrotto | 2 | 25 `nemona6` to lighthouse-door; 3 `arven1` to Valley |
 | InletGrotto | 40 x 40 | a shaft of sunlight on a ring of pillars, and under it somebody who is hurt; the sea's own hall with a pool, a great chamber, and three ledges up its W wall to a hole of daylight | door LighthouseHill, door InletBeach | 1 | 2 `grotto` to top |
 | CaboPoco_YourHouse_1F | 13 x 10 | a blue-tiled kitchen and a landlady who has set a place for you | door CaboPoco_YourHouse_2F, door CaboPoco | start | - |
 | CaboPoco_YourHouse_2F | 11 x 9 | your bed under a round window, and a telephone that charges on the desk | door CaboPoco_YourHouse_1F | start | - |
 | CaboPoco_FishersHouse | 11 x 9 | a net across the whole ceiling, half mended | door CaboPoco | start | - |
 | CaboPoco_NemonasHouse | 24 x 16 | a staircase for a queen, and forty empty BALLs under glass beside it | door CaboPoco | start | - |
 | LighthouseLab | 20 x 14 | a dead screen as wide as the wall, and a child's drawing stuck to its frame | door LighthouseHill | 25 | - |
+| Valley | 60 x 60 | a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS; a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E | S LighthouseHill, N LosPlatos, E ValleyLakes, E ValleyRuins | 3 | 6 `katy` to area-four |
+| LosPlatos | 30 x 30 | a bow of cobbles round a duck pond, and a red CENTER under the plane trees; one street bent like a bow, a pond in its bend | S Valley, N StairRoad, door LosPlatos_GrandmothersHouse, door LosPlatos_BakersHouse, door LosPlatos_PottersHouse, door LosPlatos_FarmersHouse, door LosPlatos_Cafe, door LosPlatos_StudyHouse | 3 | - |
+| StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos | 3 | 4 `nemona2` to mesagoza; 5 `treasure` to area-two-south |
+| ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins | 3 | 9 `klawf` to area-five; 8 `giacomo` to area-three-south |
+| ValleyRuins | 50 x 30 | a square of old columns before a shut door in the cliff; a tongue of meadow between a river mouth and a beach, the ruin on its back | W Valley, N ValleyLakes, door ValleyRuins_GrasswitherShrine | 3 | 9 `klawf` to grasswither-shrine-door; 23 `dondozo` to sea-ruins |
+| ValleyRuins_GrasswitherShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door ValleyRuins | 9 | - |
+| LosPlatos_GrandmothersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_BakersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_PottersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_FarmersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_Cafe | 13 x 10 | a long counter with a coffee machine like an engine | door LosPlatos | 3 | - |
+| LosPlatos_StudyHouse | 12 x 10 | a wall of maps of the crater, and a telescope that points at it | door LosPlatos | 3 | - |
 
 ### Choices that are the owner's
 

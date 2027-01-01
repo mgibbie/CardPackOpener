@@ -60,7 +60,8 @@
   {"what": "small boulder", "x": 30, "y": 35}
  ],
  "exits": [
-  {"side": "down", "from": 14, "to": 16}
+  {"side": "down", "from": 14, "to": 16},
+  {"side": "up", "from": 15, "to": 17}
  ],
  "people": [
   {"x": 17, "y": 2, "who": "YOUNGSTER", "faces": "down"},

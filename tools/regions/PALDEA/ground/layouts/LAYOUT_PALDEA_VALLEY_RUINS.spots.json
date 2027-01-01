@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_VALLEY_RUINS","spots":{"court":[35,10],"pillar":[44,10],"ruins-sign":[21,11]},"doors":{"grasswither-shrine-door":{"at":[[35,5]],"from":"up"}},"areas":{"choke-klawf-shrine":[35,6,35,6],"choke-dondozo-mouth":[49,20,49,22]},"edges":{"west":{"from":11,"to":16},"north":{"from":22,"to":27}}}
