@@ -1,0 +1,29 @@
+place Hall of Origin   kind route, ground LAYOUT_HISUI_HALL_OF_ORIGIN, music emerald_MUS_CAVE_OF_ORIGIN, weather sunny
+	door @light-stair -> Temple of Sinnoh Far End@light-stair
+	person ARCEUS ARCEUS#origin @arceus, faces down, here if flute woken and not arceus met
+		"It is white, and it is standing quite still, and it has been waiting for exactly as long as there has been anything to wait with."
+	scene Where it all begins   once, talk to ARCEUS#origin, if flute woken and not arceus met
+		you walk to @player
+		cry ARCEUS
+		"You have met this voice before. In your cabin, in the fog, when the stars were wrong: SEEK THEM ALL OUT. You had thought that you were dreaming."
+		choose "A ring of light comes towards you over the floor. It is beautiful. It is also rather fast." Jump over it, Bow, Ask the question
+			Jump over it: "You jump. Under you the light runs through, and for a moment you see in it every road you have ever walked."
+			Bow: "You bow, and the light bowls you over, with the greatest courtesy." ; ask again
+			Ask the question: "Why does it have to hurt? you ask, for somebody else. The ring stops. It gets a little slower. Then it comes on again." ; ask again
+			leave: "It lets you go down the stair. It is not in a hurry." ; end for now
+		choose "Now it rains stars. Each of them falls exactly where you were going to step." Stand still, Run faster, Go a new way
+			Stand still: "Then they fall where you are standing. It is fair." ; ask again
+			Run faster: "They know how fast you are. They know it better than you." ; ask again
+			Go a new way: "You do something you have never done before. You do not know it yourself until you do it. And the stars fall BESIDE you."
+			leave: "It lets you go down the stair. It is not in a hurry." ; end for now
+		"It bows its head. That is not the end. It is an invitation."
+		battle wild ARCEUS, boss, no catching
+			gone: "All the light in the hall breathes out. You are standing on both feet. That seems to have been the question."
+			ran: "You are allowed to come back. You are ALWAYS allowed to come back. That was perhaps the answer." ; end for now
+		"It does not say anything. But you know it all at once, as one knows one's own name: it has no more answers than you have. It made all this because it wanted to SEE it. And for that it needed somebody with eyes."
+		"Your book is full. On the last page, which had been empty this morning, there is a drawing. It shows you, from behind, on a small ship."
+		give Max Revive 5 ; give Rare Candy 5
+		set arceus met
+		black
+		ARCEUS vanishes
+		light

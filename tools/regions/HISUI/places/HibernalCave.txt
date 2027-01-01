@@ -1,0 +1,9 @@
+place Hibernal Cave   kind cave, ground LAYOUT_HISUI_HIBERNAL_CAVE, music sinnoh_MUS_DPP_ROUTE216
+	door @east-mouth -> Bonechill Wastes@hibernal-mouth
+	door @west-mouth -> Icebound Falls@hibernal-mouth
+	read @pictures
+		before sky healed: "Pictures, scratched and painted. Ten big beasts round one fire, and ten small people between them. One of them is holding something long to his mouth. Over them, half rubbed out, is a circle with a cross in it."
+		then: "Ten beasts, ten people, one fire. You had not noticed before: two of the small people are holding hands. One has a blue coat, the other a red hoop on the back."
+	hidden Stardust @4,12
+	read @old-verse-6 "An old verse, next to the pictures:" "DO NOT ASK WHO LIT THE FIRE. MOVE UP."
+	wild floor: BERGMITE 30, ZUBAT 25, MISDREAVUS 15, SMOOCHUM 5, SYCLAR 6

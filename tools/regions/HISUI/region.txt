@@ -1,0 +1,464 @@
+region HISUI after SINNOH
+	# The frame of Hisui. Made by bin/mk.py of the working folder from region.src; a place's own things stand in its own file.
+	arrive Prelude Beach@30,21, captain @captain
+	badges WOODS STAR, RIDGE STAR, ISLES STAR, HOLLOW STAR, TUNDRA STAR
+
+	music town sinnoh_MUS_DPP_JUBILIFE ; city sinnoh_MUS_DPP_JUBILIFE ; route sinnoh_MUS_DPP_ROUTE205
+	music sea sinnoh_MUS_DPP_ROUTE213 ; cave sinnoh_MUS_DPP_MT_CORONET ; underwater emerald_MUS_UNDERWATER
+	music building same ; gym emerald_MUS_SEALED_CHAMBER ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
+
+	# ---- the named people (Fire Ash's walking sheets, mended)
+	picture laventon = hisui_laventon ; cyllene = hisui_cyllene ; kamado = hisui_kamado ; beni = hisui_beni ; zisu = hisui_zisu
+	picture adaman = hisui_adaman ; irida = hisui_irida ; akari = hisui_akari ; rei = hisui_rei ; cogita = hisui_cogita
+	picture volo = hisui_merchant ; volo-true = hisui_volo ; ginter = hisui_merchant_m ; tuli = hisui_merchant_f
+	picture mai = hisui_mai ; lian = hisui_lian ; iscan = hisui_iscan ; calaba = hisui_calaba ; palina = hisui_palina ; arezu = hisui_arezu
+	picture melli = hisui_melli ; ingo = hisui_ingo ; sabi = hisui_sabi ; gaeric = hisui_gaeric
+	picture charm = hisui_charm ; clover = hisui_clover ; coin = hisui_coin
+	# ---- our own: the village, the team, the two clans, the lost flames
+	picture town-m = hisui_town_m ; town-m2 = hisui_town_m2 ; town-f = hisui_town_f ; town-f2 = hisui_town_f2 ; town-old = hisui_town_old ; boy = hisui_boy ; girl = hisui_girl
+	picture team-m = hisui_galaxy_m ; team-f = hisui_galaxy_f ; guard = hisui_guard ; medic = hisui_medic ; nurse = hisui_medic ; builder = hisui_builder ; farmer = hisui_farmer
+	picture diamond-m = hisui_diamond_m ; diamond-f = hisui_diamond_f ; pearl-m = hisui_pearl_m ; pearl-f = hisui_pearl_f ; wisp = hisui_wisp
+
+	class volo = Ginkgo Guild ; volo-true = Ginkgo Guild
+	class akari = Survey Corps ; beni = Cook ; zisu = Captain ; kamado = Commander
+	class adaman = Diamond Clan Leader ; irida = Pearl Clan Leader ; mai = Warden ; lian = Warden ; melli = Warden ; ingo = Warden ; sabi = Warden ; gaeric = Warden
+	class charm = Miss Fortune ; clover = Miss Fortune ; coin = Miss Fortune
+	class team-m = Galaxy Team ; team-f = Galaxy Team ; guard = Security Corps ; builder = Builder ; farmer = Farmer
+	class diamond-m = Diamond Clan ; diamond-f = Diamond Clan ; pearl-m = Pearl Clan ; pearl-f = Pearl Clan
+	class town-m = Villager ; town-m2 = Villager ; town-f = Villager ; town-old = Villager ; boy = Villager ; girl = Villager
+
+	# ---- people who may come in a scene without standing on the map
+	cast LAVENTON laventon ; CYLLENE cyllene ; KAMADO kamado ; BENI beni ; ZISU zisu ; ADAMAN adaman ; IRIDA irida ; AKARI akari ; REI rei ; COGITA cogita
+	cast VOLO volo ; MAI mai ; LIAN lian ; ISCAN iscan ; CALABA calaba ; PALINA palina ; AREZU arezu ; MELLI melli ; INGO ingo ; SABI sabi ; GAERIC gaeric
+	cast SENKI team-m ; CHARM charm ; CLOVER clover ; COIN coin ; GUARD guard
+	cast ROWLET ROWLET ; CYNDAQUIL CYNDAQUIL ; OSHAWOTT OSHAWOTT ; WYRDEER WYRDEER ; URSALUNA URSALUNA ; BASCULEGION BASCULEGION ; SNEASLER SNEASLER ; BRAVIARY BRAVIARY_HISUI
+	cast KLEAVOR KLEAVOR ; LILLIGANT LILLIGANT_HISUI ; ARCANINE ARCANINE_HISUI ; ELECTRODE ELECTRODE_HISUI ; AVALUGG AVALUGG_HISUI
+	cast DIALGA DIALGA ; PALKIA PALKIA ; GIRATINA GIRATINA ; ARCEUS ARCEUS ; MESPRIT MESPRIT ; AZELF AZELF ; UXIE UXIE ; HEATRAN HEATRAN ; CRESSELIA CRESSELIA ; REGIGIGAS REGIGIGAS
+	cast SHAYMIN SHAYMIN ; DARKRAI DARKRAI ; MANAPHY MANAPHY ; ENAMORUS ENAMORUS ; VESPIQUEN VESPIQUEN ; MUNCHLAX MUNCHLAX ; KRICKETUNE KRICKETUNE
+
+	# ---- the way through, step by step (ground/chokes.json)
+	event laventon met "0 Prelude Beach: LAVENTON runs after three POKeMON"
+	event three caught "0 Practice Field: the three are back in their crate"
+	event cyllene met "1 Galaxy Hall: CYLLENE's trial; a place to sleep"
+	event starter chosen "1 Galaxy Hall: one of the three is yours"
+	event rowlet chosen "1 yours is ROWLET; AKARI has the OSHAWOTT"
+	event cyndaquil chosen "1 yours is CYNDAQUIL; AKARI has the ROWLET"
+	event oshawott chosen "1 yours is OSHAWOTT; AKARI has the CYNDAQUIL"
+	only one of rowlet chosen, cyndaquil chosen, oshawott chosen
+	event east gate open "1 DONE. Jubilife Village: VOLO lost at the gate"
+	event kamado met "2 Galaxy Hall: KAMADO has looked at you"
+	event bridge free "2 DONE. Jubilife Village: AKARI lost in the square; the guard steps off the bridge"
+	event mai met "3 Deertrack Path: MAI's test"
+	event kricketune calm "3 DONE. Deertrack Heights: the big KRICKETUNE"
+	event clans agreed "4 DONE. Jubilife Village: ADAMAN and IRIDA before the hall"
+	event wyrdeer won "5 Deertrack Path: WYRDEER and the CELESTICA FLUTE"
+	event arena path open "5 DONE. The Heartwood: LIAN lost between the posts"
+	event kleavor calm "6 DONE. Grandtree Arena: the LORD OF THE WOODS"
+	event calaba asked "7 Solaceon Ruins: CALABA wants her piece of wall back"
+	event wall returned "7 DONE. Mirelands River Valley: COIN gave up the piece of wall"
+	event ursaluna won "8 Sludge Mound: URSALUNA"
+	event arezu found "8 DONE. Scarlet Bog: AREZU in the mud; the guards leave the stair"
+	event lilligant calm "9 DONE. Brava Arena: the LADY OF THE RIDGE"
+	event coast open "10 DONE. Coastlands Camp: IRIDA lost at the fork"
+	event palina heard "11 DONE. Veilstone Arches: PALINA at the grave"
+	event iscan asked "12 Aipom Hill: ISCAN wants to hear that there are no ghosts"
+	event ghost seen "12 Deadwood Haunt: the DUSCLOPS was only a DUSCLOPS"
+	event basculegion won "12 DONE. Ginkgo Landing: BASCULEGION; every water of Hisui is open"
+	event bandits gone "13 DONE. Firespit Island: CLOVER, COIN and CHARM"
+	event arcanine calm "14 DONE. Molten Arena: the LORD OF THE ISLES"
+	event cave open "15 DONE. Jubilife Village: ADAMAN lost; INGO has his word"
+	event torches lit "15 Wayward Cave: INGO's torches"
+	event quarry open "16 DONE. Wayward Wood: MELLI, the first time"
+	event sneasler won "17 DONE. Sonorous Path: INGO lost; SNEASLER climbs for you"
+	event stairs free "18 DONE. Sacred Plaza: MELLI, three at once"
+	event electrode calm "19 DONE. Moonview Arena: the LORD OF THE HOLLOW"
+	event akari ready "20 DONE. Jubilife Village: AKARI before the snow"
+	event valley open "21 DONE. Snowfields Camp: GAERIC"
+	event sabi found "22 Snowpoint Temple: SABI flew ahead"
+	event braviary won "22 DONE. Snowpoint Temple: the nest on the roof"
+	event ice brought "23 DONE. Avalugg's Legacy: the ETERNAL ICE"
+	event avalugg calm "24 DONE. Icepeak Arena: the LORD OF THE TUNDRA; the sky turns red"
+	event cast out "24 Galaxy Hall: KAMADO has sent you away"
+	event cogita heard "25 DONE. Ancient Retreat: three lakes and a chain"
+	event adaman chosen "25 ADAMAN goes with you: DIALGA comes first"
+	event irida chosen "25 IRIDA goes with you: PALKIA comes first"
+	only one of adaman chosen, irida chosen
+	event plume held "26 DONE. Verity Cavern: MESPRIT"
+	event fang held "27 DONE. Valor Cavern: AZELF"
+	event claw held "28 DONE. Acuity Cavern: UXIE"
+	event red chain made "29 DONE. Shrouded Ruins: the RED CHAIN"
+	event portal open "30 DONE. Stone Portal: BENI"
+	event commander yielded "31 Temple of Sinnoh: KAMADO put his sword down"
+	event first dragon calm "31 DONE. Temple of Sinnoh: the first of the two"
+	event ore taken "32 Primeval Grotto: CHARM lost by the red vein"
+	event origin ball made "32 DONE. Galaxy Hall: LAVENTON's ball"
+	event sky healed "33 DONE. The Temple's far end: the second of the two; the crown"
+	event queen bowed "34 DONE. Grueling Grove: the queen of the hive"
+	event mesprit again "35 Verity Cavern" ; event azelf again "35 Valor Cavern"
+	event lakes again "35 DONE. Acuity Cavern: the three once more"
+	event heatran calm "36 DONE. Lava Dome Sanctum: HEATRAN"
+	event cresselia calm "37 DONE. Moonview Arena: CRESSELIA"
+	event regigigas calm "38 DONE. Under Snowpoint Temple: REGIGIGAS"
+	event pier match done "39 DONE. Prelude Beach: KAMADO on the pier"
+	event cogita tested "40 Ancient Retreat: COGITA's own"
+	event flute woken "40 DONE. The Temple's far end: VOLO, and GIRATINA twice"
+	event arceus met "41 DONE. Hall of Origin"
+
+	# ---- what comes beside it
+	event onix told "Galaxy Hall: KOCHIKA" ; event bagin paid "Galaxy Hall" ; event anise shown "Galaxy Hall" ; event psyduck told "Galaxy Hall: TOMMA" ; event muffin baked "Galaxy Hall: FLOARO"
+	event morel shown "Fieldlands Camp: MOREL" ; event blue mane seen "Horseshoe Plains" ; event riddle solved "Obsidian Falls"
+	event roselia shown "Golden Lowlands: BERRA" ; event powder brought "Golden Lowlands: MARTIA" ; event stunky gone "Bogbound Camp" ; event charm returned "Bogbound Camp: YOJIRO"
+	event adaman thanked "Diamond Settlement" ; event irida thanked "Pearl Settlement" ; event ruins talk "Solaceon Ruins: VOLO" ; event wall read "Solaceon Ruins" ; event altar talk "Brava Arena: ADAMAN" ; event gateau given "Brava Arena"
+	event thicket open "24 Windbreak Stand: VOLO knows the gap" ; event volcano talk "Molten Arena: IRIDA and PALINA" ; event parrot sent "Beachside Camp" ; event aipom caught "Beachside Camp: HIKO" ; event piplup fed "Spring Path" ; event machoke seen "Seagrass Haven: BOSLEY"
+	event irida tested "Grandtree Arena"
+	event hollow talk "Moonview Arena: MELLI and ADAMAN" ; event nosepass shown "Highlands Camp: GULLY" ; event bronzor shown "Lonely Spring: ESHIM" ; event danced "Fabled Spring"
+	event ice talk "Icepeak Arena: GAERIC" ; event bergmite shown "Pearl Settlement: DOMINIA" ; event door one "Snowpoint Temple 1F" ; event door two "Snowpoint Temple 2F" ; event door three "Snowpoint Temple 3F" ; event sabi lost "Snowpoint Temple 3F"
+	event true face "40 The Temple's far end: VOLO lost"
+	event uniform given "Galaxy Hall: CYLLENE's coat" ; event mochi eaten "Jubilife Village: BENI's dumplings"
+	event tornadus seen "Bonechill Wastes" ; event thundurus seen "Sand's Reach" ; event landorus seen "Ramanas Island" ; event genies told "Ancient Retreat: COGITA's pages" ; event enamorus met "Scarlet Bog"
+	event gardens sown "Fieldlands Camp: MEDI's seeds" ; event shaymin met "Floaro Gardens" ; event cael asked "Jubilife Village: CAEL cannot sleep" ; event darkrai met "Clamberclaw Cliffs"
+	event sea legend read "Galaxy Hall: an old tale of the sea" ; event manaphy met "Seaside Hollow" ; event giratina asked "Galaxy Hall: LAVENTON's last empty page" ; event giratina met "Turnback Cave"
+	event wanda one "Mirelands River Valley" ; event wanda two "Castaway Shore" ; event wanda three "Lonely Spring" ; event wanda four "Nature's Pantry" ; event wanda home "Snowpoint Temple"
+	event dawn one "Heights Camp: MAI's MUNCHLAX" ; event dawn two "Ramanas Island: a crowd of ZORUA" ; event dawn three "Mirelands" ; event dawn four "Coastlands" ; event dawn five "Secret Hollow" ; event dawn six "Highlands" ; event dawn seven "Icelands" ; event dawn seen "Daybreak"
+	event muffin given "Galaxy Hall: the UMBREON of the corridor"
+	event chime one "a CHIMECHO under the eaves" ; event chime two "a CHIMECHO under the eaves" ; event chime three "a CHIMECHO under the eaves" ; event chime four "a CHIMECHO under the eaves"
+	event spheal one "Sacred Plaza: it rolls" ; event spheal two "Sacred Plaza: it rolls" ; event spheal three "Bolderoll Ravine: it rolls" ; event spheal home "Bolderoll Ravine: it has stopped"
+	event spiritomb met "Shrouded Ruins: 107 and one"
+	event bidoof one "the village: a stray" ; event bidoof two "the village: a stray" ; event bidoof three "the village: a stray"
+	event craig found "Icebound Falls" ; event charm found "Gapejaw Bog: YOJIRO's charm" ; event journals one "Avalanche Slopes" ; event journals two "Avalanche Slopes" ; event journals three "Avalanche Slopes"
+	event steps taken "Spring Path: a shadow"
+	event wisp acuity-shore-cave-one "ALABASTER ICELANDS"
+	event wisp aipom-hill-one "COBALT COASTLANDS"
+	event wisp ancient-quarry-one "CORONET HIGHLANDS"
+	event wisp ancient-quarry-two "CORONET HIGHLANDS"
+	event unown f "AncientQuarry"
+	event unown j "AncientQuarry"
+	event wisp arenas-approach-one "ALABASTER ICELANDS"
+	event wisp aspiration-hill-one "OBSIDIAN FIELDLANDS"
+	event wisp avalanche-slopes-one "ALABASTER ICELANDS"
+	event wisp avaluggs-legacy-one "ALABASTER ICELANDS"
+	event wisp avaluggs-legacy-two "ALABASTER ICELANDS"
+	event unown t "AvaluggsLegacy"
+	event wisp bathers-lagoon-one "COBALT COASTLANDS"
+	event wisp beachside-camp-one "COBALT COASTLANDS"
+	event wisp bogbound-camp-one "CRIMSON MIRELANDS"
+	event wisp bolderoll-ravine-one "CORONET HIGHLANDS"
+	event wisp bolderoll-slope-one "CRIMSON MIRELANDS"
+	event wisp bonechill-wastes-one "ALABASTER ICELANDS"
+	event wisp bonechill-wastes-two "ALABASTER ICELANDS"
+	event wisp brava-arena-one "CRIMSON MIRELANDS"
+	event wisp castaway-shore-one "COBALT COASTLANDS"
+	event wisp celestica-ruins-one "CORONET HIGHLANDS"
+	event unown c "CelesticaRuins"
+	event wisp celestica-trail-one "CORONET HIGHLANDS"
+	event wisp clamberclaw-cliffs-one "CORONET HIGHLANDS"
+	event wisp cloudcap-pass-one "CORONET HIGHLANDS"
+	event wisp cloudpool-ridge-one "CRIMSON MIRELANDS"
+	event wisp coastlands-camp-one "COBALT COASTLANDS"
+	event wisp cottonsedge-prairie-one "CRIMSON MIRELANDS"
+	event wisp crevasse-passage-one "ALABASTER ICELANDS"
+	event wisp crossing-slope-one "COBALT COASTLANDS"
+	event unown z "DeadwoodHaunt"
+	event wisp deadwood-haunt-one "COBALT COASTLANDS"
+	event wisp deertrack-heights-one "OBSIDIAN FIELDLANDS"
+	event wisp deertrack-path-one "OBSIDIAN FIELDLANDS"
+	event wisp diamond-heath-one "CRIMSON MIRELANDS"
+	event unown a "DiamondSettlement"
+	event wisp diamond-settlement-one "CRIMSON MIRELANDS"
+	event wisp droning-meadow-one "CRIMSON MIRELANDS"
+	event wisp fabled-spring-one "CORONET HIGHLANDS"
+	event unown p "FabledSpring"
+	event wisp fieldlands-camp-one "OBSIDIAN FIELDLANDS"
+	event wisp firespit-island-one "COBALT COASTLANDS"
+	event unown b "FirespitIsland"
+	event wisp floaro-gardens-one "OBSIDIAN FIELDLANDS"
+	event unown w "GalaxyHall"
+	event wisp gapejaw-bog-one "CRIMSON MIRELANDS"
+	event wisp gapejaw-bog-two "CRIMSON MIRELANDS"
+	event wisp ginkgo-landing-one "COBALT COASTLANDS"
+	event wisp glacier-terrace-one "ALABASTER ICELANDS"
+	event unown d "GoldenLowlands"
+	event wisp golden-lowlands-one "CRIMSON MIRELANDS"
+	event wisp golden-lowlands-two "CRIMSON MIRELANDS"
+	event wisp grandtree-arena-one "OBSIDIAN FIELDLANDS"
+	event unown x "GrandtreeArena"
+	event unown e "GruelingGrove"
+	event wisp grueling-grove-one "OBSIDIAN FIELDLANDS"
+	event wisp hearts-crag-one "ALABASTER ICELANDS"
+	event unown u "HeartsCrag"
+	event wisp heavenward-lookout-one "CORONET HIGHLANDS"
+	event wisp hideaway-bay-one "COBALT COASTLANDS"
+	event wisp highlands-camp-one "CORONET HIGHLANDS"
+	event wisp holm-of-trials-one "CRIMSON MIRELANDS"
+	event wisp horseshoe-plains-one "OBSIDIAN FIELDLANDS"
+	event wisp horseshoe-plains-two "OBSIDIAN FIELDLANDS"
+	event unown o "IceColumnChamber"
+	event wisp icebound-falls-one "ALABASTER ICELANDS"
+	event unown y "IceboundFalls"
+	event wisp icepeak-camp-one "ALABASTER ICELANDS"
+	event wisp icepeak-cavern-one "ALABASTER ICELANDS"
+	event wisp islespy-shore-one "COBALT COASTLANDS"
+	event wisp jubilife-village-one "JUBILIFE VILLAGE"
+	event wisp jubilife-village-two "JUBILIFE VILLAGE"
+	event wisp jubilife-village-three "JUBILIFE VILLAGE"
+	event wisp jubilife-village-four "JUBILIFE VILLAGE"
+	event wisp jubilife-village-five "JUBILIFE VILLAGE"
+	event wisp jubilife-village-six "JUBILIFE VILLAGE"
+	event unown h "JubilifeVillage"
+	event unown question "JubilifeVillage"
+	event wisp lake-acuity-one "ALABASTER ICELANDS"
+	event wisp lake-valor-one "CRIMSON MIRELANDS"
+	event unown i "LakeVerity"
+	event wisp lake-verity-one "OBSIDIAN FIELDLANDS"
+	event wisp lonely-spring-one "CORONET HIGHLANDS"
+	event wisp lunkers-lair-one "COBALT COASTLANDS"
+	event wisp mirelands-river-valley-one "CRIMSON MIRELANDS"
+	event wisp natures-pantry-one "OBSIDIAN FIELDLANDS"
+	event wisp obsidian-falls-one "OBSIDIAN FIELDLANDS"
+	event wisp obsidian-falls-two "OBSIDIAN FIELDLANDS"
+	event unown g "ObsidianFalls"
+	event wisp peak-path-one "CORONET HIGHLANDS"
+	event wisp pearl-settlement-one "ALABASTER ICELANDS"
+	event wisp pearl-settlement-two "ALABASTER ICELANDS"
+	event wisp prelude-beach-one "JUBILIFE VILLAGE"
+	event wisp primeval-grotto-one "CORONET HIGHLANDS"
+	event wisp ramanas-island-one "OBSIDIAN FIELDLANDS"
+	event wisp sacred-plaza-one "CORONET HIGHLANDS"
+	event wisp sacred-plaza-two "CORONET HIGHLANDS"
+	event wisp sandgem-flats-one "OBSIDIAN FIELDLANDS"
+	event unown n "SandsReach"
+	event wisp sands-reach-one "COBALT COASTLANDS"
+	event unown v "ScarletBog"
+	event wisp scarlet-bog-one "CRIMSON MIRELANDS"
+	event wisp seagrass-haven-one "COBALT COASTLANDS"
+	event unown k "ShroudedRuins"
+	event wisp shrouded-ruins-one "CRIMSON MIRELANDS"
+	event unown m "SludgeMound"
+	event wisp sludge-mound-one "CRIMSON MIRELANDS"
+	event wisp snowfall-hot-spring-one "ALABASTER ICELANDS"
+	event unown bang "SnowfallHotSpring"
+	event wisp snowfields-camp-one "ALABASTER ICELANDS"
+	event wisp snowpoint-temple-one "ALABASTER ICELANDS"
+	event wisp solaceon-ruins-one "CRIMSON MIRELANDS"
+	event wisp sonorous-path-one "CORONET HIGHLANDS"
+	event wisp spring-path-one "COBALT COASTLANDS"
+	event unown q "SpringPath"
+	event wisp stone-portal-one "CORONET HIGHLANDS"
+	event wisp stonetooth-rows-one "CORONET HIGHLANDS"
+	event wisp heartwood-one "OBSIDIAN FIELDLANDS"
+	event wisp heartwood-two "OBSIDIAN FIELDLANDS"
+	event wisp tidewater-dam-one "OBSIDIAN FIELDLANDS"
+	event unown s "TidewaterDam"
+	event wisp tranquility-cove-one "COBALT COASTLANDS"
+	event wisp tranquility-cove-two "COBALT COASTLANDS"
+	event wisp ursas-ring-one "CRIMSON MIRELANDS"
+	event wisp veilstone-arches-one "COBALT COASTLANDS"
+	event unown r "VeilstoneArches"
+	event wisp veilstone-cape-one "COBALT COASTLANDS"
+	event wisp wayward-cave-one "CORONET HIGHLANDS"
+	event unown l "WaywardCave"
+	event wisp wayward-wood-one "CORONET HIGHLANDS"
+	event wisp whiteout-valley-one "ALABASTER ICELANDS"
+	event wisp windbreak-stand-one "COBALT COASTLANDS"
+	event wisp windswept-run-one "OBSIDIAN FIELDLANDS"
+	event wisp worn-bridge-one "OBSIDIAN FIELDLANDS"
+
+	# ---- one of the 107 lost flames: it is there until you have taken it up
+	event village gathered "the lost flames of JUBILIFE VILLAGE"
+	mould wisp-village(TAG, AT)
+		person WISP wisp#TAG AT, until wisp TAG
+			"It flickers."
+		scene Wisp TAG   once, talk to WISP#TAG, if not wisp TAG
+			"A small violet flame, with nothing under it. It is cold."
+			"You hold out your hand, and it comes. Somewhere a voice counts under its breath."
+			WISP vanishes
+			set wisp TAG
+			if wisp jubilife-village-one and wisp jubilife-village-two and wisp jubilife-village-three and wisp jubilife-village-four and wisp jubilife-village-five and wisp jubilife-village-six and wisp prelude-beach-one: set village gathered
+	event fields gathered "the lost flames of OBSIDIAN FIELDLANDS"
+	mould wisp-fields(TAG, AT)
+		person WISP wisp#TAG AT, until wisp TAG
+			"It flickers."
+		scene Wisp TAG   once, talk to WISP#TAG, if not wisp TAG
+			"A small violet flame, with nothing under it. It is cold."
+			"You hold out your hand, and it comes. Somewhere a voice counts under its breath."
+			WISP vanishes
+			set wisp TAG
+			if wisp aspiration-hill-one and wisp deertrack-heights-one and wisp deertrack-path-one and wisp fieldlands-camp-one and wisp floaro-gardens-one and wisp grandtree-arena-one and wisp grueling-grove-one and wisp horseshoe-plains-one and wisp horseshoe-plains-two and wisp lake-verity-one and wisp natures-pantry-one and wisp obsidian-falls-one and wisp obsidian-falls-two and wisp ramanas-island-one and wisp sandgem-flats-one and wisp heartwood-one and wisp heartwood-two and wisp tidewater-dam-one and wisp windswept-run-one and wisp worn-bridge-one: set fields gathered
+	event mires gathered "the lost flames of CRIMSON MIRELANDS"
+	mould wisp-mires(TAG, AT)
+		person WISP wisp#TAG AT, until wisp TAG
+			"It flickers."
+		scene Wisp TAG   once, talk to WISP#TAG, if not wisp TAG
+			"A small violet flame, with nothing under it. It is cold."
+			"You hold out your hand, and it comes. Somewhere a voice counts under its breath."
+			WISP vanishes
+			set wisp TAG
+			if wisp bogbound-camp-one and wisp bolderoll-slope-one and wisp brava-arena-one and wisp cloudpool-ridge-one and wisp cottonsedge-prairie-one and wisp diamond-heath-one and wisp diamond-settlement-one and wisp droning-meadow-one and wisp gapejaw-bog-one and wisp gapejaw-bog-two and wisp golden-lowlands-one and wisp golden-lowlands-two and wisp holm-of-trials-one and wisp lake-valor-one and wisp mirelands-river-valley-one and wisp scarlet-bog-one and wisp shrouded-ruins-one and wisp sludge-mound-one and wisp solaceon-ruins-one and wisp ursas-ring-one: set mires gathered
+	event coasts gathered "the lost flames of COBALT COASTLANDS"
+	mould wisp-coasts(TAG, AT)
+		person WISP wisp#TAG AT, until wisp TAG
+			"It flickers."
+		scene Wisp TAG   once, talk to WISP#TAG, if not wisp TAG
+			"A small violet flame, with nothing under it. It is cold."
+			"You hold out your hand, and it comes. Somewhere a voice counts under its breath."
+			WISP vanishes
+			set wisp TAG
+			if wisp aipom-hill-one and wisp bathers-lagoon-one and wisp beachside-camp-one and wisp castaway-shore-one and wisp coastlands-camp-one and wisp crossing-slope-one and wisp deadwood-haunt-one and wisp firespit-island-one and wisp ginkgo-landing-one and wisp hideaway-bay-one and wisp islespy-shore-one and wisp lunkers-lair-one and wisp sands-reach-one and wisp seagrass-haven-one and wisp spring-path-one and wisp tranquility-cove-one and wisp tranquility-cove-two and wisp veilstone-arches-one and wisp veilstone-cape-one and wisp windbreak-stand-one: set coasts gathered
+	event heights gathered "the lost flames of CORONET HIGHLANDS"
+	mould wisp-heights(TAG, AT)
+		person WISP wisp#TAG AT, until wisp TAG
+			"It flickers."
+		scene Wisp TAG   once, talk to WISP#TAG, if not wisp TAG
+			"A small violet flame, with nothing under it. It is cold."
+			"You hold out your hand, and it comes. Somewhere a voice counts under its breath."
+			WISP vanishes
+			set wisp TAG
+			if wisp ancient-quarry-one and wisp ancient-quarry-two and wisp bolderoll-ravine-one and wisp celestica-ruins-one and wisp celestica-trail-one and wisp clamberclaw-cliffs-one and wisp cloudcap-pass-one and wisp fabled-spring-one and wisp heavenward-lookout-one and wisp highlands-camp-one and wisp lonely-spring-one and wisp peak-path-one and wisp primeval-grotto-one and wisp sacred-plaza-one and wisp sacred-plaza-two and wisp sonorous-path-one and wisp stone-portal-one and wisp stonetooth-rows-one and wisp wayward-cave-one and wisp wayward-wood-one: set heights gathered
+	event ices gathered "the lost flames of ALABASTER ICELANDS"
+	mould wisp-ices(TAG, AT)
+		person WISP wisp#TAG AT, until wisp TAG
+			"It flickers."
+		scene Wisp TAG   once, talk to WISP#TAG, if not wisp TAG
+			"A small violet flame, with nothing under it. It is cold."
+			"You hold out your hand, and it comes. Somewhere a voice counts under its breath."
+			WISP vanishes
+			set wisp TAG
+			if wisp acuity-shore-cave-one and wisp arenas-approach-one and wisp avalanche-slopes-one and wisp avaluggs-legacy-one and wisp avaluggs-legacy-two and wisp bonechill-wastes-one and wisp bonechill-wastes-two and wisp crevasse-passage-one and wisp glacier-terrace-one and wisp hearts-crag-one and wisp icebound-falls-one and wisp icepeak-camp-one and wisp icepeak-cavern-one and wisp lake-acuity-one and wisp pearl-settlement-one and wisp pearl-settlement-two and wisp snowfall-hot-spring-one and wisp snowfields-camp-one and wisp snowpoint-temple-one and wisp whiteout-valley-one: set ices gathered
+
+	# ---- one of the 28 living letters
+	event letters gathered "all twenty-eight"
+	mould unown(TAG, LETTER, AT)
+		person UNOWN UNOWN#TAG AT, until unown TAG
+			"It looks at you with its one eye."
+		scene Letter TAG   once, talk to UNOWN#TAG, if not unown TAG
+			cry UNOWN
+			"It hangs in the air like a sign without a wall. If it is a letter, it is LETTER."
+			"You draw it in your book. It looks at the drawing, seems content, and is gone."
+			UNOWN vanishes
+			set unown TAG
+			if unown f and unown j and unown t and unown c and unown z and unown a and unown p and unown b and unown w and unown d and unown x and unown e and unown u and unown o and unown y and unown h and unown question and unown i and unown g and unown n and unown v and unown k and unown m and unown bang and unown q and unown s and unown r and unown l: set letters gathered
+
+	# ---- a camp: the tent, and the fire before it
+	mould tent()
+		nurse @supply-clerk, faces down
+			ask "Lie down, both you and yours. The camp is not grand, but it is dry. Shall I see to them?"
+			done "There. Fed, brushed and looked over. The crate beside me holds the list of who stays in the PASTURES."
+			no "The cot is not going anywhere."
+		read @rest "A cot, a blanket, and sand in both."
+	mould fire(AT)
+		read AT
+			ask "The fire is warm. Sit down for a while?"
+				yes: black ; heal ; wait 1 ; light ; "You sat until the kettle sang. Everybody feels better."
+				no: "It crackles on without you."
+	places
+		Jubilife Village
+		Practice Field
+		Prelude Beach
+		Galaxy Hall
+		Fieldlands Camp
+		Aspiration Hill
+		Floaro Gardens
+		Horseshoe Plains
+		Grueling Grove
+		Worn Bridge
+		Obsidian Falls
+		Deertrack Path
+		Deertrack Heights
+		Windswept Run
+		Nature's Pantry
+		Tidewater Dam
+		The Heartwood
+		Grandtree Arena
+		Sandgem Flats
+		Ramanas Island
+		Lake Verity
+		Oreburrow Tunnel
+		Verity Cavern
+		Golden Lowlands
+		Mirelands River Valley
+		Solaceon Ruins
+		Diamond Heath
+		Cloudpool Ridge
+		Brava Arena
+		Shrouded Ruins
+		Diamond Settlement
+		Lake Valor
+		Bolderoll Slope
+		Scarlet Bog
+		Gapejaw Bog
+		Sludge Mound
+		Bogbound Camp
+		Ursa's Ring
+		Holm of Trials
+		Cottonsedge Prairie
+		Droning Meadow
+		Valor Cavern
+		Coastlands Camp
+		Crossing Slope
+		Ginkgo Landing
+		Aipom Hill
+		Hideaway Bay
+		Bathers' Lagoon
+		Deadwood Haunt
+		Beachside Camp
+		Sand's Reach
+		Tranquility Cove
+		Castaway Shore
+		Windbreak Stand
+		Veilstone Cape
+		Veilstone Arches
+		Islespy Shore
+		Spring Path
+		Seagrass Haven
+		Lunker's Lair
+		Firespit Island
+		Molten Arena
+		Ancient Retreat
+		Tidal Passage
+		Seaside Hollow
+		Turnback Cave
+		Lava Dome Sanctum
+		Heavenward Lookout
+		Highlands Camp
+		Wayward Wood
+		Ancient Quarry
+		Sonorous Path
+		Lonely Spring
+		Clamberclaw Cliffs
+		Celestica Ruins
+		Celestica Trail
+		Primeval Grotto
+		Sacred Plaza
+		Moonview Arena
+		Stonetooth Rows
+		Bolderoll Ravine
+		Fabled Spring
+		Cloudcap Pass
+		Peak Path
+		Temple of Sinnoh
+		Temple of Sinnoh Far End
+		Hall of Origin
+		Wayward Cave
+		Stone Portal
+		Snowfields Camp
+		Whiteout Valley
+		Bonechill Wastes
+		Icebound Falls
+		Arena's Approach
+		Avalanche Slopes
+		Icepeak Camp
+		Icepeak Arena
+		Snowfall Hot Spring
+		Glacier Terrace
+		Avalugg's Legacy
+		Lake Acuity
+		Snowpoint Temple
+		Pearl Settlement
+		Heart's Crag
+		Crevasse Passage
+		Hibernal Cave
+		Icepeak Cavern
+		Secret Hollow
+		Ice Column Chamber
+		Acuity Shore Cave
+		Acuity Cavern

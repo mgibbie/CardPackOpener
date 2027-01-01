@@ -1,0 +1,144 @@
+place Deertrack Heights   kind route, ground LAYOUT_HISUI_DEERTRACK_HEIGHTS, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Horseshoe Plains, offset -8
+	east -> Worn Bridge, offset -8
+	west -> Deertrack Path, offset 0
+	south -> Nature's Pantry, offset 0
+	door @tent-door -> room Tent
+	sign @heights-camp-board
+		before kricketune calm: "HEIGHTS CAMP. (TO BE BUILT WHEN THE SINGING STOPS.)"
+		then: "HEIGHTS CAMP. BUILT IN ONE AFTERNOON." "CUP OF TEA: AT MAI'S."
+	read @spire
+		before dawn seven: "A needle of grey stone, full of carvings. One sees it from half the land. All the small figures on it look east."
+		then: "The needle of stone. The sun has just touched the very top of it."
+	person KRICKETUNE KRICKETUNE#big @kricketune, faces down, here if mai met and not kricketune calm
+		"It is as tall as a house, and it plays one note, over and over, with its eyes wide open."
+	person MAI mai#heights @14,18, faces up, here if mai met and not kricketune calm
+		"Hold your ears shut with one hand. Yes. Which ear is up to you."
+	scene The big singer   once, talk to MAI#heights, if mai met and not kricketune calm
+		you walk to @15,19
+		MAI "There it is. It used to sit in my tent when it was THAT small. Now it does not even know me."
+		KRICKETUNE !
+		choose "KRICKETUNE crosses its arms like two saws and breathes in." Jump aside, Stand still, Sing along
+			Jump aside: "The note goes past you and cuts a birch in two. Behind you MAI says a word that is not in the DIAMOND CLAN's prayers."
+			Stand still: "You are picked up by a NOISE and put down again four steps further back. Once more." ; ask again
+			Sing along: "It stops, shocked. Then it goes on, much louder. Once more." ; ask again
+			leave: MAI "Get your breath first. I shall keep it company." ; end for now
+		battle wild KRICKETUNE, boss, no catching
+			gone: "The note breaks off. The air is so quiet that it rings."
+			ran: MAI "It is still at it. Come back when your ears have stopped bleeding. Figure of speech." ; end for now
+		KRICKETUNE ...
+		MAI "Look at its eyes. They are quite ordinary again. Hello, little one. You have grown."
+		MAI "That was the lightning, out of the hole in the sky. It hits the biggest and the best, and then they do not know themselves any more."
+		MAI "And KLEAVOR was hit too, the lord of the wood. He belongs to the PEARL CLAN. They and ours have not spoken a kind word in three hundred years. That is going to be a pretty sight, on your COMMANDER's doorstep."
+		MAI "Go home and look. And send me people with a tent. It is a good spot for a camp, now that one can hear oneself think."
+		give Shell Bell ; give Rare Candy
+		set kricketune calm
+		black
+		KRICKETUNE vanishes
+		MAI vanishes
+		light
+	trainer TATSUO diamond-m @20,7, faces left, sees 2
+		STANTLER, STARAVIA
+		meet "Up here you can see the whole land, and the whole land can see you lose!"
+		beaten "I hope nobody was looking."
+		talk "ADAMAN stood by that spire once for a whole minute and did nothing. We still talk about it."
+	trainer NORIE pearl-f @35,7, faces left, sees 4
+		SHELLOS, ROSELIA
+		meet "There is so much SPACE up here. Breathe in! And now defend yourself!"
+		beaten "I am out of breath."
+		talk "We always come up here to settle a quarrel. By the time you are up you have forgotten what it was about."
+	person town-m#nballoon-man @balloon-man, faces up
+		daily: "I tie balloons to things. To trees, to rocks, to a RAPIDASH once. Whoever pops one gets a present. That is the whole business. I do not earn anything by it." ; give one of Quick Ball, Heart Scale, Stardust, Ether, Super Potion
+		then: "All popped. I shall blow up new ones tonight. It makes me dizzy, and then I sleep well."
+	person KAYO team-f#stall @35,23, faces left
+		if electrode calm: "KAYO. Supplies! Before you came one had to fight a KRICKETUNE for the soap." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "KAYO. Supplies! Before you came one had to fight a KRICKETUNE for the soap." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "KAYO. Supplies! Before you came one had to fight a KRICKETUNE for the soap." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	# ---- DAYBREAK: where it begins and where it ends
+	person MAI mai#dawn @mai, faces left, here if kricketune calm and queen bowed and not dawn two
+		before dawn one: "My MUNCHLAX has run away again. It has run away to HERE again."
+		then: "On RAMANAS ISLAND, in the river mouth, on the west side. ZORUA, they say, a whole crowd, and no mother with them. If you have been there, come back and tell me."
+	person MUNCHLAX MUNCHLAX#lookout @28,26, faces right, here if queen bowed and not dawn two
+		"It sits with its back to you and looks east. There is a dumpling beside it. It has not touched it."
+	scene A dumpling left over   once, talk to MAI#dawn, if queen bowed and not dawn one
+		you walk to @27,25
+		MAI "Do you see that? There is a dumpling lying there. It has been lying there for an HOUR. I have known him for nine years. I am frightened."
+		MAI "He only looks east. And he is not the only one. All over HISUI they are gathering in crowds, and they all run the same way."
+		MAI "It is not like the lightning. Their eyes are quite clear. They look as if they were... looking forward to something."
+		MAI "A crowd of ZORUA has come ashore on RAMANAS ISLAND. ZORUA! They cannot stand one another! Will you go and see? I cannot leave him."
+		set dawn one
+	person MAI mai#sunrise @30,18, faces up, here if dawn seven and not dawn seen
+		"Not so loud. It is nearly time."
+	scene Daybreak   once, talk to MAI#sunrise, if dawn seven and not dawn seen
+		you walk to @31,19
+		black
+		ADAMAN appears at @30,20
+		IRIDA appears at @32,20
+		AKARI appears at @32,18
+		light
+		MAI "There you are. Sit down. Budge up, ADAMAN."
+		ADAMAN "The sun rises in three minutes and ten seconds."
+		IRIDA "You could simply WAIT for it."
+		ADAMAN "...I could, could I."
+		AKARI "Look down there. Look at the plain."
+		"The whole plain is full of them. The SHINX and the BIDOOF, the ZORUA out of the river, the white ones from the snow. Nobody fights. All of them look one way."
+		black
+		wait 1
+		music emerald_MUS_SEALED_CHAMBER
+		light
+		"Then the edge of the mountain catches fire, and it is morning."
+		IRIDA "That sky was broken for as long as any of them have lived. They have never seen a sunrise that was whole."
+		AKARI "They only wanted to LOOK. Like us."
+		ADAMAN "How long did that take? ...I forgot to count."
+		MAI "He has eaten the dumpling. It is all right. Everything is all right."
+		give Dawn Stone ; give Rare Candy 5
+		set dawn seen
+		music off
+		black
+		everyone leaves south
+		light
+	person MAI mai#morning @mai, faces left, here if dawn two and dawn seen
+		"He sleeps all day now. And at four in the morning he sits up here with half the FIELDLANDS. I bring blankets."
+	item Super Potion @7,17
+	item Poke Ball @41,31
+	item Great Ball @31,1
+	hidden Revive @25,11
+	hidden Potion @12,30
+	use fire(@camp-fire)
+	fly @fly-landing
+	standing STANTLER#alpha @alpha-stantler
+		"Its antlers are wider than a cart. It lowers them, slowly, one at a time."
+		fight, boss
+	use wisp-fields(deertrack-heights-one, @wisp-1)
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing SHINX#shinx @shinx
+		"A SHINX jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing STANTLER#stantler @stantler
+		"A STANTLER stands up on its hind legs to see you better."
+		fight
+	standing CHIMCHAR#chimchar @chimchar
+		"A CHIMCHAR warms its back at its own fire."
+		fight
+	standing MONFERNO#monferno @monferno
+		"A MONFERNO is doing its exercises. It adds you to them."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT watches you with its mouth open. Something drips."
+		fight
+	standing STARLY#starly @starly
+		"A STARLY stands up on its hind legs to see you better."
+		fight
+	standing STARAVIA#staravia @staravia
+		"A STARAVIA hops two steps away, and one step back. It is curious."
+		fight
+	standing GOLBAT#golbat @golbat
+		"A GOLBAT watches you with its mouth open. Something drips."
+		fight
+	standing BURMY#burmy @burmy
+		"A BURMY is climbing a stalk, and the stalk is losing."
+		fight
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

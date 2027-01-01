@@ -1,0 +1,45 @@
+place Bathers' Lagoon   kind route, ground LAYOUT_HISUI_BATHERS_LAGOON, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Aipom Hill, offset 12
+	south -> Hideaway Bay, offset 0
+	east -> Deadwood Haunt, offset 0
+	north -> Tranquility Cove, offset 0
+	sign @lagoon-post "BATHERS' LAGOON." "NO SOAP. THE GOLDUCK DOES NOT LIKE SOAP."
+	trainer KIYO town-f @23,15, faces left, sees 1
+		PSYDUCK, TOGEPI
+		meet "I have walked for three days to have a bath, and somebody is STARING at me!"
+		beaten "I shall bathe in my boots, then."
+		talk "The left pool makes you young, the right one makes you wise. I have been in the left one for too long. I have begun to giggle."
+	trainer GEN town-old @9,21, faces right, sees 4
+		BUIZEL, GOLDUCK, VAPOREON
+		meet "At my age one only does two things: bathe, and WIN."
+		beaten "At my age one only does ONE thing."
+		talk "Warm water, cold sea, and a bottle of something in the sand. If the sky falls down, kindly let it fall over there."
+	person pearl-f#n31-10 @31,10, faces down, from basculegion won
+		"I am learning to float. One has to let go of everything, IRIDA says. I let go of my shoes. They floated away."
+	item Pearl @40,14
+	item Super Potion @4,23
+	item Water Stone @31,17
+	hidden Stardust @13,10
+	hidden Potion @27,22
+	standing GOLDUCK#alpha @alpha-golduck
+		"It sits by the warm pool like somebody who owns the place. It owns the place."
+		fight, boss
+	standing VAPOREON#vaporeon @vaporeon
+		"A VAPOREON has dug itself a puddle and is proud of it."
+		fight
+	use wisp-coasts(bathers-lagoon-one, @wisp-1)
+	standing STARLY#starly @starly
+		"A STARLY stands up on its hind legs to see you better."
+		fight
+	standing TOGEPI#togepi @togepi
+		"A TOGEPI is dancing by itself. It holds out a hand."
+		fight
+	standing BUIZEL#buizel @buizel
+		"A BUIZEL has dug itself a puddle and is proud of it."
+		fight
+	standing PSYDUCK#psyduck @psyduck
+		"A PSYDUCK blinks at you with wet eyes. Everything about it is wet."
+		fight
+	wild grass: STARLY 20, STARAVIA 19, TOGEPI 18, BUIZEL 17, FLOATZEL 16, PSYDUCK 15, GOLDUCK 14, DRIFLOON 4, DRIFBLIM 4, MURKROW 4, GEODUDE 4, HONCHKROW 4, BEAUTIFLY 10, DUSTOX 8, VAPOREON 4, FLOATOY 4
+	wild water: FLOATOY 8, REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 5, OCTILLERY 3
+	wild rods: FLOATOY 8, REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 5

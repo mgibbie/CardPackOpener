@@ -1,0 +1,47 @@
+place Fieldlands Camp   kind route, ground LAYOUT_HISUI_FIELDLANDS_CAMP, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	west -> Jubilife Village, offset -18
+	south -> Aspiration Hill, offset 0
+	door @tent-door -> room Tent
+	sign @camp-board "FIELDLANDS CAMP. SURVEY CORPS." "IF THE FIRE IS OUT, LIGHT IT. IF THE TENT IS GONE, SHOUT."
+	sign @meadow-post "EAST: THE PLAINS. SOUTH: THE ROPE BRIDGE." "WEST: NOTHING. (SOMEBODY HAS ADDED: FLOWERS!)"
+	person SATO team-m#stall @39,17, faces down
+		if electrode calm: "SATO. Everything in these crates was carried here by somebody who complained the whole way. It was I." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "SATO. Everything in these crates was carried here by somebody who complained the whole way. It was I." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "SATO. Everything in these crates was carried here by somebody who complained the whole way. It was I." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person LAVENTON laventon#camp @laventon, faces up, here if east gate open and not bridge free
+		before kamado met: "You are through the gate! And you are ALIVE! Look at it! Is it not green?" "The COMMANDER has sent word. He wants to see you. Third floor of the hall. Do not say I told you, but he has asked twice what you EAT."
+		then: "AKARI is waiting for you in the square. She has been walking in circles. There is a groove by now."
+	person team-m#nyeo @yeo, faces down
+		before kricketune calm: "YEO. I study the KRICKETOT. They play, one after the other, and then all together. And lately they stop. All at once. As if somebody bigger had come in."
+		then: "YEO. They are playing again! It is the same tune as before. It is not a good tune. I am so happy."
+	person boy#nbjorn @bjorn, faces down
+		once: "BJORN. I climbed up here for the cherries and ate them all. Now I have got a stomach ache and eleven balls that somebody dropped." "You have them. I cannot bend down." ; give Poke Ball 11
+		then: "I am lying very still. Do not say CHERRY."
+	person MOREL diamond-m#camp @morel, faces down
+		before morel shown: "MOREL. Mushrooms. In the PANTRY south of the HEIGHTS there is a PARAS whose mushroom is the size of a hat. I should so like to see one up close." "Just see. Well. Perhaps smell."
+		then: "It smelled of cellar and of autumn. I have thought of nothing else since."
+	scene The size of a hat   once, talk to MOREL#camp, if PARAS in the party and not morel shown or PARASECT in the party and not morel shown
+		MOREL "May I? ...Ohh. ...May I again?"
+		"MOREL smells the mushroom for so long that the POKéMON goes to sleep."
+		give Big Mushroom 3
+		set morel shown
+	person boy#nhiemo @hiemo, faces left
+		before kleavor calm: "HIEMO. I saw a SCYTHER in the HEARTWOOD. It cut a leaf in half, and both halves stood still out of fright."
+		then: "HIEMO. They say the lord of the wood was once a SCYTHER like any other. Somebody gave it a black stone. I am looking for a black stone."
+	person MEDI diamond-f#gardens @medi, faces left, from sky healed
+		before gardens sown: "MEDI, of the DIAMOND CLAN. Behind that hill lies a garden of five beds, and nothing grows in it. My grandmother says it was the most beautiful place in the land. It is waiting for somebody to say THANK YOU." "These are her seeds. I have been too shy to sow them. They should be sown by somebody who has done something." ; set gardens sown
+		before shaymin met: "FLOARO GARDENS, through the gap in the hill, west of the road. Put the seeds into the beds and wait a while."
+		then: "I can smell it from HERE. Grandmother has asked to be carried over. She wants to scold the weeds herself."
+	item Potion @47,20
+	item Poke Ball @42,12
+	item Oran Berry @14,34
+	hidden Potion @25,12
+	hidden Repel @37,47
+	use fire(@camp-fire)
+	fly @fly-landing
+	use wisp-fields(fieldlands-camp-one, @wisp-1)
+	wild grass: BIDOOF 20, DRIFLOON 7, SHINX 4, STARLY 10, SPARRUFF 6
+	wild water: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6
+	wild rods: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

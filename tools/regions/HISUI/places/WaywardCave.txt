@@ -1,0 +1,69 @@
+place Wayward Cave   kind cave, ground LAYOUT_HISUI_WAYWARD_CAVE, music sinnoh_MUS_DPP_MT_CORONET
+	door @lower-mouth -> Heavenward Lookout@lower-mouth
+	door @upper-mouth -> Wayward Wood@upper-mouth
+	read @14,35
+		before torches lit: "A pole with a cold brand on it. Somebody has pinched it out between two fingers, quite neatly."
+		then: "A brand on a pole. It burns, and points the way with its smoke."
+	person INGO ingo#dark @14,33, faces left, here if cave open and not torches lit
+		"Good. You are on time. I do not know what for."
+	scene A man who knows every bend   once, talk to INGO#dark, if cave open and not torches lit
+		INGO "I am INGO. That is about all I can tell you. They found me here, in the snow, with this cap. The PEARL CLAN gave me soup and a shirt."
+		INGO "I do not remember a house. I do not remember a mother. But I know that a tunnel has to have an END, and that the people in it want to arrive. So I have put up brands."
+		INGO "Somebody has put them out. I shall light them again. Please stand behind the yellow line. ...There is no yellow line. Why did I say that?"
+		black
+		wait 1
+		light
+		"One after the other, far into the mountain, small lights go on. It looks like something you have seen before, at home, under the ground."
+		INGO "Keep to the lights. They take the long way round. On the short one sits a CROBAT. Its wings are wider than this hall."
+		give Escape Rope 2
+		set torches lit
+		black
+		INGO vanishes
+		light
+	person INGO ingo#light @58,8, faces down, here if torches lit and not quarry open
+		"MELLI has been through here and has blown out every second brand. I have lit them again. He did it for the lord's sake, he says. He does everything for somebody's sake." "Out there is the WAYWARD WOOD. Mind the gap. There is none. But mind it."
+	trainer DIGBY builder @22,28, faces up, sees 4
+		GEODUDE, MACHOKE, GRAVELER
+		meet "Who is there? Say something! No, not with an ECHO!"
+		beaten "That hurt twice. Once here, and once over there."
+		talk "I have dug my way in, and now I do not know where my own hole is. It was a good hole."
+	trainer MADS pearl-m @48,21, faces up, sees 3
+		ZUBAT, GIBLE
+		meet "I am playing hide and seek with my brother. He has been looking for me since YESTERDAY."
+		beaten "Found. But by the wrong one."
+		talk "He has gone home. I have just worked that out. So I have won."
+	trainer OLGA diamond-f @65,31, faces left, sees 3
+		BARBOACH, WHISCASH
+		meet "I can tell by the drips how late it is! Drip: nine! Drip: nine! Hm."
+		beaten "Drip. Ten."
+		talk "If you hear music down here, do not follow it. It is GOLBAT. They cannot sing. It is only the cave that is kind to them."
+	item Rare Candy @20,5
+	item Ether @68,34
+	item Dusk Stone @69,27
+	hidden Nugget @28,24
+	standing CROBAT#alpha @alpha-crobat
+		"No sound at all. Only, all at once, no light either."
+		fight, boss
+	standing NOSEPASS#nosepass @nosepass
+		"A NOSEPASS looks like the other stones. The other stones do not look back."
+		fight
+	standing GIBLE#gible @gible
+		"A GIBLE has sand in its eyes and does not mind."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT spreads its wings so that you can see how big it nearly is."
+		fight
+	standing GOLBAT#golbat @golbat
+		"A GOLBAT bubbles quietly. Best not to ask with what."
+		fight
+	standing BARBOACH#barboach @66,14
+		"A BARBOACH shakes itself dry, and you wet."
+		fight
+	standing WHISCASH#whiscash @50,31
+		"A WHISCASH has dug itself a puddle and is proud of it."
+		fight
+	use wisp-heights(wayward-cave-one, @wisp-1)
+	use unown(l, an L, @24,9)
+	wild floor: GIBLE 20, ZUBAT 10, GOLBAT 10, GOBIDUS 6
+	wild water: BARBOACH 20, WHISCASH 20, MAGIKARP 30, BASCULIN 20, GOLDUCK 4
+	wild rods: BARBOACH 20, WHISCASH 20, MAGIKARP 30, BASCULIN 20, GOLDUCK 4

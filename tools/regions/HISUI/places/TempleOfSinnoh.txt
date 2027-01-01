@@ -1,0 +1,92 @@
+place Temple of Sinnoh   kind route, ground LAYOUT_HISUI_TEMPLE_OF_SINNOH, music sinnoh_MUS_DPP_VICTORY_ROAD, weather sunny
+	south -> Peak Path, offset 4
+	north -> Temple of Sinnoh Far End, offset 0
+	shut @choke-charm, back down, until origin ball made "The wind out of the rift throws you back. As you are, you will not get through. Somebody ought to have an IDEA. Preferably a professor."
+	read @great-stair
+		before sky healed: "White stairs, and at their foot five beasts of stone. Someone has lit a candle in front of each of them, long ago. They are still burning."
+		then: "White stairs with a crack from top to bottom. Spring flowers are growing in the crack. At THIS height."
+	read @10,16 "Ten statues, in two rows. The ten heroes. They look at you when you come in. That is what statues do. But these ones look pleased."
+	person KAMADO kamado#temple @22,13, faces down, here if portal open and not commander yielded
+		"The COMMANDER stands alone between the columns, in the old armour. It is too big for him."
+	scene The COMMANDER alone   once, talk to KAMADO#temple, if portal open and not commander yielded
+		you walk to @22,15
+		KAMADO "So BENI has let you through. He never could hold a door."
+		KAMADO "Do not come any closer. I do not know any more whether you are the disaster or the help. I have thought about it all night. I cannot tell. So I do what I have learned. I put myself in between."
+		KAMADO "They called me COMMANDER, and they put four hundred lives into these hands. And these hands, {player}, are SHAKING. You are to see that. Nobody else has."
+		KAMADO "If you are the one who can do it, then push me aside. I beg you. Push me ASIDE!"
+		battle KAMADO#temple (BRAVIARY_HISUI, GOLEM, CLEFABLE, SNORLAX)
+			beaten "...So heavy. This armour was always so heavy."
+		"KAMADO goes down on one knee. You hold something out to him. It is a dumpling. It is still a little warm."
+		KAMADO "...Potato."
+		KAMADO "I drove you out, and you come up here with BENI's dumplings. I was afraid, and I called it duty. Forgive me. I shall say it again when there is time. In front of everybody."
+		give Ultra Ball 10
+		"Over your heads something tears. It sounds like cloth, and like a bell."
+		set commander yielded
+		black
+		KAMADO vanishes
+		light
+	person DIALGA DIALGA#first @22,8, faces down, here if commander yielded and adaman chosen and not first dragon calm
+		"DIALGA. Blue steel and light, and where it looks, moss grows over the columns and withers again."
+	person PALKIA PALKIA#first @22,8, faces down, here if commander yielded and irida chosen and not first dragon calm
+		"PALKIA. Pearl and shoulder and light, and behind it the hall is suddenly twice as long as before."
+	scene The one who made TIME   once, talk to DIALGA#first, if commander yielded and adaman chosen and not first dragon calm
+		you walk to @22,10
+		cry DIALGA
+		"The RED CHAIN in your bag gets hot. It flies out of your hands all by itself and lays itself round DIALGA's neck."
+		choose "DIALGA rears up. Everything gets slow. Even your own breath." Run, Throw the chain, Let it pass
+			Run: "You run. You run for a very long time. You have moved by about a finger's breadth." ; ask again
+			Throw the chain: "It is already round its neck. You throw nothing, with great determination." ; ask again
+			Let it pass: "You wait. The moment goes over you like a wave. On the other side of it, for one heartbeat, DIALGA stands quite still."
+			leave: "The moment lets you out backwards. You are standing on the stairs again." ; end for now
+		battle wild DIALGA, boss, no catching
+			gone: "The chain glows, and breaks. But DIALGA does not go. It lies down, folds its head under its foreleg, and for the first time that day the clock in the village strikes the right hour."
+			ran: "Everything is as it was before you came in. DIALGA has turned it back." ; end for now
+		"And then the rift tears open once more, from end to end. Something else looks out. It sees DIALGA. It is not pleased."
+		cry PALKIA
+		black
+		ADAMAN appears at @20,10
+		KAMADO appears at @24,10
+		light
+		ADAMAN "That is the OTHER one! Hers! It is TWISTING, look! It is getting bigger on the inside!"
+		KAMADO "BACK! Everybody back to the village! That is not an order, that is COMMON SENSE!"
+		"The whole mountain shakes. Somewhere far below, in the PRIMEVAL GROTTO, rocks begin to slide."
+		KAMADO "The PROFESSOR has been saying all day that he has got a plan. I told him to keep quiet. Go to him. He is in GALAXY HALL. Tell him I am listening."
+		give Full Restore 5
+		set first dragon calm
+		black
+		ADAMAN vanishes
+		KAMADO vanishes
+		DIALGA vanishes
+		light
+	scene The one who made SPACE   once, talk to PALKIA#first, if commander yielded and irida chosen and not first dragon calm
+		you walk to @22,10
+		cry PALKIA
+		"The RED CHAIN in your bag gets hot. It flies out of your hands all by itself and lays itself round PALKIA's neck."
+		choose "PALKIA roars, and the floor folds up like a letter. You are standing on the ceiling." Jump, Shut your eyes, Call for IRIDA
+			Jump: "You fall upwards for a while, and then you are standing where you stood." ; ask again
+			Shut your eyes: "With your eyes shut there is only the floor under your feet, and the floor is where it always was. You take three steps. Then you open them, nose to nose with PALKIA."
+			Call for IRIDA: "You hear her, quite close, from inside your own bag." ; ask again
+			leave: "You walk through a door that is not there, and are standing on the stairs." ; end for now
+		battle wild PALKIA, boss, no catching
+			gone: "The chain glows, and breaks. But PALKIA does not go. It lies down and folds itself up small, and the hall is a hall again, with four corners."
+			ran: "You are further away than before. You have not moved." ; end for now
+		"And then the rift tears open once more, from end to end. Something else looks out. It sees PALKIA. It is not pleased."
+		cry DIALGA
+		black
+		IRIDA appears at @20,10
+		KAMADO appears at @24,10
+		light
+		IRIDA "That is the OTHER one. His. Look at the columns, they are getting OLDER! {player}, they are falling DOWN!"
+		KAMADO "BACK! Everybody back to the village! That is not an order, that is COMMON SENSE!"
+		"The whole mountain shakes. Somewhere far below, in the PRIMEVAL GROTTO, rocks begin to slide."
+		KAMADO "The PROFESSOR has been saying all day that he has got a plan. I told him to keep quiet. Go to him. He is in GALAXY HALL. Tell him I am listening."
+		give Full Restore 5
+		set first dragon calm
+		black
+		IRIDA vanishes
+		KAMADO vanishes
+		PALKIA vanishes
+		light
+	person team-f#n12-20 @12,20, faces right, from flute woken
+		"I have been sent up to draw the ruins, before somebody tidies them up. The fifth hero from the left has got a CAP on. Did you know that?"
+	read @old-verse-11 "An old verse, at the foot of a hero:" "TWO SAT AT ONE TABLE AND EACH THOUGHT HE WAS ALONE."

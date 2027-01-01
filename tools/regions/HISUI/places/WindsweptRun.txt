@@ -1,0 +1,63 @@
+place Windswept Run   kind route, ground LAYOUT_HISUI_WINDSWEPT_RUN, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Deertrack Path, offset 0
+	east -> Nature's Pantry, offset 0
+	west -> Sandgem Flats, offset 10
+	person CHIMCHAR CHIMCHAR#lost @chimchar, faces down, here if kleavor calm and not chimchar home
+		"A CHIMCHAR sits with its back to the wind and holds its tail with both hands, so that it does not go out."
+	scene Somebody's CHIMCHAR   once, talk to CHIMCHAR#lost, if kleavor calm and not chimchar home
+		CHIMCHAR !
+		"You say a name. PAIRA. The CHIMCHAR's ears go up. The flame as well."
+		battle wild CHIMCHAR, no catching
+			gone: "It only had to get that out of its system. It wipes its nose and takes your hand."
+			ran: "It has run up a rock and looks at you from there." ; end for now
+		"You bring it to the village, to a door that opens before you have knocked. You leave them alone."
+		give Rare Candy 2
+		set chimchar home
+		black
+		CHIMCHAR vanishes
+		light
+	trainer MIZUE pearl-f @16,8, faces right, sees 4
+		BUIZEL, SHELLOS
+		meet "The wind never stops here. One has to shout! I SAID, ONE HAS TO SHOUT!"
+		beaten "I HAVE LOST! NO, LOST!"
+		talk "AT HOME THEY SAY I TALK TOO LOUDLY! I CANNOT THINK WHY!"
+	trainer HARU boy @27,5, faces right, sees 4
+		KRICKETOT, ABRA, STARAVIA
+		meet "My kite is up there in that tree. My other kite as well. Fight me, I am in a bad mood."
+		beaten "My mood has not got better."
+		talk "I have let the third kite go on purpose. It was beautiful. It just went."
+	item Oran Berry @13,7
+	item Pearl @36,19
+	item Potion @19,9
+	hidden Stardust @22,13
+	hidden Big Pearl @11,17
+	hidden Oran Berry @37,4
+	standing STARAVIA#alpha @alpha-staravia
+		"The wind stops when it lands. Then it lifts one wing, and the wind starts again."
+		fight, boss
+	read @verse-14 "An old verse, upside down:" "HE LIVES ON THE OTHER SIDE, AND THERE IT IS WE WHO HANG FROM THE CEILING."
+	use wisp-fields(windswept-run-one, @wisp-1)
+	standing ABRA#abra @abra
+		"An ABRA already knows your name. It is trying out how it sounds."
+		fight
+	standing KRICKETOT#kricketot @kricketot
+		"A KRICKETOT rubs its feet together. It has a plan, or an itch."
+		fight
+	standing KRICKETUNE#kricketune @kricketune
+		"A KRICKETUNE sits so still that a smaller bug has sat down on it."
+		fight
+	standing BUIZEL#buizel @buizel
+		"A BUIZEL has dug itself a puddle and is proud of it."
+		fight
+	standing STARLY#starly @starly
+		"A STARLY spreads its wings so that you can see how big it nearly is."
+		fight
+	standing DRIFLOON#drifloon @drifloon
+		"A DRIFLOON was not there a moment ago. It would like you to think about that."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT spreads its wings so that you can see how big it nearly is."
+		fight
+	standing GOLBAT#golbat @golbat
+		"A GOLBAT hops two steps away, and one step back. It is curious."
+		fight

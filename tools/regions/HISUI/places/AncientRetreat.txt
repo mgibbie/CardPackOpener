@@ -1,0 +1,90 @@
+place Ancient Retreat   kind route, ground LAYOUT_HISUI_ANCIENT_RETREAT, music sinnoh_MUS_DPP_FLOAROMA, weather sunny
+	east -> Windbreak Stand, offset -8
+	door @cogitas-house-door -> room Cogita's House
+	fly @fly-landing
+	read @garden-plots "Herbs in straight rows, with small signs: FOR SLEEP. FOR COUGHS. FOR THE OTHER THING."
+	person COGITA cogita#garden @cogita, faces down, here if cogita heard and not sky healed
+		before plume held: "LAKE VERITY, in the FIELDLANDS. Go over the water. It asks you what you feel. Do not say what you think it wants to hear."
+		before fang held: "LAKE VALOR, in the MIRELANDS, behind the cliffs by the DIAMOND SETTLEMENT. Do not give up too early. That is the whole question."
+		before claw held: "LAKE ACUITY, in the far ICELANDS. Count, child. It likes those who COUNT."
+		before red chain made: "All three. Then the SHROUDED RUINS in the MIRELANDS. There one can put together what has been taken apart. I shall leave the kettle on."
+		then: "Up the mountain. CLOUDCAP PASS, then the STONE PORTAL. What are you still doing in my herbs?"
+	person VOLO volo#goods @volo-goods, faces left, here if cogita heard and not plume held
+		"I have been bringing her tea for years, and she still looks at me as if I had come to read the METER. Whatever that is. A word that came to me." ; sells Full Restore 3000, Max Potion, Max Revive 4000, Full Heal, Ultra Ball, Max Repel
+	person ABRA ABRA#garden @abra, faces down
+		"COGITA's ABRA. It has been asleep since before the village was built."
+	standing BUNEARY#buneary @buneary
+		"A BUNEARY scratches its ear and keeps one eye on your bag."
+		fight
+	standing BUDEW#budew @budew
+		"A BUDEW watches you with its mouth open. Something drips."
+		fight
+	wild water: REMORAID 30, SHELLOS 20, BLUBBARK 10
+	wild rods: REMORAID 30, SHELLOS 20, BLUBBARK 10
+	room Cogita's House   ground LAYOUT_HISUI_ANCIENT_RETREAT_COGITAS_HOUSE
+		read @rest
+			ask "A sofa with a blanket that somebody has crocheted for two hundred years. Lie down?"
+				yes: black ; heal ; wait 1 ; light ; "You dreamed of a hall of light and of somebody who sat on your bed. He did not say anything. It was nice."
+				no: "The blanket stays put. It has got time."
+		person COGITA cogita#house @cogita, faces down, here if not (cogita heard and not sky healed)
+			before thicket open: "..."
+			before cogita heard: "Sit down. You are dripping on something irreplaceable."
+			before queen bowed: "So the sky is mended. But whoever broke it has not been found. Ten plates are in your bag already, and there are more. The old people gave each of them a keeper." "Begin with STONE. In the GRUELING GROVE in the FIELDLANDS there is a wall of wax, and behind it a queen. Bow."
+			before lakes again: "DRACO. It was broken in three, and the three lakes have a piece each. Go in the same order as before: VERITY, VALOR, ACUITY. This time they only want to play."
+			before heatran calm: "IRON. Under the MOLTEN ARENA on FIRESPIT ISLAND something walks along the ceiling. Take mud. It does not say so in any book. I have tried it."
+			before cresselia calm: "DREAD. That is a silly name for it, because she who keeps it brings good dreams. She is at the MOONVIEW ARENA in the HIGHLANDS. She is very beautiful, and you will walk into a wall."
+			before regigigas calm: "The BLANK one. In the ICELANDS, under the SNOWPOINT TEMPLE, sleeps the one who moved the land with ropes. He gets up slowly. So would you."
+			before pier match done: "FIST. It did not want to wait for you to look for it, it has been washed ashore. On your own beach. A man is standing beside it who wants to get something off his chest."
+			before cogita tested: "One is left. You need not go far for it."
+			before flute woken: "You have got all of them now, save the one that HE has. You know who I mean. You have known it for a while. He is waiting at the top, where the temple was. Go and have it out." "And {player}? He was a lovely child. I only wanted to have said it."
+			before genies told: "He got away. They always get away, my relations. ...Now then. Something to cheer us up. I have four pages that were never finished. Four winds, four gentlemen and ladies on clouds. TORNADUS in the BONECHILL WASTES. THUNDURUS by SAND'S REACH. LANDORUS on RAMANAS ISLAND." "Draw them. And when you have all three, the fourth will come by herself. She likes the SCARLET BOG. Nobody knows why." ; set genies told
+			before enamorus met: "TORNADUS in the snow, THUNDURUS by the sea, LANDORUS in the river mouth. And then to the SCARLET BOG, and do not fall in love."
+			then: "All four pages full. Do you know, I have been keeping this house tidy for somebody who would come one day and finish the book. And then it was somebody who wipes his feet. I am content."
+		scene Three lakes and a chain   once, talk to COGITA#house, if thicket open and not cogita heard
+			you walk to @5,4
+			VOLO appears at @7,4
+			you face COGITA
+			COGITA "VOLO. You have brought somebody without asking. And mud. Sit down, both of you. No, not THERE. That is from before the flood."
+			COGITA "I am COGITA. My people lived here when there were no clans yet. Of all that I am what is left. I, and the crockery."
+			COGITA "They have thrown you out because of a red sky. In my day one was thrown out for less. Drink your tea."
+			COGITA "Listen, for I shall only say it once. Somebody has torn a hole up there on the peak. Out of it want to come two who ought never to meet. TIME, and SPACE. With the lords calm, nothing is holding them back any longer."
+			COGITA "There is something that can hold them. A RED CHAIN. It has to be made, and for that you need three things, from three lakes. A feeling, a will and a thought. Those three ask questions. They do not bite."
+			VOLO "Fascinating! I had no IDEA!"
+			COGITA "...Hm."
+			COGITA "You should not go alone. Two people are standing outside behind my hedge and think I cannot see them. They have both run away from their own clans on account of you. They are quarrelling in whispers. Take one. The other one will go and keep an eye on the COMMANDER."
+			choose "Who goes with you?" ADAMAN, IRIDA
+				ADAMAN:
+					ask "ADAMAN of the DIAMOND CLAN, who serves the one who made TIME?"
+						yes: set adaman chosen
+						no: ask again
+				IRIDA:
+					ask "IRIDA of the PEARL CLAN, who serves the one who made SPACE?"
+						yes: set irida chosen
+						no: ask again
+				leave: COGITA "Somebody has to go with you. The hedge is suffering." ; ask again
+			if adaman chosen: "From outside you hear ADAMAN say: HA! And then, much more quietly: I am sorry, IRIDA. And then: No, truly."
+			if irida chosen: "From outside you hear IRIDA say nothing at all. Then something falls over. That was ADAMAN, who had been leaning on the hedge."
+			COGITA "LAKE VERITY first. It lies in the FIELDLANDS. On BASCULEGION you will get over there. Tell it that COGITA sends her love. It will be glad. It is always glad. It is exhausting."
+			give Full Restore 3
+			set cogita heard
+			black
+			VOLO vanishes
+			light
+		scene The last of the keepers   once, talk to COGITA#house, if pier match done and not cogita tested
+			you walk to @5,4
+			you face COGITA
+			COGITA faces you
+			COGITA "So KAMADO has wrestled with himself and lost. Good. It was about time. And he praised my tea?"
+			COGITA "The plate that is missing is the one for those who are small and laugh and are stronger than any dragon. PIXIE. I have been using it as a teapot stand for a hundred and forty years."
+			choose "COGITA lifts the teapot and looks at you over her glasses. What do you say?" Please, Give it here, There is a ring
+				Please: COGITA "There. That is the whole test. You would not believe how many heroes have failed it."
+				Give it here: COGITA "No. Once more. From the top." ; ask again
+				There is a ring: COGITA "That is PATINA. Once more." ; ask again
+				leave: COGITA "I have got time. I have hardly got anything else." ; end for now
+			"You have got the PIXIE PLATE. It is round in the middle, and it smells of bergamot."
+			COGITA "Seventeen. Now only one is missing, and that one nobody has hidden. Somebody has KEPT it."
+			COGITA "Who told you that KAMADO was marching? Who knew the way to my door? Who was standing at the gate on your very first day? Who was always wherever something was broken?"
+			COGITA "..."
+			COGITA "Take him something warm to eat. He forgets that. And take your six best."
+			give Max Revive 3
+			set cogita tested

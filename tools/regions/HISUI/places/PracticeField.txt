@@ -1,0 +1,66 @@
+place Practice Field   kind route, ground LAYOUT_HISUI_PRACTICE_FIELD, music sinnoh_MUS_DPP_SANDGEM, weather sunny
+	north -> Jubilife Village, offset -7
+	west -> Prelude Beach, offset 2
+	# Three small ones in hiding, and a man with straw targets.
+	sign @field-board "PRACTICE FIELD." "THROW AT THE STRAW. NOT AT TAGGART."
+	person LAVENTON laventon#field @laventon, faces down, until three caught
+		before laventon met: "They went this way! Or that way! One of them went BOTH ways!"
+		before owl back or fire back or otter back: "One is in the bushes, one by the boulders and one in the water. Just walk up to them slowly. Hold out your hand." "I would do it myself, but they have all seen me fall over."
+		before owl back and fire back and otter back: "Splendid! Not all of them yet, but splendid!"
+		then: "Three! All three! In one piece! So am I, nearly."
+	scene Three in a crate   once, talk to LAVENTON#field, if owl back and fire back and otter back and not three caught
+		you walk to @17,13
+		LAVENTON faces you
+		LAVENTON "One, two, three. And not a scratch on any of us! You simply walked up to them. You did not even shout!"
+		LAVENTON "Do you know what the GALAXY TEAM does with a thing like you? It gives it a UNIFORM."
+		LAVENTON "Come to the village. Straight on through the gate and up the street to the big brick house. One cannot miss it. One has tried."
+		LAVENTON "Ask for CAPTAIN CYLLENE. She will look at you as if you were late. She looks at everybody like that."
+		set three caught
+		black
+		LAVENTON vanishes
+		light
+	person ROWLET ROWLET#hide @bushes, faces down, until owl back
+		"A round owl has stuck its head into a bush and believes it is hidden."
+	scene The owl in the bush   once, talk to ROWLET#hide, if laventon met and not owl back
+		ROWLET jumps
+		"The ROWLET turns its head all the way round. It looks at you upside down. Then it hops onto your arm, as if it had called for you."
+		set owl back
+		ROWLET vanishes
+	person CYNDAQUIL CYNDAQUIL#hide @rocks, faces down, until fire back
+		"Something behind the boulders is smoking."
+	scene Smoke behind the stones   once, talk to CYNDAQUIL#hide, if laventon met and not fire back
+		CYNDAQUIL !
+		"The CYNDAQUIL is so startled that its back catches fire. It is even more startled by that."
+		"You blow it out. It sighs and climbs into your pocket. The pocket is warm now."
+		set fire back
+		CYNDAQUIL vanishes
+	person OSHAWOTT OSHAWOTT#hide @9,17, faces down, until otter back
+		"An OSHAWOTT is washing its shell. It holds up one paw: not now."
+	scene The one with the shell   once, talk to OSHAWOTT#hide, if laventon met and not otter back
+		OSHAWOTT ...
+		"It washes the shell, holds it up against the light, washes it again. Then it gives you the shell to carry and walks ahead."
+		set otter back
+		OSHAWOTT vanishes
+	person TAGGART farmer#range @taggart, faces down
+		before bridge free: "I throw at straw. Straw does not throw back. That is the whole art of it."
+		if straw hit and not taggart outthrown: "TAGGART: That was the wind. Do it again. ...That was NOT the wind." "Ten of my best. I am going to sit down for a moment." ; give Great Ball 10 ; set taggart outthrown
+		before taggart outthrown: "You throw those balls for a living? Then hit me the three straw men over there. From HERE. With the wind."
+		daily: "My arm is warm, and I have a few left over. Somebody has to use them." ; give one of Poke Ball, Great Ball, Heavy Ball, Quick Ball
+		then: "Come back tomorrow. I only throw till the arm is cold."
+	quiz @16,13 "The far target. The wind comes from the left, and the straw man leans. Where do you aim?" *Left of him, Straight at him, Right of him
+		right: "It curves, it drops, and the straw man loses his hat. Behind you somebody breathes in sharply." ; set straw hit
+		wrong: "The ball sails off into the bushes. Something in there catches it and keeps it."
+	trainer OWEN guard @23,15, faces left, sees 3
+		BIDOOF, SHINX
+		meet "New here? New ones have to show the GUARD what they have got! I made that rule just now!"
+		beaten "I take the rule back!"
+		talk "ZISU says a guard has to know when to step aside. I am getting very good at it."
+	item Poke Ball @25,23
+	hidden Poke Ball @16,24
+	hidden Oran Berry @14,6
+	standing STARLY#starly @starly
+		"A STARLY stands up on its hind legs to see you better."
+		fight
+	wild grass: BIDOOF 30, STARLY 25, SHINX 20, WURMPLE 15
+	wild water: REMORAID 30, SHELLOS 20, BLUBBARK 10
+	wild rods: REMORAID 30, SHELLOS 20, BLUBBARK 10

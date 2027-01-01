@@ -1,0 +1,25 @@
+place Snowfall Hot Spring   kind route, ground LAYOUT_HISUI_SNOWFALL_HOT_SPRING, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	west -> Icepeak Arena, offset 0
+	east -> Glacier Terrace, offset -2
+	shut @0,12..@0,16, back right, until avalugg calm "The wind out of the bowl has glazed the rock. You slide back, politely but firmly, towards the warm water."
+	sign @spring-post "SNOWFALL HOT SPRING." "ONE TOWEL EACH. THE SNORLAX HAS HAD HIS."
+	trainer SOLVEIG pearl-f @18,23, faces left, sees 4
+		LICKITUNG, LUCARIO
+		meet "Out of the water it is ICY! So I am fighting with my feet IN it!"
+		beaten "Now I am going in with the rest of me."
+		talk "Snow on one's head, hot water up to the chin. IRIDA says that is what it is like to lead a clan."
+	person pearl-m#n3-11 @3,11, faces right
+		"Nobody speaks in the water. That is the rule. There was a quarrel here once, and the spring was cold for a year."
+	item Revive @26,24
+	hidden Nugget @18,20
+	standing MACHOP#machop @17,15
+		"A MACHOP bows, as one should before a match."
+		fight
+	standing RIOLU#riolu @riolu
+		"A RIOLU cracks its knuckles, one after the other. It has many."
+		fight
+	use wisp-ices(snowfall-hot-spring-one, @wisp-1)
+	use unown(bang, a mark of surprise, @unown-bang)
+	wild grass: MACHOP 20, MACHOKE 19, LICKITUNG 18, MUNCHLAX 17, SNORLAX 16, RIOLU 15, LUCARIO 14, BUNEARY 13, LOPUNNY 12, AIPOM 11, SHRIMPUTY 4
+	wild water: SHRIMPUTY 8, BASCULIN 40, SPHEAL 20, SEALEO 8
+	wild rods: SHRIMPUTY 8, BASCULIN 40, SPHEAL 20, SEALEO 8

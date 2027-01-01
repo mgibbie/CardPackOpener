@@ -1,0 +1,91 @@
+place The Heartwood   kind route, ground LAYOUT_HISUI_THE_HEARTWOOD, music sinnoh_MUS_DPP_ETERNA_FOREST, weather sunny
+	west -> Tidewater Dam, offset 0
+	east -> Grandtree Arena, offset 6
+	door @tunnel-mouth -> Oreburrow Tunnel@south-mouth
+	read @moss-rock "A boulder deep in moss, and not cold at all. An EEVEE has worn a path round it. They say that whoever grows up beside this stone turns to leaves."
+	trainer AKEMI pearl-f @12,21, faces down, sees 4
+		WURMPLE, SILCOON, BEAUTIFLY
+		meet "Not one step nearer! He hears EVERYTHING! ...Was that me? Was I too loud?"
+		beaten "Be quiet when you win, please."
+		talk "When he was still himself he used to walk through the village in spring, and the children hung ribbons on his axes."
+	trainer DAIGO town-m2 @33,22, faces down, sees 4
+		BUNEARY, SCYTHER
+		meet "I am not lost. I am hiding. That is quite a different thing."
+		beaten "You found me."
+		talk "A SCYTHER has cut my hat in two. VERY neatly. I wear both halves."
+	trainer TOKI pearl-m @24,17, faces right, sees 4
+		PSYDUCK, CHERRIM
+		meet "A black stream, a black pool. Here it is always evening. It makes one want to fight."
+		beaten "It makes one want to sit down."
+		talk "The torches are LIAN's. He lights them alone. He is afraid of the dark, but do not tell him that I know."
+	shut @choke-lian, back left, until arena path open by WAKAMO "Behind these posts is the lord's tree. Ask LIAN. He is the warden. Yes, the small one. Yes, really."
+	person WAKAMO pearl-m#gate @42,17, faces down, until arena path open
+		"Behind these posts is the lord's tree. Ask LIAN. He is the warden. Yes, the small one. Yes, really."
+	person LIAN lian#posts @41,18, faces left, until arena path open
+		before wyrdeer won: "G-go back! Nobody gets through without the flute of the lords! MAI gives it to nobody anyway!"
+		then: "You have got the flute. ...Oh no."
+	scene The boy between the posts   once, talk to LIAN#posts, if wyrdeer won and not arena path open
+		you walk to @40,18
+		LIAN faces you
+		LIAN "I am LIAN! Warden of the PEARL CLAN! I am ten, and that is NOT young! KLEAVOR does not belong to you lot. You only want to make him harmless."
+		LIAN "He did not hurt ANYBODY! He only hurt trees! ...And my hut. It was a small hut."
+		battle LIAN (GOOMY)
+			beaten "GOOMY, no! Oh, you are all runny!"
+		LIAN "You could have just pushed me out of the way. All the grown-ups do that. You did it PROPERLY."
+		LIAN "He likes honey cakes, and oil of pine, and when it rains. I have boiled it all together and put it in small bags. I wanted to throw them myself. My arm is too short."
+		LIAN "Here. All of them. If one hits him on the nose, it smells of home. IRIDA is in there already. Please. Do not hurt him more than you have to."
+		"You have got a bag full of FOREST BALM."
+		give Honey 3
+		set arena path open
+		black
+		LIAN vanishes
+		light
+	item Honey @38,9
+	item Leaf Stone @12,29
+	item Super Potion @35,34
+	hidden Silver Powder @17,8
+	hidden Big Mushroom @21,36
+	standing SCYTHER#alpha @alpha-scyther
+		"It stands quite still between two trunks. One of the trunks falls over."
+		fight, boss
+	standing LOPUNNY#alpha @alpha-lopunny
+		"It hops once. The pool shakes. It looks pleased with itself."
+		fight, boss
+	standing GOLBAT#golbat @28,9
+		"A GOLBAT bubbles quietly. Best not to ask with what."
+		fight
+	standing PSYDUCK#psyduck @psyduck
+		"A PSYDUCK shakes itself dry, and you wet."
+		fight
+	standing BUNEARY#buneary @buneary
+		"A BUNEARY is chewing. It stops chewing. It has seen you."
+		fight
+	standing SCYTHER#scyther @scyther
+		"A SCYTHER hops two steps away, and one step back. It is curious."
+		fight
+	standing WURMPLE#wurmple @wurmple
+		"A WURMPLE is climbing a stalk, and the stalk is losing."
+		fight
+	standing BEAUTIFLY#beautifly @beautifly
+		"A BEAUTIFLY hops two steps away, and one step back. It is curious."
+		fight
+	standing COMBEE#combee @combee
+		"A COMBEE is climbing a stalk, and the stalk is losing."
+		fight
+	standing COMBEE#combee-2 @combee-2
+		"A COMBEE tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	use wisp-fields(heartwood-one, @wisp-1)
+	use wisp-fields(heartwood-two, @wisp-2)
+	standing LEAFEON#leafeon @leafeon
+		"A LEAFEON pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing CHERUBI#cherubi @cherubi
+		"A CHERUBI has turned its leaves to the light. You are standing in the light."
+		fight
+	standing SILCOON#silcoon @silcoon
+		"A SILCOON is climbing a stalk, and the stalk is losing."
+		fight
+	wild grass: PSYDUCK 20, BUNEARY 19, SCYTHER 18, WURMPLE 17, SILCOON 16, CASCOON 15, ZUBAT 4, GOLBAT 4, BEAUTIFLY 10, DUSTOX 8, COMBEE 8, GEODUDE 8, CHERUBI 6, CHERRIM 6, KLEAVOR 4, LEAFEON 4, NECTURINE 6
+	wild water: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6
+	wild rods: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6

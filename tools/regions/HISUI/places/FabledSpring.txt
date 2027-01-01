@@ -1,0 +1,55 @@
+place Fabled Spring   kind route, ground LAYOUT_HISUI_FABLED_SPRING, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	south -> Horseshoe Plains, offset 0
+	north -> Bolderoll Ravine, offset -24
+	east -> Wayward Wood, offset 10
+	sign @spring-post "FABLED SPRING. FULL MOON ONLY. OTHER MOONS: IT IS ALSO NICE."
+	person CLEFAIRY CLEFAIRY#ring @clefairy-ring, faces down, here if not danced
+		"Four or five CLEFAIRY are standing in a ring in the trodden grass, and there is a gap in it. They look at you, and then at the gap."
+	scene A gap in the ring   once, talk to CLEFAIRY#ring, if not danced
+		choose "They hold out their small hands to you, left and right." Join in, Clap along, Write it down
+			Join in: "Two steps left, one step right, a hop. You hop at the wrong place. From then on they all hop at the wrong place. It is much better like this."
+			Clap along: "You clap. They stop and wait politely, until you have finished. Then they look at the gap again." ; ask again
+			Write it down: "You write down the steps. When you look up, they are looking over your shoulder into the book. One has corrected something." ; ask again
+			leave: "You have to go on. They leave the gap open." ; end for now
+		"When it gets light nobody is there any more. In the middle of the ring lies a stone, and it is still warm."
+		give Moon Stone
+		set danced
+		black
+		CLEFAIRY vanishes
+		light
+	trainer LENE town-f @15,5, faces right, sees 4
+		CLEFAIRY, ROSELIA
+		meet "I have come for the dance! Have I missed it? Then we shall make our own! With BRUISES!"
+		beaten "I am the one with the bruises."
+		talk "My mother danced here as a girl. She came back three days later and said it had been one song."
+	trainer TORE pearl-m @40,39, faces left, sees 3
+		BASCULIN, MAGNEZONE, CLEFABLE
+		meet "I look for bells in the spring. Every one that falls in rings once more on the bottom. HUSH! ...No. That was you."
+		beaten "That was me."
+		talk "Nine bells this year. I do not fetch them up. I only want to know that they are there."
+	item Moon Stone @5,24
+	item Dawn Stone @40,12
+	item Super Potion @36,41
+	hidden Moon Stone @28,43
+	hidden Nugget @10,35
+	read @old-verse-18 "An old verse, among the roots:" "ONCE THE MOON CAME DOWN TO HAVE A LOOK. SHE HAS LEFT A PIECE HERE. SHE DID NOT MIND."
+	standing CLEFABLE#alpha @alpha-clefable
+		"A great pale shape is dancing by the pool. It stops. It was private."
+		fight, boss
+	standing CLEFFA#cleffa @cleffa
+		"A CLEFFA is dancing by itself. It holds out a hand."
+		fight
+	standing CLEFAIRY#clefairy @clefairy
+		"A CLEFAIRY is dancing by itself. It holds out a hand."
+		fight
+	standing BUDEW#budew @33,22
+		"A BUDEW watches you with its mouth open. Something drips."
+		fight
+	standing ROSELIA#roselia @roselia
+		"A ROSELIA smells of fresh earth and a little of trouble."
+		fight
+	use wisp-heights(fabled-spring-one, @wisp-1)
+	use unown(p, a P, @unown-p)
+	wild grass: CLEFFA 20, CLEFAIRY 7, BUDEW 18, ROSELIA 17, MAGNEZONE 4, CHERUBI 8, CHERRIM 8, LUXI 6
+	wild water: BASCULIN 20, MAGIKARP 6, BARBOACH 25, GOLDUCK 8
+	wild rods: BASCULIN 20, MAGIKARP 6, BARBOACH 25, GOLDUCK 8

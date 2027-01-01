@@ -1,0 +1,81 @@
+place Horseshoe Plains   kind route, ground LAYOUT_HISUI_HORSESHOE_PLAINS, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	west -> Aspiration Hill, offset 26
+	east -> Grueling Grove, offset 2
+	south -> Deertrack Heights, offset 8
+	north -> Fabled Spring, offset 0
+	sign @plains-post "HORSESHOE PLAINS. SIX PONDS." "WHO SHOD THE GIANT HORSE? NOBODY WILL SAY."
+	shut @choke-electrode-river, back down, until electrode calm "Lightning jumps over the water from bank to bank. Your hair stands up. The river is shut, and it means it."
+	person SHINY PONYTA#blue @shiny-ponyta, faces left, here if kleavor calm and not blue mane seen
+		"A PONYTA with a blue fire for a mane. It throws up its head and stays."
+	scene A blue fire   once, talk to SHINY#blue, if kleavor calm and not blue mane seen
+		battle wild PONYTA, no catching
+			gone: "The blue flame goes dancing away over the meadow." ; set blue mane seen
+			ran: "It trots round the pond and comes back. It is as curious as you are." ; end for now
+		black
+		SHINY vanishes
+		light
+	trainer SHO team-m @4,35, faces left, sees 4
+		BIDOOF, MIME_JR
+		meet "I came to learn how one makes medicine out of grass. So far I have made SOUP."
+		beaten "The soup is off."
+		talk "If you boil it for an hour it is soup. If you boil it for two it is medicine. Three, and it is glue."
+	trainer YOTA diamond-m @37,32, faces up, sees 2
+		PONYTA, STARAVIA
+		meet "No time! No time! ...Well. ONE match."
+		beaten "There goes my afternoon."
+		talk "I have seen a PONYTA here with a BLUE mane. Nobody believes me. I do not believe me."
+	trainer ELKA pearl-f @18,20, faces up, sees 3
+		SHELLOS, EEVEE
+		meet "The space between two ponds is just right for a match. We measured it. We measure everything."
+		beaten "You had more room than I."
+		talk "Six ponds, and each opens to another side. No wind in the world finds all of them at once."
+	person boy#n26-20 @26,20, faces right
+		"The ponds are the hoofprints of a horse as big as the sky. My brother says they are just ponds. My brother is no fun."
+	item Potion @11,12
+	item Poke Ball @42,17
+	item Oran Berry @28,29
+	item Potion#at-20-6 @20,6
+	item Super Potion @30,46
+	item Poke Ball#at-7-21 @7,21
+	item Great Ball @37,4
+	hidden Stardust @13,19
+	hidden Repel @32,37
+	hidden Potion @1,41
+	standing RAPIDASH#alpha @alpha-rapidash
+		"A RAPIDASH as tall as a hut. The grass under its hooves is smoking."
+		fight, boss
+	use wisp-fields(horseshoe-plains-one, @wisp-1)
+	use wisp-fields(horseshoe-plains-two, @wisp-2)
+	standing CYNDAQUIL#cyndaquil @cyndaquil
+		"A CYNDAQUIL warms its back at its own fire."
+		fight
+	standing QUILAVA#quilava @quilava
+		"A QUILAVA has burnt itself a comfortable bed in the grass."
+		fight
+	standing BUIZEL#buizel @buizel
+		"A BUIZEL shakes itself dry, and you wet."
+		fight
+	standing PONYTA#ponyta @ponyta
+		"A PONYTA has burnt itself a comfortable bed in the grass."
+		fight
+	standing BIDOOF#bidoof @bidoof
+		"A BIDOOF stands up on its hind legs to see you better."
+		fight
+	standing EEVEE#eevee @eevee
+		"An EEVEE scratches its ear and keeps one eye on your bag."
+		fight
+	standing MIMEJR#mime-jr @mime-jr
+		"A MIME JR. beams at you. It beams at everybody, but at you as well."
+		fight
+	standing SHINX#shinx @shinx
+		"A SHINX jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing STARLY#starly @starly
+		"A STARLY scratches its ear and keeps one eye on your bag."
+		fight
+	standing DRIFLOON#drifloon @drifloon
+		"A DRIFLOON floats through a stone, looks at you, and floats back."
+		fight
+	standing WURMPLE#wurmple @wurmple
+		"A WURMPLE is climbing a stalk, and the stalk is losing."
+		fight

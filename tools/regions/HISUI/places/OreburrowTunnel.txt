@@ -1,0 +1,50 @@
+place Oreburrow Tunnel   kind cave, ground LAYOUT_HISUI_OREBURROW_TUNNEL, music sinnoh_MUS_DPP_ROUTE205
+	door @south-mouth -> The Heartwood@tunnel-mouth
+	door @north-mouth -> Obsidian Falls@tunnel-mouth
+	shut @choke-clans-tunnel, back up, until clans agreed by HAKU "Stop. The wood below is the PEARL CLAN's, and its lord is raging. IRIDA has said: nobody. She says it very quietly, and then it is so."
+	person HAKU pearl-m#gate @12,32, faces right, until clans agreed
+		"Stop. The wood below is the PEARL CLAN's, and its lord is raging. IRIDA has said: nobody. She says it very quietly, and then it is so."
+	trainer JIN builder @16,22, faces right, sees 4
+		GEODUDE, ONIX
+		meet "Knock on the wall before you go on! If it knocks back, it is not a wall!"
+		beaten "It knocked back."
+		talk "Blue ore, red ore, gold ore. I dig out the grey. ANVIN pays for grey. Nobody ever looks at grey."
+	trainer SABURO team-m @28,7, faces right, sees 4
+		ZUBAT, MACHOP
+		meet "Who goes there? I ask because I have no lamp!"
+		beaten "I did not see that coming. I do not see anything."
+		talk "My lamp is at the camp. My lunch as well. I have got a rope, though. I do not know why."
+	read @giant-boulder "A boulder as big as a house, split clean down the middle. In the crack somebody has laid out a little bed of straw."
+	item Hard Stone @38,17
+	item Water Stone @39,29
+	hidden Water Stone @6,11
+	standing ONIX#alpha @alpha-onix
+		"The far wall of the cave turns its head."
+		fight, boss
+	standing MACHOP#machop @machop
+		"A MACHOP bows, as one should before a match."
+		fight
+	standing MACHOP#machop-2 @machop-2
+		"A MACHOP bows, as one should before a match."
+		fight
+	standing HAPPINY#happiny @happiny
+		"A HAPPINY is chewing. It stops chewing. It has seen you."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT hops two steps away, and one step back. It is curious."
+		fight
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE rolls half a turn towards you and waits."
+		fight
+	standing GRAVELER#graveler @graveler
+		"A GRAVELER rolls half a turn towards you and waits."
+		fight
+	standing SHINX#shinx @shinx
+		"A SHINX has just had its nap and is full to the brim."
+		fight
+	standing LUXIO#luxio @luxio
+		"A LUXIO crackles. All the hair on your arms stands up politely."
+		fight
+	wild floor: MACHOP 20, HAPPINY 19, ZUBAT 6, SHINX 4, LUXIO 4, GOLBAT 4, GEODUDE 8, GRAVELER 8, REBBLE 6
+	wild water: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6
+	wild rods: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6

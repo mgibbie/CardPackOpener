@@ -1,0 +1,71 @@
+place Brava Arena   kind route, ground LAYOUT_HISUI_BRAVA_ARENA, music emerald_MUS_SEALED_CHAMBER, weather sunny
+	south -> Cloudpool Ridge, offset 0
+	east -> Shrouded Ruins, offset 6
+	badge RIDGE STAR
+	sign @arena-post
+		before lilligant calm: "BRAVA ARENA. THE LADY DANCES. DO NOT CLAP. SHE TAKES IT FOR AN INVITATION."
+		then: "BRAVA ARENA. THE LADY RESTS. YOU MAY CLAP QUIETLY."
+	shut @choke-lilligant-thorns, back left, until lilligant calm "Thorns from one edge of the height to the other. Every flower on them turns to look at you."
+	person town-old#n20-27 @20,27, faces left
+		before gateau given: "I bake. I climb up here because nothing smells so good as cake in the wind. OLD GATEAU, we call it. It is from before the clans. The RECIPE, I mean. Well. The cake, too." ; give Old Gateau 2 ; set gateau given
+		then: "Somebody will still be baking it in a hundred years. In some old house in a wood. I have a feeling."
+	person LILLIGANT LILLIGANT_HISUI#arena @lilligant, faces down, until lilligant calm
+		"She whirls on one toe, on and on, in a gold light. The stone under her has been worn hollow."
+	person ADAMAN adaman#altar @altar, faces down, here if arezu found and not lilligant calm
+		before altar talk: "You are on time. I have been here for an hour."
+		then: "Up the last flight. And do not step into the rings. AREZU is with her."
+	scene The balm at the altar   once, talk to ADAMAN#altar, if arezu found and not altar talk
+		you walk to @16,29
+		ADAMAN "AREZU has boiled the whole night. It is called MARSH BALM, and it smells like it. I have carried it up. My coat will never recover."
+		ADAMAN "She was four when I was four. She taught me to dance, the Lady. I trod on her foot, and she did not say anything. I have never told that to anybody, and I have no idea why I am telling you."
+		ADAMAN "Bring her back. Take all the time you... Be quick, please."
+		"You have got a bag full of MARSH BALM."
+		give Hyper Potion 3
+		set altar talk
+	person AREZU arezu#arena @13,12, faces right, here if arezu found and not lilligant calm
+		"Look at her feet. Oh, her poor FEET."
+	scene The lady of the ridge   once, talk to LILLIGANT#arena, if altar talk and not lilligant calm
+		you walk to @16,11
+		LILLIGANT !
+		choose "She stops on one toe and sweeps one leg round. A ring of force runs over the ground towards you." Jump over it, Duck, Run away from it
+			Jump over it: "It passes under your boots. You throw. A bag of balm bursts at her feet and smells of bog and mint."
+			Duck: "It was along the GROUND. You lie on your back and look at the sky. Again." ; ask again
+			Run away from it: "It is faster than you. It is faster than most things. Again." ; ask again
+			leave: "You go back to the edge of the floor. She is already dancing on." ; end for now
+		choose "Now two rings, one behind the other, and then she opens her arms for the long leap." Jump and jump, Jump once, Catch her
+			Jump and jump: "Hop, and hop, and then she flies over you like a gust of wind, and you throw everything you have left up into the air."
+			Jump once: "You had counted one. There were two. Again." ; ask again
+			Catch her: "You have been run over by a flower. AREZU says that it happens to everybody once. Again." ; ask again
+			leave: "You go back to the edge of the floor, limping." ; end for now
+		"She stumbles. For the first time in eight days she is standing still!"
+		battle wild LILLIGANT_HISUI, boss, no catching
+			gone: "The gold drips off her like rain. She sits down in the middle of the floor and looks at her feet in astonishment."
+			ran: "She has found her feet again, and the light as well. Get your breath back." ; end for now
+		black
+		AREZU vanishes
+		AREZU appears at @15,10
+		light
+		AREZU "My lady? It is I. Hold still. I have got my comb with me."
+		"The LADY OF THE RIDGE leans her head on AREZU's shoulder. She is asleep before the first stroke of the comb."
+		AREZU "...She is snoring. She NEVER snores. Oh, I am so glad."
+		AREZU "She has dropped this for you. It lay under her foot the whole time. No wonder she could not stop."
+		give Meadow Plate
+		AREZU "And this is from me. A star, from her own ribbon. Hold still. There. It suits you. EVERYTHING would suit you, if only you had different hair."
+		badge
+		give TM Petal Dance
+		AREZU "The thorns on the road north are letting go already. Behind them lies the coast. That is PEARL CLAN land. And when I have slept I am coming down to your village. I have SEEN your village. It needs me."
+		set lilligant calm
+		black
+		AREZU vanishes
+		LILLIGANT vanishes
+		light
+	person AREZU arezu#later @15,10, faces down, here if lilligant calm and sky healed and dawn seen
+		"She wanted to dance for once without anybody looking. So of course I am looking."
+	item Water Stone @3,17
+	item Leaf Stone @32,7
+	item Max Potion @24,16
+	hidden Nugget @30,18
+	standing PETILIL#petilil @petilil
+		"A PETILIL pretends to be a plant. It is a plant. It pretends well."
+		fight
+	use wisp-mires(brava-arena-one, @wisp-1)

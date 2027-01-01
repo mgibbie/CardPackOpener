@@ -1,0 +1,87 @@
+place Grueling Grove   kind route, ground LAYOUT_HISUI_GRUELING_GROVE, music sinnoh_MUS_DPP_ETERNA_FOREST, weather sunny
+	west -> Horseshoe Plains, offset -2
+	south -> Worn Bridge, offset 0
+	east -> Golden Lowlands, offset 7
+	door @hive-mouth -> room Hive Hollow   closed until sky healed "A wall of wax, with a COMBEE in every cell. Every one of them is looking at you. Not today."
+	shut @choke-kleavor, back left, until kleavor calm by IWAO "Trees down, pole down. Beyond it lie the marshes, and nobody goes to the marshes while the lord of the wood is raging at our backs."
+	person IWAO guard#gate @40,19, faces down, until kleavor calm
+		"Trees down, pole down. Beyond it lie the marshes, and nobody goes to the marshes while the lord of the wood is raging at our backs."
+	person guard#n38-19 @38,19, faces down, from kleavor calm
+		before lilligant calm: "He is calm? Then up with the pole! Mind the red mud. It keeps boots. It has got two of mine."
+		then: "The cart from the marshes comes through every third day now. The driver waves. With BOTH hands. I have told him about that."
+	trainer TSUTO boy @26,28, faces up, sees 2
+		BURMY, COMBEE
+		meet "Hush! I am catching a bug! ...You are not a bug."
+		beaten "You are not a bug, but you have a sting."
+		talk "There is a beetle in the east corner that bends trees. I only look at it from behind other trees."
+	trainer HAMA diamond-m @35,20, faces left, sees 4
+		GEODUDE, MACHOP
+		meet "I felled those trunks over there in ONE morning. Now it is your turn."
+		beaten "Timber."
+		talk "They say: fell a wood, and a wood falls on you. I plant two for every one. My back keeps count."
+	item Super Potion @38,15
+	item Honey @14,6
+	item Hard Stone @18,36
+	hidden Repel @26,3
+	hidden Sitrus Berry @8,21
+	use unown(e, an E, @unown-e)
+	standing HERACROSS#alpha @alpha-heracross
+		"A HERACROSS that bends trees for practice. It has run out of trees."
+		fight, boss
+	standing GRAVELER#alpha @alpha-graveler
+		"It is a GRAVELER. You took it for the cliff, and so did the cliff."
+		fight, boss
+	standing COMBEE#combee @combee
+		"A COMBEE sits so still that a smaller bug has sat down on it."
+		fight
+	standing MOTHIM#mothim @mothim
+		"A MOTHIM spreads its wings so that you can see how big it nearly is."
+		fight
+	standing BEAUTIFLY#beautifly @beautifly
+		"A BEAUTIFLY hops two steps away, and one step back. It is curious."
+		fight
+	standing BURMY#burmy @burmy
+		"A BURMY sits so still that a smaller bug has sat down on it."
+		fight
+	standing DARTRIX#dartrix @dartrix
+		"A DARTRIX smells of fresh earth and a little of trouble."
+		fight
+	standing DECIDUEYE_HISUI#decidueye @decidueye, from sky healed
+		"A DECIDUEYE pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing SCIZOR#scizor @scizor
+		"A SCIZOR hangs there and hums. It does not say what the tune is."
+		fight
+	use wisp-fields(grueling-grove-one, @wisp-1)
+	wild grass: COMBEE 20, BEAUTIFLY 10, MOTHIM 10, DUSTOX 8, BURMY 8, WORMADAM 8, DARTRIX 4, SCIZOR 4, CUBBUG 6
+	wild water: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6
+	wild rods: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6
+	room Hive Hollow   ground LAYOUT_HISUI_GRUELING_GROVE_HIVE_HOLLOW, kind cave
+		person VESPIQUEN VESPIQUEN#queen @vespiquen, faces down, here if sky healed and not queen bowed
+			"The queen of the hive looks down on you from her comb. She has not sent for you."
+		scene The queen of the hive   once, talk to VESPIQUEN#queen, if sky healed and not queen bowed
+			"Hundreds of wings fall silent, all at once."
+			choose "The queen leans forward. The guards draw in. What do you do?" Bow, Wave, Touch the honey
+				Bow: "You bow as low as you can. The guards make room. About a hand's breadth."
+				Wave: "Several hundred COMBEE wave back. With their stings. You had better try something else." ; ask again
+				Touch the honey: "You are suddenly standing outside your own plans. Something else." ; ask again
+				leave: "You walk out backwards. Nobody minds." ; end for now
+			battle wild VESPIQUEN, boss, no catching
+				gone: "The queen settles back on her comb. She has enjoyed that. It is dull, being a queen."
+				ran: "She has had enough of you for now." ; end for now
+			"One of the cells is opened for you. In it, in the middle of the honey, lies a grey stone plate with old writing on it."
+			give Stone Plate ; give Honey 5
+			set queen bowed
+		person VESPIQUEN VESPIQUEN#after @vespiquen, faces down, here if sky healed and queen bowed
+			"The queen nods to you. A few hundred COMBEE nod as well, one after the other, like a wave."
+		read @stone-plate "Honey, as deep as a bath. Something has left a ring on the bottom of it, the shape of a plate."
+		hidden Lum Berry @22,8
+		standing COMBEE#combee @combee
+			"A COMBEE sits so still that a smaller bug has sat down on it."
+			fight
+		standing COMBEE#combee-2 @combee-2
+			"A COMBEE rubs its feet together. It has a plan, or an itch."
+			fight
+		standing COMBEE#combee-3 @combee-3
+			"A COMBEE tips its head to the left, then to the right. You look the same from both sides."
+			fight

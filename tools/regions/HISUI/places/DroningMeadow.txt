@@ -1,0 +1,51 @@
+place Droning Meadow   kind route, ground LAYOUT_HISUI_DRONING_MEADOW, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	west -> Bogbound Camp, offset 0
+	west-2 -> Ursa's Ring, offset 22
+	north -> Cottonsedge Prairie, offset 12
+	sign @meadow-post "DRONING MEADOW. IT IS NOT YOUR EARS."
+	trainer MEIBI town-f @16,30, faces right, sees 3
+		BIBAREL, PARASECT
+		meet "Mmmmmmm. That is how I talk to the meadow. Mmmmmmm! That means DEFEND YOURSELF."
+		beaten "Mmmmm. That means ouch."
+		talk "Whoever listens for long enough hears a tune. It has got four thousand verses. They are all about flowers."
+	trainer LUX diamond-m @24,18, faces down, sees 4
+		YANMA, GROTLE
+		meet "Light between two blinks! That is how fast a YANMA is! And that is how fast I am!"
+		beaten "I blinked."
+		talk "If a YANMEGA flies past, hold on to something. To something HEAVY. My brother held on to ME."
+	trainer NAWAKI farmer @35,30, faces left, sees 2
+		COMBEE, TURTWIG, VESPIQUEN
+		meet "Do not trample the clover! Every clover is a spoon of honey! What do you weigh?"
+		beaten "Forty spoons. At least."
+		talk "The queens up here are not so strict as the one in the GROVE. Here one only has to curtsy."
+	item Hyper Potion @14,6
+	item Revive @38,15
+	item Super Potion @23,6
+	item Honey @5,36
+	hidden Nugget @29,5
+	hidden Stardust @14,13
+	standing TURTWIG#turtwig @turtwig
+		"A TURTWIG has turned its leaves to the light. You are standing in the light."
+		fight
+	standing YANMEGA#alpha @alpha-yanmega
+		"Its wings beat so hard that the pond has waves."
+		fight, boss
+	use wisp-mires(droning-meadow-one, @wisp-1)
+	standing PARAS#paras @paras
+		"A PARAS pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing PARASECT#parasect @parasect
+		"A PARASECT pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing YANMA#yanma @yanma
+		"A YANMA hops two steps away, and one step back. It is curious."
+		fight
+	standing COMBEE#combee @combee
+		"A COMBEE sits so still that a smaller bug has sat down on it."
+		fight
+	standing BIBAREL#bibarel @bibarel
+		"A BIBAREL stands up on its hind legs to see you better."
+		fight
+	wild grass: PARAS 20, PARASECT 19, BIBAREL 18, BIDOOF 17, GASTLY 4, HAUNTER 4, TURTWIG 4, GROTLE 4, YANMA 10, COMBEE 8, VESPIQUEN 8, PACHIRISU 8, SPONEE 6
+	wild water: BARBOACH 40, PSYDUCK 20, WHISCASH 10
+	wild rods: BARBOACH 40, PSYDUCK 20, WHISCASH 10

@@ -1,0 +1,56 @@
+place Sludge Mound   kind route, ground LAYOUT_HISUI_SLUDGE_MOUND, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	north -> Scarlet Bog, offset 0
+	east -> Bogbound Camp, offset -12
+	east-2 -> Ursa's Ring, offset 10
+	south -> Holm of Trials, offset -16
+	sign @mound-post "SLUDGE MOUND." "IT BREATHES. THAT IS NORMAL."
+	person CALABA calaba#mud @calaba, faces up, here if wall returned and not ursaluna won
+		"Hush. He is eating."
+	person URSALUNA URSALUNA#mud @26,21, faces down, here if wall returned and not ursaluna won
+		"A bear as big as a hut, with a moon on its forehead. It is digging something up and is very pleased about it."
+	scene The bear with the moon   once, talk to CALABA#mud, if wall returned and not ursaluna won
+		you walk to @25,23
+		CALABA faces you
+		CALABA "You brought an old woman back her scratches. Nobody has done as much for me since my husband, and he only brought me fish."
+		CALABA "URSALUNA has a nose that can find a needle under a hill. AREZU of the DIAMOND CLAN is stuck somewhere. It is no business of mine. But she has nice hair."
+		CALABA "If he is to carry you, he has to have pushed you over once. That is how he says good morning. Go in there to him. I would take off the good shoes."
+		battle wild URSALUNA, boss, no catching
+			gone: CALABA "HA! He is sitting in the mud and LAUGHING! He likes you!"
+			ran: CALABA "He has only breathed out. Come back when you are dry." ; end for now
+		CALABA "He dug this up for you. He has been carrying it about in his cheek for days. Wipe it."
+		give Earth Plate
+		CALABA "And now off with you to the SCARLET BOG, north of here. Let him sniff. And if he stops and looks embarrassed, he has found something."
+		set ursaluna won
+		black
+		CALABA vanishes
+		URSALUNA vanishes
+		light
+	trainer TAEKO town-f @20,28, faces left, sees 4
+		HIPPOPOTAS, GEODUDE
+		meet "Mud baths, threepence! For those who lose, for nothing!"
+		beaten "Then it is for nothing, for me."
+		talk "The mound goes up and down. Once a minute. I have set up my business on something's BELLY, have I not."
+	trainer KIICHI builder @45,18, faces right, sees 3
+		GRAVELER, STUNKY
+		meet "Dead trunks all round. What does one make out of dead trunks? FIREWOOD. What does one make out of visitors?"
+		beaten "Firewood, evidently."
+		talk "Nothing burns as badly as wood from here. It sizzles and sulks. I am the same in the mornings."
+	person boy#n15-8 @15,8, faces down
+		"I threw my brother's shoe in to see whether it comes out again. It came out again. With another shoe."
+	item Soft Sand @26,15
+	item Super Potion @11,12
+	item Elixer @43,26
+	hidden Big Mushroom @23,15
+	hidden Potion @3,24
+	read @old-verse-9 "An old verse, half in the water:" "THE SEA HAS ONE WORD, AND SAYS IT ALL DAY."
+	standing HIPPOWDON#alpha @alpha-hippowdon
+		"The mud yawns. You can see all the way down."
+		fight, boss
+	use unown(m, an M, @unown-m)
+	use wisp-mires(sludge-mound-one, @wisp-1)
+	standing HIPPOPOTAS#hippopotas @hippopotas
+		"A HIPPOPOTAS has sand in its eyes and does not mind."
+		fight
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE rolls half a turn towards you and waits."
+		fight

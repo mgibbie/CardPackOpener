@@ -1,0 +1,47 @@
+place Icepeak Cavern   kind cave, ground LAYOUT_HISUI_ICEPEAK_CAVERN, music sinnoh_MUS_DPP_LAKE
+	door @west-mouth -> Bonechill Wastes@west-pit
+	door @east-mouth -> Bonechill Wastes@east-pit
+	read @ice-rock "A rock of ice, taller than you are. It hums. An EEVEE that got too close to it has not been an EEVEE since."
+	person GLACEON GLACEON#rock @glaceon, faces down
+		"A GLACEON sits beside the ice rock and looks at its reflection. It is obviously quite content with the way things turned out."
+	trainer ULF builder @36,19, faces right, sees 3
+		BERGMITE, ZORUA_HISUI
+		meet "You came in through the HOLE? By ACCIDENT? So did I! In MARCH!"
+		beaten "I have fallen again."
+		talk "There are two ways out. I know both. But up there it is WINDY, and here I have got furniture."
+	item Never Melt Ice @28,26
+	item Ice Heal @68,17
+	item Revive @5,15
+	hidden Nugget @37,23
+	read @old-verse-12 "An old verse, blue with cold:" "WHOEVER SLEEPS HERE WAKES UP SOMEBODY ELSE. ASK THE FOX."
+	standing ZORUA_HISUI#zorua @zorua
+		"A ZORUA was not there a moment ago. It would like you to think about that."
+		fight
+	standing BERGMITE#bergmite @bergmite
+		"A BERGMITE breathes out, and the breath falls down and tinkles."
+		fight
+	standing MISDREAVUS#misdreavus @misdreavus
+		"A MISDREAVUS floats through a stone, looks at you, and floats back."
+		fight
+	use wisp-ices(icepeak-cavern-one, @wisp-1)
+	wild floor: BERGMITE 20, MISDREAVUS 19, ZORUA_HISUI 18, ZOROARK_HISUI 17, GLACEON 4, ARBLIZEN 6
+	room Approach   ground LAYOUT_HISUI_ICEPEAK_CAVERN_APPROACH, kind cave
+		door @mat -> Arena's Approach@cavern-mouth
+		item Ice Stone @25,6
+		hidden Stardust @5,10
+		standing BERGMITE#bergmite @bergmite
+			"A BERGMITE breathes out, and the breath falls down and tinkles."
+			fight
+		standing MISDREAVUS#misdreavus @misdreavus
+			"A MISDREAVUS floats through a stone, looks at you, and floats back."
+			fight
+	room High   ground LAYOUT_HISUI_ICEPEAK_CAVERN_HIGH, kind cave
+		door @mat -> Glacier Terrace@cavern-mouth
+		item Ice Stone @17,10
+		hidden Stardust @8,12
+		standing BERGMITE#bergmite @bergmite
+			"A BERGMITE breathes out, and the breath falls down and tinkles."
+			fight
+		standing ZORUA_HISUI#zorua @zorua
+			"A ZORUA was not there a moment ago. It would like you to think about that."
+			fight

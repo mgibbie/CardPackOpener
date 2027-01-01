@@ -1,0 +1,79 @@
+place Floaro Gardens   kind route, ground LAYOUT_HISUI_FLOARO_GARDENS, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	east -> Aspiration Hill, offset 14
+	sign @gardens-post
+		before shaymin met: "FLOARO GARDENS." "(UNDER IT, IN PENCIL: NOT YET.)"
+		then: "FLOARO GARDENS." "(UNDER IT, IN PENCIL: NOW.)"
+	person town-old#n8-18 @8,18, faces right
+		before shaymin met: "My mother picked flowers here, and her mother. I come and weed. Somebody has to keep the place tidy, in case they come back."
+		then: "Nobody has told me. I came round the hill, and there it was. I sat down on the path and did not get up until supper."
+	person pearl-f#n29-25 @29,25, faces left
+		before shaymin met: "Five beds, and not one leaf. The soil is good. I have tasted it. It is only sulking."
+		then: "I tasted the soil again. It has stopped sulking."
+	person diamond-f#n17-6 @17,6, faces up
+		"An UNOWN in a tree, a verse under a stone. HISUI hides its letters everywhere. It is as if somebody had torn up a very large book."
+	read @flower-beds
+		if gardens sown and not shaymin met: "Dry earth, in five beds, laid like petals. The seeds in your pocket have grown warm."
+		before shaymin met: "Dry flower heads in a round bed. They rustle when you go past."
+		then: "Pink, yellow, blue, red. And in the middle a small hollow, as if something the size of a hedgehog slept there."
+	person SHAYMIN SHAYMIN#garden @shaymin, faces down, here if gardens sown and not shaymin met
+		"A hedgehog of moss with one pink flower behind its ear. It is looking at the empty beds and sighing."
+	scene Thank you   once, talk to SHAYMIN#garden, if gardens sown and not shaymin met
+		"You kneel down and sow MEDI's seeds into the dry bed. The hedgehog watches you very closely."
+		choose "It tips its head. It seems to be waiting for something." Say thank you, Water the bed, Wait as well
+			Say thank you: "You say it. To the earth, to the rain, to the old people who weed here. It feels silly, and then it does not."
+			Water the bed: "The water runs away into the cracks. The hedgehog shakes its head. Something is missing." ; ask again
+			Wait as well: "You both wait. A cloud goes past. Something is missing." ; ask again
+			leave: "It sighs, and the flower behind its ear droops." ; end for now
+		cry SHAYMIN
+		"SHAYMIN jumps up! It wants to see whether you mean it!"
+		battle wild SHAYMIN, boss, no catching
+			gone: "It rolls over twice, sits up and sneezes a cloud of pollen."
+			ran: "It has crept under a leaf. It will come out again." ; end for now
+		black
+		wait 1
+		light
+		"Pink, and yellow, and blue, and red! All five beds at once, as if the ground had held its breath for a hundred years!"
+		"SHAYMIN runs once round the pool. Then it lifts off, light as a seed, and flies away with the wind, towards the country that will lie here one day."
+		give Miracle Seed ; give Lum Berry 5
+		set shaymin met
+		black
+		SHAYMIN vanishes
+		light
+	item Oran Berry @5,17
+	item Potion @22,5
+	item Poke Ball @7,33
+	item Antidote @30,10
+	hidden Stardust @10,3
+	hidden Potion @16,32
+	read @old-verse-19 "An old verse, in the dark:" "THE FLUTE IS HOLLOW. SO IS THE BELL. SO ARE YOU. PLAY."
+	standing LUXIO#alpha @alpha-luxio
+		"This LUXIO has eaten well and often. Its eyes are red, and they are on you."
+		fight, boss
+	use wisp-fields(floaro-gardens-one, @wisp-1)
+	standing SYLVEON#sylveon @sylveon
+		"A SYLVEON is dancing by itself. It holds out a hand."
+		fight
+	standing WURMPLE#wurmple @wurmple
+		"A WURMPLE is climbing a stalk, and the stalk is losing."
+		fight
+	standing SILCOON#silcoon @silcoon
+		"A SILCOON rubs its feet together. It has a plan, or an itch."
+		fight
+	standing CASCOON#cascoon @cascoon
+		"A CASCOON is climbing a stalk, and the stalk is losing."
+		fight
+	standing PICHU#pichu @pichu
+		"A PICHU jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing SHINX#shinx @shinx
+		"A SHINX jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing BEAUTIFLY#beautifly @beautifly
+		"A BEAUTIFLY rubs its feet together. It has a plan, or an itch."
+		fight
+	standing DUSTOX#dustox @22,17
+		"A DUSTOX watches you with its mouth open. Something drips."
+		fight
+	standing DRIFLOON#drifloon @19,29
+		"A DRIFLOON giggles. It is not a giggle that wants company."
+		fight

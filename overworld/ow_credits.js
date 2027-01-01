@@ -17,6 +17,11 @@ export const CREDITS = [
 	{ title: 'PEOPLE OF JOHTO, UNOVA, KALOS, ALOLA AND GALAR', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
 		['Pictures of people', ['Reinhartmax and the FIRE ASH team']],
 	] },
+	{ title: 'POKeMON ON THE MAP', from: 'PMD SpriteCollab', lines: [
+		['Where it is', ['sprites.pmdcollab.org']],
+		['Pictures of POKeMON', ['the artists of PMD SpriteCollab']],
+		['Licence', ['CC BY-NC 4.0']],
+	] },
 ];
 
 // sizes in design px (the menu is 480 high): big enough to read on a phone held upright

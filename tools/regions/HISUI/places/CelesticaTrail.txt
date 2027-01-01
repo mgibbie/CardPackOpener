@@ -1,0 +1,44 @@
+place Celestica Trail   kind route, ground LAYOUT_HISUI_CELESTICA_TRAIL, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	east -> Sonorous Path, offset 0
+	north -> Clamberclaw Cliffs, offset 44
+	west -> Bolderoll Ravine, offset 0
+	north-2 -> Primeval Grotto, offset -16
+	sign @21,12 "CELESTICA TRAIL." "IF THE FLOOR MOVES, LET IT FINISH."
+	trainer RAGNA builder @23,8, faces left, sees 3
+		RHYHORN, RHYDON, ONIX
+		meet "This gorge was not made by water. Something CRAWLED through it. Something BIG. And it is coming BACK!"
+		beaten "False alarm. It was only you."
+		talk "I have put my ear to the ground. It grumbles. So does my stomach. I can no longer tell the two apart."
+	trainer NILS town-m @29,15, faces down, sees 4
+		HIPPOPOTAS, CHIMECHO
+		meet "Cold feet, warm nose, and sand in the soup! I LOVE walking!"
+		beaten "I love sitting, too."
+		talk "Three days there, three days back. What is at the end? Nothing. That is what is so good about it."
+	person pearl-f#n42-16 @42,16, faces left
+		"One of the MISS FORTUNES came past here. The little one. She asked me for the way, and then she said THANK YOU, and then she got a fright and ran."
+	item Revive @9,21
+	item Dusk Stone @33,22
+	hidden Hard Stone @23,20
+	standing STEELIX#alpha @alpha-steelix
+		"What you took for the floor of the valley pulls its tail in."
+		fight, boss
+	standing GLISCOR#alpha @alpha-gliscor
+		"It hangs upside down from the edge, as big as a tent. It smiles the right way up."
+		fight, boss
+	standing ONIX#onix @onix
+		"An ONIX. You had nearly sat down on it."
+		fight
+	standing RHYDON#rhydon @rhydon
+		"A RHYDON looks up out of its hole as if you had rung."
+		fight
+	standing HIPPOPOTAS#hippopotas @hippopotas
+		"A HIPPOPOTAS stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing CHIMECHO#chimecho @chimecho
+		"A CHIMECHO already knows your name. It is trying out how it sounds."
+		fight
+	use wisp-heights(celestica-trail-one, @wisp-1)
+	standing MAGNEMITE#magnemite-home @magnemite-home, from sky healed
+		"A MAGNEMITE crackles. All the hair on your arms stands up politely."
+		fight
+	wild grass: ONIX 20, RHYDON 19, HIPPOWDON 18, CHIMECHO 17, RHYHORN 16, HIPPOPOTAS 15, SNEASEL_HISUI 4, MAGNEZONE 4, GRAVELER 8, MAGNEMITE 4, MAGNETON 4, LUMINAY 6

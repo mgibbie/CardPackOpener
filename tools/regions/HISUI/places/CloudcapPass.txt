@@ -1,0 +1,44 @@
+place Cloudcap Pass   kind route, ground LAYOUT_HISUI_CLOUDCAP_PASS, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	south -> Sacred Plaza, offset -4
+	north -> Snowfields Camp, offset 2
+	door @portal-mouth -> Stone Portal@foot   closed until red chain made "A slab of stone, as tall as three men. Carved on it is a chain, and every link of it is empty."
+	sign @pass-post "CLOUDCAP PASS." "HATS: HOLD ON TO THEM. HAIR: IT WILL STAND UP ANYWAY."
+	shut @choke-electrode, back down, until electrode calm "A cloud sits in the cleft like a cork in a bottle. Inside it there is lightning, and the lightning is looking at you."
+	read @5,10
+		before electrode calm: "A cleft in the snow. A cloud sits in it like a cork in a bottle, and it growls."
+		then: "A cleft in the snow. Nothing but wind in it. To the north everything is white."
+	person GUARD guard#slab @32,8, faces right, here if red chain made and not portal open
+		"The slab went up by ITSELF. I was leaning on it! ...The COMMANDER says nobody comes through. But he did not say anything about somebody I have not SEEN. My eyes are so bad up here. It is the snow."
+	person GUARD2 guard#slab-two @34,8, faces left, here if red chain made and not portal open
+		"My eyes are bad as well. We caught it from each other."
+	trainer HALVAR guard @25,23, faces up, sees 4
+		ELEKID, LUXIO, MACHOKE
+		meet "My beard is standing up! My eyebrows are standing up! I look like a BRUSH! And you are LAUGHING!"
+		beaten "Now I am lying down, and it is STILL standing up."
+		talk "The ELECTIVIRE up there combs itself with its own lightning. It has style. I have only got a beard."
+	trainer SANNE diamond-f @20,31, faces right, sees 4
+		ELECTABUZZ, JOLTEON
+		meet "Two minutes until the next flash. I can beat you in ONE and then comb my hair."
+		beaten "And there goes the flash. My poor hair."
+		talk "One counts from the flash to the thunder. One, two, three. If you do not get as far as one, you need not count any more."
+	item Revive @38,17
+	item Super Potion @4,31
+	item Dusk Stone @37,12
+	hidden Nugget @22,13
+	standing ELECTIVIRE#alpha @alpha-electivire
+		"Two sparks jump between its tails. Then between its tails and your buttons."
+		fight, boss
+	standing JOLTEON#jolteon @jolteon
+		"A JOLTEON has just had its nap and is full to the brim."
+		fight
+	standing ELEKID#elekid @elekid
+		"An ELEKID crackles. All the hair on your arms stands up politely."
+		fight
+	standing ELECTABUZZ#electabuzz @electabuzz
+		"An ELECTABUZZ jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing LUXIO#luxio @luxio
+		"A LUXIO has just had its nap and is full to the brim."
+		fight
+	use wisp-heights(cloudcap-pass-one, @wisp-1)
+	wild grass: ELEKID 20, ELECTABUZZ 19, LUXIO 18, LUXRAY 17, MACHOP 4, MACHOKE 4, NOSEPASS 8, JOLTEON 4, VOLCHIK 6
