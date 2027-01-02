@@ -85,7 +85,7 @@ place Stair Road   kind route, ground LAYOUT_PALDEA_STAIR_ROAD, title South Prov
 		meet "I go up this road with a stone under each arm! You shall be the third one!"
 		beaten "You are heavier than you look."
 		talk "Tomorrow I shall take three stones. Or two and a half."
-	trainer CLARA student-f @19,16, faces right, sees 3
+	trainer CLARA SINNOH_SCHOOL_KID_F @19,16, faces right, sees 3
 		LITLEO, PAWMI
 		meet "Three steps for a giant, they call this. I am not a giant. I want a REST!"
 		beaten "Good. Now I am resting."

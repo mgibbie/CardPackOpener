@@ -6,7 +6,7 @@ place Five Swamp   kind route, ground LAYOUT_PALDEA_FIVE_SWAMP, title South Prov
 		meet "Shh! Something is looking at me! From UNDER the plank!"
 		beaten "It was you, upside down."
 		talk "In tea-coloured water one catches tea-coloured fish. One has to take the WATER'S word for it."
-	trainer GABRIELA student-f2 @19,33, faces down, sees 3
+	trainer GABRIELA SINNOH_SCHOOL_KID_F @19,33, faces down, sees 3
 		FOONGUS, CROAGUNK
 		meet "I have lost a boot! It was THIS plank! Or that one!"
 		beaten "I have lost the other one as well."

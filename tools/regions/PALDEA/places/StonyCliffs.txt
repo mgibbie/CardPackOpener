@@ -24,7 +24,7 @@ place Stony Cliffs   kind route, ground LAYOUT_PALDEA_STONY_CLIFFS, title South 
 		meet "I am only on a walk! In my good shoes! Do not make me run!"
 		beaten "They were my good shoes."
 		talk "My doctor says, stones are good for the eyes. He is a stone doctor, I think."
-	trainer CLARA-LUZ student-f2 @25,9, faces up, sees 3
+	trainer CLARA-LUZ SINNOH_SCHOOL_KID_F @25,9, faces up, sees 3
 		HOPPIP, SALANDIT, BARBOACH
 		meet "Did the cliff just move? You saw it too!"
 		beaten "I was looking at the cliff. That does not count."

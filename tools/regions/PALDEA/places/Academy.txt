@@ -21,7 +21,7 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 		light
 	person NEMONA nemona#yard @nemona, faces left, here if recruits bested and not hunt begun
 		"Hurry up! You have a CLASS! You have a DESK! It is the one behind mine! I asked for it!"
-	person student-f2#p1 @13,20, faces down
+	person SINNOH_SCHOOL_KID_F#p1 @13,20, faces down
 		"If you lean back far enough you can see the top of the wall. Then you fall over."
 	person student-m2#p2 @27,20, faces left
 		before machine off: "Nobody is allowed into the crater. They only tell you that in the first lesson. And the second. And there is a poster."
@@ -45,7 +45,7 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 		person WOMAN_2#p1 @8,4, faces down
 			before hunt begun: "The desk is for questions. You look as if you had one. The class is up the stair, the first door."
 			then: "You can sign up for lessons here whenever you like. They are all upstairs. Nobody ever has to. They all DO, when it rains."
-		person student-f2#p2 @4,16, faces left
+		person SINNOH_SCHOOL_KID_F#p2 @4,16, faces left
 			"I have been looking for a book for an hour. I know it is red. They are ALL red."
 		person student-m2#p3 @23,12, faces up
 			"The computer tells you which book you want. Then you want a different one."
@@ -54,7 +54,7 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 		read @book "Two old books, open at the same page. On the one a beast in long grass, on the other a beast of iron. Underneath, in the same hand: I HAVE SEEN IT. NOBODY WILL BELIEVE ME."
 		person CLAVELL clavell#hall @20,16, faces down, here if cassiopeia rang and not hunt begun
 			"They are all here. Shall we?"
-		person CLAVELL clavell#later @19,16, faces down, here if hunt begun and not four home
+		person CLAVELL clavell#later @16,12, faces down, here if hunt begun and not four home
 			before segin left: "The bridge in the west is open to you now. CORTONDO first. It is the custom. It is also the cake."
 			before brassius bested: "GIACOMO came to my office and apologised. I gave him a biscuit. I did not know what else one does."
 			before caph left: "They come back, one tent after another. I have been through the old files, of that year. There are pages missing. I am ashamed of how long it took me to look."
@@ -94,7 +94,7 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 		person LASS_FRLG#p2 @23,8, faces up
 			"No running in the corridor! Do you hear? I said it to NEMONA as well. I said it to the place where she had been."
 	room Ace Court   ground LAYOUT_PALDEA_ACADEMY_ACE_COURT
-		person student-f2#p1 @2,7, faces right
+		person SINNOH_SCHOOL_KID_F#p1 @2,7, faces right
 			"I have a whistle!"
 		person student-m2#p2 @2,13, faces right
 			"I had to promise not to throw anything. So I am holding it."
@@ -142,8 +142,8 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 			JACQ enters from south to @rival+0,2
 			JACQ "The winner goes on the list for the school trip! It is a village in the mountains, far away. KITAKAMI. Rice, apples and masks. They only take a few."
 			give Rare Candy 5
-			set cup won
 			JACQ "There! You are on it. In pencil. I shall go over it in ink. The captain in CABO POCO will hear of it when the boat is ready. That may be a while."
+			set cup won
 			set trip drawn
 			JACQ leaves south
 			black
@@ -182,7 +182,7 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 	room Schoolyard   ground LAYOUT_PALDEA_ACADEMY_SCHOOLYARD
 		person MAN_2#p1 @8,12, faces left
 			"Beans. I planted them for the cookery class. They come up at night. I think that they are afraid of SAGUARO."
-		person student-f#p3 @12,14, faces right
+		person SINNOH_SCHOOL_KID_F#p3 @12,14, faces right
 			"Team Star used to meet here, when nobody was looking. Five of them, and one who was never there, and they always talked about HER most."
 		person student-m2#p4 @25,10, faces left
 			"I can hit the wall of the crater with a ball from here! It does not even notice."
@@ -242,13 +242,13 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 			PENNY "You are all so STUPID. ...Thank you. I am not crying either."
 			CLAVELL enters from south to @penny+0,2
 			CLAVELL "On behalf of the ACADEMY. I am sorry. I ought to have said it two years ago. Nobody will be sent away. And there is a job for you: a place where others can go who eat their lunch alone. You would know how it has to look."
-			set star forgiven
 			GIACOMO "With a loudspeaker?"
 			CLAVELL "...With a SMALL loudspeaker."
 			shake
 			"Your telephone rings, and PENNY's, and all the others. Every screen in the yard shows the same room, without a window."
 			"THE PROFESSOR: This is a call to the one who has the ride. The third path is finished. Now I can ask you. Come to the ZERO GATE. There is a tower in the terraces under MEDALI."
 			"THE PROFESSOR: Do not come alone. ...Please. That is not an order. I have looked the word up."
+			set star forgiven
 			set professor called
 			black
 			GIACOMO vanishes
@@ -260,7 +260,7 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 			PENNY vanishes
 			light
 	room Classroom   ground LAYOUT_PALDEA_ACADEMY_CLASSROOM
-		person student-f2#p1 @10,10, faces up
+		person SINNOH_SCHOOL_KID_F#p1 @10,10, faces up
 			"You are the Champion! Can you help me with my mathematics? No? Oh. So it does not help."
 		person JACQ jacq#class @teacher, faces down, from clavell greeted
 			before class seen: "Ah! Ah, yes. Come in, come in. I have your name here. I had it HERE."
@@ -300,7 +300,7 @@ place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LA
 		person HASSEL hassel#art @hassel, faces down, until interview passed
 			"Art! Look at this chair! Somebody HAS sat on it! Somebody WILL sit on it! ...Forgive me. I am easily moved. It is the light."
 	room Home Economics   ground LAYOUT_PALDEA_ACADEMY_HOME_ECONOMICS
-		person student-f2#p1 @5,4, faces up
+		person SINNOH_SCHOOL_KID_F#p1 @5,4, faces up
 			"I burnt water. SAGUARO said that it was an achievement."
 		person SAGUARO saguaro @saguaro, faces down
 			daily: "Come, give me a hand with the onions. You can taste it afterwards." ; give one of Lava Cookie, Old Gateau, Moomoo Milk, Fresh Water

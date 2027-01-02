@@ -18,7 +18,7 @@ place Cascarrafa   kind city, ground LAYOUT_PALDEA_CASCARRAFA, music sinnoh_MUS_
 		talk "One crate for MEDALI, one badge for you! I have written PASS on the crate and FISH on the badge. I may have muddled it. Go to the TREASURE EATERY and say that KOFU sends you! No, say: KOFU'S FISH sends you!"
 	person WOMAN_3#p1 @33,16, faces up
 		"We do not turn the fountain off at night. If we did, nobody here could sleep any more."
-	person student-f2#p2 @27,21, faces right
+	person SINNOH_SCHOOL_KID_F#p2 @27,21, faces right
 		"I can hold my breath from the top fall to the bottom one! I did not do the swimming. I ran alongside."
 	person OLD_MAN_1#p3 @21,31, faces right
 		"I have put down half the white tiles here, and my brother the other half. You can see exactly where mine begin. He is buried under his."

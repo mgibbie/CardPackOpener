@@ -8,7 +8,7 @@ place Area Three   kind route, ground LAYOUT_PALDEA_AREA_THREE, title South Prov
 		meet "I wanted to go to ARTAZON to draw flowers! Now I am drawing rubble!"
 		beaten "You may have the rubble."
 		talk "I have drawn forty-one stones. Number nine is rather good."
-	trainer NORA student-f @37,26, faces up, sees 3
+	trainer NORA SINNOH_SCHOOL_KID_F @37,26, faces up, sees 3
 		LUVDISC, IGGLYBUFF
 		meet "My partner and I have a song! One, two..."
 		beaten "We lost the beat. We lost everything."
@@ -21,7 +21,7 @@ place Area Three   kind route, ground LAYOUT_PALDEA_AREA_THREE, title South Prov
 	person SINNOH_POKEFAN_F#p4 @33,34, faces left
 		before klawf bested: "I sell flowers in MESAGOZA. That is to say, I sell what was left of the flowers after four days on THIS road."
 		then: "Road open! Tulips! Fresh ones! Sunflowers that do not even bite!"
-	trainer AMAIA student-f @12,26, faces up, sees 3
+	trainer AMAIA SINNOH_SCHOOL_KID_F @12,26, faces up, sees 3
 		HAPPINY, FLABEBE
 		meet "HAPPINY has an egg, and I have a stone, and we have swapped!"
 		beaten "We are swapping back."

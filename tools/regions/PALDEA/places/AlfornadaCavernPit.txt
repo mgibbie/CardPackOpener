@@ -7,7 +7,7 @@ place Alfornada Cavern Pit   kind cave, ground LAYOUT_PALDEA_ALFORNADA_CAVERN_PI
 		meet "In here everything sounds twice! Twice! Good day! Good day!"
 		beaten "Lost. Lost."
 		talk "At the north mouth there is daylight. I have been told. I have been told."
-	trainer BEA student-m2 @11,22, faces left, sees 3
+	trainer BEA student-m2 @13,22, faces left, sees 3
 		MAREANIE, WOOBAT
 		meet "I have brought this lamp for forty metres! Now I need it for YOU!"
 		beaten "It has gone out."

@@ -7,7 +7,7 @@ place Area Four Lakes   kind route, ground LAYOUT_PALDEA_AREA_FOUR_LAKES, title 
 		meet "I have been in every region with a rucksack! They all have ONE lake too many!"
 		beaten "Here it is three too many."
 		talk "You come from over the sea? On a SHIP? I walked. I got wet."
-	trainer PATRICIA student-f @25,33, faces right, sees 3
+	trainer PATRICIA SINNOH_SCHOOL_KID_F @25,33, faces right, sees 3
 		SKWOVET, PETILIL
 		meet "You are looking at my notebook! Nobody looks at my notebook!"
 		beaten "You may have a look."

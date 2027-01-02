@@ -67,6 +67,7 @@ The captain of the S.S. ANNE never moves: give him an open tile of his own, besi
 
 	place Route 1   kind route, ground LAYOUT_X, music MUS_A, weather rain
 
+`title South Province Area Two` in a place: what the banner says there, where several maps are one country and the place's own name is only ours.
 `kind`: town city route sea cave underwater building gym. Without `ground`, Route 1 takes `LAYOUT_UNOVA_ROUTE_1`.
 
 ```town

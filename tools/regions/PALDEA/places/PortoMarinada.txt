@@ -57,7 +57,7 @@ place Porto Marinada   kind town, ground LAYOUT_PALDEA_PORTO_MARINADA, music sin
 			before wallet given: "Next! A box of hooks! Who will give me twenty? The gentleman there is already asleep. Sold to the gentleman!"
 			before seaweed won: "Lot number forty! The SEAWEED! We have a new face in the hall!"
 			then: "Sold, sold, sold! I say it in my sleep. My wife wakes up in the night and owns things."
-		scene Lot number forty   once, step on @8,13..@14,13, if wallet given and not seaweed won
+		scene Lot number forty   once, step on @8,6..@14,6, if wallet given and not seaweed won
 			"AUCTIONEER: And now: number forty! The one and only! Two metres of finest SEAWEED! Who will begin?"
 			choose "The whole hall looks at the seaweed. Nobody looks at you. Begin with..." Fifty, Five hundred
 				Fifty: "AUCTIONEER: Fifty from the new cap! Who was that laughing?"
@@ -74,7 +74,7 @@ place Porto Marinada   kind town, ground LAYOUT_PALDEA_PORTO_MARINADA, music sin
 				Bid at once: "He has been waiting for that. Two hundred, he says, before you have finished. The hall claps. You have lost it, by a hair." ; you walk down 1 ; end for now
 				leave: "You let it go. Outside a lamp post is sobbing. You had better try again." ; you walk down 1 ; end for now
 			"AUCTIONEER: A hundred and eleven! And SOLD! To the cap!"
-			KOFU enters from south to @11,12
+			KOFU enters from south to @11,7
 			KOFU "MINE! I mean: YOURS! I mean: COME TO MY ARMS! No, not you. The SEAWEED!"
 			KOFU "Back to CASCARRAFA! I shall run on ahead! Take the crate for MEDALI with... no, I shall take it! No! First: the BATTLE! That is how it is done! On an EMPTY stomach!"
 			set seaweed won

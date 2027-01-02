@@ -29,7 +29,7 @@ place Kitakami Hall   kind route, ground LAYOUT_PALDEA_KITAKAMI_HALL, title Kita
 	person CARMINE carmine#gate @5,13, faces left, here if festival lit and not ogre seen
 		"The torch here is burning crooked. Well? Was it good? Did he buy you two? He saved up since MARCH."
 	scene A small one   once, talk to CARMINE#gate, if festival lit and not ogre seen
-		OGERPON appears at @3,15
+		OGERPON appears at @3,14
 		"At the gate, where the light ends, stands a child in a coat of straw. It has the most beautiful mask of all of them on, green, with a crystal in it. It is looking at the lanterns."
 		CARMINE "Oh, how SWEET. Are you lost? Where is your mummy? That is a GREAT mask. Did you make it yourself?"
 		"The child says nothing. It sways a little, in time with the drum. Left, left, turn. It knows the steps. It knows them better than anybody down there."
@@ -59,12 +59,12 @@ place Kitakami Hall   kind route, ground LAYOUT_PALDEA_KITAKAMI_HALL, title Kita
 	person DRUMMER kita-m#drum @27,20, faces down
 		before festival lit: "I strike the big drum. ONE beat. I have been practising it since last year."
 		then: "Did you hear it? That was me. BOOM. I am still trembling."
-	person kita-f#n17-12 @17,12, faces right
+	person kita-f#n18-13 @18,13, faces right
 		before festival lit: "Masks! Ogre masks! We have also got... no. Only ogres."
 		then: "I have carved a new one. It is smiling. It sells so well that I have run out of wood."
-	person kita-gran#n17-17 @17,17, faces right
+	person kita-gran#n18-18 @18,18, faces right
 		"Candied apples! Red on the outside, white on the inside, and afterwards your teeth are red on the outside as well!"
-	person kita-old#n36-18 @36,18, faces left
+	person kita-old#n33-19 @33,19, faces left
 		"Masks, second hand. In this one there is still somebody's chewing gum. That one costs more."
 	person kita-child#n16-30 @16,30, faces left
 		before festival lit: "I am not allowed to go in yet! I have been standing here since BREAKFAST!"

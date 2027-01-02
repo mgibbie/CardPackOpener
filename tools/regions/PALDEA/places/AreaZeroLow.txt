@@ -16,7 +16,7 @@ place Area Zero Low   kind route, ground LAYOUT_PALDEA_AREA_ZERO_LOW, title Area
 			gone: "It rises, straight up, like something that has been called home."
 			caught: "On the BALL a little red light is blinking. After a while it blinks green."
 			ran: "Corner. Line. Corner. Line."
-	standing SANDYSHOCKS @5,35, here if four home
+	standing SANDYSHOCKS @10,35, here if four home
 		"Three magnets with moustaches of iron sand. All the spoons in your bag are suddenly pointing in one direction."
 		cry SANDYSHOCKS
 		fight, boss
@@ -52,9 +52,9 @@ place Area Zero Low   kind route, ground LAYOUT_PALDEA_AREA_ZERO_LOW, title Area
 		"I know those tracks. I shall know them for as long as I live."
 	person MABOSSTIFF MABOSSTIFF#three @choke-station3+1,3, faces up, here if parents talked and not lock three open
 		"All the hair on his back is standing up. But he does not go back. Not one step."
-	person PENNY penny#three @choke-station3+3,2, faces left, here if parents talked and not lock three open
+	person PENNY penny#three @choke-station3+1,5, faces up, here if parents talked and not lock three open
 		"He has not said a word since the last bend. With him that is an alarm."
-	person NEMONA nemona#three @choke-station3+5,2, faces left, here if parents talked and not lock three open
+	person NEMONA nemona#three @choke-station3+-1,5, faces up, here if parents talked and not lock three open
 		"I am NOT going to shout. Look. I am holding my own mouth shut."
 	scene The third lock SCARLET scarlet   once, talk to ARVEN#three, if parents talked and not lock three open and scarlet chosen
 		ARVEN "It was here. Exactly here. We had climbed down by ourselves, he and I. I wanted to surprise my mother. I had baked something."

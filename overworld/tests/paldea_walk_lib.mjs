@@ -21,6 +21,9 @@ export const ANSWERS = fs.readdirSync(PLACES).sort().flatMap(f => {
 		const row = rows.findIndex(r => !/^\t+leave:|ask again|end for now/.test(r)); out.push([re(m[2]), row], [re(m[2].split(/(?<=[.?!]) /).at(-1)), row]);
 	});
 	return out;
-}).filter(([q, row], i, all) => row > 0 && !all.some(([p, r]) => p === q && r !== row));   // ("What do you do?" is asked by three)
+}).filter(([q, row], i, all) => row >= 0 && !all.some(([p, r]) => p === q && r !== row));   // ("What do you do?" is asked by three)
+/** BOOK=VIOLET STARTER=1|2 walk the other book with another starter (by hand: FIXTURES=<dir> keeps its saves away from the red book's). */
+if (process.env.BOOK === 'VIOLET') ANSWERS.unshift(['Which one is yours', 1]);
+if (process.env.STARTER) ANSWERS.unshift(['and one is arranging its hair', +process.env.STARTER]);
 /** One leg: these events, in this order, every question answered right. `more`: [question, row] before those. */
 export const story = (name, ...events) => plain(name, ...events.map(e => { if (typeof e === 'function') return e; const [n, { pick = [] } = {}] = [].concat(e); return [n, { settle: { pick: [...pick, ...ANSWERS] } }]; }));

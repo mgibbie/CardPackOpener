@@ -20,7 +20,7 @@ place Mesagoza   kind town, ground LAYOUT_PALDEA_MESAGOZA, music sinnoh_MUS_DPP_
 		"I am only standing here until the assembly. I have a plant at home that needs water."
 	person GENTLEMAN#p1 @33,24, faces right
 		"They say that the city is one half of a wheel. The other half would be inside the crater. I prefer this half. It has pastry."
-	person student-f#p2 @41,28, faces up
+	person SINNOH_SCHOOL_KID_F#p2 @41,28, faces up
 		before hunt begun: "Have you been up the stair yet? It gets better after the third landing. That is to say, it gets WORSE, but you stop noticing."
 		then: "Everybody is off on the TREASURE HUNT! I am looking for mine here, beside the fountain. I am looking sitting down."
 	person WOMAN_3#p3 @26,41, faces up
@@ -108,7 +108,7 @@ place Mesagoza   kind town, ground LAYOUT_PALDEA_MESAGOZA, music sinnoh_MUS_DPP_
 			before dondozo bested: "Bitter, sweet, salty, sour, spicy. That is the right order, I think. You smell of one of them already. Where have you BEEN?"
 			then: "All five! Then he has done it. He came in yesterday with his dog, and the dog ate eleven ham rolls. I did not charge him. I had to go into the back for a moment."
 	room Court   ground LAYOUT_PALDEA_MESAGOZA_COURT
-		person student-f#p1 @3,9, faces right
+		person SINNOH_SCHOOL_KID_F#p1 @3,9, faces right
 			before geeta bested: "You are not allowed in here yet! Neither am I!"
 			then: "This is where NEMONA became a Champion. Nobody has lent her a proper fight in here since."
 		person student-m#p2 @20,8, faces left

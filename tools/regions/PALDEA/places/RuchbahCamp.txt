@@ -37,7 +37,7 @@ place Ruchbah Camp   kind route, ground LAYOUT_PALDEA_RUCHBAH_CAMP, title Ruchba
 		meet "There are two of us and we are FOUR of a kind!"
 		beaten "Three of a kind."
 		talk "He braids our hair before every battle. He is so QUICK at it. He learnt it on his sister."
-	person student-f2#p5 @43,24, faces up
+	person SINNOH_SCHOOL_KID_F#p5 @43,24, faces up
 		before ruchbah left: "I come by here every day on purpose. I do not go in. They always wave. One day I shall go in."
 		then: "Today I had wanted to go in, and now they are all gone. ...Do you think that they will be at school?"
 	person ORTEGA ortega @ortega, faces down, until ruchbah left

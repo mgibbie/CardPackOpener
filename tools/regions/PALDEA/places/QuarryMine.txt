@@ -16,7 +16,7 @@ place Quarry Mine   kind cave, ground LAYOUT_PALDEA_QUARRY_MINE, title Quarry Mi
 		meet "That way up to the light! This way down to ME!"
 		beaten "Go on, up with you."
 		talk "There is a pupil down there with a dog as big as a sofa. He carried it on his BACK."
-	person ARVEN arven @20,33, faces up, here if nemona bested thrice and not orthworm bested
+	person ARVEN arven @19,33, faces up, here if nemona bested thrice and not orthworm bested
 		before iono bested: "You still have to see to that screaming girl? I can wait. I have a soup on."
 		then: "It is in there. It dives down in one hole and comes up in the next one. I have made a drawing. It looks like a lot of holes."
 	person ORTHWORM ORTHWORM @orthworm, faces down, here if iono bested and not orthworm bested

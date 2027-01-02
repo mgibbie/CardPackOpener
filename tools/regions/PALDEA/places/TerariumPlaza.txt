@@ -10,8 +10,8 @@ place Terarium Plaza   kind route, ground LAYOUT_PALDEA_TERARIUM_PLAZA, title Ce
 	scene Side by side   once, talk to CARMINE#core, if lacey bested twice and not carmine bested four times
 		CARMINE faces you
 		CARMINE "He has got watchmen now. WATCHMEN. Those two stand on the ramp to the CANYON and ask for reasons. He is afraid. He can add up. He sees you coming, one seal after the other."
-		ENZO enters from south to @19,37
-		LIV enters from south to @22,37
+		ENZO enters from south to @19,36
+		LIV enters from south to @22,36
 		ENZO "You there! The ramp is closed! By order of the CHAMPION!"
 		LIV "We get EXTRA POINTS for this! Otherwise we should never... I mean, it is an HONOUR!"
 		CARMINE "Extra points. Right. {player}, stand next to me. You take the left one. I take the left one as well. Let us see who is FASTER."

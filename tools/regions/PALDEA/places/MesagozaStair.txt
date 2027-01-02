@@ -36,7 +36,7 @@ place Mesagoza Stair   kind town, ground LAYOUT_PALDEA_MESAGOZA_STAIR, title Mes
 		light
 	person OLD_MAN_1#p4 @8,37, faces down
 		"I go up one flight a day. On Fridays I am at the top. On Saturdays I have forgotten what I wanted there."
-	person student-f#p5 @41,20, faces left
+	person SINNOH_SCHOOL_KID_F#p5 @41,20, faces left
 		"It has become a sport. NEMONA holds the record. She was carrying a friend."
 	person GENTLEMAN#p6 @12,12, faces up
 		before dondozo bested: "In the wall back here there is a tunnel, up to the LEAGUE. At the far end there is a cliff as smooth as a plate. They say that it is the first test. I say that somebody forgot the stairs."

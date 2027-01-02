@@ -27,7 +27,7 @@ place Paradise Barrens   kind route, ground LAYOUT_PALDEA_PARADISE_BARRENS, titl
 		meet "They dug here for three hundred years! For GOLD! Do you know what they found?"
 		beaten "Nothing. They found nothing. Like me."
 		talk "The holes are supposed to be very valuable. Each of them is at least a hundred years old."
-	trainer NANAMI LASS @43,30, faces right, sees 3
+	trainer NANAMI LASS @44,30, faces right, sees 3
 		MANDIBUZZ, HONCHKROW
 		meet "My birds circle over whoever LOSES! Look up!"
 		beaten "...They are circling over ME."

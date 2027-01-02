@@ -51,7 +51,7 @@ place Cortondo   kind town, ground LAYOUT_PALDEA_CORTONDO, music sinnoh_MUS_DPP_
 			before katy bested: "You have rolled it! KATY is waiting for you outside, up by the wall!"
 			then: "I have hung your picture up. You have cake on your chin in it."
 	room Olive Run   ground LAYOUT_PALDEA_CORTONDO_OLIVE_RUN
-		trainer ESMERALDA student-f @13,20, faces left, sees 3
+		trainer ESMERALDA SINNOH_SCHOOL_KID_F @13,20, faces left, sees 3
 			KRICKETUNE, NYMBLE
 			meet "Halt! Here everybody gets a tune first!"
 			beaten "That was a very short tune."

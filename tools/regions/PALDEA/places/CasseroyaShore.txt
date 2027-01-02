@@ -3,7 +3,7 @@ place Casseroya Shore   kind route, ground LAYOUT_PALDEA_CASSEROYA_SHORE, title 
 	east -> River Moor, offset 0
 	north -> Casseroya Islands, offset 0
 	north-2 -> Casseroya Falls, offset 60
-	trainer DOLORES student-f @22,28, faces up, sees 3
+	trainer DOLORES SINNOH_SCHOOL_KID_F @22,28, faces up, sees 3
 		CHANSEY, AZUMARILL
 		meet "I have been sent to MEASURE the lake! I have got a RULER!"
 		beaten "Thirty centimetres so far."

@@ -26,7 +26,7 @@ place West Mills   kind route, ground LAYOUT_PALDEA_WEST_MILLS, title West Provi
 		talk "One grinds corn, one grinds olives. The third one goes the other way round, and nobody has ever dared to ask the miller."
 	person FISHER#p5 @18,41, faces right
 		"The bird comes at six, flies off at seven, and throws three stones. One could set a mill by it. I do not fish at seven any more."
-	trainer MAYA student-f @34,7, faces left, sees 3
+	trainer MAYA SINNOH_SCHOOL_KID_F @34,7, faces left, sees 3
 		FOMANTIS, FLAAFFY
 		meet "You go to the black fort? Is GIACOMO there? Could you give him this? No! Do not give it to him!"
 		beaten "Then I shall keep it."

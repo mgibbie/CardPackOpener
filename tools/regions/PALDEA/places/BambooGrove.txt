@@ -13,7 +13,7 @@ place Bamboo Grove   kind route, ground LAYOUT_PALDEA_BAMBOO_GROVE, title Bamboo
 		meet "I cut bamboo with my HAND! It hurts EVERY time!"
 		beaten "Ow. And ow."
 		talk "The girl over there in the fort cuts three at once. She says: it is a matter of SHOUTING."
-	trainer JUNE student-f2 @10,23, faces down, sees 3
+	trainer JUNE SINNOH_SCHOOL_KID_F @10,23, faces down, sees 3
 		LEAFEON, SCYTHER
 		meet "Shh! Something is rustling! It is ME! Ha!"
 		beaten "It was you behind me."

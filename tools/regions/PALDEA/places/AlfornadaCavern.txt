@@ -11,7 +11,7 @@ place Alfornada Cavern   kind cave, ground LAYOUT_PALDEA_ALFORNADA_CAVERN, music
 		meet "These crystals are not for picking! They are for LOOKING AT! And for FIGHTING IN FRONT OF!"
 		beaten "They have seen it."
 		talk "They come from the crater. They grow under the whole country, as thin as hair, all the way from there."
-	trainer TERESA student-f @10,32, faces left, sees 3
+	trainer TERESA SINNOH_SCHOOL_KID_F @10,32, faces left, sees 3
 		GREAVARD, GLIMMET
 		meet "I only wanted to follow the little light! Then it BARKED!"
 		beaten "Now it is dark."

@@ -16,7 +16,7 @@ place Los Platos   kind town, ground LAYOUT_PALDEA_LOS_PLATOS, music sinnoh_MUS_
 		then: "The lad with the loudspeaker came back without it, and said sorry to everybody, house by house. He had a list."
 	person OLD_WOMAN#p4 @10,19, faces down
 		"You see the red wall behind the city? It goes all the way round, and in the middle there is a hole that nobody has come up out of again. And here in front there is a cafe. So everybody looks at the cafe."
-	person student-f#p5 @19,9, faces down
+	person SINNOH_SCHOOL_KID_F#p5 @19,9, faces down
 		"I failed the history test, so I walk home slowly. It is three days' walk. I hope that it is enough."
 	person SINNOH_RUIN_MANIAC#p6 @24,26, faces up
 		"I collect BALLs. I have a NEST BALL with a real nest in it. She was not pleased. I go round her now."

@@ -26,7 +26,7 @@ place Cliffs   kind route, ground LAYOUT_PALDEA_CLIFFS, title West Province Area
 	person WOMAN_3#p5 @12,45, faces left
 		before geeta spoke: "My cafe stands at the edge of the desert. Nobody is allowed to go to it. I have made forty-one rolls."
 		then: "Forty-one rolls! All gone! The warden ate nineteen of them. He had had his eye on them for weeks."
-	trainer SHEILA student-f @54,20, faces left, sees 3
+	trainer SHEILA SINNOH_SCHOOL_KID_F @54,20, faces left, sees 3
 		PAWMOT, CACTURNE
 		meet "Everybody runs past me to KOFU! Nobody asks ME!"
 		beaten "I asked for it."

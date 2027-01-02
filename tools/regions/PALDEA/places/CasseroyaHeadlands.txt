@@ -5,7 +5,7 @@ place Casseroya Headlands   kind route, ground LAYOUT_PALDEA_CASSEROYA_HEADLANDS
 	shut @choke-dondozo-strait, back right, until dondozo bested "Between the two heads the lake runs out into the sea, and the sea runs in, and in the middle they have words about it."
 	person OLD_WOMAN#p1 @26,13, faces up
 		"This ruin was a chapel for people who wanted to come back from the sea. There are a great many names on the one wall. On the other one there are the names of those who waited. It is longer."
-	trainer NICOLASA student-f2 @17,16, faces right, sees 3
+	trainer NICOLASA SINNOH_SCHOOL_KID_F @17,16, faces right, sees 3
 		ALTARIA, FROSMOTH
 		meet "I read only books that have SAND in them! Chapter one: a FIGHT!"
 		beaten "Chapter two: defeat."

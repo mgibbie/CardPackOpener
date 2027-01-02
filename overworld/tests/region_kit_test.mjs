@@ -184,6 +184,10 @@ async function outputs(sample) {
 	A(menus.length >= 4 && menus.every(m => strings[m.prompt]), 'every menu points at the words it asks', menus.map(m => m.prompt || 'no prompt'));
 	A(row(sample, 'SampleFernTown_Mart', 'CLERK').movement_type.endsWith('FACE_RIGHT'), 'the clerk looks over the counter', row(sample, 'SampleFernTown_Mart', 'CLERK').movement_type);
 
+	{
+		const yard = BASE[FILE.Y], b = await compile(lay({ sub: { Y: [yard.split('\n')[0], yard.split('\n')[0] + ', title South Meadow Two'] } }), {});
+		A(b.ok && get(b, 'data/maps/TrialYard_map.json').title === 'South Meadow Two', '`title` is what the banner says of a place whose own name is only ours', print(b));
+	}
 	const person = '\tperson ANNA lass @13,12\n', bell = '\tperson BOB man @4,3\n\t\tbefore bell rung: "Ding." ; set bell rung\n\t\tthen: "Rung."\n';
 	const nell = '\ttrainer NELL lass @4,5, faces down\n\t\tSHINX\n\t\tmeet "Hi."\n\t\tbeaten "Oh."\n\t\ttalk "Bye."\n';
 	let b = await compile(lay({ sub: { R: ['\tplaces\n', '\tmart ground LAYOUT_SINNOH_SANDGEM_TOWN_MART clerk @1,3, faces up\n\tplaces\n'] }, Y: '\tuse mart @door4\n' }), {});

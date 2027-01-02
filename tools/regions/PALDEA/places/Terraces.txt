@@ -8,7 +8,7 @@ place Terraces   kind route, ground LAYOUT_PALDEA_TERRACES, title West Province 
 		meet "My instruments have gone off! They point to YOU!"
 		beaten "No. They still point to the tower."
 		talk "That thing there hums. Exactly once a night, at two. My whole house hums with it."
-	trainer CORAL student-f2 @34,13, faces up, sees 3
+	trainer CORAL SINNOH_SCHOOL_KID_F @34,13, faces up, sees 3
 		DEDENNE, VIGOROTH
 		meet "From MEDALI home to the moor! It is downhill all the way! That is where I am STRONGEST!"
 		beaten "I ought to have been going uphill."

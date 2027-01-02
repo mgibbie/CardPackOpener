@@ -8,7 +8,7 @@ place West Road   kind route, ground LAYOUT_PALDEA_WEST_ROAD, title West Provinc
 		meet "The road ends up there! I always end HERE!"
 		beaten "So do I."
 		talk "It is a very good road. It is only that it has no end. I mean, that it has nothing BUT an end."
-	trainer ISABEL student-f2 @40,13, faces up, sees 3
+	trainer ISABEL SINNOH_SCHOOL_KID_F @40,13, faces up, sees 3
 		SINISTEA, MILCERY
 		meet "Tea? I have a cup! It FIGHTS!"
 		beaten "It is cold now."

@@ -20,7 +20,7 @@ place Quarry   kind route, ground LAYOUT_PALDEA_QUARRY, title East Province Area
 		meet "I pull the trucks! By hand! Because I LIKE it!"
 		beaten "The truck is easier."
 		talk "Muscles are like trucks. They are heaviest when they are empty."
-	trainer ERNESTO student-f2 @45,38, faces left, sees 3
+	trainer ERNESTO SINNOH_SCHOOL_KID_F @45,38, faces left, sees 3
 		OINKOLOGNE, GUMSHOOS
 		meet "I am collecting stones for class. This one is a stone. This one as well. And YOU?"
 		beaten "You are harder than all of them."

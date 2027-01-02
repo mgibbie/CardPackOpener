@@ -15,7 +15,7 @@ place Glaseado Shore   kind route, ground LAYOUT_PALDEA_GLASEADO_SHORE, title Gl
 	person SAILOR#p3 @78,21, faces up
 		before dondozo bested: "My ship is out there on the ice. She sailed on to it by herself, when the sea began to run. I come and look at her every day. She looks at me."
 		then: "The sea is still! She has come back down, all by herself! She has a dent. I have one too."
-	trainer VICTORIA-EUGENIA student-f @70,33, faces down, sees 3
+	trainer VICTORIA-EUGENIA SINNOH_SCHOOL_KID_F @70,33, faces down, sees 3
 		TSAREENA, GLACEON
 		meet "No one in my class has been this far NORTH! And nobody has battled here in a SKIRT!"
 		beaten "I am going home now. South. Quickly."

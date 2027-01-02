@@ -6,7 +6,7 @@ place Alfornada Cavern Top   kind cave, ground LAYOUT_PALDEA_ALFORNADA_CAVERN_TO
 		meet "The third bend! From here it smells of sheep!"
 		beaten "I smell of sheep."
 		talk "It is a good sign. Where there are sheep there is a sky."
-	trainer NATALIA-SOL student-f2 @8,17, faces right, sees 3
+	trainer NATALIA-SOL SINNOH_SCHOOL_KID_F @8,17, faces right, sees 3
 		GLIMMET, FLAPPLE
 		meet "The crystals sing when you walk past quite slowly! You were too FAST!"
 		beaten "Now they sing. They are laughing, I think."

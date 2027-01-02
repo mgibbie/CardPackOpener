@@ -14,7 +14,7 @@ place East Beach   kind route, ground LAYOUT_PALDEA_EAST_BEACH, title East Provi
 		meet "I swim to the reef and back! Every day! The back part is done by the sea!"
 		beaten "It has thrown me out again."
 		talk "Past the reef one cannot get at all. It is like swimming up a waterfall that lies on its side."
-	trainer ROSARIO student-f @10,27, faces up, sees 3
+	trainer ROSARIO SINNOH_SCHOOL_KID_F @10,27, faces up, sees 3
 		ORICORIO, HOUNDOOM
 		meet "Here I can read in peace! Until you came, I mean!"
 		beaten "Chapter four. She loses."

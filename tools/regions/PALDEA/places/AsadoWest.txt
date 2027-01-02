@@ -1,7 +1,7 @@
 place Asado West   kind route, ground LAYOUT_PALDEA_ASADO_WEST, title Asado Desert, music sinnoh_MUS_DPP_ROUTE228
 	east -> Asado East, offset 0
 	north -> Porto Marinada, offset 25
-	trainer RAMIRA student-f @35,19, faces right, sees 3
+	trainer RAMIRA SINNOH_SCHOOL_KID_F @35,19, faces right, sees 3
 		DURANT, FALINKS
 		meet "The ground is shaking! That is not me! It is never me!"
 		beaten "That time it was me."

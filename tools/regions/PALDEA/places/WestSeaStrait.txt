@@ -1,7 +1,7 @@
 place West Sea Strait   kind route, ground LAYOUT_PALDEA_WEST_SEA_STRAIT, title West Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
 	east -> Casseroya Headlands, offset -14
 	south -> West Sea Bay, offset 10
-	trainer JAUME POKE_MANIAC_FRLG @20,35, faces right, sees 3
+	trainer JAUME SINNOH_RUIN_MANIAC @20,35, faces right, sees 3
 		DRAGONAIR, GYARADOS
 		meet "Between these rocks passes everything that is LONG! I collect LONG things!"
 		beaten "Short work."

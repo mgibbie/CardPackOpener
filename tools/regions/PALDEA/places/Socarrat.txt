@@ -3,7 +3,7 @@ place Socarrat   kind route, ground LAYOUT_PALDEA_SOCARRAT, title Socarrat Trail
 	south-2 -> Casseroya Falls, offset 100
 	east -> Glaseado Ice Lake, offset -4
 	door @groundblight-shrine-door -> room Groundblight Shrine   closed until green open "A round stone door with four rings. The ground in front of it is cracked like an old plate, and something is pacing about behind it. It has hoofs."
-	trainer NATALIA student-f @22,15, faces right, sees 3
+	trainer NATALIA SINNOH_SCHOOL_KID_F @22,15, faces right, sees 3
 		DACHSBUN, FROSLASS
 		meet "It is so quiet here that I have begun to SHOUT at myself!"
 		beaten "Now it is quiet again."

@@ -58,7 +58,7 @@ place Cabo Poco   kind town, ground LAYOUT_PALDEA_CABO_POCO, music sinnoh_MUS_DP
 		black
 		LANDLADY vanishes
 		light
-	person CLAVELL clavell @clavell, faces left, here if landlady met and not starter chosen
+	person CLAVELL clavell @23,21, faces left, here if landlady met and not starter chosen
 		"One moment. That lane is steeper than it was last year."
 	scene Two covers   once, talk to CLAVELL, if landlady met and not book chosen
 		CLAVELL faces you

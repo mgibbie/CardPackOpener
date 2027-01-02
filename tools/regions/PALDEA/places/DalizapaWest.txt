@@ -17,7 +17,7 @@ place Dalizapa West   kind route, ground LAYOUT_PALDEA_DALIZAPA_WEST, title Dali
 		meet "I read the cards to everybody who goes over this pass! Yours say: FIGHT!"
 		beaten "The card was upside down."
 		talk "There was also a star in it. And a letter. And somebody who is waiting, and will not ring up."
-	trainer MARK student-f @47,23, faces up, sees 3
+	trainer MARK SINNOH_SCHOOL_KID_F @47,23, faces up, sees 3
 		ARCANINE, COALOSSAL, COPPERAJAH
 		meet "I am on a study trip! The subject is COLD!"
 		beaten "I have understood the subject."

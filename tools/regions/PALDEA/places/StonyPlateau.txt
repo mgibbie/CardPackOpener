@@ -1,6 +1,6 @@
 place Stony Plateau   kind route, ground LAYOUT_PALDEA_STONY_PLATEAU, title South Province Area Three, music sinnoh_MUS_DPP_ROUTE203
 	west -> Stony Cliffs, offset -10
-	person student-f2#p1 @21,17, faces up
+	person SINNOH_SCHOOL_KID_F#p1 @21,17, faces up
 		"This ring of columns is a calendar. Or a sheepfold. Our teacher RAIFORT says: both, she is QUITE SURE. She clapped her hands."
 	trainer OSWALDO HIKER @11,33, faces left, sees 3
 		BRAMBLIN, ROLYCOLY

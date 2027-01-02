@@ -12,7 +12,7 @@ place Alfornada   kind city, ground LAYOUT_PALDEA_ALFORNADA, music sinnoh_MUS_DP
 		FARIGIRAF, GARDEVOIR, ESPATHRA, FLORGES
 		meet "Turn to the light. A little more. ...There. That is your good side. The other one is too." "TULIP. I paint faces. I paint RYME tonight, for the concert, so I have very little time, and for this I take it." "A face shows what one feels. A battle as well. I shall see you clearly in a moment. Do not blink, darling."
 		beaten "...Oh. Who would paint over THAT."
-		won: badge ; give TM Psychic ; set tulip bested ; "This is my guest pass for RYME's concert. They let in whoever holds it, and nobody asks. I never go through the front gate." ; set pass given
+		won: badge ; give TM Psychic ; set tulip bested ; set pass given ; "This is my guest pass for RYME's concert. They let in whoever holds it, and nobody asks. I never go through the front gate."
 		talk "MEDALI, the north gate, and then up into the snow. Show them the pass, and do not smile. Nobody who really belongs to it smiles." "And darling? Eyebrows UP. You have nothing to hide."
 	person MAN#p1 @33,41, faces up
 		"I have burnt pots in this kiln for forty years. In the beginning they cracked. Now I crack, and the pots are whole."

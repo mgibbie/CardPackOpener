@@ -69,7 +69,7 @@ export function joinPaldeaLegends() {
 }
 /** A HALL OF FAME: the ones that fainted and were never caught are back (ow_progression.js returnFaintedLegendaries). -> their species */
 export function returnFaintedPaldea() {
-	const back = PALDEA_HOME.filter(e => e.ko && flag(e.ko) && flag(e.flag) && !Dex.isCaught(e.species));
+	const back = PALDEA_HOME.filter(e => e.ko && flag(e.ko) && !Dex.isCaught(e.species));
 	for (const e of back) for (const f of [e.flag, e.ko, e.gone]) Story.clearFlag(f);
 	return back.map(e => e.species);
 }

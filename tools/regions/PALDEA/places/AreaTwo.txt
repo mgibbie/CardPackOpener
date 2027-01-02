@@ -8,7 +8,7 @@ place Area Two   kind route, ground LAYOUT_PALDEA_AREA_TWO, title South Province
 		meet "Everybody goes west now! I have been standing here so that somebody fights me!"
 		beaten "Worth the wait!"
 		talk "The guard says, do not run on the bridge. So I skip."
-	trainer NOA student-f2 @28,27, faces left, sees 3
+	trainer NOA SINNOH_SCHOOL_KID_F @28,27, faces left, sees 3
 		SCATTERBUG, DRIFLOON
 		meet "My treasure hunt starts here! It starts with YOU!"
 		beaten "It starts again tomorrow, then."

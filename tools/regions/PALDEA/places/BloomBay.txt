@@ -6,7 +6,7 @@ place Bloom Bay   kind route, ground LAYOUT_PALDEA_BLOOM_BAY, title North Provin
 	shut @choke-dondozo-bay-north, back down, until dondozo bested "Cherry petals float out from the beach, turn to the left, and are gone before you can say so."
 	person BEAUTY#p1 @28,30, faces down
 		"I came for a day to see the blossom. Then I rang my office. I said that I had something in my eye. It was blossom."
-	trainer GUILLERMO POKE_MANIAC_FRLG @37,40, faces left, sees 3
+	trainer GUILLERMO SINNOH_RUIN_MANIAC @37,40, faces left, sees 3
 		PUPITAR, SLOWBRO, EELEKTROSS
 		meet "I am collecting petals, sorted by SIZE! You are standing in the THIRDS!"
 		beaten "Now they are all firsts."
@@ -19,7 +19,7 @@ place Bloom Bay   kind route, ground LAYOUT_PALDEA_BLOOM_BAY, title North Provin
 	person MAN#p4 @14,22, faces down
 		before ruchbah left: "They have built themselves a castle out of my boxes! Pink! Now I have to sell my apples out of a HAT!"
 		then: "I have got my boxes back. Pink. They sell better."
-	trainer NAIA student-f @27,57, faces right, sees 3
+	trainer NAIA SINNOH_SCHOOL_KID_F @27,57, faces right, sees 3
 		LURANTIS, FLORGES
 		meet "Blossom behind me, snow in front of me! What a PICTURE! And then YOU!"
 		beaten "You are in it too now. It is a better picture."

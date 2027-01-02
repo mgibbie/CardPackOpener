@@ -25,7 +25,7 @@ place Glaseado West   kind route, ground LAYOUT_PALDEA_GLASEADO_WEST, title Glas
 	person MAN_2#p4 @38,45, faces left
 		before ryme bested: "Up there they are singing tonight, and I have got a ticket. I have had it since birth, near enough. My mother bought it."
 		then: "My ears are still whistling. In tune."
-	trainer VALERIA student-f2 @24,39, faces left, sees 3
+	trainer VALERIA SINNOH_SCHOOL_KID_F @24,39, faces left, sees 3
 		ZOROARK, MISMAGIUS, TAUROS
 		meet "I am a DUNSPARCE, a tree, and a snowman! In that order!"
 		beaten "You saw through the snowman."
