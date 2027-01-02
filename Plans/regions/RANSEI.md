@@ -80,7 +80,7 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 <!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-323 maps, 146 under the sky and 177 inside, on 287 plans; 42 necks for 14 chokes. Sizes in tiles, a screen is 15 x 10.
+371 maps, 168 under the sky and 203 inside, on 330 plans; 49 necks for 16 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
 
@@ -187,7 +187,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | FallsRoadNorth | 40 x 60 | a bench behind the widest fall; a high ledge road over the sea, five falls that cross it as fords | S FallsRoadSouth, N SeaMeadows | 4 | - |
 | FallsRoadSouth | 40 x 60 | a red shrine on a rock out at sea; three ramps up from an arch of water, ledges back down | W Fontaine, N FallsRoadNorth | 4 | - |
 | ReedRoadNorth | 40 x 40 | stone champions along a causeway, one plinth empty; a straight causeway over water, reeds to its W | N ChampionsMile, S ReedRoadSouth | 6 | - |
-| ReedRoadSouth | 40 x 80 | a hut on stilts where somebody counts STARLY; boardwalks in zigzag through reeds, a reef along the E | S SeaMeadows, N ReedRoadNorth, W Ignis | 4 | 7 `pugilis` to ReedRoadNorth; 10 `cragspur` to shoals |
+| ReedRoadSouth | 40 x 80 | a hut on stilts where somebody counts STARLY; boardwalks in zigzag through reeds, a reef along the E | S SeaMeadows, N ReedRoadNorth, W Ignis, E RainbowShoalsWest | 4 | 7 `pugilis` to ReedRoadNorth; 10 `cragspur` to RainbowShoalsWest |
 | FontaineFarm | 40 x 40 | a chequer of water with one dry tile in its heart; dykes one tile wide in squares, a sluice house in the NE | E Fontaine, door FontaineFarm_SluiceHouse | 3 | - |
 | FontaineRavine | 40 x 40 | five pools, each spilling into the next; a stair of five pools down to the sea, the path over every lip | N Fontaine, door FontaineRavine_SeaCave | 3 | - |
 | FontaineCastle_Hall | 15 x 14 | a gate hall with the colours of FONTAINE hung from its beams, a statue at either hand | door FontaineCastle_Court, door Fontaine | 3 | - |
@@ -333,7 +333,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | MirrorBendWest | 45 x 60 | ponds so still that one sees the clouds in them twice; two ways that part at the landing, teal cones between them | W ThornwallEast, W StackSoundEast, E MirrorBendEast | 8 | - |
 | MirrorBendEast | 45 x 60 | a bridge that is only in the water; the two ways meet at one round pond and go up as one to the town | W MirrorBendWest, E Illusio, door MirrorBend_Glade | 8 | - |
 | DreamersRoad | 90 x 24 | stones with sleeping faces, and the last of them is awake; along a lake, over two footbridges, through three glades that look the same | W Illusio, E FourWindsCross | 9 | - |
-| MirageShoreWest | 72 x 40 | a far city that hangs over the bay and is not there; a beach way and a dune way side by side, a sandbar out to a stack | S Illusio, E MirageShoreEast, door MirageShore_StackCave | 9 | 15 `valora` to hollow-strait |
+| MirageShoreWest | 72 x 40 | a far city that hangs over the bay and is not there; a beach way and a dune way side by side, a sandbar out to a stack | S Illusio, E MirageShoreEast, N HollowStraitSouth, door MirageShore_StackCave | 9 | 15 `valora` to HollowStraitSouth |
 | MirageShoreEast | 72 x 40 | an easel in the sand, and every painting of the same city; the two ways cross once among teal cones and climb to a green rise in the E | W MirageShoreWest, E CloudfootRoadSouth, door MirageShoreEast_PaintersHut | 9 | - |
 | FourWindsCross | 44 x 90 | four wind towers that hum four notes; a round place with a signpost, four roads that curl into it like spokes | W DreamersRoad, S GreatSandEast, E DeepwoodRoadWest, N CloudfootRoadSouth, door FourWindsCross_Inn | 9 | - |
 | StackSoundWest | 74 x 50 | a red gate on top of a rock in the sea; open shallows, seven stacks, one long bar of sand | W Chrysalia, E StackSoundEast, door StackSound_RedGate | 8 | - |
@@ -403,7 +403,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 |---|---|---|---|---|---|
 | Yaksha | 40 x 40 | statues of foxes that do not stand where they stood before; a stair between two sharp ridges to a red gate, a dark garden with a violet pond behind it, the mansion across the S | N UmbralWoodsEast, door YakshaCastle_Hall, door Yaksha_Lodge, door Yaksha_Shop, door Yaksha_Ponigiri, door Yaksha_Bank, door Yaksha_MaskHouse, door Yaksha_UndergroundMine, door YakshaFloatingRock | 10 | 11 `yaksha` to iron-gate |
 | SouthsandNorth | 50 x 82 | sand that is yellow at one end and black at the other; one long beach down the W side, yellow sand that runs out into black in ragged tongues | N StrandRoadEast, S SouthsandMiddle | 10 | - |
-| SouthsandMiddle | 50 x 82 | a lighthouse without a light; the beach narrows between two waters, a headland with a tower on it in the E | N SouthsandNorth, S SouthsandSouth, door SouthsandMiddle_Lighthouse1F | 10 | - |
+| SouthsandMiddle | 50 x 82 | a lighthouse without a light; the beach narrows between two waters, a headland with a tower on it in the E | N SouthsandNorth, S SouthsandSouth, W RainbowShoalsEast, door SouthsandMiddle_Lighthouse1F | 10 | - |
 | SouthsandSouth | 50 x 81 | dead reeds as far as one can see, and all of them lean away from the south; a black beach that bends with the shore, a field of dead reeds over all of it | N SouthsandMiddle, S GloamingRoadWest | 10 | - |
 | GloamingRoadWest | 86 x 44 | paper lanterns that go out behind one; a hairpin of planks over tidal flats, from island to island | N SouthsandSouth, E GloamingRoadEast | 10 | - |
 | GloamingRoadEast | 60 x 44 | the one lantern that stays lit; the last planks, then dark grass that rises to the edge of a wood | W GloamingRoadWest, E UmbralWoodsWest | 10 | - |
@@ -467,11 +467,11 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | CandleRoadSouth | 40 x 54 | a shed where the tea of guests who left is still hot; a pale path in slow bends between black firs, ended by a wall of ice | S FogbankRoadNorth, N CandleRoadNorth, W WindmillRoadEast, door CandleRoadSouth_RestShed | 12 | 13 `avia` to CandleRoadNorth |
-| CandleRoadNorth | 40 x 53 | a hundred candles on stones, and no one who lights them; the path runs in a ring round a mound of candles and goes on N | S CandleRoadSouth | 13 | - |
+| CandleRoadNorth | 40 x 53 | a hundred candles on stones, and no one who lights them; the path runs in a ring round a mound of candles and goes on N | S CandleRoadSouth, N Spectra | 13 | - |
 | CandleRoadSouth_RestShed | 11 x 8 | five cups on a table, and steam over every one | door CandleRoadSouth | 12 | - |
 | Avia | 40 x 40 | a needle of stone from which a rainbow starts; four islets on a sea of cloud, W, middle, N and E, rope bridges between them | W CloudStair, E SummitRoadNorth, E FeatherRoad, N WindmillRoadWest, door AviaCastle_Hall, door Avia_Lodge, door Avia_Shop, door Avia_Ponigiri, door Avia_Bank, door Avia_KiteMaker, door Avia_Windmill1F, door AviaSkyGarden, door AviaSnowyMountain | 12 | 13 `avia` to mountain-stair |
 | CloudfootRoadSouth | 50 x 60 | cloud that pours down a green wall like water; a wide terrace under a mountain wall, a stair away to the E | S FourWindsCross, W MirageShoreEast, N CloudfootRoadNorth, E CloudStair | 9 | - |
-| CloudfootRoadNorth | 50 x 60 | a bird ten paces long cut in the rock; two terraces, then a dry gorge from W to E with one iron bridge over it | S CloudfootRoadSouth | 9 | 15 `valora` to cloudfoot-gate |
+| CloudfootRoadNorth | 50 x 60 | a bird ten paces long cut in the rock; two terraces, then a dry gorge from W to E with one iron bridge over it | S CloudfootRoadSouth, N Valora | 9 | 15 `valora` to Valora |
 | CloudStair | 94 x 30 | a gate with wings, and the first look down on a sea of cloud; stair and landing three times over, each landing higher, cloud S of them all | W CloudfootRoadSouth, E Avia | 9 | 13 `avia` to Avia |
 | SummitRoadNorth | 30 x 75 | the place where one comes out above the clouds; four hairpins up turf and rock, cloud round all of them from half way on | S SummitRoadSouth, W Avia, door AviaSnowyMountain | 12 | 13 `avia` to side-stair |
 | FeatherRoad | 110 x 30 | a row of kites, and a page who hangs from the largest; a narrow ridge with cloud on both sides, two saddles where it is only three paces wide | W Avia, E FogbankRoadNorth | 12 | - |
@@ -497,6 +497,68 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | AviaSkyGarden | 32 x 32 | a pond that lies on top of a cloud; nine blocks of turf on cloud round one with a pond in it | door Avia | 12 | - |
 | AviaSnowyMountain | 30 x 40 | walls of snow that somebody has built against the wind; three shelves one over the other, walls of snow on each, a stair at the E end and at the W end by turns | door AviaSnowyMountain_Summit, door Avia, door SummitRoadNorth | 13 | - |
 | AviaSnowyMountain_Summit | 20 x 20 | an eyrie with one stone in it that is shaped like an egg; a round top with a nest in its middle and a low wall of snow in the W | door AviaSnowyMountain | 13 | - |
+
+### VALORA
+
+32 maps, 17 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| FoundryRoadWest | 108 x 20 | a cold furnace as tall as a house; heaps of slag on both sides of the rails, a roofed cutting with blue lights at the W end | E FoundryRoadEast, W Valora, door FoundryRoadWest_Furnace | 14 | - |
+| FoundryRoadWest_Furnace | 15 x 12 | one small violet flame where there was a white one | door FoundryRoadWest | 14 | - |
+| Valora | 40 x 40 | lines of blue light that beat in the walls like a heart; a quay along the W, streets of slabs at right angles, the great hall over the whole NE | E FoundryRoadWest, E ValoraPark, S CloudfootRoadNorth, W OldDocksQuay, door ValoraCastle_Hall, door Valora_Lodge, door Valora_Ponigiri, door Valora_GoldMine, door Valora_Bank, door Valora_MysterySprings, door Valora_Shipwright, door Valora_Foundry, door ValoraSnowyMountain | 14 | 16 `nixtorm` to lift; 15 `valora` to lift-stop |
+| ValoraPark | 40 x 40 | a slide that is a conveyor and runs the wrong way; four floors of sheet metal joined by girders, a pit of balls in the middle | W Valora | 14 | - |
+| ValoraCastle_Hall | 15 x 14 | a gate hall with the colours of VALORA hung from its beams, a statue at either hand | door ValoraCastle_Court, door Valora | 14 | - |
+| ValoraCastle_Court | 30 x 24 | blue light that runs along the walls and stops when one stops; a yard of slabs between two bunkers, cogs in the floor | door ValoraCastle_Field, door ValoraCastle_Hall | 14 | - |
+| ValoraCastle_Field | 32 x 28 | cogs in two colours, and pillars that go up and down; a maze of steel walls with four round places where cogs lie | door ValoraCastle_Lord, door ValoraCastle_Court | 14 | - |
+| ValoraCastle_Lord | 15 x 12 | one plain seat, and a table with every coin of the land in rows | door ValoraCastle_Field | 14 | - |
+| Valora_Lodge | 15 x 10 | bunks of steel, each made to the finger's breadth | door Valora | 14 | - |
+| Valora_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Valora | 14 | - |
+| Valora_GoldMine | 20 x 15 | rails that end before three cracked walls | door Valora | 14 | - |
+| Valora_Bank | 15 x 10 | a round door in the wall, thicker than it is wide | door Valora | 14 | - |
+| Valora_MysterySprings | 15 x 12 | two baths with gauges, and the needles move when one thinks | door Valora | 14 | - |
+| Valora_Shipwright | 11 x 9 | seven dots on a drawing of a door | door Valora | 14 | - |
+| Valora_Foundry | 13 x 10 | a ladle of white metal that pours itself | door Valora | 14 | - |
+| ValoraSnowyMountain | 30 x 40 | a ski lift whose chairs have hung still for years; one broad slope with pylons down its middle, a pass with railings round it | door ValoraSnowyMountain_BunkerWest, door ValoraSnowyMountain_BunkerEast, door Valora | 15 | - |
+| ValoraSnowyMountain_BunkerWest | 8 x 8 | one bed, one tin, one tally of days | door ValoraSnowyMountain | 15 | - |
+| ValoraSnowyMountain_BunkerEast | 8 x 8 | a slit that looks on nothing but snow | door ValoraSnowyMountain | 15 | - |
+| OldDocksQuay | 52 x 70 | an office where somebody counts SPHEAL; one long quay by the E side, three piers W from it | E Valora, W OldDocksWarehouse, door OldDocksQuay_HarbourOffice | 14 | - |
+| OldDocksWarehouse | 51 x 70 | a crane with its hook over a raised bridge; a yard with a warehouse in the S, a comb of piers in the N | E OldDocksQuay, W OldDocksPiers, door OldDocksWarehouse_Store | 14 | 15 `valora` to OldDocksPiers |
+| OldDocksPiers | 51 x 70 | piers on two levels, and a SPHEAL asleep on each post; a maze of planks over the whole bay, two islets of stone in it | E OldDocksWarehouse, W OldDocksIce, S HollowStraitNorth | 15 | - |
+| OldDocksIce | 51 x 70 | the first floes, and breath that one can see; a pier that ends on a shore of stones, the way up to the snow in the N | E OldDocksPiers, W OldDocksSlip | 15 | - |
+| OldDocksSlip | 52 x 70 | a warship on a slip that nobody has finished; a slip with a ship on it, a shore round a cove W of it | E OldDocksIce | 15 | - |
+| OldDocksWarehouse_Store | 15 x 12 | crates to the ceiling, one of them with air holes | door OldDocksWarehouse | 14 | - |
+| OldDocksQuay_HarbourOffice | 11 x 8 | a tally of SPHEAL that never comes out the same | door OldDocksQuay | 14 | - |
+| HollowStraitNorth | 80 x 52 | buoys with bells, and no two with the same note; a channel between drowned quays, buoys on both sides of it | N OldDocksPiers, S HollowStraitSouth | 15 | - |
+| HollowStraitSouth | 80 x 53 | the roof of a gatehouse just under the water; open water round one long bar, the channel bends round it twice | N HollowStraitNorth, S MirageShoreWest, door HollowStrait_DrownedGate | 15 | - |
+| HollowStrait_DrownedGate | 12 x 10 | a name carved over a door, and nobody can read it | door HollowStraitSouth | 15 | - |
+| RainbowShoalsWest | 67 x 60 | every colour of coral through a yard of water; three lanes between two long reefs | W ReedRoadSouth, E RainbowShoalsMiddle | 10 | - |
+| RainbowShoalsMiddle | 67 x 60 | twelve pillars of rock that stand in a ring; a ring of pillars with one gap in it, lanes N and S of the ring | W RainbowShoalsWest, E RainbowShoalsEast, door RainbowShoals_Ring | 10 | - |
+| RainbowShoalsEast | 68 x 60 | a stripe of colours that stands on the spray; short reefs like steps, a bar with palms, then open water | E SouthsandMiddle, W RainbowShoalsMiddle | 10 | - |
+| RainbowShoals_Ring | 12 x 12 | old offerings that the tide leaves in the same order; a round floor of sand that is dry twice a day | door RainbowShoalsMiddle | 10 | - |
+
+### SPECTRA
+
+16 maps, 5 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Spectra | 40 x 40 | great pink beads on a keep, which sway without wind; one pale path that winds N between leaning houses to a walled yard, the sea along the E | S CandleRoadNorth, W FoundryRoadEast, door SpectraCastle_Hall, door Spectra_Lodge, door Spectra_Ponigiri, door Spectra_Bank, door Spectra_GoldMine, door Spectra_CandleMaker, door Spectra_EmptyHouse, door Spectra_DrownedTower, door SpectraFloatingRock, door SpectraCave_1F | 13 | 14 `spectra` to bead; 14 `spectra` to FoundryRoadEast; 16 `nixtorm` to graveyard; 16 `nixtorm` to torii |
+| SpectraCastle_Hall | 15 x 14 | a gate hall with the colours of SPECTRA hung from its beams, a statue at either hand | door SpectraCastle_Court, door Spectra | 13 | - |
+| SpectraCastle_Court | 30 x 24 | statues that have moved by the time one looks again; a bare yard with a low purple wall, flames that float in two rows | door SpectraCastle_Field, door SpectraCastle_Hall | 13 | - |
+| SpectraCastle_Field | 26 x 30 | empty houses, and a light in the one behind you; a small dead village, six houses in a ring, statues at every corner | door SpectraCastle_Lord, door SpectraCastle_Court | 13 | - |
+| SpectraCastle_Lord | 15 x 12 | a canopy of pink lamps, and a sweet voice behind it | door SpectraCastle_Field | 13 | - |
+| Spectra_Lodge | 15 x 10 | a place laid for one guest more than there are | door Spectra | 13 | - |
+| Spectra_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Spectra | 13 | - |
+| Spectra_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Spectra | 13 | - |
+| Spectra_GoldMine | 20 x 15 | rails that end before three cracked walls | door Spectra | 13 | - |
+| Spectra_CandleMaker | 11 x 9 | candles by the hundred on strings, all still soft | door Spectra | 13 | - |
+| Spectra_EmptyHouse | 11 x 9 | dust on everything but five cushions | door Spectra | 13 | - |
+| Spectra_DrownedTower | 9 x 9 | a bell with water up to its lip | door Spectra | 13 | - |
+| SpectraFloatingRock | 30 x 30 | a crystal with faces in it, none of them one's own; seven slabs in a spiral, graves on the outer ones | door Spectra | 14 | - |
+| SpectraCave_1F | 30 x 30 | tombs of lords whose names are worn away | door SpectraCave_B1F, door Spectra | 13 | - |
+| SpectraCave_B1F | 30 x 30 | candles that show walls which are not there in the dark | door SpectraCave_1F | 13 | - |
+| FoundryRoadEast | 108 x 20 | rails that hum long before the cart is seen; black firs, a gorge with an iron bridge, rails from end to end | E Spectra, W FoundryRoadWest | 14 | - |
 
 ### Choices that are the owner's
 

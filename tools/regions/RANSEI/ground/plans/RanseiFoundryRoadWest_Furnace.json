@@ -1,0 +1,69 @@
+{
+ "name": "RanseiFoundryRoadWest_Furnace",
+ "about": "inside the cold furnace: empty moulds, a hoard of scrap, one small violet flame",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInSteel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "W.............W",
+  "W.............W",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "gauges",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "gauges",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "moulds",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "moulds",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "crates",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "crates",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 7,
+   "y": 4
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

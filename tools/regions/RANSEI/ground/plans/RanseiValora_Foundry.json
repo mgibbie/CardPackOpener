@@ -1,0 +1,62 @@
+{
+ "name": "RanseiValora_Foundry",
+ "about": "the FOUNDRY: a ladle of white metal that pours itself, moulds that glow",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSteel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 5,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "gauges",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "ladle that pours",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "moulds",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "moulds",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "crates",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 12,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

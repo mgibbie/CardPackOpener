@@ -1,0 +1,104 @@
+{
+ "name": "RanseiValora_MysterySprings",
+ "about": "MYSTERY SPRINGS in steel: two baths with gauges, whose needles move when one thinks",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInSteel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "gauges",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "gauges",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "steel bath",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "red steel bath",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "what": "counter",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "bookcase with things",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "blue cushion",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "blue cushion",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "red cushion",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "red cushion",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 9
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

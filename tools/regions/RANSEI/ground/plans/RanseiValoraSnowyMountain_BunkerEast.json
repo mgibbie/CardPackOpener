@@ -1,0 +1,50 @@
+{
+ "name": "RanseiValoraSnowyMountain_BunkerEast",
+ "about": "the other bunker: gauges that have stopped, a slit that looks on nothing but snow",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSteel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWW",
+  "WWWWWWWW",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 3,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "gauges",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "crates",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "steel bunks",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 7,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

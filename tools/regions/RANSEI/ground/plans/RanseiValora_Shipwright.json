@@ -1,0 +1,66 @@
+{
+ "name": "RanseiValora_Shipwright",
+ "about": "the SHIPWRIGHT: a model of a ship, and a drawing of a door with seven dots",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSteel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "drawing of a door",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "board with tallies",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "model of a ship",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "crates",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

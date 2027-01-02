@@ -22,9 +22,10 @@ T = {
 }
 
 
-def one(name):
+def one(name, *more):
+    """`more`: props only this castle has"""
     wall, beam, floor, rug, tones, kind = T[name]
-    return rooms.castle_rooms(name, rooms.castle(wall, beam, floor, rug), tones, kind), 'the castle of %s inside' % name.upper()
+    return rooms.castle_rooms(name, rooms.castle(wall, beam, floor, rug), tones, kind, more=more), 'the castle of %s inside' % name.upper()
 
 
 def make_inignis(general):
@@ -76,11 +77,13 @@ def make_inavia(general):
 
 
 def make_invalora(general):
-    return one('Valora')
+    import ransei_insteel    # noqa: F401
+    return one('Valora', 'gauges')
 
 
 def make_inspectra(general):
-    return one('Spectra')
+    import ransei_insteel    # noqa: F401
+    return one('Spectra', 'canopy of lamps')
 
 
 def make_innixtorm(general):

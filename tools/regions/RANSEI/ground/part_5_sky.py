@@ -90,7 +90,7 @@ out('WindmillRoadEast', A, 'field', 62, 50, 'WindmillRoad', 'a mill that has sto
 take('cloudfoot-south', 'CloudfootRoadSouth')
 take('cloudfoot-west', 'CloudfootRoadSouth')
 meet('CloudfootRoadNorth', 'down', 'CloudfootRoadSouth', 20, 5, EARTH)
-wait('cloudfoot-gate', 'CloudfootRoadNorth', 'Valora', 'valora', 'up', 35, 3, PLANKS, 'a rolling gate, and steel behind it')
+wait('cloudfoot-gate', 'CloudfootRoadNorth', 'Valora', 'valora', 'up', 35, 3, EARTH, 'a rolling gate, and steel behind it')
 neck('valora', 'CloudfootRoadNorth', 'cloudfoot-gate', 'the iron bridge over the dry gorge is drawn up', more='bridge', width=3)
 meet('CloudfootRoadSouth', 'right', 'CloudStair', 33, 5, EARTH)
 meet('CloudStair', 'right', 'Avia', 9, 3, EARTH)

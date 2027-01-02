@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_OLD_DOCKS_WAREHOUSE","spots":{},"doors":{"store-door":{"at":[[34,56]],"from":"up"}},"areas":{"choke-valora":[9,30,9,32]},"edges":{"east":{"from":44,"to":48},"west":{"from":30,"to":32}}}

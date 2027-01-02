@@ -1,0 +1,84 @@
+{
+ "name": "RanseiOldDocksWarehouse_Store",
+ "about": "the warehouse: crates to the ceiling, one of them with air holes, a merchant between them",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInSteel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "crates",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "crates",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "what": "crates",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "crates",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "crates",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "crates with air holes",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "counter",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "board with tallies",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "crates",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_TERRERA_FARM","spots":{},"doors":{"date-door":{"at":[[26,10]],"from":"up"}},"areas":{},"edges":{"north":{"from":19,"to":21}}}
+{"layout":"LAYOUT_RANSEI_TERRERA_FARM","spots":{"canal-foot":[18,30]},"doors":{"date-door":{"at":[[26,10]],"from":"up"}},"areas":{},"edges":{"north":{"from":19,"to":21}}}

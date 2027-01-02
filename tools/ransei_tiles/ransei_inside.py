@@ -110,7 +110,7 @@ def brazier():
     return flame(c, 7, 17, False) and flame(c, 10, 16, False) or c
 
 
-def castle_rooms(name, colours, tones='rR', kind='pine', floor='boards'):
+def castle_rooms(name, colours, tones='rR', kind='pine', floor='boards', more=()):
     """gate hall and lord's room of one kingdom"""
     s = room(name, colours, floor, 'wood')
     s.put('banner on the wall', hanging(tones), R, 2)
@@ -123,7 +123,7 @@ def castle_rooms(name, colours, tones='rR', kind='pine', floor='boards'):
     s.put('cushion', old.cushion(tones), R, 0)
     s.put('low table', low_table(), R, 0)
     inside.put_all(s, ['plant', 'bookcase'])
-    props(s, 'door')
+    props(s, 'door', *more)
     return inside.end(s)
 
 

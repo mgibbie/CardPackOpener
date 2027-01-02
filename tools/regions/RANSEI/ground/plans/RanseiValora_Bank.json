@@ -1,0 +1,92 @@
+{
+ "name": "RanseiValora_Bank",
+ "about": "the great BANK: a round steel door in the wall, a counter under guard",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSteel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "round steel door",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "board with tallies",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "board with tallies",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "crates",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "low table",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 3
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

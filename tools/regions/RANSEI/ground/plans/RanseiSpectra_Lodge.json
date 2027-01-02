@@ -1,0 +1,102 @@
+{
+ "name": "RanseiSpectra_Lodge",
+ "about": "the LODGE of SPECTRA: a low table laid for seven, and six guests",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSpirit",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "healer's desk",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "candles on strings",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "candles on strings",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "table laid for seven",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "blue futon",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "red futon",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "what": "lit candles",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 9,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

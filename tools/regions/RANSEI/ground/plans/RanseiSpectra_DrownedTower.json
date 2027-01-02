@@ -1,0 +1,46 @@
+{
+ "name": "RanseiSpectra_DrownedTower",
+ "about": "the DROWNED BELL TOWER: a great bell that hangs to its lip in the sea",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSpirit",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 3,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "bell in the water",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "what": "lit candles",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

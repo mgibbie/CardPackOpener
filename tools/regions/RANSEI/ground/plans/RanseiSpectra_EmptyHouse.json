@@ -1,0 +1,76 @@
+{
+ "name": "RanseiSpectra_EmptyHouse",
+ "about": "the EMPTY HOUSE: dust on everything but five cushions, a mirror with a cloth over it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSpirit",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "veiled mirror",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "what": "paper screen",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "blue cushion",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "what": "bookcase with things",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

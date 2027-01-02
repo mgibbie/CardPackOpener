@@ -1,0 +1,76 @@
+{
+ "name": "RanseiSpectra_CandleMaker",
+ "about": "the CANDLE MAKER: candles by the hundred on strings, all of them still soft",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSpirit",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "....mmm....",
+  "....mmm....",
+  "....mmm....",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "candles on strings",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "candles on strings",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "lit candles",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "lit candles",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "low table",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
