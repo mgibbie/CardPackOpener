@@ -1,0 +1,37 @@
+{
+ "name": "RanseiIllusioSnowyMountain_Summit",
+ "about": "the round white top: a bell in its shrine, and somebody in the bell",
+ "kind": "wild place",
+ "sheet": ["hoenn", "RanseiSnowSlope"],
+ "stamps": [
+  {"what": "steps out", "x": 8, "y": 14, "name": "way-down"},
+  {"what": "bell in its shrine", "x": 8, "y": 4},
+  {"what": "pink crystals", "x": 5, "y": 8},
+  {"what": "pink crystals", "x": 14, "y": 7},
+  {"what": "pink crystal", "x": 13, "y": 3},
+  {"what": "low standing stone", "x": 6, "y": 4},
+  {"what": "small boulder", "x": 16, "y": 4},
+  {"what": "pebbles", "x": 13, "y": 9}
+ ],
+ "exits": [],
+ "hidden": [
+  {"x": 4, "y": 11, "item": "STAR PIECE"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TTTTTT....TTTT",
+  "TTTT,.TTTTTT....TTTT",
+  "TT,,,,............TT",
+  "TT,,,,............TT",
+  "TT,,,,dddddd......TT",
+  "TT.,,ddddddddd....TT",
+  "TTTT.dddddddddd...TT",
+  "TTTT.dddddddddddd.TT",
+  "TTTT..ddddddddddd,TT",
+  "TTTT...dddddddddTTTT",
+  "........dddd..,,TT,.",
+  "TTTTTTTTddddTTTTTTTT",
+  "TTTTTTTTddddTTTTTTTT"
+ ]
+}

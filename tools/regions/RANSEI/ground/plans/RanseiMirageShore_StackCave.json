@@ -1,0 +1,53 @@
+{
+ "name": "RanseiMirageShore_StackCave",
+ "about": "the cave in the stack: tide pools with a light in each",
+ "kind": "cave",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiTideCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [7, 14], "name": "way-out"},
+  {"what": "light on the floor", "x": 6, "y": 4},
+  {"what": "pink crystal", "x": 3, "y": 8},
+  {"what": "pink crystal", "x": 11, "y": 9},
+  {"what": "pebbles", "x": 7, "y": 9}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 8, "y": 4, "item": "METAL COAT"}
+ ],
+ "height": [
+  "               ",
+  "               ",
+  "               ",
+  "   000000000   ",
+  "  00000000000  ",
+  "  000000000000 ",
+  "  000000000000 ",
+  "000000000000000",
+  "000000000000000",
+  " 0000000000000 ",
+  " 0000000000000 ",
+  "   000000000   ",
+  "     00000     ",
+  "      000      ",
+  "      000      "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCC",
+  "CCCWWWWWWWWWCCC",
+  "CCWWWWWWWWWWWCC",
+  "CCW.........WWC",
+  "CC..pp.......WC",
+  "WW.ppp...ppp..W",
+  "WW.ppp...pppp.W",
+  "...ppp....ppp..",
+  "..........ppp..",
+  "C.............C",
+  "C.............C",
+  "CCC.........CCC",
+  "CCCCC.....CCCCC",
+  "CCCCCC...CCCCCC",
+  "CCCCCC...CCCCCC"
+ ]
+}

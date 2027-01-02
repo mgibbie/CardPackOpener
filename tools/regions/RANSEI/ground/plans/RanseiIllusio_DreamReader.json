@@ -1,0 +1,76 @@
+{
+ "name": "RanseiIllusio_DreamReader",
+ "about": "the dream reader: a ball of crystal that shows what one had for breakfast",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInMist",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "ball of crystal",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "pot of crystals",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "pot of crystals",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "bookcase with things",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

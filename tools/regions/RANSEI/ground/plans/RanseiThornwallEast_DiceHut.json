@@ -1,0 +1,65 @@
+{
+ "name": "RanseiThornwallEast_DiceHut",
+ "about": "two dice on a drum, and who owes whom on the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInMist",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "dice on a drum",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "bookcase with things",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "blue futon",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

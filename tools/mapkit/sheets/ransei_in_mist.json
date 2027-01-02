@@ -1,0 +1,38 @@
+{
+"set": "gTileset_RanseiInMist",
+"game": "emerald",
+"notes": "homes of ILLUSIO: a ball of crystal, clocks that disagree, roots, pictures of one city",
+"primary": "gTileset_Building",
+"border": [[1, 1], [1, 1]],
+"letters": {
+  "W": {"name": "light wall, 2 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  ".": {"name": "boards", "edges": true, "joins": "m", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "i": {"name": "half a wall, seen from above, 1 wide; begin it in the first row of the back wall", "solid": true, "fill": [517]},
+  "j": {"name": "its end, 2 rows, right under i", "solid": true, "blob": [518, 518, 518, 519, 519, 519, 519, 519, 519], "thin": {"v": [518, 519, 519], "h": [519, 519, 519], "one": 519}},
+  "m": {"name": "carpet", "blob": [520, 521, 522, 523, 524, 525, 526, 527, 528], "inner": {"tl": 529, "tr": 530, "bl": 531, "br": 532}, "thin": {"h": [533, 534, 535], "v": [536, 537, 538], "one": 539}, "joins": ""}
+},
+"things": {
+  "door": {"ids": [[540, 541], [542, 543], [544, 545]], "solid": [[1, 1], [1, 1], [0, 0]], "door": [0, 2], "doors": [[0, 2], [1, 2]]},
+  "ball of crystal": {"ids": [[546], [547]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "four clocks": {"ids": [[548, 549, 550, 551], [552, 553, 554, 555]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "roots": {"ids": [[556, 557, 558], [559, 560, 561], [562, 563, 564]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "dice on a drum": {"ids": [[565, 566], [567, 568]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "picture of a city": {"ids": [[569, 570], [571, 572]], "solid": [[1, 1], [1, 1]]},
+  "another picture of a city": {"ids": [[573, 574], [575, 576]], "solid": [[1, 1], [1, 1]]},
+  "easel": {"ids": [[577, 578], [579, 580]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "long laid table": {"ids": [[581, 582, 583, 584, 585, 583, 584, 582, 586], [587, 588, 589, 590, 591, 589, 590, 588, 592], [593, 594, 594, 594, 594, 594, 594, 594, 595]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1]]},
+  "pot of crystals": {"ids": [[596], [597]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "low table": {"ids": [[598, 599]], "solid": [[1, 1]]},
+  "blue futon": {"ids": [[600], [601]], "solid": [[1], [1]]},
+  "red futon": {"ids": [[602], [603]], "solid": [[1], [1]]},
+  "red cushion": {"ids": [[604]], "solid": [[1]]},
+  "blue cushion": {"ids": [[605]], "solid": [[1]]},
+  "paper lamp": {"ids": [[606], [607]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "healer's desk": {"ids": [[608, 609, 610, 611], [612, 613, 614, 615]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "counter": {"ids": [[616, 617, 618], [619, 620, 621]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "bookcase with things": {"ids": [[622, 623], [624, 625], [626, 627]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "plant": {"ids": [[628], [629]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "mat": {"ids": [[630, 631]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[630, 632, 631]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]}
+}
+}

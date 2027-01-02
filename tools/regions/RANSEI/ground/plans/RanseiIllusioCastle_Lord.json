@@ -1,0 +1,99 @@
+{
+ "name": "RanseiIllusioCastle_Lord",
+ "about": "two seats side by side, a bow over both",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInIllusio",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "painted screen on carpet",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "seat on carpet",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "banner on the wall",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "cushion",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "low table",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "cushion",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "what": "paper lamp",
+   "x": 14,
+   "y": 9
+  }
+ ],
+ "exits": [],
+ "marks": {
+  "lord": [
+   7,
+   7
+  ]
+ }
+}

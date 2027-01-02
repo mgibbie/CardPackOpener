@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_STACK_SOUND_WEST","spots":{},"doors":{"gate-steps":{"at":[[35,24]],"from":"up"}},"areas":{},"edges":{"west":{"from":33,"to":35},"east":{"from":24,"to":28}}}

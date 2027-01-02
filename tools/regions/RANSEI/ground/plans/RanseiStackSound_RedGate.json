@@ -1,0 +1,27 @@
+{
+ "name": "RanseiStackSound_RedGate",
+ "about": "the flat top of a rock in the sea, and a red gate on it; both shores lie in it",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiStackSound"],
+ "stamps": [
+  {"what": "red gate", "x": 2, "y": 2},
+  {"what": "steps out", "x": 3, "y": 9, "name": "way-down"}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 7, "y": 7, "item": "WINGED BOOTS"}
+ ],
+ "plan": [
+  "pppppppppp",
+  "pppppppppp",
+  "pp......pp",
+  "pp......pp",
+  "pp......pp",
+  "pp......pp",
+  "pp......pp",
+  "pp..dd..pp",
+  "pp..dd..pp",
+  "pp..dd..pp"
+ ]
+}

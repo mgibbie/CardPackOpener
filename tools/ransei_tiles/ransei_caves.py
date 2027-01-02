@@ -52,14 +52,14 @@ def plate():
     return c
 
 
-def sky_rock(name, theme, sky_colours, crystal, general, tree=None):
+def sky_rock(name, theme, sky_colours, crystal, general, tree=None, banks=None):
     """slabs that hang in the air: bare rock whose foot breaks off over the sky, a great crystal, plates of light"""
     import hisui
     import hisui_sky as sky
     import ransei
     leaf = theme['leaf']
     t = {**theme, 'rock': [*theme['rock'][:5], leaf[12], leaf[13], *theme['rock'][7:]]}
-    s = ransei.kingdom(name, t, tree, general, {'view': sky_colours, 'zero': crystal}, water=False, rocks=False)
+    s = ransei.kingdom(name, t, tree, general, {'view': sky_colours, 'zero': crystal, **(banks or {})}, water=False, rocks=False)
     s.shown = '.m'
     ransei.ground(s, 'm', 'floor')
     hisui.cliff(s, 'K', 'floor', 'x', 'floor', 'cliff, bare on top', against='.')

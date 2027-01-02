@@ -1,0 +1,71 @@
+{
+ "name": "RanseiIllusio_HeartReader",
+ "about": "the heart reader: a room between the roots of a tree older than the castle",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInMist",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  "..mmmmm..",
+  "..mmmmm..",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "roots",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "roots",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "pot of crystals",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

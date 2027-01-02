@@ -52,13 +52,14 @@ def make_mulberryroad(general):
 
 
 def make_thornwall(general):
-    s = ransei.kingdom('Thornwall', T, OAK, general, BANKS, rocks=True)
+    s = ransei.kingdom('Thornwall', T, OAK, general, {**BANKS, 'house': themes.ROOF['Chrysalia']}, rocks=True)
     s.shown = '.d'
     plants.fence(s, '#', 'leaf', plants.hedge('p', True), 'wall of bramble')
     silk.put_palisade(s)
     silk.put(s, 'web', 'hanging cocoon', 'ball')
     kita.put(s, 'sign', 'bush', 'crate', 'bench')
-    castles.put(s, 'low banner', bank='silk') if False else None
+    s.squeeze(3)
+    homes.put(s, 'Chrysalia', 'small house')
     plants.boulders(s, (0, 1, 2))
     return s, 'the thorn wall: walls of bramble, a palisade half red and half white'
 

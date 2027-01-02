@@ -1,0 +1,29 @@
+{
+ "name": "RanseiMirrorBend_Glade",
+ "about": "a glade on the other side of the water: the same pond, the same bridge",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiMirrorBend"],
+ "stamps": [
+  {"what": "bridge in the water", "x": 3, "y": 4, "name": "way-out"},
+  {"what": "pink crystal", "x": 12, "y": 3},
+  {"what": "bush", "x": 3, "y": 7},
+  {"what": "pebbles", "x": 11, "y": 6}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 7, "y": 2, "item": "DAWN STONE"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT",
+  "TT...........TT",
+  "TT.pppppppp..TT",
+  "TT.pppppppp..TT",
+  "TT.pppppppp..TT",
+  "TT.pppppppp..TT",
+  "TT...........TT",
+  "TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT"
+ ]
+}

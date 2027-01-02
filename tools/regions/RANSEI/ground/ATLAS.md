@@ -101,18 +101,18 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInSands`: homes of the sands: carpets, a potter's kiln, the end of the pipe, dates on strings. On it: Terrera_Lodge, Terrera_CarpetWeaver, Terrera_Potter, Terrera_WaterKeeper, Terrera_JunkDealer, BannerRoadEast_CooksHut, TerreraFarm_DateHouse, StrandRoadEast_SingersTent.
 - `RanseiSunkenHall`: a hall under the sand: yellow stone, pillars, jars. On it: CaravanRoad_SunkenHall.
 - `RanseiInTower`: the floors of the buried tower: helmets full of sand, a laid table, the map of RANSEI. On it: GreatSand_Tower4F, GreatSand_Tower3F, GreatSand_Tower2F, GreatSand_Tower1F.
-- `RanseiIllusio`: NOT DRAWN YET. On it: Illusio.
-- `RanseiMirrorBend`: NOT DRAWN YET. On it: MirrorBendWest, MirrorBendEast, MirrorBend_Glade.
-- `RanseiDreamersRoad`: NOT DRAWN YET. On it: DreamersRoad.
-- `RanseiMirageShore`: NOT DRAWN YET. On it: MirageShoreWest, MirageShoreEast.
-- `RanseiFourWinds`: NOT DRAWN YET. On it: FourWindsCross.
-- `RanseiStackSound`: NOT DRAWN YET. On it: StackSoundWest, StackSoundEast, StackSound_RedGate.
-- `RanseiInIllusio`: NOT DRAWN YET. On it: IllusioCastle_Hall, IllusioCastle_Lord.
-- `RanseiIllusioField`: NOT DRAWN YET. On it: IllusioCastle_Court, IllusioCastle_Field.
-- `RanseiInMist`: NOT DRAWN YET. On it: Illusio_Lodge, Illusio_DreamReader, Illusio_TwinSisters, Illusio_HeartReader, ThornwallEast_DiceHut, MirageShoreEast_PaintersHut, FourWindsCross_Inn, FourWindsCross_DiningHall.
-- `RanseiDreamRock`: NOT DRAWN YET. On it: IllusioFloatingRock.
-- `RanseiSnowSlope`: NOT DRAWN YET. On it: IllusioSnowyMountain, IllusioSnowyMountain_Summit.
-- `RanseiTideCave`: NOT DRAWN YET. On it: MirageShore_StackCave.
+- `RanseiIllusio`: ILLUSIO: a castle among pink crystals, lilac roofs, a dark lake, steps up to the snow. On it: Illusio.
+- `RanseiMirrorBend`: the mirror bend: still ponds between teal cones, a bridge that is only in the water. On it: MirrorBendWest, MirrorBendEast, MirrorBend_Glade.
+- `RanseiDreamersRoad`: the dreamers' road: a lake, pink footbridges, stones with sleeping faces. On it: DreamersRoad.
+- `RanseiMirageShore`: the mirage shore: a beach, teal cones, stacks, a city over the bay that is not there. On it: MirageShoreWest, MirageShoreEast.
+- `RanseiFourWinds`: the cross of four winds: towers that hum, a signpost with four arms, an inn. On it: FourWindsCross.
+- `RanseiStackSound`: the sound of the stacks: open shallows, pale stacks, bars of sand, a red gate on a rock. On it: StackSoundWest, StackSoundEast, StackSound_RedGate.
+- `RanseiInIllusio`: the castle of ILLUSIO inside. On it: IllusioCastle_Hall, IllusioCastle_Lord.
+- `RanseiIllusioField`: the court and the battlefield of ILLUSIO: a black pool, crystals that chime, platforms in the air. On it: IllusioCastle_Court, IllusioCastle_Field.
+- `RanseiInMist`: homes of ILLUSIO: a ball of crystal, clocks that disagree, roots, pictures of one city. On it: Illusio_Lodge, Illusio_DreamReader, Illusio_TwinSisters, Illusio_HeartReader, ThornwallEast_DiceHut, MirageShoreEast_PaintersHut, FourWindsCross_Inn, FourWindsCross_DiningHall.
+- `RanseiDreamRock`: the dream rock: slabs in a violet mist, pink crystals, ways of light. On it: IllusioFloatingRock.
+- `RanseiSnowSlope`: the snowy mountain of ILLUSIO: a zigzag under the peak, a frozen stream, crystals under the snow, a bell. On it: IllusioSnowyMountain, IllusioSnowyMountain_Summit.
+- `RanseiTideCave`: the cave in the stack: tide pools with a light in each. On it: MirageShore_StackCave.
 
 ## Choices that are the owner's, and what stands here
 

@@ -1,0 +1,70 @@
+{
+ "name": "RanseiMirageShoreEast_PaintersHut",
+ "about": "pictures of a city that is not there, on every wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInMist",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "picture of a city",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "another picture of a city",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "picture of a city",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "another picture of a city",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "easel",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "blue cushion",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "red futon",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

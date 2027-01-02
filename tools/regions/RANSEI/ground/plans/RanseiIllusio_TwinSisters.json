@@ -1,0 +1,101 @@
+{
+ "name": "RanseiIllusio_TwinSisters",
+ "about": "one room, two of everything",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInMist",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "bookcase with things",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "low table",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "blue futon",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "blue futon",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "pot of crystals",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "pot of crystals",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 9,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

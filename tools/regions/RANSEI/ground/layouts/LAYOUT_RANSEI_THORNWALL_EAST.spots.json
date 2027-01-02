@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_THORNWALL_EAST","spots":{},"doors":{"dice-door":{"at":[[8,13]],"from":"up"}},"areas":{},"edges":{"west":{"from":14,"to":16},"east":{"from":7,"to":11},"south":{"from":47,"to":51}}}

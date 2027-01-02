@@ -1,0 +1,124 @@
+{
+ "name": "RanseiFourWindsCross_DiningHall",
+ "about": "one long table with a guest from every side of the sky",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInMist",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 7,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "long laid table",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "what": "red cushion",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "blue cushion",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "what": "red cushion",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "what": "blue cushion",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "four clocks",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "what": "plant",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "what": "paper lamp",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 15,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
