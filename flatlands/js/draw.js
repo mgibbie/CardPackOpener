@@ -229,6 +229,11 @@ function skyAt(h) {
 /** How bright the open sky is, 0 .. 1 (night is dim, never black). */
 const daylight = (h) => (h >= 7 && h <= 18 ? 1 : h < 5 || h > 20 ? 0.32 : h < 7 ? 0.32 + 0.68 * (h - 5) / 2 : 1 - 0.68 * (h - 18) / 2);
 
+/** How a phone is held, for the layout of what is drawn over the view: 'up' (the line of slots and the words go in a strip
+ *  under the view), 'side' (they stay on it, larger), or '' (a computer: as it always was). */
+export const held = (touch) => (!touch ? '' : innerHeight > innerWidth ? 'up' : innerHeight <= 500 ? 'side' : '');
+const STRIP = 96, STRIP_W = 360;   // the strip under an upright view, in its own units: as wide as the canvas
+
 export function makeRenderer(canvas) {
 	const ctx = canvas.getContext('2d');
 	let k = 1, caches = null, cachesFor = null;
@@ -236,7 +241,10 @@ export function makeRenderer(canvas) {
 	const lightCanvas = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(light.w, light.h) : Object.assign(document.createElement('canvas'), { width: light.w, height: light.h });
 	const lctx = lightCanvas.getContext('2d'), lpix = lctx.createImageData(light.w, light.h);
 	let ease = 0;   // the feet's rise up a step, eased out for the eye
-	const HB = { x: 6, y: 6, size: 24, gap: 2 };
+	let HB = { x: 6, y: 6, size: 24, gap: 2 }, hold = '', cssK = 1;   // (cssK: page px a view px)
+	const hudK = () => (hold === 'up' ? VIEW_W / STRIP_W : hold === 'side' ? Math.max(1, 34 / (HB.size * cssK)) : 1);   // view px a HUD unit
+	/** Words in the view itself: on a phone never under 11 px on the page. */
+	const words = (px) => font(hold ? Math.max(px, 11 / cssK) : px);
 
 	function ensure(s) {
 		if (cachesFor === s.tiles) return;
@@ -429,44 +437,62 @@ export function makeRenderer(canvas) {
 		}
 	}
 	function hud(s) {
+		const z = hudK(), up = hold === 'up';
+		if (up) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#16203a'; ctx.fillRect(0, VIEW_H * k, canvas.width, canvas.height - VIEW_H * k); ctx.setTransform(k * z, 0, 0, k * z, 0, VIEW_H * k); } else if (z !== 1) ctx.setTransform(k * z, 0, 0, k * z, 0, 0);
 		for (let i = 0; i < HOTBAR; i++) {
 			const x = HB.x + i * (HB.size + HB.gap), y = HB.y, slot = s.inv[i], on = i === s.sel;
 			ctx.fillStyle = on ? 'rgba(255, 244, 200, 0.92)' : 'rgba(30, 42, 60, 0.62)'; blob(ctx, x, y, HB.size, HB.size, 5, 5, 5, 5);
 			if (on) { ctx.strokeStyle = '#ff9a00'; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, HB.size - 2, HB.size - 2); }
 			if (slot) {
 				icon(slot.k, x, y, HB.size);
-				if (slot.n > 1) { ctx.font = font(10); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText(String(slot.n), x + HB.size - 1.5, y + HB.size - 1.5); ctx.fillStyle = on ? '#3a2a10' : '#ffffff'; ctx.fillText(String(slot.n), x + HB.size - 2.5, y + HB.size - 2.5); }
+				if (slot.n > 1) { ctx.font = font(up ? 13 : 10); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText(String(slot.n), x + HB.size - 1.5, y + HB.size - 1.5); ctx.fillStyle = on ? '#3a2a10' : '#ffffff'; ctx.fillText(String(slot.n), x + HB.size - 2.5, y + HB.size - 2.5); }
 			}
 		}
 		const slot = s.inv[s.sel];
-		ctx.font = font(12); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; const name = slot ? modName(slot.m, ITEMS[slot.k].name) : '';
+		ctx.font = font(up ? 15 : 12); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; const name = slot ? modName(slot.m, ITEMS[slot.k].name) : '';
 		if (name) { ctx.fillText(name, HB.x + 2, HB.y + HB.size + 5); ctx.fillStyle = '#ffffff'; ctx.fillText(name, HB.x + 1, HB.y + HB.size + 4); }
+		ctx.setTransform(k, 0, 0, k, 0, 0);
 		// the Raider Warband: which wave, and how many are left
-		if (s.raid && s.raid.st === 1) { const left = s.mobs.filter((m) => MOBS[m.k].raid && m.hp > 0).length, text = 'Raiders · wave ' + (s.raid.wave + 1) + ' of 3 · ' + left + ' left'; ctx.font = font(12); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText(text, VIEW_W / 2 + 1, 47); ctx.fillStyle = '#ffb0a0'; ctx.fillText(text, VIEW_W / 2, 46); }
+		if (s.raid && s.raid.st === 1) { const left = s.mobs.filter((m) => MOBS[m.k].raid && m.hp > 0).length, text = 'Raiders · wave ' + (s.raid.wave + 1) + ' of 3 · ' + left + ' left'; ctx.font = words(12); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText(text, VIEW_W / 2 + 1, 47); ctx.fillStyle = '#ffb0a0'; ctx.fillText(text, VIEW_W / 2, 46); }
 		// a boss's health, along the bottom
-		{ const b = s.mobs.find((m) => MOBS[m.k].boss && m.hp > 0); if (b) { const bw = 240, x = (VIEW_W - bw) / 2, y = VIEW_H - 20; ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'; ctx.fillRect(x - 2, y - 2, bw + 4, 10); ctx.fillStyle = '#3a1f24'; ctx.fillRect(x, y, bw, 6); ctx.fillStyle = '#7fc45a'; ctx.fillRect(x, y, Math.round(bw * b.hp / MOBS[b.k].hp), 6); ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2 + 1, y - 4); ctx.fillStyle = '#fff3c4'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2, y - 5); } }
+		{ const b = s.mobs.find((m) => MOBS[m.k].boss && m.hp > 0); if (b) { const bw = 240, x = (VIEW_W - bw) / 2, y = VIEW_H - 20; ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'; ctx.fillRect(x - 2, y - 2, bw + 4, 10); ctx.fillStyle = '#3a1f24'; ctx.fillRect(x, y, bw, 6); ctx.fillStyle = '#7fc45a'; ctx.fillRect(x, y, Math.round(bw * b.hp / MOBS[b.k].hp), 6); ctx.font = words(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2 + 1, y - 4); ctx.fillStyle = '#fff3c4'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2, y - 5); } }
 		// health and mana, under the hotbar
+		if (up) ctx.setTransform(k * z, 0, 0, k * z, 0, VIEW_H * k); else if (z !== 1) ctx.setTransform(k * z, 0, 0, k * z, 0, 0);
 		{
-			const bw = 110, x = HB.x + 2, y = HB.y + HB.size + 20;
+			const bw = 110, x = HB.x + 2, y = HB.y + HB.size + (up ? 25 : 20);
 			ctx.fillStyle = 'rgba(30, 42, 60, 0.62)'; blob(ctx, x - 3, y - 3, bw + 6, 21, 4, 4, 4, 4);
 			ctx.fillStyle = '#5a1f24'; ctx.fillRect(x, y, bw, 8); ctx.fillStyle = s.safe > 0 ? '#ffb0a0' : '#e8504a'; ctx.fillRect(x, y, Math.round(bw * Math.max(0, s.hp) / s.hpMax), 8);
 			ctx.fillStyle = '#1f2f5a'; ctx.fillRect(x, y + 10, bw, 5); ctx.fillStyle = '#5a9cf0'; ctx.fillRect(x, y + 10, Math.round(bw * s.mana / s.manaMax), 5);
-			ctx.font = font(10); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#000000'; ctx.fillText(s.hp + ' / ' + s.hpMax, x + bw + 8, y - 1); ctx.fillStyle = '#ffffff'; ctx.fillText(s.hp + ' / ' + s.hpMax, x + bw + 7, y - 2);
+			ctx.font = font(up ? 14 : 10); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#000000'; ctx.fillText(s.hp + ' / ' + s.hpMax, x + bw + 8, y - 1); ctx.fillStyle = '#ffffff'; ctx.fillText(s.hp + ' / ' + s.hpMax, x + bw + 7, y - 2);
 		}
 		const hh = hour(s), mins = Math.floor((clock(s) * 24 * 60 / DAY) % 60), wxk = weatherAt(s, s.p.x, s.p.y).k, label = place(s) + '  ' + String(hh).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + (wxk === 'rain' ? '  rain' : wxk === 'wind' ? '  wind' : wxk === 'sand' ? '  sandstorm' : '');
-		ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; ctx.fillText(label, VIEW_W / 2 + 1, 9); ctx.fillStyle = '#ffffff'; ctx.fillText(label, VIEW_W / 2, 8);
+		// (on a phone the place and the hour are on the line of the health: the corner over the view is the buttons')
+		const lx = up ? STRIP_W - 8 : hold ? HB.x + 2 + 110 + 64 : VIEW_W / 2, ly = up ? HB.y + HB.size + 23 : hold ? HB.y + HB.size + 18 : 8;
+		if (up) for (let px = 14; px > 10 && (ctx.font = font(px), ctx.measureText(label).width > 165); px--);   // (a long place in bad weather)
+		ctx.textAlign = up ? 'right' : hold ? 'left' : 'center'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; ctx.fillText(label, lx + 1, ly + 1); ctx.fillStyle = '#ffffff'; ctx.fillText(label, lx, ly);
+		ctx.setTransform(k, 0, 0, k, 0, 0);
 	}
 
 	return {
 		scale: () => k,
-		/** A whole-number scale that fits the 640 x 360 view into cssW x cssH at this pixel density. */
-		resize(cssW, cssH, dpr) {
+		/** A whole-number scale that fits the 640 x 360 view into cssW x cssH at this pixel density. How a phone is held
+		 *  (`held`) gives the whole width or height to the view, and upright a strip under it for the slots and the words. */
+		resize(cssW, cssH, dpr, how = '') {
+			hold = how; HB = how === 'up' ? { x: 6, y: 8, size: 32, gap: 3 } : { x: 6, y: 6, size: 24, gap: 2 };
+			if (how) {
+				cssK = how === 'up' ? Math.min(cssW / VIEW_W, cssH / (VIEW_H + STRIP * VIEW_W / STRIP_W)) : Math.min(cssW / VIEW_W, cssH / VIEW_H);
+				const want = Math.max(1, Math.min(3, Math.ceil(cssK * dpr - 0.2))); if (want !== k) { k = want; cachesFor = null; }
+				const tall = how === 'up' ? Math.round(STRIP * VIEW_W / STRIP_W) : 0;
+				canvas.width = VIEW_W * k; canvas.height = (VIEW_H + tall) * k;
+				canvas.style.width = VIEW_W * cssK + 'px'; canvas.style.height = (VIEW_H + tall) * cssK + 'px';
+				return;
+			}
 			const nk = Math.max(1, Math.floor(Math.min(cssW * dpr / VIEW_W, cssH * dpr / VIEW_H)));
 			if (nk !== k) { k = nk; cachesFor = null; }
 			canvas.width = VIEW_W * k; canvas.height = VIEW_H * k;
 			canvas.style.width = (VIEW_W * k / dpr) + 'px'; canvas.style.height = (VIEW_H * k / dpr) + 'px';
 		},
-		hotbarSlot(vx, vy) { if (vy < HB.y || vy >= HB.y + HB.size) return -1; const i = Math.floor((vx - HB.x) / (HB.size + HB.gap)); return i >= 0 && i < HOTBAR && vx - HB.x - i * (HB.size + HB.gap) < HB.size ? i : -1; },
+		hotbarSlot(vx, vy) { const z = hudK(); vx /= z; vy = (hold === 'up' ? vy - VIEW_H : vy) / z; if (vy < HB.y || vy >= HB.y + HB.size) return -1; const i = Math.floor((vx - HB.x) / (HB.size + HB.gap)); return i >= 0 && i < HOTBAR && vx - HB.x - i * (HB.size + HB.gap) < HB.size ? i : -1; },
 		redraws: () => (caches ? caches.tiles.redraws + caches.walls.redraws + caches.liquid.redraws : 0),
 		draw(s, o = {}) {
 			ensure(s);
@@ -484,7 +510,7 @@ export function makeRenderer(canvas) {
 				body(b, camX, camY, time, i, 0);
 				for (const q of b.pets) familiar(q, camX, camY, time);
 				const name = (o.names && o.names[i]) || 'P' + (i + 1), nx = b.p.x / 256 + 6 - camX, ny = b.p.y / 256 - 6 - camY;
-				ctx.font = font(10); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(0, 0, 0, 0.7)'; ctx.fillText(name, nx + 1, ny + 1); ctx.fillStyle = TUNIC[i] || '#ffffff'; ctx.fillText(name, nx, ny);
+				ctx.font = words(10); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(0, 0, 0, 0.7)'; ctx.fillText(name, nx + 1, ny + 1); ctx.fillStyle = TUNIC[i] || '#ffffff'; ctx.fillText(name, nx, ny);
 			});
 			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time, s.seats ? s.me : 0);   // (it blinks while nothing can hurt it)
 			if (s.fish && s.fish.st) { const p = s.p, x0 = p.x / 256 + 6 + p.face * 6 - camX, y0 = p.y / 256 + 6 - camY, bob = s.fish.st === 2 ? Math.sin(time * 0.05) * 2.5 : Math.sin(time * 0.004) * 0.8, x1 = s.fish.tx * T + 8 - camX, y1 = s.fish.ty * T + 3 + bob - camY; ctx.strokeStyle = 'rgba(240, 240, 240, 0.8)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, Math.min(y0, y1) - 14, x1, y1); ctx.stroke(); ctx.fillStyle = s.fish.st === 2 ? '#ff5a4a' : '#ffffff'; disc(ctx, x1, y1, 2.2); ctx.fillStyle = '#e8504a'; disc(ctx, x1, y1 - 1, 1.2); }
@@ -511,14 +537,14 @@ export function makeRenderer(canvas) {
 			}
 			if (s.red) { ctx.fillStyle = 'rgba(170, 20, 20, 0.13)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }   // a Red Moon: the whole night is tinged
 			// what just happened, floating up
-			ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+			ctx.font = words(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
 			for (const e of s.fx) { const x = e.x - camX, y = e.y - camY - (50 - e.t) * 0.45; ctx.globalAlpha = Math.min(1, e.t / 14); ctx.fillStyle = '#000000'; ctx.fillText(e.text, x + 1, y + 1); ctx.fillStyle = e.kind === 'hurt' ? '#ff7a6a' : e.kind === 'crit' ? '#ffb347' : e.kind === 'hit' ? '#ffe08a' : '#9be28f'; ctx.fillText(e.text, x, y); }
 			ctx.globalAlpha = 1;
 			hud(s);
 			if (s.dead > 0) {
 				ctx.fillStyle = 'rgba(20, 6, 10, 0.55)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 				ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font(26); ctx.fillStyle = '#000000'; ctx.fillText('You ' + (s.why || 'died'), VIEW_W / 2 + 2, VIEW_H / 2 - 8); ctx.fillStyle = '#ff8a7a'; ctx.fillText('You ' + (s.why || 'died'), VIEW_W / 2, VIEW_H / 2 - 10);
-				ctx.font = font(13); ctx.fillStyle = '#ffffff'; ctx.fillText('You wake in ' + Math.ceil(s.dead / 60), VIEW_W / 2, VIEW_H / 2 + 16);
+				ctx.font = words(13); ctx.fillStyle = '#ffffff'; ctx.fillText('You wake in ' + Math.ceil(s.dead / 60), VIEW_W / 2, VIEW_H / 2 + 16);
 			}
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 		},

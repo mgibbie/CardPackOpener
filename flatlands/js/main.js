@@ -22,7 +22,7 @@ import { Run, hashJSON } from '/site/plat/tape.js';
 import { freshSeed } from '/site/plat/rng.js';
 import * as E from './engine.js';
 import { smartAim } from './aim.js';
-import { makeRenderer } from './draw.js';
+import { makeRenderer, held as howHeld } from './draw.js';
 import { makePackUI } from './packui.js';
 import * as Stars from '/site/stars.js';
 import { makeRecorder } from './live.js';
@@ -265,7 +265,7 @@ addEventListener('keyup', (e) => { if (e.code === 'Space') extra.delete('key:jum
 addEventListener('blur', () => extra.clear());
 
 /** A place on the page -> the view's pixels. */
-function toView(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * E.VIEW_W / r.width, y: (e.clientY - r.top) * E.VIEW_H / r.height }; }
+function toView(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * E.VIEW_W / r.width, y: (e.clientY - r.top) * E.VIEW_W / r.width }; }
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const v = toView(e); cursor.mode = 'mouse'; cursor.vx = v.x; cursor.vy = v.y; });
 canvas.addEventListener('pointerdown', (e) => {
 	const v = toView(e);
@@ -282,6 +282,7 @@ canvas.addEventListener('pointerdown', (e) => {
 	e.preventDefault(); source = 'touch'; touchOn();
 	const slot = R.hotbarSlot(v.x, v.y);
 	if (slot >= 0) { slotPick = slot + 1; sfx.play('button', 1.2, 0.5); return; }
+	if (v.y >= E.VIEW_H) return;   // (the strip under an upright view is not the world)
 	cursor.mode = 'touch'; cursor.vx = v.x; cursor.vy = v.y; cursor.id = e.pointerId;
 	try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
 	extra.add('finger:use'); latch.add('use');
@@ -430,8 +431,9 @@ $('fl-menu-btn').addEventListener('click', () => { sfx.play('button'); if (pause
 
 // ---------------------------------------------------------------- the loop
 function fit() {
-	const upright = innerHeight > innerWidth && document.body.classList.contains('fl-touch-on');
-	R.resize(innerWidth, upright ? Math.floor(innerHeight * 0.5) : innerHeight, devicePixelRatio || 1);
+	const how = howHeld(document.body.classList.contains('fl-touch-on'));
+	document.body.classList.toggle('fl-up', how === 'up'); document.body.classList.toggle('fl-side', how === 'side');
+	R.resize(innerWidth, how === 'up' ? Math.floor((innerHeight - 56) * 0.6) : innerHeight, devicePixelRatio || 1, how);
 }
 addEventListener('resize', fit);
 let acc = 0, last = performance.now(), frames = 0, slow = 0;
