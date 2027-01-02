@@ -1,0 +1,66 @@
+{
+ "name": "RanseiPugilisFarm_SleepingHall",
+ "about": "the sleeping hall of the farm: four cots, a log for a pillow",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "blue futon",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "log",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "heap of hay",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

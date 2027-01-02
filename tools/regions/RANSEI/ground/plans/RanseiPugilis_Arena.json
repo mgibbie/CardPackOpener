@@ -1,0 +1,131 @@
+{
+ "name": "RanseiPugilis_Arena",
+ "about": "the ARENA of PUGILIS: a rope round a square of sand, belts on hooks",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 7,
+   "y": 13,
+   "name": "mat"
+  },
+  {
+   "what": "belts on hooks",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "belts on hooks",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "belts on hooks",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "belts on hooks",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "belts on hooks",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "side of a ring",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "side of a ring",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "side of a ring",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "side of a ring",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "side of a ring",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "what": "side of a ring",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "low table",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "what": "blue cushion",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 16,
+   "y": 12
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

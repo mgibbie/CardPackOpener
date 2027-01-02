@@ -1,0 +1,102 @@
+{
+ "name": "RanseiPugilis_Lodge",
+ "about": "the LODGE of PUGILIS: eight sleepers who snore in time",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "healer's desk",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "what": "blue futon",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "red futon",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "blue futon",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

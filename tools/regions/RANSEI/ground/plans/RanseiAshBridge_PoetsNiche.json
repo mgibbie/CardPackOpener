@@ -1,0 +1,65 @@
+{
+ "name": "RanseiAshBridge_PoetsNiche",
+ "about": "the niche of the poet: verses from the floor to the ceiling",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWW",
+  "WWWWWWWW",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 3,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "slips of paper",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "slips of paper",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 7,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

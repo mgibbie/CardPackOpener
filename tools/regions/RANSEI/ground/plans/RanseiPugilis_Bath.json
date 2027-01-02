@@ -1,0 +1,66 @@
+{
+ "name": "RanseiPugilis_Bath",
+ "about": "the bath of PUGILIS: a tub for twelve wrestlers",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "bath",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "bath",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "what": "kettle and cup",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "log",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "log",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "slips of paper",
+   "x": 4,
+   "y": 0
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

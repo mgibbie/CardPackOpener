@@ -76,14 +76,14 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInChrysalia`: the castle of CHRYSALIA inside. On it: ChrysaliaCastle_Hall, ChrysaliaCastle_Lord.
 - `RanseiChrysaliaField`: the court of raked gravel and the ball court of CHRYSALIA: lanes, paper screens, a bamboo pipe. On it: ChrysaliaCastle_Court, ChrysaliaCastle_Field.
 - `RanseiGlowCave`: hollows where mushrooms light the rock green and blue. On it: ChrysaliaRavine_Hollow.
-- `RanseiPugilis`: NOT DRAWN YET. On it: Pugilis.
-- `RanseiWrestlersMeadow`: NOT DRAWN YET. On it: WrestlersMeadow.
-- `RanseiAshBridge`: NOT DRAWN YET. On it: AshBridge.
-- `RanseiBannerRoad`: NOT DRAWN YET. On it: BannerRoadWest.
-- `RanseiPugilisPark`: NOT DRAWN YET. On it: PugilisPark.
-- `RanseiPugilisFarm`: NOT DRAWN YET. On it: PugilisFarm.
+- `RanseiPugilis`: PUGILIS: a white keep with dark red roofs, banks of seats round a ring in a pool, champions of stone, a blue bell. On it: Pugilis.
+- `RanseiWrestlersMeadow`: the wrestlers' meadow: green downs, rings worn by feet, a striped tent with jugs, a brook. On it: WrestlersMeadow.
+- `RanseiAshBridge`: the ash bridge: thirty tiles of black stone over deep water. On it: AshBridge.
+- `RanseiBannerRoad`: the road of banners: red cliffs, rows of banners, a red gate with two roofs. On it: BannerRoadWest.
+- `RanseiPugilisPark`: the park of PUGILIS: a red beam, logs, a slide, coloured blocks, balls, a sandpit. On it: PugilisPark.
+- `RanseiPugilisFarm`: the farm of PUGILIS: a field in rings, a long barn, heaps of straw with the print of a fist. On it: PugilisFarm.
 - `RanseiInPugilis`: the castle of PUGILIS inside. On it: PugilisCastle_Hall, PugilisCastle_Lord.
-- `RanseiPugilisField`: NOT DRAWN YET. On it: PugilisCastle_Court, PugilisCastle_Field.
+- `RanseiPugilisField`: the court and the battlefield of PUGILIS: rings of sand, banks of seats, bells. On it: PugilisCastle_Court, PugilisCastle_Field.
 
 ## Choices that are the owner's, and what stands here
 
