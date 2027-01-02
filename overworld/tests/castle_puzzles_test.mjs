@@ -1,6 +1,6 @@
 // castle_puzzles_test.mjs — the battlefields of RANSEI's castles (castle_puzzles.js), walked every way there is over the real
 // layouts: each can be won, none can be won by only walking up to the door, and none leaves you where you can neither win nor leave.
-import { PUZZLES, puzzleFor, stands, SPECTRA, NIXTORM, FONTAINE, DRAGNOR, dragnorLights } from '../castle_puzzles.js';
+import { PUZZLES, bankOf, puzzleFor, stands, SPECTRA, NIXTORM, FONTAINE, DRAGNOR, dragnorLights } from '../castle_puzzles.js';
 import { field, explore, hints, won, shortest, traps } from './lib/castle_solver.mjs';
 
 let pass = 0, fail = 0;
@@ -41,6 +41,18 @@ for (const k of names) {
 	const p = PUZZLES.RanseiFontaineCastle_Field;
 	ok(p.refuse({ open: 3 }, [FONTAINE.gap, 11], [FONTAINE.gap, 10]) && !p.refuse({ open: 1 }, [FONTAINE.gap, 11], [FONTAINE.gap, 10]), 'the far bank is too high when the river is gone');
 	ok(!p.refuse({ open: 3 }, [8, 14], [8, 15]), 'the near bank is not');
+}
+// FONTAINE: the low water and the bare bed keep to the river: each kind of bank tile has a picture of its own shape
+{
+	const p = PUZZLES.RanseiFontaineCastle_Field, f = field('Fontaine'), shape = new Map(), tile = new Map(), odd = [];
+	for (const q of p.pieces({ open: 1 }).filter(q => q.p.startsWith('low_') && !FONTAINE.broken.some(([x, y]) => x === q.x && y === q.y))) {
+		const t = f.raw(q.x, q.y) & 0x3FF, b = bankOf(q.x, q.y);
+		if (!f.water(q.x, q.y) || (shape.get(t) ?? b) !== b || (tile.get(b) ?? t) !== t || q.p !== 'low_' + b) odd.push(`${q.x},${q.y} ${t} ${b}`);
+		shape.set(t, b); tile.set(b, t);
+	}
+	ok(!odd.length && shape.size > 5, `FONTAINE: the water has the shape of its banks: ${odd.slice(0, 4).join('; ')}`);
+	ok(FONTAINE.broken.every(([x, y]) => p.pieces({ open: 3 }).some(q => q.p === 'bed_mid' && q.x === x && q.y === y)), 'no water is left under the torn bridge');
+	ok(p.cells({ open: 3 }).length === FONTAINE.broken.length, 'and its banks stay when the river is gone');
 }
 // DRAGNOR: a POKéMON that shrugs off a colour makes it safe; white never hurts
 {

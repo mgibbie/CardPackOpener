@@ -69,10 +69,11 @@ export function mapIsUnlit() {
 // Veilstone Gym is dark until its trainers are beaten: its scripts set how far you can see, 0 (all of it) to 8
 // (nothing), and each win widens it a pixel a frame (field_screen_effect.c). Left behind with the map.
 const FLASH_RADII = [200, 72, 64, 56, 48, 40, 32, 24, 0];
-const flash = { level: 0, from: 0, at: 0, ms: 0 };
+const SHADE = 0.94;   // how black the dark is
+const flash = { level: 0, from: 0, at: 0, ms: 0, shade: SHADE };
 const flashRadius = level => FLASH_RADII[Math.max(0, Math.min(8, level | 0))];
 export const flashLevel = () => flash.level;
-export function setFlashLevel(level) { Object.assign(flash, { level: Math.max(0, Math.min(8, level | 0)), ms: 0 }); }
+export function setFlashLevel(level, shade = SHADE) { Object.assign(flash, { level: Math.max(0, Math.min(8, level | 0)), ms: 0, shade }); }
 /** Widens (or narrows) the light to that level. Returns how long it takes. */
 export function animateFlash(level) {
 	const from = flashRadius(flash.level), ms = Math.round(Math.abs(flashRadius(level) - from) * 1000 / 60);
@@ -92,9 +93,10 @@ export function drawCaveDark(ctx, camX, camY) {
 	if (DARK_R == null) return;
 	const cx = Math.round(player.px + META / 2 - camX);
 	const cy = Math.round(player.py + META / 2 - camY);
+	const dark = `rgba(0,0,0,${mapIsUnlit() ? SHADE : flash.shade})`;
 	ctx.save();
 	// everything outside the sight radius is solid dark...
-	ctx.fillStyle = 'rgba(0,0,0,0.94)';
+	ctx.fillStyle = dark;
 	ctx.beginPath();
 	ctx.rect(0, 0, VIEW_W, VIEW_H);
 	ctx.arc(cx, cy, DARK_R, 0, Math.PI * 2);
@@ -102,7 +104,7 @@ export function drawCaveDark(ctx, camX, camY) {
 	// ...and the rim fades in, so the edge of sight is soft rather than a cut circle
 	const g = ctx.createRadialGradient(cx, cy, Math.max(0, DARK_R - DARK_FADE), cx, cy, DARK_R);
 	g.addColorStop(0, 'rgba(0,0,0,0)');
-	g.addColorStop(1, 'rgba(0,0,0,0.94)');
+	g.addColorStop(1, dark);
 	ctx.fillStyle = g;
 	ctx.beginPath();
 	ctx.arc(cx, cy, DARK_R, 0, Math.PI * 2);

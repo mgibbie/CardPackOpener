@@ -1,9 +1,10 @@
 // castle_field_test.mjs — the castles' battlefields under the game's own feet: for each, the way castle_puzzles_test.mjs proves
 // is walked with the real Player over the real layout (engine.js), key by key, and every key must end where the rules say.
 // Then what lies round it: leaving starts a field over, a save goes on where it was, a won field is open, other maps know nothing.
+import { readFileSync } from 'node:fs';
 import { World, Player } from '../engine.js';
 import { PUZZLES, entryOf, puzzleFor, wonFlag } from '../castle_puzzles.js';
-import { castleField } from '../castle_field.js';
+import { castleField, hides } from '../castle_field.js';
 import { PIECES } from '../castle_pieces.js';
 import { GLOWS } from '../castle_glow.js';
 import { field, explore, wayOf } from './lib/castle_solver.mjs';
@@ -21,7 +22,7 @@ function game(map, f) {
 	w.behaviorAt = (x, y) => first?.get(w.gridAt(x, y) & 0x3FF) || 0;   // (by the tile, so a tile painted over behaves as what it wears)
 	const player = new Player(w), S = { castle: null, loading: false }, said = [], flags = new Set();
 	let t = 1000, due = [];
-	const host = { world: w, player, S, now: () => t, later: (fn, ms) => due.push([t + ms, fn]), sfx() { }, hud: m => said.push(m), dark: l => { host.level = l; }, save() { host.saves++; }, saves: 0, taken: () => false, resists: () => false, flag: n => flags.has(n) };
+	const host = { world: w, player, S, now: () => t, later: (fn, ms) => due.push([t + ms, fn]), sfx() { }, hud: m => said.push(m), dark: (l, shade) => { host.level = l; host.shade = shade; }, save() { host.saves++; }, saves: 0, taken: () => false, resists: () => false, flag: n => flags.has(n) };
 	const c = castleField(host);
 	w.dry = c.dry;
 	player.blocked = c.blocks; player.stepRefused = c.refuses; player.onBump = c.bump; player.onArrive = c.step; player.canStep = () => !S.loading;
@@ -80,6 +81,18 @@ for (const map of Object.keys(PUZZLES)) {
 	ok(!g.c.blocks(...f.goal) && !g.c.step() && !g.c.press(1, 1), `${k}: and nothing is in the way`);
 }
 
+// SPECTRA: behind a statue you are still seen; beside it or before it, it is whole
+{
+	const [, , w, , left, up] = PIECES.statue, at = (dx, dy) => hides({ px: 160, py: 160 }, 160 + dx * 16, 160 + dy * 16, left, w, 16 - up);
+	ok(at(0, -1) && at(0, -2) && !at(0, 1) && !at(0, -4) && !at(2, -1) && !at(-2, -1) && !at(1, 0), 'a statue before you is seen through, and only then');
+}
+// YAKSHA: its dark is lighter than a cave's, and a cave's is as it was
+{
+	const g = game('RanseiYakshaCastle_Field', field('Yaksha')), src = readFileSync(new URL('../ow_render.js', import.meta.url), 'utf8');
+	g.c.arrive();
+	ok(g.host.level === 6 && g.host.shade === .7, `the hall is dark, and not black (${g.host.shade})`);
+	ok(/const SHADE = 0\.94;/.test(src) && /setFlashLevel\(level, shade = SHADE\)/.test(src) && /mapIsUnlit\(\) \? SHADE : flash\.shade/.test(src), 'every other dark place keeps its own');
+}
 ok(PIECES.shut, 'the barred door has a picture');
 // every other map: nothing at all, and not a tile touched
 for (const map of ['PewterCity_Gym', 'RanseiAuroraCastle_Field', 'SootopolisCity_Gym_1F', undefined]) {

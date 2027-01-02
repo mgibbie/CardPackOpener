@@ -5,6 +5,8 @@ import { entryOf, puzzleFor, stands, wonFlag } from './castle_puzzles.js';
 
 const META = 16;
 const same = (a, b) => JSON.stringify(Object.keys(a)) === JSON.stringify(Object.keys(b));
+/** Does that piece, `tall` above the foot of its tile and `wide` from `left`, stand before whoever is at px, py and hide them? */
+export const hides = (q, px, py, left, wide, tall) => q.py > py && q.py + 16 - tall < py + 4 && q.px + left < px + 14 && q.px + left + wide > px + 2;
 const WAIT = 420;   // (ms between two pushes: a key held down pushes on and on)
 
 export function castleField(host) {
@@ -35,7 +37,7 @@ export function castleField(host) {
 		}
 		if (Object.keys(keep).length) ground.set(map, keep);
 	}
-	const refresh = h => { paint(h.p, h.s, h.map); if (h.p.dark) host.dark(h.p.dark(h.s)); };
+	const refresh = h => { paint(h.p, h.s, h.map); if (h.p.dark) host.dark(h.p.dark(h.s), h.p.shade); };
 
 	/** You are set down somewhere else, with no key answered till you stand there. */
 	function carry([x, y], how) {

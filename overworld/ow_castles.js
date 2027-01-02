@@ -4,7 +4,7 @@
 import { npcs, hud, items, player, trainers, world } from './ow_core.js';
 import { getImage } from './engine.js';
 import * as Story from './events.js';
-import { castleField } from './castle_field.js';
+import { castleField, hides } from './castle_field.js';
 import { PIECES } from './castle_pieces.js';
 import { drawGlow } from './castle_glow.js';
 import { savePos } from './ow_input.js';
@@ -17,7 +17,7 @@ import { sfx } from './sound.js';
 export const castle = castleField({
 	world, player, S, sfx,
 	hud: text => { hud.textContent = text; },
-	dark: level => setFlashLevel(level), save: () => savePos(), now: () => performance.now(), later: (fn, ms) => setTimeout(fn, ms),
+	dark: (level, shade) => setFlashLevel(level, shade), save: () => savePos(), now: () => performance.now(), later: (fn, ms) => setTimeout(fn, ms),
 	flag: name => !!Story.getFlag(name),
 	taken: (x, y) => npcs.npcBlocks(x, y, player.elev) || trainers.occupied(x, y, player.elev) || items.occupied(x, y),
 	resists: type => { const lead = S.party && leadMon(S.party); return !!lead?.types && effectiveness(type, lead.types) < 1; },
@@ -46,7 +46,10 @@ function drawPiece(ctx, q, camX, camY) {
 	if (!at) { drawGlow(ctx, q, x, y, performance.now()); return; }
 	const im = sheet('fx/ransei_pieces.png'); if (!im) return;
 	const [sx, sy, w, h, ox, oy] = at;
+	const over = !q.flat && hides(q, player.px, player.py, ox, w, 16 - oy);   // (you behind a statue: it is seen through)
+	if (over) { ctx.save(); ctx.globalAlpha = .45; }
 	ctx.drawImage(im, sx, sy, w, h, x + ox, y + oy, w, h);
+	if (over) ctx.restore();
 }
 let now = [];
 /** What lies on the ground, drawn before the people. */

@@ -152,6 +152,17 @@ def main():
         if edge: l, r = (min(edge), max(edge)) if l is None or len(edge) > 1 else (min(l, *edge), max(r, *edge))
         for x in range(ice.width): ice.putpixel((x, y), whole.getpixel((x, y)) if l is not None and l <= x <= r and y < 45 else (0, 0, 0, 0))
     out.update(drawn())
+    # FONTAINE's river, low and gone: on the water's own pixels (where the castle's tiles leave the sea of the shared ones to be seen), not on its banks
+    f = fields.setdefault('fontaine', None) or Field('fontaine', data)
+    for bank, (x, y) in {'mid': (8, 12), 'n': (8, 11), 's': (8, 14), 'ne': (4, 10), 'nw': (25, 10), 'sw': (24, 15), 'cne': (4, 11), 'cnw': (25, 11), 'csw': (24, 14)}.items():
+        own = f.crop(x, y, 1, 1); low, bed = Image.new('RGBA', (16, 16)), Image.new('RGBA', (16, 16))
+        for a in range(16):
+            for b in range(16):
+                if own.getpixel((a, b))[3]: continue
+                low.putpixel((a, b), (208, 240, 232, 107))
+                n = (a * 7 + b * 11) % 31
+                bed.putpixel((a, b), (168, 144, 112, 255) if n == 0 else (224, 204, 164, 255) if n == 5 else (196, 172, 132, 255) if (a + b * 3) % 16 > 2 else (188, 162, 124, 255))
+        out['low_' + bank], out['bed_' + bank] = (low, (0, 0)), (bed, (0, 0))
     out['stakes'] = (out['pales_h'][0].copy(), (0, 0))
     out['flag'] = (tint(out['flag'][0], lambda r, g, b: (b // 2, g, r) if r > g + 30 and b > 60 else None), out['flag'][1])   # (yours: blue where theirs is pink)
     torn = out['screen'][0].copy(); d = ImageDraw.Draw(torn); d.polygon([(18, 3), (30, 6), (44, 3), (47, 15), (42, 27), (30, 31), (19, 27), (22, 15)], fill=(0, 0, 0, 0)); out['torn'] = (torn, (0, -16))

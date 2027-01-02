@@ -108,6 +108,12 @@ export const FONTAINE = { wheels: [[8, 16], [20, 16]], gap: 11, drift: 2, ashore
 const wet = (x, y) => (y >= 11 && y <= 14 && (x < 13 || x > 16)) || (y === 10 && (x < 5 || x > 24)) || (y === 15 && x > 23);
 FONTAINE.stakes = [...row(9, 2, 4), ...row(10, 5, 12), ...row(10, 17, 24), ...row(9, 25, 27)].filter(([x]) => x !== FONTAINE.gap);
 const RIVER = Array.from({ length: 6 }, (_, j) => row(10 + j, 0, 29)).flat().filter(([x, y]) => wet(x, y));
+/** Which of its sides and corners are bank: the water's picture stops there. (The bridge lies over the river, and the river runs on past the map.) */
+const river = (x, y) => wet(x, y) || x < 0 || x > 29 || (x > 12 && x < 17 && y >= 11 && y <= 14);
+export const bankOf = (x, y) => {
+	const sides = [['n', 0, -1], ['s', 0, 1], ['w', -1, 0], ['e', 1, 0]].filter(([, a, b]) => !river(x + a, y + b)).map(([k]) => k).join('');
+	return sides || [['cnw', -1, -1], ['cne', 1, -1], ['csw', -1, 1], ['cse', 1, 1]].filter(([, a, b]) => !river(x + a, y + b)).map(([k]) => k).join('') || 'mid';
+};
 const fontaine = {
 	gate: null, wet,
 	start: () => ({ open: 0 }),
@@ -129,9 +135,11 @@ const fontaine = {
 	},
 	refuse: (s, from, to) => fontaine.height(s) === 0 && wet(...from) && !wet(...to) && to[1] < from[1] ? 'The bank is too high to climb from the bare bed.' : null,
 	done: () => true,
-	pieces: s => [...(fontaine.height(s) === 1 ? RIVER.map(([x, y]) => flat('shallow', x, y)) : []),
+	pieces: s => [...(fontaine.height(s) < 2 ? RIVER.map(([x, y]) => flat((fontaine.height(s) ? 'low_' : 'bed_') + bankOf(x, y), x, y)) : []),
+		...(fontaine.height(s) < 2 ? FONTAINE.broken.map(([x, y]) => flat(fontaine.height(s) ? 'low_mid' : 'bed_mid', x, y)) : []),   // (and under the torn bridge)
+		...(fontaine.height(s) === 1 ? RIVER.filter(([x, y]) => bankOf(x, y) === 'mid').map(([x, y]) => flat('gleam', x, y)) : []),
 		...FONTAINE.stakes.map(([x, y]) => stand('stakes', x, y)), ...FONTAINE.wheels.map(([x, y], i) => stand('wheel' + bit(s.open, i), x, y))],
-	cells: s => [...FONTAINE.broken.map(([x, y]) => [x, y, 8, 12]), ...(fontaine.height(s) ? [] : RIVER.map(([x, y]) => [x, y, 14, 17]))],
+	cells: () => FONTAINE.broken.map(([x, y]) => [x, y, 8, 12]),
 };
 
 // ---------- VIOLIGHT: buttons and coloured current ----------
@@ -343,7 +351,7 @@ export const YAKSHA = {
 	bars: [[10, 2], [10, 3], [9, 4]], cell: [6, 3], tunnel: [2, 2], out: [14, 26], gate: [14, 6],
 };
 const yaksha = {
-	gate: YAKSHA.gate,
+	gate: YAKSHA.gate, shade: .7,   // (a cave's dark is .94: here one is to make out the lanterns still to be lit)
 	start: () => ({ what: [...YAKSHA.what], open: 0, lit: 0 }),
 	dark: s => Math.max(0, 6 - [0, 1, 2, 3, 4, 5].filter(i => bit(s.lit, i)).length),
 	solid: (s, x, y) => at(YAKSHA.bars, x, y) >= 0,

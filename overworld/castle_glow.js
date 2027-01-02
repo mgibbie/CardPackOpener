@@ -20,7 +20,7 @@ export const GLOWS = {
 	},
 	beam(ctx, q, x, y, t) { ctx.fillStyle = `rgba(240,56,48,${.3 + .12 * beat(t, 140)})`; ctx.fillRect(x, y, 16, 16); ctx.fillStyle = 'rgba(255,200,190,.55)'; ctx.fillRect(x + 7, y + 7, 2, 2); },
 	light(ctx, q, x, y, t) { ctx.fillStyle = `rgba(${TINT[q.tint]},.42)`; ctx.fillRect(x, y, 16, 16); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(x + (q.x * 7 + Math.floor(t / 80)) % 15, y + (q.y * 5 + 15 - Math.floor(t / 50) % 16) % 15, 1, 2); },
-	shallow(ctx, q, x, y, t) { ctx.fillStyle = 'rgba(208,240,232,.42)'; ctx.fillRect(x, y, 16, 16); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(x + (Math.floor(t / 70) + q.y * 5) % 14, y + 4 + q.x % 3 * 3, 4, 1); },   // (the gleam runs the way the water pulls)
+	gleam(ctx, q, x, y, t) { ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(x + (Math.floor(t / 70) + q.y * 5) % 13, y + 4 + q.x % 3 * 3, 4, 1); },   // (the gleam runs the way the water pulls)
 	shadow(ctx, q, x, y) { ctx.fillStyle = 'rgba(16,16,32,.5)'; ctx.fillRect(x + 2, y, 13, 3); ctx.fillRect(x + 4, y + 3, 11, 2); },
 	crack(ctx, q, x, y) { ctx.fillStyle = 'rgba(40,96,152,.9)'; for (const [a, b] of [[3, 2], [4, 3], [5, 5], [6, 6], [7, 8], [6, 10], [5, 12], [8, 8], [10, 7], [11, 5], [13, 4], [9, 10], [10, 12], [12, 13]]) ctx.fillRect(x + a, y + b, 2, 1); },
 };
