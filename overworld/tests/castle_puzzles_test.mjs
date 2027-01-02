@@ -1,7 +1,7 @@
 // castle_puzzles_test.mjs — the battlefields of RANSEI's castles (castle_puzzles.js), walked every way there is over the real
 // layouts: each can be won, none can be won by only walking up to the door, and none leaves you where you can neither win nor leave.
 import { PUZZLES, puzzleFor, stands, SPECTRA, NIXTORM, FONTAINE, DRAGNOR, dragnorLights } from '../castle_puzzles.js';
-import { field, explore, won, shortest, traps } from './lib/castle_solver.mjs';
+import { field, explore, hints, won, shortest, traps } from './lib/castle_solver.mjs';
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -13,14 +13,7 @@ for (const m of [undefined, null, '', 'PewterCity_Gym', 'RanseiAuroraCastle_Fiel
 const LEAST = { Ignis: 60, Greenleaf: 40, Fontaine: 25, Violight: 60, Chrysalia: 30, Pugilis: 30, Terrera: 60, Illusio: 30, Cragspur: 60, Yaksha: 20, Viperia: 50, Avia: 35, Valora: 40, Spectra: 40, Nixtorm: 10, Dragnor: 25 };
 for (const k of names) {
 	const p = PUZZLES[`Ransei${k}Castle_Field`], f = field(k), win = won(p, f), opts = {};
-	if (k === 'Yaksha') opts.key = s => [s.what, s.open];   // (the lanterns only light the hall)
-	if (k === 'Spectra') {                                   // (four statues anywhere: too many states to see them all)
-		const near = n => {
-			const left = SPECTRA.flames.filter((_, i) => !((n.s.got >> i) & 1)), far = ([x, y]) => Math.abs(x - n.x) + Math.abs(y - n.y);
-			return left.length * 24 + (left.length ? Math.min(...left.map(far)) : far(f.goal));
-		};
-		Object.assign(opts, { until: win, limit: 50000, rank: n => n.deep + 2 * near(n) });
-	}
+	Object.assign(opts, hints(k, f)); if (k === 'Spectra') opts.until = win;
 	const r = explore(p, f, opts), way = shortest(r, win);
 	ok(way, `${k}: the lord's door can be reached`);
 	ok(way?.length >= LEAST[k], `${k}: and not at once (${way?.length} moves)`);

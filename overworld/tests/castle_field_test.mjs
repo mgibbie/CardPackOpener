@@ -2,11 +2,11 @@
 // is walked with the real Player over the real layout (engine.js), key by key, and every key must end where the rules say.
 // Then what lies round it: leaving starts a field over, a save goes on where it was, a won field is open, other maps know nothing.
 import { World, Player } from '../engine.js';
-import { PUZZLES, SPECTRA, entryOf, puzzleFor, wonFlag } from '../castle_puzzles.js';
+import { PUZZLES, entryOf, puzzleFor, wonFlag } from '../castle_puzzles.js';
 import { castleField } from '../castle_field.js';
 import { PIECES } from '../castle_pieces.js';
 import { GLOWS } from '../castle_glow.js';
-import { field, explore, won } from './lib/castle_solver.mjs';
+import { field, explore, wayOf } from './lib/castle_solver.mjs';
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -37,11 +37,7 @@ function game(map, f) {
 }
 
 for (const map of Object.keys(PUZZLES)) {
-	const k = map.slice(6, -12), p = PUZZLES[map], f = field(k), win = won(p, f), opts = { until: win };
-	if (k === 'Yaksha') opts.key = s => [s.what, s.open];
-	if (k === 'Spectra') opts.rank = n => { const left = SPECTRA.flames.filter((_, i) => !((n.s.got >> i) & 1)), far = ([x, y]) => Math.abs(x - n.x) + Math.abs(y - n.y); return n.deep + 2 * (left.length * 24 + (left.length ? Math.min(...left.map(far)) : far(f.goal))); };
-	const r = explore(p, f, opts), way = [];
-	for (let n = r.nodes.find(win); n; n = r.nodes[n.from]) way.unshift(n);
+	const k = map.slice(6, -12), p = PUZZLES[map], f = field(k), way = wayOf(k);
 	const g = game(map, f), before = JSON.stringify(g.layout.map);
 	ok(f.ways.some(([x, y]) => x === entryOf(map)[0] && y === entryOf(map)[1] + 1) && f.open(...entryOf(map)), `${k}: the place at the gate is inside it`);
 	g.player.setTile(way[0].x, way[0].y);
@@ -61,7 +57,7 @@ for (const map of Object.keys(PUZZLES)) {
 	ok(!lost, `${k}: the real player walks it: ${lost}`);
 	ok(g.player.tx === f.goal[0] && g.player.ty === f.goal[1], `${k}: and stands before the lord's door`);
 
-	const plain = [...new Set(r.nodes.slice(0, 3000).concat(way).flatMap(n => p.pieces(n.s).map(q => q.p)))].filter(q => !PIECES[q] && !GLOWS[q] && q !== 'wrestler');
+	const plain = [...new Set(explore(p, f, { limit: 3000 }).nodes.concat(way).flatMap(n => p.pieces(n.s).map(q => q.p)))].filter(q => !PIECES[q] && !GLOWS[q] && q !== 'wrestler');
 	ok(!plain.length, `${k}: every piece has a picture: ${plain}`);
 
 	// a save half-way goes on as it was

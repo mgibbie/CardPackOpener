@@ -1,6 +1,6 @@
 // castle_solver.mjs — walks a battlefield of RANSEI's castles as a player would, every way there is, over the real layout.
 import { readFileSync } from 'node:fs';
-import { stands } from '../../castle_puzzles.js';
+import { PUZZLES, SPECTRA, entryOf, stands } from '../../castle_puzzles.js';
 
 const GROUND = new URL('../../../tools/regions/RANSEI/ground/', import.meta.url);
 const json = f => JSON.parse(readFileSync(new URL(f, GROUND), 'utf8'));
@@ -99,4 +99,22 @@ export function traps(r, f, win) {
 	r.nodes.forEach((n, i) => { if (win(n) || f.ways.some(([x, y]) => x === n.x && y === n.y)) { good[i] = 1; q.push(i); } });
 	while (q.length) for (const k of back[q.pop()]) if (!good[k]) { good[k] = 1; q.push(k); }
 	return r.nodes.filter((_, i) => !good[i]);
+}
+/** What `explore` needs to know of one castle. */
+export function hints(kingdom, f) {
+	if (kingdom === 'Yaksha') return { key: s => [s.what, s.open] };   // (the lanterns only light the hall)
+	if (kingdom !== 'Spectra') return {};
+	const near = n => {                                                  // (four statues anywhere: too many states to see them all)
+		const left = SPECTRA.flames.filter((_, i) => !((n.s.got >> i) & 1)), far = ([x, y]) => Math.abs(x - n.x) + Math.abs(y - n.y);
+		return left.length * 24 + (left.length ? Math.min(...left.map(far)) : far(f.goal));
+	};
+	return { limit: 50000, rank: n => n.deep + 2 * near(n) };
+}
+/** A way to win: where you stand and how the field stands after each key ({ x, y, s, how: 'up' | 'press up' | 'bump up' }, the first is the start).
+ *  `gate`: from the square before the gate, where a player is set down. */
+export function wayOf(kingdom, { gate = false } = {}) {
+	const map = `Ransei${kingdom}Castle_Field`, p = PUZZLES[map], f = field(kingdom), win = won(p, f), way = [], [x, y] = entryOf(map);
+	const r = explore(p, f, { ...hints(kingdom, f), until: win, ...(gate && { from: [{ s: p.start(), x, y }] }) });
+	for (let n = r.nodes.find(win); n; n = r.nodes[n.from]) way.unshift(n);
+	return way;
 }

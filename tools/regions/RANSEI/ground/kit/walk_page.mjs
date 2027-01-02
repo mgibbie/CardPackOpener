@@ -20,6 +20,8 @@
 //            film clock, then with reduced motion (must be 0), then running; the first four times as pictures
 //   time     milliseconds the game's own work for a frame takes, three rounds over the maps of --time A,B:x:y,... (any map of the game:
 //            put one of another region of like size beside yours). One clock for all: compare within one run only
+//   puzzles  each castle's battlefield, won with the keys from the gate to the lord's door (the way overworld/tests/lib/castle_solver.mjs
+//            finds): after every key the game must stand where the rules say. Half-way the page is loaded anew. Four pictures of each
 // The story is not in yet: the player has every field move, nobody asks for a badge, wild grass is off (as in sinnoh_walk_lib.mjs).
 // The region's scripts and words are not found: that is known and left out of the log.
 import fs from 'node:fs'; import path from 'node:path';
@@ -202,6 +204,31 @@ const DO = {
 			await still(null); await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); await page.evaluate(() => window.__feet.frame(4)); await keep('r0'); const rest = []; for (let i = 0; i < 4; i++) { await page.evaluate(() => window.__feet.frame(13)); await keep('r1'); rest.push((await differs('r0', 'r1', 0, 0, true)).share); }
 			await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]); await page.evaluate(() => window.__feet.frame(4)); const run = []; await keep('r0'); for (let i = 0; i < 4; i++) { await page.evaluate(() => window.__feet.frame(13)); await keep('r1'); run.push((await differs('r0', 'r1', 0, 0, true)).share); }
 			await quiet(false); log.push({ at: key, ok: moved.some(v => v > 0) && run.some(v => v > 0) && rest.every(v => v === 0), moved, reduced: rest, running: run, errors: news() }); console.log(key, 'moves', moved.join(' '), '| reduced motion', rest.join(' '), '| running', run.join(' '));
+		}
+		return log;
+	},
+	async puzzles() {
+		const { wayOf } = await import('../../../../../overworld/tests/lib/castle_solver.mjs'), { PUZZLES, entryOf } = await import('../../../../../overworld/castle_puzzles.js'), log = [];
+		for (const m of maps.filter(m => PUZZLES[m.name])) {
+			const name = short(m.name), way = wayOf(name.slice(0, -12), { gate: true }), at = entryOf(m.name); news();
+			await put(m.id, at[0], at[1], 'up'); await shot(name + '_0');
+			const stands = () => page.evaluate(async () => { const { S } = await import('/overworld/ow_state.js'), p = window.__ow.player; return { x: p.tx, y: p.ty, surf: p.surfing, s: S.castle?.s || null }; });
+			const key = how => page.evaluate(async how => {
+				const F = window.__feet, p = window.__ow.player, { S } = await import('/overworld/ow_state.js'), d = how.split(' ').at(-1), busy = () => p.moving || S.loading;
+				const send = (t, c) => window.dispatchEvent(new KeyboardEvent(t, { code: c, key: c === 'KeyZ' ? 'z' : c, bubbles: true, cancelable: true })), arrow = 'Arrow' + d[0].toUpperCase() + d.slice(1);
+				await F.frame(30);   // (a push counts again after a while)
+				if (how.startsWith('press')) { p.facing = d; await F.tap('z', 2); } else { const was = p.tx + ',' + p.ty, st = JSON.stringify(S.castle); send('keydown', arrow); for (let i = 0; i < 12 && !busy() && p.tx + ',' + p.ty === was && JSON.stringify(S.castle) === st; i++) await F.frame(1); send('keyup', arrow); }
+				for (let i = 0, calm = 0; i < 900 && calm < 4; i++) { calm = busy() ? 0 : calm + 1; await F.frame(1); }
+			}, how);
+			let why = null; const steps = way.slice(1);
+			for (const [i, n] of steps.entries()) {
+				if (why) break;
+				await key(n.how); const s = await stands();
+				if (s.x !== n.x || s.y !== n.y || s.surf) why = `key ${i + 1} of ${steps.length} (${n.how}): at ${s.x},${s.y}${s.surf ? ' SURFING' : ''} and not at ${n.x},${n.y}`;
+				if (i === steps.length >> 2 || i === steps.length - 1) await shot(name + (i === steps.length - 1 ? '_3' : '_1'));
+				if (i === steps.length >> 1) { await shot(name + '_2'); await g.reload(); const t = await stands(); if (!why && (t.x !== s.x || t.y !== s.y || JSON.stringify(t.s) !== JSON.stringify(s.s))) why = `loaded anew: at ${t.x},${t.y} ${JSON.stringify(t.s)} and not ${s.x},${s.y} ${JSON.stringify(s.s)}`; }
+			}
+			log.push({ map: name, ok: !why, keys: steps.length, why, errors: news() }); console.log(name, why || `won with ${steps.length} keys`, log.at(-1).errors.join(' | '));
 		}
 		return log;
 	},
