@@ -60,9 +60,9 @@ T = {
                      'fce8ff c088e0 8858b8 5c3890 d8a8f0 a878d0', stone='f4ecf8 d0c4dc a898bc 7c6c98 50446c', flowers='fff0fc f8d068 f878b8', moss='8c70a0 604c7c', hole='100820', line='281c3c', bark='b08c9c 785c74 503c58 302440'),
     # snow and blue ice
     'Nixtorm': theme('ffffff e8f4fc c0d8ec 90b0d4', 'ecf8fc b0d4e8 6898bc 385c8c', 'd8f4fc a8d4f0 74a8d8 4c7cb4 345890 243c68', 'dce4ec bcc8d8 90a0b8 607090', '8c9cb4 6c7c98 4c5c78 344058', 'd4dcd0 b0b8b4 848c98 5c6478', 'fcfcfc c8dcec 88a8c8',
-                     'ffffff a0ecfc 58b8ec 3880c8 c4f4fc 8cdcf8', stone='ffffff f4fcff d4e8f8 a0c0e0 6c8cb8', flowers='ffffff f8e898 a8c0f8', moss='b0d4dc 7ca0b4', hole='142440', line='283c60', bark='b8b0b8 84808c 585868 343848'),
+                     'ffffff a0ecfc 58b8ec 3880c8 c4f4fc 8cdcf8', stone='ffffff f4fcff d4e8f8 a0c0e0 6c8cb8', flowers='ffffff f8e898 a8c0f8', moss='b0d4dc 7ca0b4', hole='142440', line='283c60', bark='b8b0b8 84808c 585868 343848', sand='ffffff d4f4fc c0d0e0 3c4c6c d0a880 a07854 70503c f8b8a0 90b8a8 588878 f4faff d8e8f8 b8cce4 94acd0 a0b0c8'),
     # a hollow under the mountain: grey spires, dark green, gold
-    'Dragnor': theme('7c9468 5c7854 405c48 2c443c', '5c8c54 346444 1c443c 102c30', 'c4b8bc 988c98 706478 504460 382c44 241c30', 'd8c4a4 b4a084 887868 5c5054', '6c6468 504c54 383440 24202c', 'd4bc70 ac9450 80703c 585030', 'dcd4d4 a49ca4 6c6474',
+    'Dragnor': theme('8c9484 6c7468 505a54 3a4446', '5c8c54 346444 1c443c 102c30', 'c4b8bc 988c98 706478 504460 382c44 241c30', 'd8c4a4 b4a084 887868 5c5054', '6c6468 504c54 383440 24202c', 'd4bc70 ac9450 80703c 585030', 'dcd4d4 a49ca4 6c6474',
                      'e8e0ff 7c78d0 50489c 342c70 9c98e4 706cc0', stone='ece4dc c4b8b4 988c94 6c6070 443c50', flowers='fff0d0 f8cc50 e04848', moss='74804c 4c5840', hole='080410', line='201828', bark='b09078 7c6058 504048 2c2434'),
 }
 ROOF = {'Ignis': roofs('f4c070 cc8c44 a06434 6c4028', walls=' f8dcb8 dcb088 a87c60 b07848 804c34 4c2c28 fcf0a0 e89848 '), 'Greenleaf': roofs('c4e88c 84bc60 549050 306448', 'e07898', walls=' f4f4dc d4d8b0 9ca880 b08c58 7c5c3c 4c3828 fcf4b8 b8b060 '), 'Fontaine': roofs('b8dcf4 7cb0dc 5080b8 345888', '3c84d0'), 'Violight': roofs('d4a468 a07848 70503c 483440', 'f0c840', '747090', '181428', walls=' b4b0d0 9088b4 645c8c 8888a8 5c5880 342c50 fcf488 dca848 '),

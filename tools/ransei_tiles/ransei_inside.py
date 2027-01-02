@@ -476,6 +476,9 @@ def props(s, *names):
         if n == 'door':
             s.put(n, sliding_door(), R, 2, solid=[[1, 1], [1, 1], [0, 0]], door=(0, 2), doors=[[0, 2], [1, 2]], way={(0, 2): UP, (1, 2): UP})
             continue
+        if n == 'stairs up':
+            inside.stair(s, n, True)
+            continue
         f, wall, over = PROPS[n]
         c = f()
         s.put(n, c, R, wall, over=over, **({'solid': [[0] * (c.w // 16) for _ in range(c.h // 16)]} if n in WALKED else {}))

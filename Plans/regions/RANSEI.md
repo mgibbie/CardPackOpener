@@ -80,7 +80,7 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 <!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-371 maps, 168 under the sky and 203 inside, on 330 plans; 49 necks for 16 chokes. Sizes in tiles, a screen is 15 x 10.
+418 maps, 190 under the sky and 228 inside, on 370 plans; 56 necks for 18 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
 
@@ -506,7 +506,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 |---|---|---|---|---|---|
 | FoundryRoadWest | 108 x 20 | a cold furnace as tall as a house; heaps of slag on both sides of the rails, a roofed cutting with blue lights at the W end | E FoundryRoadEast, W Valora, door FoundryRoadWest_Furnace | 14 | - |
 | FoundryRoadWest_Furnace | 15 x 12 | one small violet flame where there was a white one | door FoundryRoadWest | 14 | - |
-| Valora | 40 x 40 | lines of blue light that beat in the walls like a heart; a quay along the W, streets of slabs at right angles, the great hall over the whole NE | E FoundryRoadWest, E ValoraPark, S CloudfootRoadNorth, W OldDocksQuay, door ValoraCastle_Hall, door Valora_Lodge, door Valora_Ponigiri, door Valora_GoldMine, door Valora_Bank, door Valora_MysterySprings, door Valora_Shipwright, door Valora_Foundry, door ValoraSnowyMountain | 14 | 16 `nixtorm` to lift; 15 `valora` to lift-stop |
+| Valora | 40 x 40 | lines of blue light that beat in the walls like a heart; a quay along the W, streets of slabs at right angles, the great hall over the whole NE | E FoundryRoadWest, E ValoraPark, S CloudfootRoadNorth, W OldDocksQuay, N GildedGradeWest, door ValoraCastle_Hall, door Valora_Lodge, door Valora_Ponigiri, door Valora_GoldMine, door Valora_Bank, door Valora_MysterySprings, door Valora_Shipwright, door Valora_Foundry, door ValoraSnowyMountain | 14 | 16 `nixtorm` to GildedGradeWest; 15 `valora` to lift-stop |
 | ValoraPark | 40 x 40 | a slide that is a conveyor and runs the wrong way; four floors of sheet metal joined by girders, a pit of balls in the middle | W Valora | 14 | - |
 | ValoraCastle_Hall | 15 x 14 | a gate hall with the colours of VALORA hung from its beams, a statue at either hand | door ValoraCastle_Court, door Valora | 14 | - |
 | ValoraCastle_Court | 30 x 24 | blue light that runs along the walls and stops when one stops; a yard of slabs between two bunkers, cogs in the floor | door ValoraCastle_Field, door ValoraCastle_Hall | 14 | - |
@@ -525,7 +525,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | OldDocksQuay | 52 x 70 | an office where somebody counts SPHEAL; one long quay by the E side, three piers W from it | E Valora, W OldDocksWarehouse, door OldDocksQuay_HarbourOffice | 14 | - |
 | OldDocksWarehouse | 51 x 70 | a crane with its hook over a raised bridge; a yard with a warehouse in the S, a comb of piers in the N | E OldDocksQuay, W OldDocksPiers, door OldDocksWarehouse_Store | 14 | 15 `valora` to OldDocksPiers |
 | OldDocksPiers | 51 x 70 | piers on two levels, and a SPHEAL asleep on each post; a maze of planks over the whole bay, two islets of stone in it | E OldDocksWarehouse, W OldDocksIce, S HollowStraitNorth | 15 | - |
-| OldDocksIce | 51 x 70 | the first floes, and breath that one can see; a pier that ends on a shore of stones, the way up to the snow in the N | E OldDocksPiers, W OldDocksSlip | 15 | - |
+| OldDocksIce | 51 x 70 | the first floes, and breath that one can see; a pier that ends on a shore of stones, the way up to the snow in the N | E OldDocksPiers, W OldDocksSlip, N Nixtorm | 15 | - |
 | OldDocksSlip | 52 x 70 | a warship on a slip that nobody has finished; a slip with a ship on it, a shore round a cove W of it | E OldDocksIce | 15 | - |
 | OldDocksWarehouse_Store | 15 x 12 | crates to the ceiling, one of them with air holes | door OldDocksWarehouse | 14 | - |
 | OldDocksQuay_HarbourOffice | 11 x 8 | a tally of SPHEAL that never comes out the same | door OldDocksQuay | 14 | - |
@@ -543,7 +543,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Spectra | 40 x 40 | great pink beads on a keep, which sway without wind; one pale path that winds N between leaning houses to a walled yard, the sea along the E | S CandleRoadNorth, W FoundryRoadEast, door SpectraCastle_Hall, door Spectra_Lodge, door Spectra_Ponigiri, door Spectra_Bank, door Spectra_GoldMine, door Spectra_CandleMaker, door Spectra_EmptyHouse, door Spectra_DrownedTower, door SpectraFloatingRock, door SpectraCave_1F | 13 | 14 `spectra` to bead; 14 `spectra` to FoundryRoadEast; 16 `nixtorm` to graveyard; 16 `nixtorm` to torii |
+| Spectra | 40 x 40 | great pink beads on a keep, which sway without wind; one pale path that winds N between leaning houses to a walled yard, the sea along the E | S CandleRoadNorth, W FoundryRoadEast, N RibbonRoad, N LanternfireRoadEast, door SpectraCastle_Hall, door Spectra_Lodge, door Spectra_Ponigiri, door Spectra_Bank, door Spectra_GoldMine, door Spectra_CandleMaker, door Spectra_EmptyHouse, door Spectra_DrownedTower, door SpectraFloatingRock, door SpectraCave_1F | 13 | 14 `spectra` to bead; 14 `spectra` to FoundryRoadEast; 16 `nixtorm` to LanternfireRoadEast; 16 `nixtorm` to RibbonRoad |
 | SpectraCastle_Hall | 15 x 14 | a gate hall with the colours of SPECTRA hung from its beams, a statue at either hand | door SpectraCastle_Court, door Spectra | 13 | - |
 | SpectraCastle_Court | 30 x 24 | statues that have moved by the time one looks again; a bare yard with a low purple wall, flames that float in two rows | door SpectraCastle_Field, door SpectraCastle_Hall | 13 | - |
 | SpectraCastle_Field | 26 x 30 | empty houses, and a light in the one behind you; a small dead village, six houses in a ring, statues at every corner | door SpectraCastle_Lord, door SpectraCastle_Court | 13 | - |
@@ -559,6 +559,67 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | SpectraCave_1F | 30 x 30 | tombs of lords whose names are worn away | door SpectraCave_B1F, door Spectra | 13 | - |
 | SpectraCave_B1F | 30 x 30 | candles that show walls which are not there in the dark | door SpectraCave_1F | 13 | - |
 | FoundryRoadEast | 108 x 20 | rails that hum long before the cart is seen; black firs, a gorge with an iron bridge, rails from end to end | E Spectra, W FoundryRoadWest | 14 | - |
+
+### NIXTORM
+
+25 maps, 11 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Nixtorm | 40 x 40 | a ship that froze into a lake with all her sails up; a frozen lake over the whole middle, a street between walls of snow round its E side, the keep on a shelf of ice in the NW | S OldDocksIce, E SnowlineRoadWest, N FrostbackTrailWest, door NixtormCastle_Hall, door Nixtorm_Lodge, door Nixtorm_Shop, door Nixtorm_Smith, door Nixtorm_GoldMine, door Nixtorm_Bank, door Nixtorm_FrozenShip, door NixtormSkyGarden, door NixtormSnowyMountain | 15 | 16 `nixtorm` to fountain; 16 `nixtorm` to SnowlineRoadWest; 16 `nixtorm` to FrostbackTrailWest |
+| NixtormCastle_Hall | 15 x 14 | a gate hall with the colours of NIXTORM hung from its beams, a statue at either hand | door NixtormCastle_Court, door Nixtorm | 15 | - |
+| NixtormCastle_Court | 30 x 24 | needles of ice that ring when one walks by; a white court, needles of ice in two rows, a pool frozen to the ground | door NixtormCastle_Field, door NixtormCastle_Hall | 15 | - |
+| NixtormCastle_Field | 34 x 28 | floes, and a crack that runs on ahead of one's feet; two banks of snow with a frozen lake between them, spikes and floes on it | door NixtormCastle_Lord, door NixtormCastle_Court | 15 | - |
+| NixtormCastle_Lord | 15 x 12 | a seat cut from one block of ice, and a letter on it that is half written | door NixtormCastle_Field | 15 | - |
+| Nixtorm_Lodge | 15 x 10 | a stove as large as a bed, and eleven pairs of wet boots | door Nixtorm | 15 | - |
+| Nixtorm_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Nixtorm | 15 | - |
+| Nixtorm_Smith | 11 x 9 | a furnace of brick with a mouth like a beast | door Nixtorm | 15 | - |
+| Nixtorm_GoldMine | 20 x 15 | rails that end before three cracked walls | door Nixtorm | 15 | - |
+| Nixtorm_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Nixtorm | 15 | - |
+| Nixtorm_FrozenShip | 13 x 9 | a diary under ice, open at the last page | door Nixtorm | 15 | - |
+| NixtormSkyGarden | 30 x 30 | a green light in the sky that points at one block; ten small blocks with ice on top, far apart, in a loose ring | door Nixtorm | 16 | - |
+| NixtormSnowyMountain | 30 x 40 | sledges that have been waiting for somebody; three shelves with long slides of ice between them, sledges at the head of each | door NixtormSnowyMountain_IceCave, door Nixtorm | 15 | - |
+| NixtormSnowyMountain_IceCave | 30 x 20 | a floor in which one sees oneself from below | door NixtormSnowyMountain_Shelf, door NixtormSnowyMountain | 15 | - |
+| NixtormSnowyMountain_Shelf | 25 x 20 | a bench, and the whole of RANSEI below it; one high shelf open to the S, a bench at its edge, a cleft in the N wall | door NixtormSnowyMountain_IceCave | 15 | - |
+| SnowlineRoadWest | 103 x 20 | ponds of ice, and one skate beside each; a road of trodden snow over four frozen ponds, drifts on both sides | W Nixtorm, E SnowlineRoadMiddle | 16 | - |
+| SnowlineRoadMiddle | 102 x 20 | a hot spring with half of it frozen over; a roofed gallery under a steep wall, then a round hot pool exactly where the snow ends | W SnowlineRoadWest, E SnowlineRoadEast | 16 | - |
+| FrostbackTrailWest | 100 x 20 | a tent, and soup in it for anybody; a white ridge with the open sea N of it, two bridges of ice | E FrostbackTrailEast, S Nixtorm, door FrostbackTrailWest_Tent | 16 | - |
+| FrostbackTrailEast | 99 x 20 | the back of a black tower, and lights in the sky over it; the ridge in three pieces, a lower path by the water, white ribs of rock at the E end | W FrostbackTrailWest, door BackboneCave_1F | 16 | - |
+| FrostbackTrailWest_Tent | 9 x 8 | a pot of soup that is never quite empty | door FrostbackTrailWest | 16 | - |
+| BackboneCave_1F | 40 x 30 | white ribs as thick as towers, and ice between them | door BackboneCave_2F, door FrostbackTrailEast | 16 | - |
+| BackboneCave_2F | 30 x 30 | a fall that froze in the middle of falling | door BackboneCave_3F, door BackboneCave_1F | 16 | - |
+| BackboneCave_3F | 40 x 20 | seventeen niches with a sign in each | door RibbonRoad, door BackboneCave_2F | 16 | - |
+| RibbonRoad | 20 x 90 | a thousand ribbons, each with a wish on it; a strip of moor along a cliff, ropes of ribbons on both sides of the path | S Spectra, door RibbonRoad_RibbonHut, door BackboneCave_3F | 16 | - |
+| RibbonRoad_RibbonHut | 9 x 8 | spools in every colour, and ink | door RibbonRoad | 16 | - |
+
+### DRAGNOR
+
+22 maps, 11 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| SnowlineRoadEast | 102 x 20 | a gate with three locks on it; stairs over four banks of yellow rock, a last straight of gold stone to a gatehouse | W SnowlineRoadMiddle, E Dragnor | 16 | 17 `oichi` to Dragnor |
+| GildedGradeWest | 56 x 60 | stone lords who have turned their faces away; a square spiral of gold stone in three levels, a lift at its foot | S Valora, E GildedGradeEast, door GildedGradeWest_Carver | 16 | - |
+| GildedGradeEast | 56 x 60 | an eighteenth base with nobody on it; three long terraces of yellow rock, the road along the top one to a gatehouse | W GildedGradeWest, E Dragnor | 16 | 18 `dragnor` to Dragnor |
+| GildedGradeWest_Carver | 11 x 8 | seventeen faces on a shelf, and a block with none | door GildedGradeWest | 16 | - |
+| LanternfireRoadWest | 51 x 70 | old swords in the ground, point down; a field of swords in the S, the road in two broad bends up to a gatehouse | E LanternfireRoadEast, W Dragnor, door LanternfireRoadWest_SwordKeeper | 16 | - |
+| LanternfireRoadEast | 51 x 70 | blue fires that change places behind one's back; dark wood on shelves of yellow rock, baskets of fire along the one road through it | S Spectra, W LanternfireRoadWest | 16 | - |
+| LanternfireRoadWest_SwordKeeper | 9 x 8 | a list of names as long as the wall | door LanternfireRoadWest | 16 | - |
+| Dragnor | 40 x 40 | a black tower with rings of gold that float round it; a round place of flagstones with roads of gold stone from it W, E and S, the tower N of it | W SnowlineRoadEast, W GildedGradeEast, E LanternfireRoadWest, S DragnorRavine, door DragnorCastle_Hall, door Dragnor_Lodge, door Dragnor_Shop, door Dragnor_GoldMine, door Dragnor_Bank, door Dragnor_DragonChamber, door Dragnor_General, door DragnorSkyGarden | 17 | 18 `dragnor` to LanternfireRoadWest; 18 `dragnor` to ring |
+| DragnorCastle_Hall | 15 x 14 | a gate hall with the colours of DRAGNOR hung from its beams, a statue at either hand | door DragnorCastle_Court, door Dragnor | 17 | - |
+| DragnorCastle_Court | 30 x 24 | mouths of stone dragons with fire in them; a black yard with a gold road through it, teeth of rock on both sides | door DragnorCastle_Field, door DragnorCastle_Hall | 17 | - |
+| DragnorCastle_Field | 20 x 36 | pillars that light up, each in a colour of its own; a long hall with its roof open, five bands of round plates | door DragnorCastle_Lord, door DragnorCastle_Court | 17 | - |
+| DragnorCastle_Lord | 15 x 12 | a seat on seven steps, and the map of RANSEI cut into the floor before it | door DragnorCastle_Roof, door DragnorCastle_Field | 17 | - |
+| DragnorCastle_Roof | 16 x 14 | a mast, and nothing above it but sky; one bare round roof with a mast and teeth of gold along the edge | door DragnorCastle_Lord | 17 | - |
+| Dragnor_Lodge | 15 x 10 | red silk on every bed, and nobody who dares to sit on it | door Dragnor | 17 | - |
+| Dragnor_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Dragnor | 17 | - |
+| Dragnor_GoldMine | 20 x 15 | rails that end before three cracked walls | door Dragnor | 17 | - |
+| Dragnor_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Dragnor | 17 | - |
+| Dragnor_DragonChamber | 13 x 11 | four pillars with a dragon round each, and their eyes are open | door Dragnor | 17 | - |
+| Dragnor_General | 11 x 9 | a suit of armour with dust on it, and a map turned to the wall | door Dragnor | 17 | - |
+| DragnorSkyGarden | 32 x 32 | a clock that has stopped, on a block by itself; twelve blocks edged with gold round a middle one, like the hours on a dial | door Dragnor | 18 | - |
+| DragnorRavine | 40 x 40 | a fall that the wind blows back up; a deep blue river from a fall in the S to a pool, a path down yellow shelves on its W bank | N Dragnor, door DragnorRavine_Gate | 17 | - |
+| DragnorRavine_Gate | 14 x 12 | a gate with a dragon drawn on it in one line | door DragnorRavine | 17 | - |
 
 ### Choices that are the owner's
 

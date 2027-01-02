@@ -2,14 +2,7 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-371 maps, 168 under the sky and 203 inside, on 330 plans; 138 joins, 254 doors, 49 necks for 16 chokes, 135 sets.
-
-## Ways that wait for land without maps
-
-- `lift`: RanseiValora, up 30 to 32, trodden earth; after `nixtorm` to R41 Gilded Grade. a lift up the rock, and gold stone far above
-- `nixtorm-south`: RanseiOldDocksIce, up 15 to 17, trodden earth; after `None` to Nixtorm. a street with walls of snow
-- `graveyard`: RanseiSpectra, up 7 to 9, trodden earth; after `nixtorm` to R44 Lanternfire Road. a gate at the end of the graves, and blue fire behind it
-- `torii`: RanseiSpectra, up 28 to 30, trodden earth; after `nixtorm` to R46 Ribbon Road. a sealed shrine gate by the sea cliff
+418 maps, 190 under the sky and 228 inside, on 370 plans; 153 joins, 289 doors, 56 necks for 18 chokes, 154 sets.
 
 ## Chokes
 
@@ -28,7 +21,9 @@ Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and p
 - 13 `avia`: SummitRoadSouth `choke-avia-ladder` (3 wide, border): the rope ladder is drawn up; CandleRoadSouth `choke-avia` (3 wide, border): a wall of ice across the road, not of this season; CloudStair `choke-avia-stair` (3 wide, border): the gate with wings, and a guard who salutes and shakes his head; Avia `choke-avia-mountain` (1 wide, door): a rope across the stair behind the castle; SummitRoadNorth `choke-avia-side` (1 wide, door): a rope across the side stair
 - 14 `spectra`: Spectra `choke-spectra-bead` (1 wide, door): the fourth bead hangs out of reach until the lady sends it down; Spectra `choke-spectra` (3 wide, border): a steel gate across the rails
 - 15 `valora`: MirageShoreWest `choke-valora-strait` (3 wide, border): a chain of patrol boats across the gap in the reef; CloudfootRoadNorth `choke-valora-bridge` (3 wide, border): the iron bridge over the dry gorge is drawn up; OldDocksWarehouse `choke-valora` (3 wide, border): a drawbridge, raised, and its crane locked; Valora `choke-valora-lift` (1 wide, door): the lift stands still until the lord gives the word
-- 16 `nixtorm`: Valora `choke-nixtorm-lift` (3 wide, border): the lift goes no higher than its half-way stop; Spectra `choke-nixtorm-graves` (3 wide, border): the graveyard gate, shut with a seal of ice; Spectra `choke-nixtorm-torii` (3 wide, border): a shrine gate hung with seals
+- 16 `nixtorm`: Valora `choke-nixtorm-lift` (3 wide, border): the lift goes no higher than its half-way stop; Spectra `choke-nixtorm-graves` (3 wide, border): the graveyard gate, shut with a seal of ice; Spectra `choke-nixtorm-torii` (3 wide, border): a shrine gate hung with seals; Nixtorm `choke-nixtorm-fountain` (1 wide, door): a fountain that is ice from top to bottom; Nixtorm `choke-nixtorm` (3 wide, border): a wall of ice across the E gate; Nixtorm `choke-nixtorm-tunnel` (3 wide, border): the tunnel behind the keep, shut by ice
+- 17 `oichi`: SnowlineRoadEast `choke-oichi` (3 wide, border): the gatehouse with three locks, and soldiers who open to one voice only
+- 18 `dragnor`: GildedGradeEast `choke-dragnor-west` (3 wide, border): the W gatehouse, walled up from within; Dragnor `choke-dragnor-east` (3 wide, border): the E gatehouse, walled up from within; Dragnor `choke-dragnor-ring` (1 wide, door): the ring hangs high round the tower until its lord is beaten
 
 ## The sets
 
@@ -48,8 +43,8 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInAurora`: the castle of AURORA inside: white plaster, pale boards, red and gold. On it: AuroraCastle_Hall, AuroraCastle_Lord.
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
 - `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
-- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank, Terrera_Shop, Terrera_Ponigiri, Terrera_Bank, Illusio_Ponigiri, Illusio_Bank, Cragspur_Shop, Cragspur_Bank, Yaksha_Shop, Yaksha_Ponigiri, Yaksha_Bank, Viperia_Shop, Viperia_Bank, Avia_Shop, Avia_Ponigiri, Avia_Bank, Spectra_Ponigiri, Spectra_Bank, Valora_Ponigiri.
-- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine, Terrera_GoldMine, Illusio_GoldMine, Cragspur_GoldMine, Viperia_GoldMine, Spectra_GoldMine, Valora_GoldMine.
+- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank, Terrera_Shop, Terrera_Ponigiri, Terrera_Bank, Illusio_Ponigiri, Illusio_Bank, Cragspur_Shop, Cragspur_Bank, Yaksha_Shop, Yaksha_Ponigiri, Yaksha_Bank, Viperia_Shop, Viperia_Bank, Avia_Shop, Avia_Ponigiri, Avia_Bank, Spectra_Ponigiri, Spectra_Bank, Valora_Ponigiri, Nixtorm_Shop, Nixtorm_Smith, Nixtorm_Bank, Dragnor_Shop, Dragnor_Bank.
+- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine, Terrera_GoldMine, Illusio_GoldMine, Cragspur_GoldMine, Viperia_GoldMine, Spectra_GoldMine, Valora_GoldMine, Nixtorm_GoldMine, Dragnor_GoldMine.
 - `RanseiIgnis`: IGNIS: the keep of black wood and gold, the stair with the red carpet, a cone that runs over, the black bridge, olives. On it: Ignis.
 - `RanseiInIgnis`: the castle of IGNIS inside. On it: IgnisCastle_Hall, IgnisCastle_Lord.
 - `RanseiIgnisField`: the battlefield of IGNIS: a cross of black rock in a lake of lava. On it: IgnisCastle_Court, IgnisCastle_Field.
@@ -169,6 +164,25 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiOldDocks`: the old docks: planks over cold water, a crane, a warehouse with a saw roof, a warship on its slip, floes. On it: OldDocksQuay, OldDocksWarehouse, OldDocksPiers, OldDocksIce, OldDocksSlip.
 - `RanseiHollowStrait`: the hollow strait: grey water, buoys with bells, drowned quays, the roof of a gatehouse just under the surface. On it: HollowStraitNorth, HollowStraitSouth.
 - `RanseiRainbowShoals`: the rainbow shoals: two long reefs in every colour, twelve white pillars in a ring, a rainbow that stands on the spray. On it: RainbowShoalsWest, RainbowShoalsMiddle, RainbowShoalsEast, RainbowShoals_Ring.
+- `RanseiNixtorm`: NOT DRAWN YET. On it: Nixtorm.
+- `RanseiInNixtorm`: NOT DRAWN YET. On it: NixtormCastle_Hall, NixtormCastle_Lord.
+- `RanseiNixtormField`: NOT DRAWN YET. On it: NixtormCastle_Court, NixtormCastle_Field.
+- `RanseiInFrost`: NOT DRAWN YET. On it: Nixtorm_Lodge, Nixtorm_FrozenShip, FrostbackTrailWest_Tent, RibbonRoad_RibbonHut.
+- `RanseiNixtormGarden`: NOT DRAWN YET. On it: NixtormSkyGarden.
+- `RanseiFrostPeak`: NOT DRAWN YET. On it: NixtormSnowyMountain, NixtormSnowyMountain_Shelf.
+- `RanseiIceCave`: NOT DRAWN YET. On it: NixtormSnowyMountain_IceCave.
+- `RanseiSnowlineRoad`: NOT DRAWN YET. On it: SnowlineRoadWest, SnowlineRoadMiddle.
+- `RanseiGildedGrade`: NOT DRAWN YET. On it: SnowlineRoadEast, GildedGradeWest, GildedGradeEast.
+- `RanseiFrostbackTrail`: NOT DRAWN YET. On it: FrostbackTrailWest, FrostbackTrailEast.
+- `RanseiBackboneCave`: NOT DRAWN YET. On it: BackboneCave_1F, BackboneCave_2F, BackboneCave_3F, DragnorRavine_Gate.
+- `RanseiRibbonRoad`: NOT DRAWN YET. On it: RibbonRoad.
+- `RanseiInDragon`: NOT DRAWN YET. On it: GildedGradeWest_Carver, LanternfireRoadWest_SwordKeeper, Dragnor_Lodge, Dragnor_DragonChamber, Dragnor_General.
+- `RanseiLanternfireRoad`: NOT DRAWN YET. On it: LanternfireRoadWest, LanternfireRoadEast.
+- `RanseiDragnor`: NOT DRAWN YET. On it: Dragnor.
+- `RanseiInDragnor`: NOT DRAWN YET. On it: DragnorCastle_Hall, DragnorCastle_Lord.
+- `RanseiDragnorField`: NOT DRAWN YET. On it: DragnorCastle_Court, DragnorCastle_Field.
+- `RanseiDragnorGarden`: NOT DRAWN YET. On it: DragnorCastle_Roof, DragnorSkyGarden.
+- `RanseiDragnorRavine`: NOT DRAWN YET. On it: DragnorRavine.
 
 ## Choices that are the owner's, and what stands here
 
@@ -1624,7 +1638,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### N1. SPECTRA
 
 - **RanseiSpectra** (village, 40 x 40, `RanseiSpectra`, opens after step 13). Remember: great pink beads on a keep, which sway without wind. Shape: one pale path that winds N between leaning houses to a walled yard, the sea along the E.
-  - joins: down to CANDLE_ROAD_NORTH, 26 to 28, offset 16, trodden earth; left to FOUNDRY_ROAD_EAST, 9 to 11, offset 0, trodden earth
+  - joins: down to CANDLE_ROAD_NORTH, 26 to 28, offset 16, trodden earth; left to FOUNDRY_ROAD_EAST, 9 to 11, offset 0, trodden earth; up to RIBBON_ROAD, 28 to 30, offset 14, trodden earth; up to LANTERNFIRE_ROAD_EAST, 7 to 9, offset -37, trodden earth
   - doors: `castle-door` to SPECTRA_CASTLE_HALL `mat`; `lodge-door` to SPECTRA_LODGE `mat`; `ponigiri-door` to SPECTRA_PONIGIRI `mat`; `bank-door` to SPECTRA_BANK `mat`; `gold-mine-door` to SPECTRA_GOLD_MINE `mat`; `candle-door` to SPECTRA_CANDLE_MAKER `mat`; `empty-door` to SPECTRA_EMPTY_HOUSE `mat`; `tower-door` to SPECTRA_DROWNED_TOWER `mat`; `bead` to SPECTRA_FLOATING_ROCK `way-out`; `grave` to SPECTRA_CAVE_1F `way-out`
   - holds: the keep with its beads, the walled yard; the pale path, leaning houses, the graveyard; the Great Tree full of lights, the drowned tower in the sea; lodge, rice-ball shop, bank, gold mine, candle maker, empty house; DUSK STONE; hidden ODD KEYSTONE
   - spots: `choke-nixtorm-graves`, `choke-nixtorm-torii`, `choke-spectra`, `choke-spectra-bead`, `fly-landing`, `lodge`
@@ -1692,6 +1706,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiFoundryRoadEast** (field, 108 x 20, `RanseiFoundryRoad`, opens after step 14). Remember: rails that hum long before the cart is seen. Shape: black firs, a gorge with an iron bridge, rails from end to end.
   - joins: right to SPECTRA, 9 to 11, offset 0, trodden earth; left to FOUNDRY_ROAD_WEST, 8 to 12, offset 0, trodden earth
   - holds: rails, the iron bridge, a stop; FULL RESTORE; hidden STARDUST; wild: grass
+  - seams: LANTERNFIRE_ROAD_EAST: black firs; LANTERNFIRE_ROAD_WEST: black firs
 - **RanseiFoundryRoadWest** (field, 108 x 20, `RanseiFoundryRoad`, opens after step 14). Remember: a cold furnace as tall as a house. Shape: heaps of slag on both sides of the rails, a roofed cutting with blue lights at the W end.
   - joins: right to FOUNDRY_ROAD_EAST, 8 to 12, offset 0, trodden earth; left to VALORA, 8 to 10, offset -1, trodden earth
   - doors: `furnace-door` to FOUNDRY_ROAD_WEST_FURNACE `mat`
@@ -1701,7 +1716,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### N5. VALORA
 
 - **RanseiValora** (village, 40 x 40, `RanseiValora`, opens after step 14). Remember: lines of blue light that beat in the walls like a heart. Shape: a quay along the W, streets of slabs at right angles, the great hall over the whole NE.
-  - joins: right to FOUNDRY_ROAD_WEST, 9 to 11, offset 1, trodden earth; right to VALORA_PARK, 29 to 33, offset 21, trodden earth; down to CLOUDFOOT_ROAD_NORTH, 9 to 11, offset -26, trodden earth; left to OLD_DOCKS_QUAY, 9 to 11, offset -40, trodden earth
+  - joins: right to FOUNDRY_ROAD_WEST, 9 to 11, offset 1, trodden earth; right to VALORA_PARK, 29 to 33, offset 21, trodden earth; down to CLOUDFOOT_ROAD_NORTH, 9 to 11, offset -26, trodden earth; left to OLD_DOCKS_QUAY, 9 to 11, offset -40, trodden earth; up to GILDED_GRADE_WEST, 30 to 32, offset 16, trodden earth
   - doors: `castle-door` to VALORA_CASTLE_HALL `mat`; `lodge-door` to VALORA_LODGE `mat`; `ponigiri-door` to VALORA_PONIGIRI `mat`; `gold-mine-door` to VALORA_GOLD_MINE `mat`; `bank-door` to VALORA_BANK `mat`; `mystery-springs-door` to VALORA_MYSTERY_SPRINGS `mat`; `shipwright-door` to VALORA_SHIPWRIGHT `mat`; `foundry-door` to VALORA_FOUNDRY `mat`; `lift-stop` to VALORA_SNOWY_MOUNTAIN `way-out`
   - holds: the great hall with its blue lines; the harbour: crane, containers, the anchor; the lift, rails in the ground; lodge, rice-ball shop, bank, springs, gold mine, shipwright, foundry; METAL COAT; hidden IRON BALL, NUGGET
   - spots: `choke-nixtorm-lift`, `choke-valora-lift`, `fly-landing`, `lodge`
@@ -1793,7 +1808,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### N11. the docks, the ice
 
 - **RanseiOldDocksIce** (field, 51 x 70, `RanseiOldDocks`, opens after step 15). Remember: the first floes, and breath that one can see. Shape: a pier that ends on a shore of stones, the way up to the snow in the N.
-  - joins: right to OLD_DOCKS_PIERS, 20 to 24, offset 0, trodden earth; left to OLD_DOCKS_SLIP, 40 to 44, offset 0, trodden earth
+  - joins: right to OLD_DOCKS_PIERS, 20 to 24, offset 0, trodden earth; left to OLD_DOCKS_SLIP, 40 to 44, offset 0, trodden earth; up to NIXTORM, 15 to 17, offset -14, trodden earth
   - holds: only here on this sheet: the floes and the stony shore; floes, the stony shore; WATER STONE; wild: water
 
 ### N12. the docks, the slip
@@ -1801,6 +1816,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiOldDocksSlip** (field, 52 x 70, `RanseiOldDocks`, opens after step 15). Remember: a warship on a slip that nobody has finished. Shape: a slip with a ship on it, a shore round a cove W of it.
   - joins: right to OLD_DOCKS_ICE, 40 to 44, offset 0, trodden earth
   - holds: only here on this sheet: the ship nobody has finished; the unfinished warship; hidden PEARL; wild: water, grass
+  - seams: NIXTORM: firs under snow
 
 ### N13. the strait, N
 
@@ -1816,3 +1832,209 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `sunk-door` to HOLLOW_STRAIT_DROWNED_GATE `way-out`
   - holds: the sunken gatehouse, the bar; BIG PEARL; wild: water
   - seams: MIRAGE_SHORE_EAST: the reef, and grey water behind it
+
+### O1. NIXTORM
+
+- **RanseiNixtorm** (village, 40 x 40, `RanseiNixtorm`, opens after step 15). Remember: a ship that froze into a lake with all her sails up. Shape: a frozen lake over the whole middle, a street between walls of snow round its E side, the keep on a shelf of ice in the NW.
+  - joins: down to OLD_DOCKS_ICE, 29 to 31, offset 14, trodden earth; right to SNOWLINE_ROAD_WEST, 8 to 10, offset 0, trodden earth; up to FROSTBACK_TRAIL_WEST, 30 to 32, offset 16, trodden earth
+  - doors: `castle-door` to NIXTORM_CASTLE_HALL `mat`; `lodge-door` to NIXTORM_LODGE `mat`; `shop-door` to NIXTORM_SHOP `mat`; `smith-door` to NIXTORM_SMITH `mat`; `gold-mine-door` to NIXTORM_GOLD_MINE `mat`; `bank-door` to NIXTORM_BANK `mat`; `ship-door` to NIXTORM_FROZEN_SHIP `mat`; `fountain` to NIXTORM_SKY_GARDEN `way-out`; `mountain-gate` to NIXTORM_SNOWY_MOUNTAIN `way-out`
+  - holds: the keep on its shelf, the stair of ice; the lake with the frozen ship; the street between walls of snow, figures of snow; lodge, shop, blacksmith, gold mine, bank, the frozen fountain; NEVERMELTICE; hidden ICY ROCK, HP UP
+  - spots: `choke-nixtorm`, `choke-nixtorm-fountain`, `choke-nixtorm-tunnel`, `fly-landing`, `lodge`
+  - seams: OLD_DOCKS_SLIP: firs under snow
+- **RanseiNixtormCastle_Court** (roof, 30 x 24, `RanseiNixtormField`, opens after step 15). Remember: needles of ice that ring when one walks by. Shape: a white court, needles of ice in two rows, a pool frozen to the ground.
+  - doors: `field-door` to NIXTORM_CASTLE_FIELD `way-in`; `hall-door` to NIXTORM_CASTLE_HALL `court-door`
+  - holds: needles of ice, the pool
+- **RanseiNixtormCastle_Field** (roof, 34 x 28, `RanseiNixtormField`, opens after step 15). Remember: floes, and a crack that runs on ahead of one's feet. Shape: two banks of snow with a frozen lake between them, spikes and floes on it.
+  - doors: `lord-door` to NIXTORM_CASTLE_LORD `mat`; `way-in` to NIXTORM_CASTLE_COURT `field-door`
+  - holds: the frozen lake, spikes, floes
+- **RanseiNixtormSkyGarden** (roof, 30 x 30, `RanseiNixtormGarden`, opens after step 16). Remember: a green light in the sky that points at one block. Shape: ten small blocks with ice on top, far apart, in a loose ring.
+  - doors: `way-out` to NIXTORM `fountain`
+  - holds: blocks with ice, springboards; DRY ICE; hidden DRAGON SCALE; wild: grass
+
+### O2. the mountain of NIXTORM
+
+- **RanseiNixtormSnowyMountain** (roof, 30 x 40, `RanseiFrostPeak`, opens after step 15). Remember: sledges that have been waiting for somebody. Shape: three shelves with long slides of ice between them, sledges at the head of each.
+  - doors: `cave-mouth` to NIXTORM_SNOWY_MOUNTAIN_ICE_CAVE `way-out`; `way-out` to NIXTORM `mountain-gate`
+  - holds: three shelves, slides, sledges; ICY ROCK; wild: snow
+- **RanseiNixtormSnowyMountain_IceCave** (cave, 30 x 20, `RanseiIceCave`, opens after step 15). Remember: a floor in which one sees oneself from below.
+  - doors: `up` to NIXTORM_SNOWY_MOUNTAIN_SHELF `way-down`; `way-out` to NIXTORM_SNOWY_MOUNTAIN `cave-mouth`
+  - holds: the floor that slides; RAZOR CLAW; wild: the floor
+- **RanseiNixtormSnowyMountain_Shelf** (roof, 25 x 20, `RanseiFrostPeak`, opens after step 15). Remember: a bench, and the whole of RANSEI below it. Shape: one high shelf open to the S, a bench at its edge, a cleft in the N wall.
+  - doors: `way-down` to NIXTORM_SNOWY_MOUNTAIN_ICE_CAVE `up`
+  - holds: the bench, the view, the cleft; hidden RARE CANDY; wild: snow
+
+### O3. the rooms of NIXTORM
+
+- **RanseiNixtormCastle_Hall** (hall, 15 x 14, `RanseiInNixtorm`, opens after step 15). Remember: a gate hall with the colours of NIXTORM hung from its beams, a statue at either hand.
+  - doors: `court-door` to NIXTORM_CASTLE_COURT `hall-door`; `mat` to NIXTORM `castle-door`
+  - holds: guards in white
+- **RanseiNixtormCastle_Lord** (hall, 15 x 12, `RanseiInNixtorm`, opens after step 15). Remember: a seat cut from one block of ice, and a letter on it that is half written.
+  - doors: `mat` to NIXTORM_CASTLE_FIELD `lord-door`
+  - holds: the seat of ice, the letter
+  - spots: `lord`
+- **RanseiNixtorm_Lodge** (house, 15 x 10, `RanseiInFrost`, opens after step 15). Remember: a stove as large as a bed, and eleven pairs of wet boots.
+  - doors: `mat` to NIXTORM `lodge-door`
+  - holds: counter, beds, PC, the stove
+- **RanseiNixtorm_FrozenShip** (hall, 13 x 9, `RanseiInFrost`, opens after step 15). Remember: a diary under ice, open at the last page.
+  - doors: `mat` to NIXTORM `ship-door`
+  - holds: the diary, a family of SPHEAL
+- **RanseiFrostbackTrailWest_Tent** (hall, 9 x 8, `RanseiInFrost`, opens after step 16). Remember: a pot of soup that is never quite empty.
+  - doors: `mat` to FROSTBACK_TRAIL_WEST `tent-door`
+  - holds: the pot
+- **RanseiRibbonRoad_RibbonHut** (house, 9 x 8, `RanseiInFrost`, opens after step 16). Remember: spools in every colour, and ink.
+  - doors: `mat` to RIBBON_ROAD `hut-door`
+  - holds: spools, ink
+
+### O13. the shared rooms
+
+- **RanseiNixtorm_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 15). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to NIXTORM `shop-door`
+  - holds: counter
+- **RanseiNixtorm_Smith** (house, 11 x 9, `RanseiInShops`, opens after step 15). Remember: a furnace of brick with a mouth like a beast.
+  - doors: `mat` to NIXTORM `smith-door`
+  - holds: the fire, the anvil
+- **RanseiNixtorm_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 15). Remember: rails that end before three cracked walls.
+  - doors: `mat` to NIXTORM `gold-mine-door`
+  - holds: rails, three walls
+- **RanseiNixtorm_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 15). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to NIXTORM `bank-door`
+  - holds: counter
+- **RanseiDragnor_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 17). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to DRAGNOR `shop-door`
+  - holds: counter
+- **RanseiDragnor_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 17). Remember: rails that end before three cracked walls.
+  - doors: `mat` to DRAGNOR `gold-mine-door`
+  - holds: rails, three walls
+- **RanseiDragnor_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 17). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to DRAGNOR `bank-door`
+  - holds: counter
+
+### O4. the road of the snowline
+
+- **RanseiSnowlineRoadWest** (field, 103 x 20, `RanseiSnowlineRoad`, opens after step 16). Remember: ponds of ice, and one skate beside each. Shape: a road of trodden snow over four frozen ponds, drifts on both sides.
+  - joins: left to NIXTORM, 8 to 10, offset 0, trodden earth; right to SNOWLINE_ROAD_MIDDLE, 9 to 13, offset 0, trodden earth
+  - holds: four frozen ponds; NEVERMELTICE; hidden ICY ROCK; wild: snow
+  - seams: FROSTBACK_TRAIL_WEST: the ice ridge; FROSTBACK_TRAIL_EAST: the ice ridge
+- **RanseiSnowlineRoadMiddle** (field, 102 x 20, `RanseiSnowlineRoad`, opens after step 16). Remember: a hot spring with half of it frozen over. Shape: a roofed gallery under a steep wall, then a round hot pool exactly where the snow ends.
+  - joins: left to SNOWLINE_ROAD_WEST, 9 to 13, offset 0, trodden earth; right to SNOWLINE_ROAD_EAST, 8 to 12, offset 0, trodden earth
+  - holds: the gallery, the hot spring; FULL HEAL; wild: snow, grass
+  - seams: FROSTBACK_TRAIL_EAST: the ice ridge; GILDED_GRADE_WEST: the yellow rock wall
+- **RanseiSnowlineRoadEast** (field, 102 x 20, `RanseiGildedGrade`, opens after step 16). Remember: a gate with three locks on it. Shape: stairs over four banks of yellow rock, a last straight of gold stone to a gatehouse.
+  - joins: left to SNOWLINE_ROAD_MIDDLE, 8 to 12, offset 0, trodden earth; right to DRAGNOR, 8 to 10, offset 0, trodden earth
+  - holds: four banks with stairs, the gatehouse; hidden DRAGON SCALE; wild: grass
+  - spots: `choke-oichi`
+  - seams: GILDED_GRADE_WEST: the yellow rock wall; GILDED_GRADE_EAST: the yellow rock wall
+
+### O5. the quiet way round
+
+- **RanseiFrostbackTrailWest** (field, 100 x 20, `RanseiFrostbackTrail`, opens after step 16). Remember: a tent, and soup in it for anybody. Shape: a white ridge with the open sea N of it, two bridges of ice.
+  - joins: right to FROSTBACK_TRAIL_EAST, 8 to 12, offset 0, trodden earth; down to NIXTORM, 14 to 16, offset -16, trodden earth
+  - doors: `tent-door` to FROSTBACK_TRAIL_WEST_TENT `mat`
+  - holds: two bridges of ice, the tent, icebergs; BLUE SHARD; wild: snow, water
+  - seams: SNOWLINE_ROAD_WEST: the ice ridge
+- **RanseiFrostbackTrailEast** (field, 99 x 20, `RanseiFrostbackTrail`, opens after step 16). Remember: the back of a black tower, and lights in the sky over it. Shape: the ridge in three pieces, a lower path by the water, white ribs of rock at the E end.
+  - joins: left to FROSTBACK_TRAIL_WEST, 8 to 12, offset 0, trodden earth
+  - doors: `cave-mouth` to BACKBONE_CAVE_1F `way-out`
+  - holds: the lower path, the back of the tower, ribs; MAX ELIXIR; hidden NEVERMELTICE; wild: snow, water
+  - seams: SNOWLINE_ROAD_WEST: the ice ridge; SNOWLINE_ROAD_MIDDLE: the ice ridge
+- **RanseiRibbonRoad** (field, 20 x 90, `RanseiRibbonRoad`, opens after step 16). Remember: a thousand ribbons, each with a wish on it. Shape: a strip of moor along a cliff, ropes of ribbons on both sides of the path.
+  - joins: down to SPECTRA, 14 to 16, offset -14, trodden earth
+  - doors: `hut-door` to RIBBON_ROAD_RIBBON_HUT `mat`; `cave-mouth` to BACKBONE_CAVE_3F `way-out`
+  - holds: ropes of ribbons, the sea arch, the hut; HP UP; hidden MOON STONE; wild: grass
+  - seams: LANTERNFIRE_ROAD_EAST: the foot of the cliff
+
+### O6. the Backbone Cave
+
+- **RanseiBackboneCave_1F** (cave, 40 x 30, `RanseiBackboneCave`, opens after step 16). Remember: white ribs as thick as towers, and ice between them.
+  - doors: `up` to BACKBONE_CAVE_2F `down`; `way-out` to FROSTBACK_TRAIL_EAST `cave-mouth`
+  - holds: ribs, slides; DRAGON SCALE; wild: the floor
+- **RanseiBackboneCave_2F** (cave, 30 x 30, `RanseiBackboneCave`, opens after step 16). Remember: a fall that froze in the middle of falling.
+  - doors: `up` to BACKBONE_CAVE_3F `down`; `down` to BACKBONE_CAVE_1F `up`
+  - holds: the frozen fall, the stair beside it; FULL RESTORE; wild: the floor, water
+- **RanseiBackboneCave_3F** (cave, 40 x 20, `RanseiBackboneCave`, opens after step 16). Remember: seventeen niches with a sign in each.
+  - doors: `way-out` to RIBBON_ROAD `cave-mouth`; `down` to BACKBONE_CAVE_2F `up`
+  - holds: seventeen niches; NUGGET; hidden RARE CANDY; wild: the floor
+- **RanseiDragnorRavine_Gate** (cave, 14 x 12, `RanseiBackboneCave`, opens after step 17). Remember: a gate with a dragon drawn on it in one line.
+  - doors: `way-out` to DRAGNOR_RAVINE `behind-the-fall`
+  - holds: the gate, DRAGON SCALE
+
+### O7. the gold road, W
+
+- **RanseiGildedGradeWest** (field, 56 x 60, `RanseiGildedGrade`, opens after step 16). Remember: stone lords who have turned their faces away. Shape: a square spiral of gold stone in three levels, a lift at its foot.
+  - joins: down to VALORA, 14 to 16, offset -16, trodden earth; right to GILDED_GRADE_EAST, 27 to 31, offset 0, trodden earth
+  - doors: `carver-door` to GILDED_GRADE_WEST_CARVER `mat`
+  - holds: the spiral, nine stone lords, the carver's house; MAX POTION; wild: grass
+  - seams: SNOWLINE_ROAD_EAST: the yellow rock wall; SNOWLINE_ROAD_MIDDLE: the yellow rock wall
+
+### O8. the gold road, E
+
+- **RanseiGildedGradeEast** (field, 56 x 60, `RanseiGildedGrade`, opens after step 16). Remember: an eighteenth base with nobody on it. Shape: three long terraces of yellow rock, the road along the top one to a gatehouse.
+  - joins: left to GILDED_GRADE_WEST, 27 to 31, offset 0, trodden earth; right to DRAGNOR, 9 to 11, offset -20, trodden earth
+  - holds: eight stone lords, the empty base, the gatehouse; RARE CANDY; hidden DRAGON FANG; wild: grass
+  - spots: `choke-dragnor-west`
+  - seams: SNOWLINE_ROAD_EAST: the yellow rock wall; DRAGNOR_RAVINE: the yellow rock wall
+
+### O9. the blue fires, W
+
+- **RanseiLanternfireRoadWest** (field, 51 x 70, `RanseiLanternfireRoad`, opens after step 16). Remember: old swords in the ground, point down. Shape: a field of swords in the S, the road in two broad bends up to a gatehouse.
+  - joins: right to LANTERNFIRE_ROAD_EAST, 24 to 28, offset 0, trodden earth; left to DRAGNOR, 19 to 21, offset -11, trodden earth
+  - doors: `keeper-door` to LANTERNFIRE_ROAD_WEST_SWORD_KEEPER `mat`
+  - holds: the graveyard of swords, the hut, the gatehouse; FIRE STONE; wild: grass
+  - seams: DRAGNOR_RAVINE: the yellow rock wall; FOUNDRY_ROAD_EAST: black firs
+
+### O10. the blue fires, E
+
+- **RanseiLanternfireRoadEast** (field, 51 x 70, `RanseiLanternfireRoad`, opens after step 16). Remember: blue fires that change places behind one's back. Shape: dark wood on shelves of yellow rock, baskets of fire along the one road through it.
+  - joins: down to SPECTRA, 44 to 46, offset 37, trodden earth; left to LANTERNFIRE_ROAD_WEST, 24 to 28, offset 0, trodden earth
+  - holds: fires in baskets, shelves of rock; MAX REVIVE; hidden SPELL TAG; wild: grass
+  - seams: RIBBON_ROAD: the foot of the cliff; FOUNDRY_ROAD_EAST: black firs
+
+### O12. the rooms of DRAGNOR
+
+- **RanseiDragnorCastle_Hall** (hall, 15 x 14, `RanseiInDragnor`, opens after step 17). Remember: a gate hall with the colours of DRAGNOR hung from its beams, a statue at either hand.
+  - doors: `court-door` to DRAGNOR_CASTLE_COURT `hall-door`; `mat` to DRAGNOR `castle-door`
+  - holds: guards in black and gold
+- **RanseiDragnorCastle_Lord** (hall, 15 x 12, `RanseiInDragnor`, opens after step 17). Remember: a seat on seven steps, and the map of RANSEI cut into the floor before it.
+  - doors: `roof-door` to DRAGNOR_CASTLE_ROOF `way-down`; `mat` to DRAGNOR_CASTLE_FIELD `lord-door`
+  - holds: the seat, the map in the floor
+  - spots: `lord`
+- **RanseiDragnor_Lodge** (house, 15 x 10, `RanseiInDragon`, opens after step 17). Remember: red silk on every bed, and nobody who dares to sit on it.
+  - doors: `mat` to DRAGNOR `lodge-door`
+  - holds: counter, beds, PC
+- **RanseiDragnor_DragonChamber** (hall, 13 x 11, `RanseiInDragon`, opens after step 17). Remember: four pillars with a dragon round each, and their eyes are open.
+  - doors: `mat` to DRAGNOR `chamber-door`
+  - holds: four pillars; DRAGON FANG
+- **RanseiDragnor_General** (house, 11 x 9, `RanseiInDragon`, opens after step 17). Remember: a suit of armour with dust on it, and a map turned to the wall.
+  - doors: `mat` to DRAGNOR `general-door`
+  - holds: the armour, the map
+- **RanseiGildedGradeWest_Carver** (house, 11 x 8, `RanseiInDragon`, opens after step 16). Remember: seventeen faces on a shelf, and a block with none.
+  - doors: `mat` to GILDED_GRADE_WEST `carver-door`
+  - holds: faces on a shelf
+- **RanseiLanternfireRoadWest_SwordKeeper** (house, 9 x 8, `RanseiInDragon`, opens after step 16). Remember: a list of names as long as the wall.
+  - doors: `mat` to LANTERNFIRE_ROAD_WEST `keeper-door`
+  - holds: the list
+
+### O11. DRAGNOR
+
+- **RanseiDragnor** (village, 40 x 40, `RanseiDragnor`, opens after step 17). Remember: a black tower with rings of gold that float round it. Shape: a round place of flagstones with roads of gold stone from it W, E and S, the tower N of it.
+  - joins: left to SNOWLINE_ROAD_EAST, 8 to 10, offset 0, trodden earth; left to GILDED_GRADE_EAST, 29 to 31, offset 20, trodden earth; right to LANTERNFIRE_ROAD_WEST, 30 to 32, offset 11, trodden earth; down to DRAGNOR_RAVINE, 19 to 21, offset 0, trodden earth
+  - doors: `castle-door` to DRAGNOR_CASTLE_HALL `mat`; `lodge-door` to DRAGNOR_LODGE `mat`; `shop-door` to DRAGNOR_SHOP `mat`; `gold-mine-door` to DRAGNOR_GOLD_MINE `mat`; `bank-door` to DRAGNOR_BANK `mat`; `chamber-door` to DRAGNOR_DRAGON_CHAMBER `mat`; `general-door` to DRAGNOR_GENERAL `mat`; `ring` to DRAGNOR_SKY_GARDEN `way-out`
+  - holds: the tower with its rings; the round place with its emblem, roads of gold stone; three gatehouses, torches like dragons' mouths; lodge, shop, gold mine, dragon chamber, bank, the general's house; hidden NUGGET x2
+  - spots: `choke-dragnor-east`, `choke-dragnor-ring`, `fly-landing`, `lodge`
+- **RanseiDragnorCastle_Court** (roof, 30 x 24, `RanseiDragnorField`, opens after step 17). Remember: mouths of stone dragons with fire in them. Shape: a black yard with a gold road through it, teeth of rock on both sides.
+  - doors: `field-door` to DRAGNOR_CASTLE_FIELD `way-in`; `hall-door` to DRAGNOR_CASTLE_HALL `court-door`
+  - holds: the gold road, dragons' mouths
+- **RanseiDragnorCastle_Field** (roof, 20 x 36, `RanseiDragnorField`, opens after step 17). Remember: pillars that light up, each in a colour of its own. Shape: a long hall with its roof open, five bands of round plates.
+  - doors: `lord-door` to DRAGNOR_CASTLE_LORD `mat`; `way-in` to DRAGNOR_CASTLE_COURT `field-door`
+  - holds: five bands of plates, pillars
+- **RanseiDragnorCastle_Roof** (roof, 16 x 14, `RanseiDragnorGarden`, opens after step 17). Remember: a mast, and nothing above it but sky. Shape: one bare round roof with a mast and teeth of gold along the edge.
+  - doors: `way-down` to DRAGNOR_CASTLE_LORD `roof-door`
+  - holds: the mast
+- **RanseiDragnorSkyGarden** (roof, 32 x 32, `RanseiDragnorGarden`, opens after step 18). Remember: a clock that has stopped, on a block by itself. Shape: twelve blocks edged with gold round a middle one, like the hours on a dial.
+  - doors: `way-out` to DRAGNOR `ring`
+  - holds: blocks edged with gold, torches, the clock; DRAGON SCALE; hidden STAR PIECE; wild: grass
+- **RanseiDragnorRavine** (field, 40 x 40, `RanseiDragnorRavine`, opens after step 17). Remember: a fall that the wind blows back up. Shape: a deep blue river from a fall in the S to a pool, a path down yellow shelves on its W bank.
+  - joins: up to DRAGNOR, 19 to 21, offset 0, trodden earth
+  - doors: `behind-the-fall` to DRAGNOR_RAVINE_GATE `way-out`
+  - holds: the fall, the river, claw marks, dens; hidden HEART SCALE x2, RARE CANDY; wild: water, grass
+  - seams: GILDED_GRADE_EAST: the yellow rock wall; LANTERNFIRE_ROAD_WEST: the yellow rock wall

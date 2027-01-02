@@ -12,7 +12,7 @@ import ransei_themes as themes
 SMALL = ('stone lantern', 'bench', 'sign', 'bush', 'crate')
 
 
-def town(name, general, tree, banks=None, small=SMALL, more=(), squeeze=3, stones=(0, 1, 2), fit=None, water=True, tail='', theme=None, well=True, before=None, walls=False, rocks=True):
+def town(name, general, tree, banks=None, small=SMALL, more=(), squeeze=3, stones=(0, 1, 2), fit=None, water=True, tail='', theme=None, well=True, before=None, walls=False, rocks=True, homes=()):
     """The set `name`. `before`: letters and wide things, before the keep; `fit`: what comes between the houses and the small things (functions of the set);
     `banks`: more banks than `castle` and `house`; `walls`: the rampart and the gatehouse too, which else stand on the set of the battlefield"""
     t = theme or themes.T[name]
@@ -26,7 +26,7 @@ def town(name, general, tree, banks=None, small=SMALL, more=(), squeeze=3, stone
     if walls:
         castles.put_rampart(s)
         castles.put_gatehouse(s)
-    homes_of.put(s, name)
+    homes_of.put(s, name, *homes)
     s.squeeze(squeeze)
     castles.put(s, 'banner', *(('well',) if well else ()))
     if fit:

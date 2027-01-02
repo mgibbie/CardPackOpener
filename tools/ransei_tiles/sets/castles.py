@@ -91,4 +91,4 @@ def make_innixtorm(general):
 
 
 def make_indragnor(general):
-    return one('Dragnor')
+    return one('Dragnor', 'stairs up')
