@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-188 maps, 78 under the sky and 110 inside, on 127 plans; 71 necks for 27 chokes. Sizes in tiles, a screen is 15 x 10.
+197 maps, 86 under the sky and 111 inside, on 135 plans; 73 necks for 27 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -475,7 +475,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | EastShelf | 70 x 50 | two green shelves with a river between them, and one bridge; a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S | S EastSlopes, E Levincia, N Quarry | 11 | 12 `iono` to Quarry |
 | Quarry | 60 x 60 | a bite taken out of a mountain, tan steps with scaffolds on them; a horseshoe of two rock steps open to the S, a river along the S edge | S EastShelf, E SkylineCoast, N SpiralMountain2, W Zapapico, W TagtreeThicket, door QuarryMine | 12 | 13 `orthworm` to TagtreeThicket |
 | SpiralMountain2 | 60 x 50 | a hill like a snail's shell, and a wind that wants your hat; three rock rings one on the other, each with its steps on another side, a river N | S Quarry | 12 | - |
-| SkylineCoast | 50 x 50 | the green cape, and from its edge a million lights of LEVINCIA; a green cape, high ground N, the sea along the E | S Levincia, W Quarry | 12 | 21 `ortega` to north-two; 23 `dondozo` to sea-cape |
+| SkylineCoast | 50 x 50 | the green cape, and from its edge a million lights of LEVINCIA; a green cape, high ground N, the sea along the E | S Levincia, W Quarry, N CraterLake | 12 | 21 `ortega` to CraterLake; 23 `dondozo` to sea-cape |
 | QuarryMine | 50 x 50 | holes as wide as a house, and something of steel that goes from one to the next; three halls one over the other, props between them, a shelf NE | door Quarry | 12 | - |
 
 ### LEVINCIA
@@ -512,7 +512,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| TagtreeThicket | 70 x 60 | black trees, and on every trunk a paw that glows blue or pink; three clearings in dense wood strung on one path, a lake NE, a river across | E Quarry, W NaviCamp, S DalizapaEast, N GlaseadoSouth | 13 | 14 `atticus` to DalizapaEast; 19 `ryme` to GlaseadoSouth; 21 `ortega` to north-one |
+| TagtreeThicket | 70 x 60 | black trees, and on every trunk a paw that glows blue or pink; three clearings in dense wood strung on one path, a lake NE, a river across | E Quarry, W NaviCamp, S DalizapaEast, N GlaseadoSouth, N TowerHill | 13 | 14 `atticus` to DalizapaEast; 19 `ryme` to GlaseadoSouth; 21 `ortega` to TowerHill |
 | NaviCamp | 50 x 40 | violet tents in a wood that is painted from top to bottom; a square of spikes in a clearing, its gate E | E TagtreeThicket | 13 | - |
 
 ### DALIZAPA PASSAGE
@@ -606,12 +606,12 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | GlaseadoWest | 60 x 60 | four fingers of rock that reach out of the snow; the GRASP on a shelf W, ice sheets, a cliff N with the mouth of a cave, the road from S to N | S Medali, W CasseroyaFalls, N GlaseadoIceLake, N Montenevera, E GlaseadoSouth, door IceCave | 18 | 19 `ryme` to GlaseadoSouth |
-| GlaseadoIceLake | 60 x 40 | a lake so cold that half of it stands still; a round lake half under ice, the road along its N side | W Socarrat, S GlaseadoWest | 18 | 20 `grusha` to north-three |
+| GlaseadoIceLake | 60 x 40 | a lake so cold that half of it stands still; a round lake half under ice, the road along its N side | W Socarrat, S GlaseadoWest, N BloomBay | 18 | 20 `grusha` to BloomBay |
 | SnowStair | 30 x 60 | one flight of steps after the other into the white; four cliffs across the map, a stair in each, now W, now E | S DalizapaWest, N GlaseadoSouth | 19 | - |
 | GlaseadoSouth | 110 x 40 | a blue hall alone on a white field, and flags that snap in the wind; a long open field, the hall and the piste in the middle, ruins E, the road along the S | S TagtreeThicket, W GlaseadoWest, W Montenevera, S SnowStair, N GlaseadoPeak, N GlaseadoEast, door GlaseadoSouth_Gym | 19 | 19 `ryme` to GlaseadoPeak; 20 `grusha` to GlaseadoEast |
 | GlaseadoPeak | 50 x 60 | the highest place in PALDEA, and nobody there; three hills on one another, the stair on another side each time, the road round the foot | W Montenevera, S GlaseadoSouth, E GlaseadoEast, N GlaseadoShore | 19 | 20 `grusha` to GlaseadoEast; 20 `grusha` to GlaseadoShore |
-| GlaseadoEast | 50 x 60 | a black stream that never freezes; a stream from N to S with two bridges, shelves E and W of it | S GlaseadoSouth, W GlaseadoPeak, N GlaseadoShore | 20 | 21 `ortega` to north-one-ledge |
-| GlaseadoShore | 100 x 40 | grey sand, grey sea, and a wind that comes straight from the ice; a long beach under one long low cliff with a cave mouth | S GlaseadoPeak, S GlaseadoEast, door IceCave | 20 | 20 `grusha` to ice-cave; 23 `dondozo` to sea-north |
+| GlaseadoEast | 50 x 60 | a black stream that never freezes; a stream from N to S with two bridges, shelves E and W of it | S GlaseadoSouth, W GlaseadoPeak, N GlaseadoShore, E NorthLedge | 20 | 21 `ortega` to NorthLedge |
+| GlaseadoShore | 100 x 40 | grey sand, grey sea, and a wind that comes straight from the ice; a long beach under one long low cliff with a cave mouth | S GlaseadoPeak, S GlaseadoEast, W BloomBay, door IceCave | 20 | 20 `grusha` to ice-cave; 23 `dondozo` to sea-north |
 | IceCave | 40 x 40 | light that comes through the walls; a bent hall with two sheets of ice to slide over, a pool, the way out N | door GlaseadoWest, door GlaseadoShore | 18 | - |
 | GlaseadoSouth_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door GlaseadoSouth_Piste, door GlaseadoSouth | 19 | - |
 | GlaseadoSouth_Piste | 24 x 36 | ice underfoot and a flag at every turn; a long run of ice sheets with gates, a floor at its N end | door GlaseadoSouth_Gym | 19 | - |
@@ -629,6 +629,22 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Montenevera_Supply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Montenevera | 18 | - |
 | Montenevera_SingersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Montenevera | 18 | - |
 | Montenevera_LanternHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Montenevera | 18 | - |
+
+### NORTH PROVINCE
+
+9 maps, 8 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| BloomBay | 60 x 60 | a green bay with cherries in flower, and snow on three sides of it; a half round bay N with a light on its tip, a stream with a bridge, a cliff with falls SW, the road from S to E | S GlaseadoIceLake, E GlaseadoShore, W RuchbahCamp | 20 | 23 `dondozo` to sea-bay-north |
+| RuchbahCamp | 50 x 40 | pink tents round a little lake; a wall of spikes with its gate E, tents in a ring round a lake | E BloomBay | 20 | - |
+| NorthLedge | 40 x 60 | a green shelf between a grey beach and the feet of the snow; a beach N, a cliff W, the road from W to E and down the S | W GlaseadoEast, E NorthLakes, S TowerHill | 21 | 23 `dondozo` to sea-ledge |
+| TowerHill | 40 x 60 | a tower on a hill, from which one sees four lands; a hill of two shelves W with the tower on it, the road round its E side | S TagtreeThicket, N NorthLedge, E BambooGrove | 21 | - |
+| NorthLakes | 60 x 50 | a lake full of islets, each with one birch; a lake of islets NE, ruins SW, the road W to S | W NorthLedge, S BambooGrove | 21 | - |
+| BambooGrove | 60 x 50 | light that falls in stripes through golden bamboo; lanes between stands of bamboo, a long cliff S with two falls and a sealed door over a violet pool | W TowerHill, N NorthLakes, E CaphCamp, E CraterLake, door BambooGrove_FirescourgeShrine | 21 | - |
+| CraterLake | 50 x 60 | three needles of rock in a violet lake; the lake in the middle with three spires, a hill NE, the road round the W side | S SkylineCoast, W BambooGrove | 21 | - |
+| CaphCamp | 50 x 40 | dust, drums and red light on the last cape; a wall of spikes with its gate W, a ring of trodden earth, the stage E | W BambooGrove | 21 | - |
+| BambooGrove_FirescourgeShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door BambooGrove | 21 | - |
 
 ### Choices that are the owner's
 

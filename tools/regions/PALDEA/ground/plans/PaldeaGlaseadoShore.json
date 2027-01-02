@@ -48,7 +48,8 @@
  ],
  "exits": [
   {"side": "down", "from": 54, "to": 56},
-  {"side": "down", "from": 92, "to": 97}
+  {"side": "down", "from": 92, "to": 97},
+  {"side": "left", "from": 26, "to": 31}
  ],
  "people": [
   {"x": 20, "y": 20, "who": "FISHERMAN", "faces": "up"},
@@ -100,18 +101,18 @@
   "bbb....................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.................bbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "TT.......................bbbbbbbbbbbbbbbbbbbbbbb,,,,................................bbbbbbbbbbbbbbbb",
   "TT......................bbbbbbbbbbbbbbbbbbbbbbbb,,,,,,..............................bbbbbbbbbbbbbbbb",
-  "....ddddddddddddddddddddddddddddddddddddddddddd,,,,,,......................,,,,,,........,,,,,..TTTT",
-  "ddddddddddddddddddddddddddddddddddddddddddddddddddd.......................,,,,,,,,......,,,,,,,,TTTT",
+  "....ddddddddddddddddddddddddddddddddddddddddddd,,,,,,......................,,,,,,........,,,,,....TT",
+  "ddddddddddddddddddddddddddddddddddddddddddddddddddd.......................,,,,,,,,......,,,,,,,,..TT",
   "dddddddddddddddddddddd......................dddddddddd......................,,,,,....,,,,,,,,,,,,.TT",
   "dddd..........................................dddddddddd..................SS.........,,,,,,,,,,...TT",
-  "TT...............................................ddddddddd................SS............,,,,,,,.TTTT",
-  "TT..,,,,...........................................dddddddd...............SS............,,,,,,,.TTTT",
-  "TT.,,,,,.....................................,,,,,,...dddddd..............SS.............,,,,,,,..TT",
-  "TT...,,,..................................,,,,,,,,,,..dddddddd....................................TT",
+  ".................................................ddddddddd................SS............,,,,,,,...TT",
+  "....,,,,...........................................dddddddd...............SS............,,,,,,,...TT",
+  "TT.,,,,,.....................................,,,,,,...dddddd..............SS.............,,,,,,,TTTT",
+  "TT...,,,..................................,,,,,,,,,,..dddddddd..................................TTTT",
   "TT...,,,....................................,,,,,,,...ddd.ddddddddddddddddddddd...................TT",
   "TT.,,,,,,,..........ddddddddddddddddddddddddddddddddddddd..dddddddddddddddddddddddddddddddddddd...TT",
-  "TT......TT..........ddddddddddddddddddddddddddddddddddddd...ddddddddddddddddddddddddddddddddddd.TTTT",
-  "TT......TT..........ddddddddddddddddddddddddddddddddddddd..................dddddddddddddddddddd.TTTT",
+  "TTTT..........TT....ddddddddddddddddddddddddddddddddddddd...ddddddddddddddddddddddddddddddddddd.TTTT",
+  "TTTT..........TT....ddddddddddddddddddddddddddddddddddddd..................dddddddddddddddddddd.TTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TT"
  ],

@@ -36,12 +36,12 @@
   {"what": "rock in the sea", "x": 47, "y": 36},
   {"what": "rock in the sea", "x": 45, "y": 44},
   {"what": "rock in the sea", "x": 48, "y": 4},
-  {"what": "bush", "x": 0, "y": 42},
-  {"what": "bush", "x": 17, "y": 0}
+  {"what": "bush", "x": 0, "y": 42}
  ],
  "exits": [
   {"side": "down", "from": 20, "to": 22},
-  {"side": "left", "from": 43, "to": 48}
+  {"side": "left", "from": 43, "to": 48},
+  {"side": "up", "from": 14, "to": 16}
  ],
  "people": [
   {"x": 18, "y": 28, "who": "PICNICKER", "faces": "left"},
@@ -66,10 +66,10 @@
  "marks": {"view": [32, 9]},
  "areas": {"choke-ortega-east": [14, 0, 16, 0], "choke-dondozo-sea": [49, 24, 49, 26]},
  "plan": [
-  "TTTTTTTTTTTTTTddd.TTTTTTTTTTTTTTTTTTTTbbbb~~wwwwww",
-  "TTTTTTTTTTTTTTddd.TTTTTTTTTTTTTTTTTTTTbbbb~~~wwwww",
-  "TTTT....TT....ddd......................bbbb~~wwwww",
-  "TTTT....TT....ddd......................bbbb~~~wwww",
+  "TTTTTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTT.bbbb~~wwwwww",
+  "TTTTTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTT.bbbb~~~wwwww",
+  "TTTT....TT....dddTT....................bbbb~~wwwww",
+  "TTTT....TT....dddTT....................bbbb~~~wwww",
   "TT............ddd.......................bbbb~~wwww",
   "TT............ddd.................fff...bbbb~~wwww",
   "TT............ddd....,,,,..........fff..bbbb~~wwww",
@@ -112,8 +112,8 @@
   "......ddddddddddddddddd.....,,,,,.....bbbb~~wwwwww",
   "ddddddddddddddddd...ddd......,,,.TT...bbbb~~wwwwww",
   "ddddddddddddd.......ddd..........TT...bbbb~~wwwwww",
-  "dddd......TT......TTdddTTTTTT..TTTT...bbbb~~wwwwww",
-  "..........TT......TTdddTTTTTT..TTTT...bbbb~~wwwwww",
+  "ddddTT......TT......dddTTTTTTTT..TTTT.bbbb~~wwwwww",
+  "....TT......TT......dddTTTTTTTT..TTTT.bbbb~~wwwwww",
   "..TTTTTTTTTTTTTTTTTTdddTTTTTTTTTTTTTT.bbbb~~wwwwww",
   "TTTTTTTTTTTTTTTTTTTTdddTTTTTTTTTTTTTT.bbbb~~wwwwww"
  ],
