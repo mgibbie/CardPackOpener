@@ -1,0 +1,57 @@
+{
+ "about": "The story of Ransei as roads that are shut, in the form tools/regions/flood.mjs reads. The tiles are the marks and areas choke-<id> or choke-<id>-<more> on the maps. Written by atlas_make.py. `shut` are ways that a ride opens; `waiting` are ways into land that has no maps yet; `stepsLater` are steps played there; a link of kind climb is a face for ROCK CLIMB.",
+ "prefix": "Ransei",
+ "start": "Aurora wake",
+ "moves": {"SURF": 4, "WATERFALL": 13},
+ "steps": [
+  {"id": "raid", "goal": ["Aurora"], "beyond": ["AuroraFarm", "AuroraFarm_Hayloft", "Ignis", "IgnisCastle_Court", "IgnisCastle_Field", "IgnisCastle_Hall", "IgnisCastle_Lord", "IgnisCave_1F", "IgnisCave_B1F", "Ignis_Bank", "Ignis_Glassblower", "Ignis_Lodge", "Ignis_MysterySprings", "Ignis_PagesHouse", "Ignis_Ponigiri", "Ignis_Shop", "PaddyRoad"], "necks": [{"map": "Aurora", "spot": "choke-raid", "width": 3, "at": "border", "who": "AURORA's own guards bar the north gate while raiders are about", "to": "PaddyRoad"}, {"map": "Aurora", "spot": "choke-raid-farm", "width": 3, "at": "border", "who": "the same guards at the farm gate", "to": "AuroraFarm"}]},
+  {"id": "ignis", "goal": ["Ignis"], "beyond": ["AuroraRavine", "AuroraRavine_FallCave", "CinderCauseway", "Greenleaf", "GreenleafCastle_Court", "GreenleafCastle_Field", "GreenleafCastle_Hall", "GreenleafCastle_Lord", "GreenleafFarm", "GreenleafFarm_SeedHouse", "GreenleafRavine", "Greenleaf_Bank", "Greenleaf_Bookbinder", "Greenleaf_GardenersHouse", "Greenleaf_GoldMine", "Greenleaf_Lodge", "Greenleaf_Ponigiri", "Greenleaf_Stump", "Greenleaf_Woodlands", "HedgerowRoad", "IgnisFloatingRock", "OrchardRoad", "OrchardRoad_KeepersHouse", "OrchardRoad_TollHouse"], "necks": [{"map": "Aurora", "spot": "choke-ignis-west", "width": 3, "at": "border", "who": "the west gate, barred until the IGNIS CREST", "to": "HedgerowRoad"}, {"map": "Aurora", "spot": "choke-ignis-ravine", "width": 3, "at": "border", "who": "the gate to the ravine, barred until the IGNIS CREST", "to": "AuroraRavine"}, {"map": "Ignis", "spot": "choke-ignis", "width": 3, "at": "border", "who": "HIDEYOSHI's spearmen in the west gatehouse", "to": "CinderCauseway"}, {"map": "Ignis", "spot": "choke-ignis-lift", "width": 1, "at": "door", "who": "the chain lift, locked until the crest is held", "to": "chain-lift"}]},
+  {"id": "greenleaf", "goal": ["Greenleaf"], "beyond": ["Fontaine", "FontaineCastle_Court", "FontaineCastle_Field", "FontaineCastle_Hall", "FontaineCastle_Lord", "FontaineFarm", "FontaineFarm_SluiceHouse", "FontaineRavine", "FontaineRavine_SeaCave", "Fontaine_Bank", "Fontaine_Boatbuilder", "Fontaine_InstrumentMaker", "Fontaine_Lodge", "Fontaine_Ponigiri", "Fontaine_Shop", "OldCoastEast", "OldCoastEast_CooksHut", "OldCoastEast_NetLoft", "OldCoastEast_OldLadysHut", "OldCoastWest", "OldCoast_WreckHold", "WeirRoad"], "necks": [{"map": "Aurora", "spot": "choke-greenleaf-south", "width": 3, "at": "border", "who": "the south gate, barred until the GREENLEAF CREST", "to": "WeirRoad"}, {"map": "Greenleaf", "spot": "choke-greenleaf", "width": 3, "at": "border", "who": "a hedge grown shut over the arch; MOTONARI's gardener has the only shears", "to": "OldCoastWest"}]},
+  {"id": "fontaine", "goal": ["Fontaine"], "beyond": ["FallsRoadNorth", "FallsRoadSouth", "OrchardBridge", "ReedRoadSouth"], "necks": [{"map": "OrchardRoad", "spot": "choke-fontaine", "width": 3, "at": "border", "who": "the toll gate: a tame ONIX lies across the road", "to": "OrchardBridge"}, {"map": "Fontaine", "spot": "choke-fontaine-arch", "width": 3, "at": "border", "who": "the arch of falling water, too strong to pass", "to": "FallsRoadSouth"}, {"map": "Ignis", "spot": "choke-fontaine-ignis", "width": 3, "at": "border", "who": "the east gate beyond the lava bridge, barred until the FONTAINE CREST", "to": "ReedRoadSouth"}]},
+  {"id": "violight", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "chrysalia", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "pugilis", "goal": [], "beyond": ["ReedRoadNorth"], "necks": [{"map": "Ignis", "spot": "choke-pugilis-north", "width": 3, "at": "border", "who": "the north gate, barred until the PUGILIS CREST", "to": "ash-bridge"}, {"map": "ReedRoadSouth", "spot": "choke-pugilis-toll", "width": 3, "at": "border", "who": "the toll gate on the boardwalk, stakes through the water to both banks", "to": "ReedRoadNorth"}]},
+  {"id": "terrera", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "illusio", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "cragspur", "goal": [], "beyond": [], "necks": [{"map": "ReedRoadSouth", "spot": "choke-cragspur-stage", "width": 3, "at": "border", "who": "a chain across the boat stage, the one gap in the reef", "to": "shoals"}]},
+  {"id": "yaksha", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "viperia", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "avia", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "spectra", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "valora", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "nixtorm", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "oichi", "goal": ["Aurora"], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "dragnor", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
+  {"id": "tower", "goal": [], "beyond": [], "necks": [], "open": true}
+ ],
+ "opens": {"AuroraFarm": 1, "AuroraFarm_Hayloft": 1, "Ignis": 1, "IgnisCastle_Court": 1, "IgnisCastle_Field": 1, "IgnisCastle_Hall": 1, "IgnisCastle_Lord": 1, "IgnisCave_1F": 1, "IgnisCave_B1F": 1, "Ignis_Bank": 1, "Ignis_Glassblower": 1, "Ignis_Lodge": 1, "Ignis_MysterySprings": 1, "Ignis_PagesHouse": 1, "Ignis_Ponigiri": 1, "Ignis_Shop": 1, "PaddyRoad": 1, "AuroraRavine": 2, "AuroraRavine_FallCave": 2, "CinderCauseway": 2, "Greenleaf": 2, "GreenleafCastle_Court": 2, "GreenleafCastle_Field": 2, "GreenleafCastle_Hall": 2, "GreenleafCastle_Lord": 2, "GreenleafFarm": 2, "GreenleafFarm_SeedHouse": 2, "GreenleafRavine": 2, "Greenleaf_Bank": 2, "Greenleaf_Bookbinder": 2, "Greenleaf_GardenersHouse": 2, "Greenleaf_GoldMine": 2, "Greenleaf_Lodge": 2, "Greenleaf_Ponigiri": 2, "Greenleaf_Stump": 2, "Greenleaf_Woodlands": 2, "HedgerowRoad": 2, "IgnisFloatingRock": 2, "OrchardRoad": 2, "OrchardRoad_KeepersHouse": 2, "OrchardRoad_TollHouse": 2, "Fontaine": 3, "FontaineCastle_Court": 3, "FontaineCastle_Field": 3, "FontaineCastle_Hall": 3, "FontaineCastle_Lord": 3, "FontaineFarm": 3, "FontaineFarm_SluiceHouse": 3, "FontaineRavine": 3, "FontaineRavine_SeaCave": 3, "Fontaine_Bank": 3, "Fontaine_Boatbuilder": 3, "Fontaine_InstrumentMaker": 3, "Fontaine_Lodge": 3, "Fontaine_Ponigiri": 3, "Fontaine_Shop": 3, "OldCoastEast": 3, "OldCoastEast_CooksHut": 3, "OldCoastEast_NetLoft": 3, "OldCoastEast_OldLadysHut": 3, "OldCoastWest": 3, "OldCoast_WreckHold": 3, "WeirRoad": 3, "FallsRoadNorth": 4, "FallsRoadSouth": 4, "OrchardBridge": 4, "ReedRoadSouth": 4, "ReedRoadNorth": 7},
+ "links": [
+  {"kind": "ship", "from": "Aurora captain", "to": "KANTO", "open": 0, "note": "the captain on the bench by the upturned boat; to and from VERMILION HARBOR in KANTO"}
+ ],
+ "shut": [],
+ "oneway": [],
+ "waiting": [
+  {"key": "ash-bridge", "map": "Ignis", "side": "up", "from": 29, "to": 31, "road": "worn stone slabs", "step": "pugilis", "beyond": "R09 Ash Bridge", "note": "the north gate, along the crater's side"},
+  {"key": "pugilis-south", "map": "ReedRoadNorth", "side": "up", "from": 11, "to": 13, "road": "worn stone slabs", "step": null, "beyond": "Pugilis", "note": "the causeway into PUGILIS"},
+  {"key": "shoals", "map": "ReedRoadSouth", "side": "right", "from": 9, "to": 11, "road": "water", "step": "cragspur", "beyond": "R49 Rainbow Shoals", "note": "the boat stage, the one gap in the reef"},
+  {"key": "violight-south", "map": "OrchardBridge", "side": "up", "from": 8, "to": 10, "road": "worn stone slabs", "step": null, "beyond": "Violight", "note": "asphalt with yellow studs, the first lamps of VIOLIGHT"}
+ ],
+ "stepsLater": [
+  "violight",
+  "chrysalia",
+  "pugilis",
+  "terrera",
+  "illusio",
+  "cragspur",
+  "yaksha",
+  "viperia",
+  "avia",
+  "spectra",
+  "valora",
+  "nixtorm",
+  "dragnor",
+  "tower"
+ ],
+ "rivers": [],
+ "letsOut": {}
+}

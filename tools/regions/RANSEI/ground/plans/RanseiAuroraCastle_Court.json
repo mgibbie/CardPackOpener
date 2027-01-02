@@ -1,0 +1,43 @@
+{
+ "name": "RanseiAuroraCastle_Court",
+ "about": "the court of AURORA CASTLE: a white wall that folds round a yard of sand, the keep at its head",
+ "kind": "town",
+ "sheet": ["hoenn", "RanseiAurora"],
+ "stamps": [
+  {"what": "castle", "x": 9, "y": 2, "name": "field-door"},
+  {"what": "steps out", "x": 13, "y": 23, "name": "hall-door"},
+  {"what": "banner", "x": 8, "y": 13},
+  {"what": "banner", "x": 20, "y": 13},
+  {"what": "stone lantern", "x": 11, "y": 19},
+  {"what": "stone lantern", "x": 18, "y": 19},
+  {"what": "banner", "x": 7, "y": 19},
+  {"what": "banner", "x": 22, "y": 19}
+ ],
+ "exits": [],
+ "plan": [
+  "TT.HHHHHHHHHHHHHHHHHHHHHHHH.TT",
+  "TT.HHHHHHHHHHHHHHHHHHHHHHHH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HbbbbbbbbbbbbbbbbbbbbbbH.TT",
+  "TT.HHHHbbbbbbbbbbbbbbbbHHHH.TT",
+  "TT.HHHHbbbbbbbbbbbbbbbbHHHH.TT",
+  "TT..TTHbbbbbbbbbbbbbbbbH....TT",
+  "TT..TTHbbbbbbbbbbbbbbbbHTT..TT",
+  "TT.TT.HbbbbbbbbbbbbbbbbHTTTTTT",
+  "TT.TT.HbbbbbbbbbbbbbbbbHTTTTTT",
+  "TT....HbbbbbbbbbbbbbbbbHTT..TT",
+  "TT..HHHbbbbbbbbbbbbbbbbHHH..TT",
+  "TT..HHHbbbbbbbbbbbbbbbbHHH..TT",
+  "TT..HbbbbbbbbbbbbbbbbbbbbH..TT",
+  "TT..HbbbbbbbbbbbbbbbbbbbbH..TT",
+  "TT..HbbbbbbbbbbbbbbbbbbbbH..TT",
+  "TT..HHHHHHHHHbbbbHHHHHHHHH..TT",
+  "TT..HHHHHHHHHbbbbHHHHHHHHH..TT"
+ ]
+}

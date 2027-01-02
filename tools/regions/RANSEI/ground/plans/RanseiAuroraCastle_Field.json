@@ -1,0 +1,43 @@
+{
+ "name": "RanseiAuroraCastle_Field",
+ "about": "the hay field of AURORA CASTLE: mown grass between log fences, hay in heaps",
+ "kind": "town",
+ "sheet": ["hoenn", "RanseiAuroraField"],
+ "stamps": [
+  {"what": "inner hall", "x": 8, "y": 1, "name": "lord-door"},
+  {"what": "steps out", "x": 10, "y": 19, "name": "way-in"},
+  {"what": "hay", "x": 4, "y": 9},
+  {"what": "hay", "x": 6, "y": 11},
+  {"what": "hay", "x": 17, "y": 14},
+  {"what": "hay", "x": 19, "y": 11},
+  {"what": "hay", "x": 18, "y": 9},
+  {"what": "banner", "x": 7, "y": 5},
+  {"what": "banner", "x": 16, "y": 5},
+  {"what": "scarecrow", "x": 16, "y": 10},
+  {"what": "crate", "x": 20, "y": 15}
+ ],
+ "exits": [],
+ "marks": {"oichi": [13, 13], "raiders": [11, 9]},
+ "plan": [
+  "........................",
+  "HHHHHHHHbbbbbbbbHHHHHHHH",
+  "HHHHHHHHbbbbbbbbHHHHHHHH",
+  "........bbbbbbbb........",
+  "TT......bbbbbbbb......TT",
+  "TT......bbbbbbbb......TT",
+  "TT......bbbbbbbb......TT",
+  "TT......bbbbbbbb......TT",
+  "TT========bbbb========TT",
+  "TT=.......bbbb..ff...=TT",
+  "TT=.......bbbb...f...=TT",
+  "TT=.......bbbb.......=TT",
+  "TT=.......bbbb.......=TT",
+  "TT=.......bbbb.......=TT",
+  "TT=,,,,...bbbb.......=TT",
+  "TT=,,,,...bbbb.......=TT",
+  "TT=,,,,...bbbb.......=TT",
+  "TT========bbbb========TT",
+  "TTTTTTTTTTbbbbTTTTTTTTTT",
+  "TTTTTTTTTTbbbbTTTTTTTTTT"
+ ]
+}

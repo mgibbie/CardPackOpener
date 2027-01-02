@@ -84,6 +84,7 @@ class Hisui(Set):
     def __init__(self, name, theme, own, general, without=()):
         super().__init__(name, {**{b: theme[b] for b in ORDER if b not in without}, **own}, general)
         self.theme, self.noted, self.noting, self.edges = theme, {}, False, {}
+        self.feet_on = ()                    # [(a thing's tile, a rim of a ground)]: small things that plans put on a rim, which else would bring a square of lawn
         self.grounds = {'lawn': [self.piece(LAWN_ART.px[y:y + 8, x:x + 8], 'leaf') for y in (0, 8) for x in (0, 8)]}
 
     def thing(self, name, layers, over=1, open_=(), door=None, grounds=('lawn',), on=True, **more):
@@ -223,23 +224,26 @@ class Hisui(Set):
         middles = [i for i in dict.fromkeys(middles) if i >= 512 and all(self.meta[i - 512][:4])]
         rims = [i for i in dict.fromkeys(rims) if i >= 512]
         groups, on = {k: [v[1]] for k, v in self.noted.items()}, {k: {} for k in self.noted}
+        rest = 512 - len(self.feet_on)                            # room for the things whose feet stand on a rim in a plan: see `feet_on`
         small = sorted(self.noted, key=lambda k: self.noted[k][0][0].canvas.px.size)
-        for tiles, rim_ in ((middles, False), (rims, True)):
-            for i in tiles:
+        firsts = {v[1]: k for k, v in self.noted.items()}
+        asked = [(i, True, [firsts[t]], 512) for t, i in self.feet_on if t in firsts]
+        for tiles in ([(i, False, small, rest) for i in middles], [(i, True, small, rest) for i in rims], asked):
+            for i, rim_, things, most in tiles:
                 lower, upper = tuple(self.meta[i - 512][:4]), self.meta[i - 512][4:]
-                for k in small:
+                for k in things:
                     _, first, had = self.noted[k]
                     if lower == had:                                  # flowers and rarer lawns: the thing stands on the plain lawn there
                         on[k][str(i)] = first
                         continue
-                    if rim_ and not k[3]:                                # only a crown or a beam stands over a rim; feet stand on plain ground
+                    if rim_ and not k[3] and tiles is not asked:                                # only a crown or a beam stands over a rim; feet stand on plain ground
                         continue
                     low, up = self.meta[first - 512][:4], self.meta[first - 512][4:]
                     bare = [a == b for a, b in zip(low, had)]
                     a = [(w if b and u else g) if see else o for g, w, u, see, o, b in zip(lower, inside.get(i, lower), upper, bare, low, up)]
                     b = [q or (g if see else 0) for g, see, q in zip(upper, bare, up)]
                     attr = self.attr[first - 512] | (COVERED if any(b) and not k[3] else 0)
-                    if len(self.meta) >= 512 and (*a, *b, attr) not in self.known:       # full: only what the sheet has already
+                    if len(self.meta) >= most and (*a, *b, attr) not in self.known:       # full: only what the sheet has already
                         continue
                     n = self.metatile(a, b, attr)
                     if n not in groups[k]:

@@ -75,6 +75,141 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 5. **The League is the Infinite Tower**, over Dragnor: four masters on the way up, ARCEUS at the top, NOBUNAGA as Champion on the bare roof (5.3). The source has the tower,
    ARCEUS and NOBUNAGA; the four masters are ours. The later episodes are the "after".
 
+---
+
+<!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
+## 1c. The maps
+
+81 maps, 32 under the sky and 49 inside, on 73 plans; 14 necks for 6 chokes. Sizes in tiles, a screen is 15 x 10.
+All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
+What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
+
+### AURORA
+
+20 maps, 8 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Aurora | 40 x 40 | a white castle under blue-black roofs, and rice up to its walls; a yard with a well below the castle, four lanes from it over the dykes; a round green hill in the NW, shingle in the SW | N AuroraFarm, N PaddyRoad, E AuroraRavine, W HedgerowRoad, S WeirRoad, door AuroraCastle_Hall, door Aurora_Lodge, door Aurora_Shop, door Aurora_Ponigiri, door Aurora_Smith, door Aurora_Bank, door Aurora_Mill, door Aurora_Farmhouse, door Aurora_SoldiersHouse, ship to KANTO | start | 1 `raid` to PaddyRoad; 1 `raid` to AuroraFarm; 2 `ignis` to HedgerowRoad; 2 `ignis` to AuroraRavine; 3 `greenleaf` to WeirRoad |
+| AuroraFarm | 40 x 40 | a scarecrow in a lord's armour; a loop round a barn, four plots in its corners, a pond in the NE | S Aurora, door AuroraFarm_Hayloft | 1 | - |
+| AuroraRavine | 20 x 60 | two falls into one green pool between steps of rock; a crack in the hills that climbs N on three ledges, a stream down its middle, a pool at the head | W Aurora, door AuroraRavine_FallCave | 2 | - |
+| PaddyRoad | 20 x 60 | a bridge of red posts, one end of it burnt black; dykes between rice in the S, a strait with a bridge, ash and warm rock in the N | S Aurora, N Ignis | 1 | - |
+| HedgerowRoad | 60 x 20 | a hedge cut like a SNIVY; an S round two square hedges, a brook with a bridge between them | E Aurora, W Greenleaf | 2 | - |
+| WeirRoad | 20 x 40 | seven stone OSHAWOTT in a row, the water pouring over their feet; a stone weir one walks along, a gravel bank half way | N Aurora, S Fontaine | 3 | - |
+| AuroraCastle_Hall | 15 x 14 | a gate hall with the colours of AURORA hung from its beams, a statue at either hand | door AuroraCastle_Court, door Aurora | start | - |
+| AuroraCastle_Court | 30 x 24 | a zigzag of white wall round a yard of raked sand; a yard the wall folds round three times, the keep's foot along its N side | door AuroraCastle_Field, door AuroraCastle_Hall | start | - |
+| AuroraCastle_Field | 24 x 20 | hay stacked as high as a house, and nobody's side yet; a mown field between log fences, hay in heaps | door AuroraCastle_Lord, door AuroraCastle_Court | start | - |
+| AuroraCastle_Lord | 15 x 12 | an empty dais, and a cushion on it that nobody has sat on for years | door AuroraCastle_Field | start | - |
+| Aurora_Lodge | 15 x 10 | an old couple who have waited all day to see the new lord | door Aurora | start | - |
+| Aurora_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Aurora | start | - |
+| Aurora_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Aurora | start | - |
+| Aurora_Smith | 11 x 9 | a furnace of brick with a mouth like a beast | door Aurora | start | - |
+| Aurora_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Aurora | start | - |
+| Aurora_Mill | 11 x 9 | the great cogs of the mill turning behind the flour sacks | door Aurora | start | - |
+| Aurora_Farmhouse | 11 x 9 | five bowls of rice round one hearth, and a sixth for the MEOWTH | door Aurora | start | - |
+| Aurora_SoldiersHouse | 11 x 9 | a helmet on a stand, polished every day for nobody | door Aurora | start | - |
+| AuroraFarm_Hayloft | 11 x 9 | a ladder into the hay, and sun through every crack of the boards | door AuroraFarm | 1 | - |
+| AuroraRavine_FallCave | 20 x 15 | a curtain of falling water seen from behind | door AuroraRavine | 2 | - |
+
+### IGNIS
+
+16 maps, 5 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Ignis | 40 x 40 | a red carpet up twelve broad steps to a keep of black wood and gold; a terrace with torches half way up, the keep over it in the NW, a river of lava from the cone in the NE | S PaddyRoad, W CinderCauseway, E ReedRoadSouth, door IgnisCastle_Hall, door Ignis_Lodge, door Ignis_Shop, door Ignis_Ponigiri, door Ignis_Bank, door Ignis_MysterySprings, door Ignis_PagesHouse, door Ignis_Glassblower, door IgnisCave_1F, door IgnisFloatingRock | 1 | 2 `ignis` to CinderCauseway; 2 `ignis` to chain-lift; 7 `pugilis` to ash-bridge; 4 `fontaine` to ReedRoadSouth |
+| CinderCauseway | 100 x 20 | the Half Tree, green on one side and burnt on the other; three wide bends of cooled black lava across the sea | E Ignis, W OrchardRoad | 2 | - |
+| IgnisCastle_Hall | 15 x 14 | a gate hall with the colours of IGNIS hung from its beams, a statue at either hand | door IgnisCastle_Court, door Ignis | 1 | - |
+| IgnisCastle_Court | 30 x 24 | flame in iron bowls along a red bridge; a bridge over a moat of lava between two terraces | door IgnisCastle_Field, door IgnisCastle_Hall | 1 | - |
+| IgnisCastle_Field | 30 x 24 | pillars of lava that rise and sink on a cross of rock; a cross of black rock in a lake of lava, a terrace at its far end | door IgnisCastle_Lord, door IgnisCastle_Court | 1 | - |
+| IgnisCastle_Lord | 15 x 12 | a wall of gourds, one for every battle won | door IgnisCastle_Field | 1 | - |
+| Ignis_Lodge | 15 x 10 | a traveller boiling an egg in the bath water | door Ignis | 1 | - |
+| Ignis_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Ignis | 1 | - |
+| Ignis_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Ignis | 1 | - |
+| Ignis_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Ignis | 1 | - |
+| Ignis_MysterySprings | 15 x 12 | a red curtain and a blue one, and steam under both | door Ignis | 1 | - |
+| Ignis_PagesHouse | 11 x 9 | three beds and two lines drawn across the floor | door Ignis | 1 | - |
+| Ignis_Glassblower | 11 x 9 | flutes of ash glass that ring when the door shuts | door Ignis | 1 | - |
+| IgnisCave_1F | 30 x 30 | an island of rock in a lake of lava | door IgnisCave_B1F, door Ignis | 1 | - |
+| IgnisCave_B1F | 25 x 20 | two hot springs in the dark, and a door of bronze | door IgnisCave_1F | 1 | - |
+| IgnisFloatingRock | 30 x 30 | a pink crystal that hangs in a red sky; five slabs in the air, joined by nothing but light | door Ignis | 2 | - |
+
+### GREENLEAF
+
+21 maps, 9 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Greenleaf | 40 x 40 | a castle inside a dome of glass, and a maze of hedges round it; a square maze in the middle, a ring path with the houses outside it, a hollow stump in the SW | N OrchardRoad, E HedgerowRoad, S OldCoastWest, S GreenleafRavine, W GreenleafFarm, door GreenleafCastle_Hall, door Greenleaf_Lodge, door Greenleaf_Ponigiri, door Greenleaf_Bank, door Greenleaf_GoldMine, door Greenleaf_GardenersHouse, door Greenleaf_Bookbinder, door Greenleaf_Stump, door Greenleaf_Woodlands | 2 | 3 `greenleaf` to OldCoastWest |
+| OrchardRoad | 20 x 80 | pears in rows, and a ladder in every third tree; a path between orchard rows, then under trees that stand closer with every step N | E CinderCauseway, N OrchardBridge, S Greenleaf, door OrchardRoad_KeepersHouse, door OrchardRoad_TollHouse | 2 | 4 `fontaine` to OrchardBridge |
+| OrchardBridge | 20 x 40 | a long bridge that one enters by day and leaves in the evening; a wood, a bridge of forty lamps, asphalt with yellow studs | S OrchardRoad | 4 | - |
+| OldCoastWest | 50 x 60 | a square rock with a hole, and the sun in it; two ways one over the other, a cliff with bent pines and the beach under it | N Greenleaf, E OldCoastEast | 3 | - |
+| GreenleafFarm | 40 x 40 | three curved steps of tea down to white sand; three curved terraces that fall W to a beach, a glass house on the middle one | E Greenleaf, door GreenleafFarm_SeedHouse | 2 | - |
+| GreenleafRavine | 40 x 40 | a rope bridge over a gorge full of fern; two rims and a bottom, a stream from the fall in the S between them | N Greenleaf | 2 | - |
+| GreenleafCastle_Hall | 15 x 14 | a gate hall with the colours of GREENLEAF hung from its beams, a statue at either hand | door GreenleafCastle_Court, door Greenleaf | 2 | - |
+| GreenleafCastle_Court | 30 x 24 | pale blue flags under a roof of glass, palms in tubs; a round court under the dome, a pool in its middle | door GreenleafCastle_Field, door GreenleafCastle_Hall | 2 | - |
+| GreenleafCastle_Field | 28 x 28 | a vine that folds and unfolds over a pit; three knolls with a banner each, grass tunnels between them | door GreenleafCastle_Lord, door GreenleafCastle_Court | 2 | - |
+| GreenleafCastle_Lord | 15 x 12 | books on every wall, and one open on the floor | door GreenleafCastle_Field | 2 | - |
+| Greenleaf_Lodge | 15 x 10 | a botanist with a cloth over his nose among forty flower pots | door Greenleaf | 2 | - |
+| Greenleaf_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Greenleaf | 2 | - |
+| Greenleaf_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Greenleaf | 2 | - |
+| Greenleaf_GoldMine | 20 x 15 | rails that end before three cracked walls | door Greenleaf | 2 | - |
+| Greenleaf_GardenersHouse | 11 x 9 | the whole maze drawn on one wall, with a mark at every wrong turn | door Greenleaf | 2 | - |
+| Greenleaf_Bookbinder | 11 x 9 | pages hung up to dry on strings like washing | door Greenleaf | 2 | - |
+| Greenleaf_Stump | 9 x 9 | a stair cut round the inside of a tree | door Greenleaf | 2 | - |
+| Greenleaf_Woodlands | 20 x 20 | a ring of still light where everybody falls silent; a round glade in old trees, a spring in its middle | door Greenleaf | 2 | - |
+| GreenleafFarm_SeedHouse | 11 x 9 | a thousand seedlings under glass, each with a name | door GreenleafFarm | 2 | - |
+| OrchardRoad_KeepersHouse | 11 x 9 | a bowl of pears on a table with four different chairs | door OrchardRoad | 2 | - |
+| OrchardRoad_TollHouse | 9 x 8 | a tall pile of stamped tickets that nobody came to fetch | door OrchardRoad | 2 | - |
+
+### FONTAINE
+
+24 maps, 10 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| OldCoastEast | 50 x 60 | the ribs of a ship in the sand; three huts in the middle where cliff and beach meet, a bay, boulders with runnels in the E | W OldCoastWest, E Fontaine, door OldCoast_WreckHold, door OldCoastEast_NetLoft, door OldCoastEast_CooksHut, door OldCoastEast_OldLadysHut | 3 | - |
+| OldCoast_WreckHold | 12 x 10 | a ship's lantern still lit, and a MEOWTH that sees to it | door OldCoastEast | 3 | - |
+| OldCoastEast_NetLoft | 9 x 8 | a net so long that it goes three times round the room | door OldCoastEast | 3 | - |
+| OldCoastEast_CooksHut | 9 x 8 | a pan wide enough for a MAGIKARP | door OldCoastEast | 3 | - |
+| OldCoastEast_OldLadysHut | 9 x 8 | cotton in every corner, and two eyes in one heap of it | door OldCoastEast | 3 | - |
+| Fontaine | 40 x 40 | stone figures that pour the river over a white castle; a round place with eight jets in the middle, causeways from it over shallow water, the keep in the SE | N WeirRoad, W OldCoastEast, E FallsRoadSouth, W FontaineFarm, S FontaineRavine, door FontaineCastle_Hall, door Fontaine_Lodge, door Fontaine_Shop, door Fontaine_Ponigiri, door Fontaine_Bank, door Fontaine_Boatbuilder, door Fontaine_InstrumentMaker | 3 | 4 `fontaine` to FallsRoadSouth |
+| FallsRoadNorth | 40 x 60 | a bench behind the widest fall; a high ledge road over the sea, five falls that cross it as fords | S FallsRoadSouth, N ReedRoadSouth | 4 | - |
+| FallsRoadSouth | 40 x 60 | a red shrine on a rock out at sea; three ramps up from an arch of water, ledges back down | W Fontaine, N FallsRoadNorth | 4 | - |
+| ReedRoadNorth | 40 x 40 | stone champions along a causeway, one plinth empty; a straight causeway over water, reeds to its W | S ReedRoadSouth | 7 | - |
+| ReedRoadSouth | 40 x 80 | a hut on stilts where somebody counts STARLY; boardwalks in zigzag through reeds, a reef along the E | S FallsRoadNorth, N ReedRoadNorth, W Ignis | 4 | 7 `pugilis` to ReedRoadNorth; 10 `cragspur` to shoals |
+| FontaineFarm | 40 x 40 | a chequer of water with one dry tile in its heart; dykes one tile wide in squares, a sluice house in the NE | E Fontaine, door FontaineFarm_SluiceHouse | 3 | - |
+| FontaineRavine | 40 x 40 | five pools, each spilling into the next; a stair of five pools down to the sea, the path over every lip | N Fontaine, door FontaineRavine_SeaCave | 3 | - |
+| FontaineCastle_Hall | 15 x 14 | a gate hall with the colours of FONTAINE hung from its beams, a statue at either hand | door FontaineCastle_Court, door Fontaine | 3 | - |
+| FontaineCastle_Court | 30 x 24 | eight spouts into one long basin, and a red bridge over it; a long basin, a walk along either side | door FontaineCastle_Field, door FontaineCastle_Hall | 3 | - |
+| FontaineCastle_Field | 30 x 24 | two dams, and a river that is high, low or gone; a river N to S through the middle, a bank on either side | door FontaineCastle_Lord, door FontaineCastle_Court | 3 | - |
+| FontaineCastle_Lord | 15 x 12 | a stringed thing on a stand, a window open to the falls | door FontaineCastle_Field | 3 | - |
+| Fontaine_Lodge | 15 x 10 | a floor of glass, and MAGIKARP under it | door Fontaine | 3 | - |
+| Fontaine_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Fontaine | 3 | - |
+| Fontaine_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Fontaine | 3 | - |
+| Fontaine_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Fontaine | 3 | - |
+| Fontaine_Boatbuilder | 15 x 12 | a ship that fills the room it was built in | door Fontaine | 3 | - |
+| Fontaine_InstrumentMaker | 11 x 9 | a WOOPER that holds one note | door Fontaine | 3 | - |
+| FontaineFarm_SluiceHouse | 9 x 8 | one great wheel, and a chart of every dyke | door FontaineFarm | 3 | - |
+| FontaineRavine_SeaCave | 20 x 15 | a door with a tide mark higher than your head | door FontaineRavine | 3 | - |
+
+### Choices that are the owner's
+
+Each stands as our best guess until the owner says otherwise.
+
+| What | What stands now |
+|---|---|
+| a court behind every castle gate | the plan has gate hall, battlefield and lord's room; a court after the picture of each castle stands between hall and field |
+
+### Left out
+
+| What | Why |
+|---|---|
+| a harbour in AURORA | the plan has none; the captain sits on the beach |
+<!-- 1c: end -->
+
+---
+
 ## 2. How it all joins
 
 ### 2.1 The picture on the source's map [S]
