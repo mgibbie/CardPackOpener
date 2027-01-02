@@ -43,7 +43,7 @@
  "people": [
   {"x": 20, "y": 31, "who": "GENTLEMAN", "faces": "down"},
   {"x": 15, "y": 24, "who": "EXPERT_M", "faces": "right"},
-  {"x": 25, "y": 26, "who": "PSYCHIC_F", "faces": "left"},
+  {"x": 25, "y": 26, "who": "SINNOH_PSYCHIC_F", "faces": "left"},
   {"x": 10, "y": 29, "who": "HIKER", "faces": "up"},
   {"x": 33, "y": 19, "who": "POKEFAN_F", "faces": "left"}
  ],

@@ -60,7 +60,7 @@
   {"x": 18, "y": 18, "who": "BLACK_BELT", "faces": "down"},
   {"x": 12, "y": 27, "who": "SCIENTIST_1", "faces": "right"},
   {"x": 18, "y": 41, "who": "FISHERMAN", "faces": "right"},
-  {"x": 34, "y": 7, "who": "SCHOOL_KID_F", "faces": "left"}
+  {"x": 34, "y": 7, "who": "SINNOH_SCHOOL_KID_F", "faces": "left"}
  ],
  "items": [
   {"x": 19, "y": 12, "item": "TM113"},

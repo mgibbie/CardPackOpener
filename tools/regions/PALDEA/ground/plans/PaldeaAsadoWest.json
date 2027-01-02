@@ -58,7 +58,7 @@
   {"side": "up", "from": 43, "to": 45}
  ],
  "people": [
-  {"x": 35, "y": 19, "who": "SCHOOL_KID_F", "faces": "right"},
+  {"x": 35, "y": 19, "who": "SINNOH_SCHOOL_KID_F", "faces": "right"},
   {"x": 20, "y": 43, "who": "BLACK_BELT", "faces": "left"},
   {"x": 47, "y": 46, "who": "POKEFAN_M", "faces": "up"},
   {"x": 13, "y": 29, "who": "BLACK_BELT", "faces": "right"},

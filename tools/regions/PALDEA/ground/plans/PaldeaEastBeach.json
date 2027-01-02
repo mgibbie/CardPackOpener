@@ -44,7 +44,7 @@
   {"x": 21, "y": 23, "who": "TUBER_F", "faces": "right"},
   {"x": 20, "y": 36, "who": "FISHERMAN", "faces": "right"},
   {"x": 22, "y": 17, "who": "SWIMMER_M", "faces": "left"},
-  {"x": 10, "y": 27, "who": "SCHOOL_KID_F", "faces": "up"}
+  {"x": 10, "y": 27, "who": "SINNOH_SCHOOL_KID_F", "faces": "up"}
  ],
  "items": [
   {"x": 18, "y": 46, "item": "TM049"},
@@ -66,10 +66,10 @@
   "TTTTTTTTTTTTTTTTTTTTTTTT~wwwwwwwwwwwwwww",
   "TTTT......,,,,,,....TT~~~~wwwwwwwwwwwwww",
   "TTTT....,,,,,,,,,...TT~~~~~wwwwwwwwwwwww",
-  "TT........,,,,,,,.......~~wwwwwwwwwwwwww",
-  "TT.ffff...,,,,,,,.......~~wwwwwwwwwwwwww",
-  "TTfffff..,..,,,,,,......~~wwwwwwwwwwwwww",
-  "TT..fff.................~~wwwwwwwwwwwwww",
+  "TT........,,,,,,,......b~~wwwwwwwwwwwwww",
+  "TT.ffff...,,,,,,,......b~~wwwwwwwwwwwwww",
+  "TTfffff..,..,,,,,,.....b~~wwwwwwwwwwwwww",
+  "TT..fff................b~~wwwwwwwwwwwwww",
   "TT..................bbbb~~wwwwwwwwwwwwww",
   "TT..................bbbb~~~wwwwwwwwwwwww",
   "TT.....SS..........bbbbbb~~~~wwwwwwwwwww",

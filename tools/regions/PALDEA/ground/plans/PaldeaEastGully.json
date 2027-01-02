@@ -44,10 +44,10 @@
   {"side": "right", "from": 16, "to": 21}
  ],
  "people": [
-  {"x": 16, "y": 25, "who": "GUITARIST", "faces": "down"},
+  {"x": 16, "y": 25, "who": "SINNOH_GUITARIST", "faces": "down"},
   {"x": 24, "y": 25, "who": "GIRL_2", "faces": "down"},
   {"x": 11, "y": 18, "who": "YOUNGSTER", "faces": "right"},
-  {"x": 28, "y": 21, "who": "SCHOOL_KID_F", "faces": "left"},
+  {"x": 28, "y": 21, "who": "SINNOH_SCHOOL_KID_F", "faces": "left"},
   {"x": 43, "y": 25, "who": "MAN_4", "faces": "up"}
  ],
  "items": [

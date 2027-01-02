@@ -77,7 +77,7 @@
  "people": [
   {"x": 14, "y": 20, "who": "BLACK_BELT", "faces": "up"},
   {"x": 35, "y": 28, "who": "HEX_MANIAC", "faces": "left"},
-  {"x": 47, "y": 23, "who": "SCHOOL_KID_F", "faces": "up"},
+  {"x": 47, "y": 23, "who": "SINNOH_SCHOOL_KID_F", "faces": "up"},
   {"x": 22, "y": 31, "who": "PICNICKER", "faces": "left"},
   {"x": 9, "y": 15, "who": "MAN_4", "faces": "left"}
  ],

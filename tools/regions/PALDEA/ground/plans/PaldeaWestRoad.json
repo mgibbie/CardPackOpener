@@ -38,7 +38,7 @@
  ],
  "people": [
   {"x": 20, "y": 9, "who": "BLACK_BELT", "faces": "down"},
-  {"x": 40, "y": 13, "who": "SCHOOL_KID_F", "faces": "up"},
+  {"x": 40, "y": 13, "who": "SINNOH_SCHOOL_KID_F", "faces": "up"},
   {"x": 54, "y": 10, "who": "OLD_MAN", "faces": "right"}
  ],
  "items": [

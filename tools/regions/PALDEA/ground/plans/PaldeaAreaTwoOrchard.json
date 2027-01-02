@@ -51,7 +51,7 @@
  "people": [
   {"x": 30, "y": 13, "who": "OLD_MAN", "faces": "down"},
   {"x": 36, "y": 21, "who": "WOMAN_3", "faces": "down"},
-  {"x": 20, "y": 30, "who": "SCHOOL_KID_F", "faces": "down"},
+  {"x": 20, "y": 30, "who": "SINNOH_SCHOOL_KID_F", "faces": "down"},
   {"x": 48, "y": 32, "who": "MAN_4", "faces": "up"},
   {"x": 14, "y": 30, "who": "HIKER", "faces": "down"}
  ],

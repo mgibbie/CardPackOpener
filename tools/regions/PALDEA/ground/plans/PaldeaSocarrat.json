@@ -77,7 +77,7 @@
   {"side": "right", "from": 15, "to": 17}
  ],
  "people": [
-  {"x": 22, "y": 15, "who": "SCHOOL_KID_F", "faces": "right"},
+  {"x": 22, "y": 15, "who": "SINNOH_SCHOOL_KID_F", "faces": "right"},
   {"x": 58, "y": 25, "who": "WOMAN_5", "faces": "down"},
   {"x": 86, "y": 28, "who": "EXPERT_M", "faces": "up"},
   {"x": 70, "y": 6, "who": "HIKER", "faces": "up"},

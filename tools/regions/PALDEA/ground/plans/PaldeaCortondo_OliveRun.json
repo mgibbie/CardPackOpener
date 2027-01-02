@@ -19,7 +19,7 @@
  ],
  "exits": [],
  "people": [
-  {"x": 13, "y": 20, "who": "SCHOOL_KID_F", "faces": "left"},
+  {"x": 13, "y": 20, "who": "SINNOH_SCHOOL_KID_F", "faces": "left"},
   {"x": 5, "y": 13, "who": "YOUNGSTER", "faces": "right"}
  ],
  "signs": [

@@ -21,7 +21,7 @@
  ],
  "exits": [],
  "people": [
-  {"x": 3, "y": 9, "who": "SCHOOL_KID_F", "faces": "right"},
+  {"x": 3, "y": 9, "who": "SINNOH_SCHOOL_KID_F", "faces": "right"},
   {"x": 20, "y": 8, "who": "SCHOOL_KID_M", "faces": "left"},
   {"x": 20, "y": 11, "who": "GIRL_2", "faces": "left"},
   {"x": 3, "y": 12, "who": "YOUNGSTER", "faces": "right"}

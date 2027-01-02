@@ -43,8 +43,8 @@
   {"side": "up", "from": 4, "to": 9}
  ],
  "people": [
-  {"x": 22, "y": 24, "who": "GUITARIST", "faces": "down"},
-  {"x": 30, "y": 24, "who": "GUITARIST", "faces": "down"},
+  {"x": 22, "y": 24, "who": "SINNOH_GUITARIST", "faces": "down"},
+  {"x": 30, "y": 24, "who": "SINNOH_GUITARIST", "faces": "down"},
   {"x": 34, "y": 18, "who": "YOUNGSTER", "faces": "left"},
   {"x": 21, "y": 16, "who": "GIRL_2", "faces": "right"},
   {"x": 9, "y": 30, "who": "SCHOOL_KID_M", "faces": "left"}

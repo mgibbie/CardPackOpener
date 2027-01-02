@@ -44,10 +44,10 @@
  ],
  "people": [
   {"x": 28, "y": 30, "who": "BEAUTY", "faces": "down"},
-  {"x": 37, "y": 40, "who": "POKEMANIAC", "faces": "left"},
-  {"x": 48, "y": 17, "who": "GUITARIST", "faces": "down"},
+  {"x": 37, "y": 40, "who": "MANIAC", "faces": "left"},
+  {"x": 48, "y": 17, "who": "SINNOH_GUITARIST", "faces": "down"},
   {"x": 14, "y": 22, "who": "MAN_4", "faces": "down"},
-  {"x": 27, "y": 57, "who": "SCHOOL_KID_F", "faces": "right"}
+  {"x": 27, "y": 57, "who": "SINNOH_SCHOOL_KID_F", "faces": "right"}
  ],
  "items": [
   {"x": 13, "y": 34, "item": "TM122"},
@@ -70,8 +70,8 @@
  "plan": [
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~~bbbbbbbbbb~~~~wwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~bbbb......bbbb~~wwww",
-  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~bb............bb~~~~~~",
-  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~bbbb...........bb~~~~~~",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~bbbbb........bbb~~~~~~",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~bbbbb..........bb~~~~~~",
   "~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~bbb............bbbbbbbb",
   "~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~bbb............bbbbbbbb",
   "bb~~wwwwwwwwwwwwwwwwwwwwwwwwwww~~~~~~bb.............bbbbbbbb",
@@ -80,7 +80,7 @@
   "bbb~~wwwwwwwwwwwwwwwwwwwwwwwwww~~~bbbbbbbbb........bbbbbbbbb",
   "bbb~~~wwwwwwwwwwwwwwwwwwwwwwww~~~bbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "bbbb~~~~wwwwwwwwwwwwwwwwwwwwww~~bbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  "TT..b~~~~~~~wwwwwwwwwwwww~~~w~~~bbbbb......bbbbbbbbbd.....TT",
+  "TTbbb~~~~~~~wwwwwwwwwwwww~~~w~~~bbbbb......bbbbbbbbbd.....TT",
   "TT..bbb~~~~~~~~~wwww~~~~~~~~~~~~bbbbb.......bbbbbbbdd.....TT",
   "TTTTbbbbb~~~~~~~~~~~~~~~~~~~~~bbbbbbb.......bbbbbbbdd.....TT",
   "TTTT.bbbbbb~~~~~~~~~~~~~~~bbbbbbbbbb.........bbbbb........TT",

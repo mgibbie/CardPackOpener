@@ -45,7 +45,7 @@
  ],
  "people": [
   {"x": 30, "y": 22, "who": "SCIENTIST_1", "faces": "left"},
-  {"x": 34, "y": 13, "who": "SCHOOL_KID_F", "faces": "up"},
+  {"x": 34, "y": 13, "who": "SINNOH_SCHOOL_KID_F", "faces": "up"},
   {"x": 42, "y": 34, "who": "BLACK_BELT", "faces": "left"},
   {"x": 10, "y": 29, "who": "CAMPER", "faces": "down"}
  ],

@@ -47,7 +47,7 @@
   {"x": 20, "y": 17, "who": "FISHERMAN", "faces": "right"},
   {"x": 28, "y": 32, "who": "SCIENTIST_1", "faces": "down"},
   {"x": 46, "y": 33, "who": "POKEFAN_M", "faces": "down"},
-  {"x": 10, "y": 24, "who": "SCHOOL_KID_F", "faces": "up"}
+  {"x": 10, "y": 24, "who": "SINNOH_SCHOOL_KID_F", "faces": "up"}
  ],
  "items": [
   {"x": 45, "y": 10, "item": "TM043"},

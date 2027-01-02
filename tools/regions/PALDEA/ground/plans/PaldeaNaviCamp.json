@@ -42,7 +42,7 @@
   {"side": "right", "from": 16, "to": 21}
  ],
  "people": [
-  {"x": 33, "y": 17, "who": "GUITARIST", "faces": "right"},
+  {"x": 33, "y": 17, "who": "SINNOH_GUITARIST", "faces": "right"},
   {"x": 33, "y": 21, "who": "GIRL_2", "faces": "right"},
   {"x": 12, "y": 18, "who": "YOUNGSTER", "faces": "right"},
   {"x": 24, "y": 20, "who": "SCHOOL_KID_M", "faces": "left"},

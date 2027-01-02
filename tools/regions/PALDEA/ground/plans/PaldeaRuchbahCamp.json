@@ -37,11 +37,11 @@
   {"side": "right", "from": 18, "to": 23}
  ],
  "people": [
-  {"x": 35, "y": 19, "who": "GUITARIST", "faces": "right"},
+  {"x": 35, "y": 19, "who": "SINNOH_GUITARIST", "faces": "right"},
   {"x": 35, "y": 23, "who": "GIRL_2", "faces": "right"},
   {"x": 15, "y": 17, "who": "YOUNGSTER", "faces": "down"},
   {"x": 28, "y": 21, "who": "TWIN", "faces": "left"},
-  {"x": 43, "y": 24, "who": "SCHOOL_KID_F", "faces": "up"}
+  {"x": 43, "y": 24, "who": "SINNOH_SCHOOL_KID_F", "faces": "up"}
  ],
  "items": [
   {"x": 34, "y": 32, "item": "TM079"},

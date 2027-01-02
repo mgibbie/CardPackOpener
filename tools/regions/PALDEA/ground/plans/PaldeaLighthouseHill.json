@@ -64,7 +64,7 @@
   {"side": "up", "from": 15, "to": 17}
  ],
  "people": [
-  {"x": 17, "y": 2, "who": "YOUNGSTER", "faces": "down"},
+  {"x": 18, "y": 4, "who": "YOUNGSTER", "faces": "left"},
   {"x": 25, "y": 23, "who": "PICNICKER", "faces": "left"}
  ],
  "items": [

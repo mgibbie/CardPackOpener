@@ -44,7 +44,7 @@
   {"x": 24, "y": 15, "who": "BEAUTY", "faces": "left"},
   {"x": 35, "y": 27, "who": "OLD_MAN", "faces": "up"},
   {"x": 53, "y": 21, "who": "BLACK_BELT", "faces": "left"},
-  {"x": 10, "y": 23, "who": "SCHOOL_KID_F", "faces": "down"},
+  {"x": 10, "y": 23, "who": "SINNOH_SCHOOL_KID_F", "faces": "down"},
   {"x": 49, "y": 36, "who": "MAN_4", "faces": "right"}
  ],
  "items": [

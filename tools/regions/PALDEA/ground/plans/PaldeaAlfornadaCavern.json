@@ -37,7 +37,7 @@
  "people": [
   {"x": 37, "y": 30, "who": "CYCLING_TRIATHLETE_M", "faces": "left"},
   {"x": 24, "y": 19, "who": "HIKER", "faces": "right"},
-  {"x": 10, "y": 32, "who": "SCHOOL_KID_F", "faces": "down"},
+  {"x": 10, "y": 32, "who": "SINNOH_SCHOOL_KID_F", "faces": "down"},
   {"x": 13, "y": 21, "who": "EXPERT_F", "faces": "down"}
  ],
  "items": [

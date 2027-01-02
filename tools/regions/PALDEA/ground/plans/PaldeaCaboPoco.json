@@ -75,7 +75,7 @@
  ],
  "people": [
   {"x": 36, "y": 3, "who": "LASS", "faces": "down"},
-  {"x": 35, "y": 30, "who": "SAILOR", "faces": "left"},
+  {"x": 36, "y": 30, "who": "SAILOR", "faces": "left"},
   {"x": 16, "y": 30, "who": "TUBER_F", "faces": "down"},
   {"x": 24, "y": 20, "who": "WOMAN_5", "faces": "left"},
   {"x": 7, "y": 24, "who": "FISHERMAN", "faces": "down"}
