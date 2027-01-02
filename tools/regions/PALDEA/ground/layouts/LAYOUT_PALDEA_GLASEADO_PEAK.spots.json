@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_GLASEADO_PEAK","spots":{"peak":[24,17],"field-sign":[24,55],"village-sign":[4,46],"shore-sign":[18,3],"run-sign":[43,30],"peak-sign":[23,18]},"doors":{},"areas":{"choke-grusha-far":[49,26,49,28],"choke-grusha-shore":[14,0,16,0]},"edges":{"west":{"from":48,"to":50},"south":{"from":20,"to":22},"east":{"from":26,"to":28},"north":{"from":14,"to":16}}}

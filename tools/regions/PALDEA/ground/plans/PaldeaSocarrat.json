@@ -73,7 +73,8 @@
  ],
  "exits": [
   {"side": "down", "from": 16, "to": 21},
-  {"side": "down", "from": 112, "to": 117}
+  {"side": "down", "from": 112, "to": 117},
+  {"side": "right", "from": 15, "to": 17}
  ],
  "people": [
   {"x": 22, "y": 15, "who": "SCHOOL_KID_F", "faces": "right"},
@@ -132,12 +133,12 @@
   "TTTT..,,,,,,.......dd.....pppppppppp........ddddddddddddd....................ddddddddddddddddddd....ssssssss....dddd..TT",
   "TTTT...,,,,,......ddd.....ppppppppppp.......dddddddddddddddddddddddddddddddddddddddddddddddddddd..sssssssssss...ddddTTTT",
   "TTTT...,,,,,......ddd.....ppppppppppp....TT.dddddddddddddddddddddddddddddddddddddddd................sssssssss....dddTTTT",
-  "TT..,,,,,,,,,,,...ddd...ppppppppppppppp..TT...........ddddddddddddddddddddd.........................sssssssss....dddTTTT",
-  "TT...,,,,,,,,,....ddd...ppppppppppppppp.................,,,........................,,,.............sssssssssss...dddTTTT",
+  "TT..,,,,,,,,,,,...ddd...ppppppppppppppp..TT...........ddddddddddddddddddddd.........................sssssssss....ddd..TT",
+  "TT...,,,,,,,,,....ddd...ppppppppppppppp.................,,,........................,,,.............sssssssssss...ddd..TT",
   "TT....,,,,,,,.....dd......ppppppppppp...............,,,,,,,,,,,.......ffff....,.,,,,,,,,,,,......TT..............ddd..TT",
   "TT...............ddd...............................,,,,,,,,,,,,,,....fffff...,,,,,,,,,,,,,.......TT..............ddd..TT",
-  "TTTTTT..TT.......ddd....TT......TT......TT....TT..,,TT,,TT,,,,,,,...TT.fff....TT,,,,TTTTTTTT..TTTT..........TT...ddd..TT",
-  "TTTTTT..TT.......ddd....TT......TT......TT....TT....TT..TT..........TT........TT....TTTTTTTT..TTTT..........TT...ddd..TT",
+  "TTTTTT..TT.......ddd....TT......TT......TT....TT..,,TT,,TT,,,,,,,...TT.fff....TT,,,,TTTTTTTT..TTTT..........TT...dddTTTT",
+  "TTTTTT..TT.......ddd....TT......TT......TT....TT....TT..TT..........TT........TT....TTTTTTTT..TTTT..........TT...dddTTTT",
   "TTTTTTTTTTTTTTTT.ddd..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd..TT",
   "TTTTTTTTTTTTTTTT.ddd..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd..TT"
  ],

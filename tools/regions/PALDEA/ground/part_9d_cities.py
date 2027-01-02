@@ -36,7 +36,6 @@ wait('lake-shore', 'RiverMoor', 'Casseroya South shore', 'eri', 'left', 14, 3, E
 neck('eri', 'RiverMoor', 'lake-shore', 'CAPH SQUAD\'s barricade', more='moor', width=3)
 wait('medali-north', 'Medali', 'Glaseado West slope', 'tulip', 'up', 46, 3, EARTH, 'the snow gate')
 neck('tulip', 'Medali', 'medali-north', 'the stewards of RYME\'s concert ask for a pass', width=3)
-later('RiverMoor', 'Glaseado West slope', 'tulip', 'by MEDALI and the snow gate')
 later('Terraces', 'Zero Gate', 'penny', 'the lift tower, drawn with the ZERO GATE')
 later('Medali', 'Zero Gate', 'penny', 'by the moor and the lift tower')
 
@@ -65,7 +64,7 @@ batch('B2', 'AREA THREE', 'MoorSouth', 'RiverMoor', 'Cascarrafa_RibbonHouse')
 batch('B3', 'the terraces and MEDALI', 'Terraces', 'Medali', 'Medali_Yard', 'Medali_Gym', 'Medali_Mart', 'Medali_Deli')
 batch('B4', 'the flats of MEDALI', 'Medali_NorthFlat', 'Medali_SouthFlat', 'Medali_CooksHouse', 'Medali_Eatery')
 
-OVER = {('Segin Squad\'s Base', 'Cascarrafa'): 'by the canyon N of the fort', (W1, 'Cascarrafa'): 'by the canyon behind SEGIN SQUAD\'s fort', (W1, 'Asado Desert'): 'by the same canyon, its W road', ('Medali Cave', M_): 'the W end of the cave has fallen in; MEDALI is reached by its E gate'}
+OVER = {(W3, 'Glaseado West slope'): 'by MEDALI and the snow gate', ('Segin Squad\'s Base', 'Cascarrafa'): 'by the canyon N of the fort', (W1, 'Cascarrafa'): 'by the canyon behind SEGIN SQUAD\'s fort', (W1, 'Asado Desert'): 'by the same canyon, its W road', ('Medali Cave', M_): 'the W end of the cave has fallen in; MEDALI is reached by its E gate'}
 QUIET = {'Cascarrafa': 'a city', 'Cascarrafa_Basin': 'a field of the GYM', 'Medali': 'a city', 'Medali_Yard': 'a field of the GYM'}
 ROOM = ['the shared room']
 HOLDS = {

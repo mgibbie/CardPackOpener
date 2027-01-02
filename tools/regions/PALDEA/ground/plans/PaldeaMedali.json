@@ -61,7 +61,8 @@
  ],
  "exits": [
   {"side": "right", "from": 31, "to": 33},
-  {"side": "left", "from": 20, "to": 22}
+  {"side": "left", "from": 20, "to": 22},
+  {"side": "up", "from": 46, "to": 48}
  ],
  "people": [
   {"x": 30, "y": 23, "who": "FAT_MAN", "faces": "up"},

@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-171 maps, 69 under the sky and 102 inside, on 116 plans; 60 necks for 26 chokes. Sizes in tiles, a screen is 15 x 10.
+188 maps, 78 under the sky and 110 inside, on 127 plans; 71 necks for 27 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -512,7 +512,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| TagtreeThicket | 70 x 60 | black trees, and on every trunk a paw that glows blue or pink; three clearings in dense wood strung on one path, a lake NE, a river across | E Quarry, W NaviCamp, S DalizapaEast | 13 | 14 `atticus` to DalizapaEast; 19 `ryme` to tagtree-north; 21 `ortega` to north-one |
+| TagtreeThicket | 70 x 60 | black trees, and on every trunk a paw that glows blue or pink; three clearings in dense wood strung on one path, a lake NE, a river across | E Quarry, W NaviCamp, S DalizapaEast, N GlaseadoSouth | 13 | 14 `atticus` to DalizapaEast; 19 `ryme` to GlaseadoSouth; 21 `ortega` to north-one |
 | NaviCamp | 50 x 40 | violet tents in a wood that is painted from top to bottom; a square of spikes in a clearing, its gate E | E TagtreeThicket | 13 | - |
 
 ### DALIZAPA PASSAGE
@@ -522,7 +522,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | DalizapaEast | 60 x 40 | hot springs smoking between patches of snow; a pass under a cliff, three springs in a row S of the road | E Zapapico, N TagtreeThicket, W DalizapaWest, door DalizapaCave | 14 | - |
-| DalizapaWest | 60 x 40 | the top of the pass: snow on both sides, and the whole west below; a pass under a cliff, a stair N at its W end, a ruin S | E DalizapaEast, W Terraces, W Medali, door DalizapaCave, door MedaliCave | 14 | 19 `ryme` to dalizapa-north; 15 `kofu` to Medali |
+| DalizapaWest | 60 x 40 | the top of the pass: snow on both sides, and the whole west below; a pass under a cliff, a stair N at its W end, a ruin S | E DalizapaEast, W Terraces, W Medali, N SnowStair, door DalizapaCave, door MedaliCave | 14 | 19 `ryme` to SnowStair; 15 `kofu` to Medali |
 | DalizapaCave | 40 x 40 | a warm pool in a cold cave, blue light in its steam; a ring of floor round a pool, a room E, a tunnel W | door DalizapaEast, door DalizapaWest | 14 | - |
 | MedaliCave | 40 x 30 | a short way under a long hill, polished by a hundred years of boots; one S of floor from its mouth W to a fall of rock, a pool in its bend | door DalizapaWest | 14 | - |
 
@@ -547,7 +547,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Medali | 60 x 40 | the smell of a grill in every street, gold trees, red awnings; a grid of two long streets and three short ones, the eatery in the middle, a park W | E DalizapaWest, W RiverMoor, door Medali_Gym, door Medali_Eatery, door Medali_Mart, door Medali_Deli, door Medali_NorthFlat, door Medali_SouthFlat, door Medali_CooksHouse | 15 | 18 `tulip` to medali-north |
+| Medali | 60 x 40 | the smell of a grill in every street, gold trees, red awnings; a grid of two long streets and three short ones, the eatery in the middle, a park W | E DalizapaWest, W RiverMoor, N GlaseadoWest, door Medali_Gym, door Medali_Eatery, door Medali_Mart, door Medali_Deli, door Medali_NorthFlat, door Medali_SouthFlat, door Medali_CooksHouse | 15 | 18 `tulip` to GlaseadoWest |
 | Medali_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Medali_Yard, door Medali | 15 | - |
 | Medali_Yard | 24 x 20 | the yard behind the eatery and the GYM, where the tables are pushed aside and a court comes out; a paved yard in a hedge, tables along both sides, the way in S | door Medali_Gym | 15 | - |
 | Medali_Eatery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Medali | 15 | - |
@@ -588,7 +588,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | CasseroyaShore | 70 x 44 | a shore road with nothing but blue on one side; the lake along the N, one road from the bridge S to the moor E, the watch tower on a spit | S Cliffs, E RiverMoor, N CasseroyaIslands, N CasseroyaFalls | 22 | - |
 | CasseroyaIslands | 60 x 50 | a rock like an egg-timer on an island of its own, and something large that shouts; a great island with a hill in the middle, six small ones round it, the egg-timer NE | S CasseroyaShore, E CasseroyaFalls, W CasseroyaHeadlands | 22 | - |
 | CasseroyaHeadlands | 40 x 74 | two green heads in the water, and the open sea behind them; two large islands N and S with a strait between them that leads to the sea | E CasseroyaIslands, N Socarrat | 22 | 23 `dondozo` to sea-lake |
-| CasseroyaFalls | 70 x 50 | spray in the face from a wall of white water; three falls side by side from a high ledge NE, a pool that runs W into the lake, a path round it | S CasseroyaShore, W CasseroyaIslands, N Socarrat | 22 | 22 `eri` to slope-falls |
+| CasseroyaFalls | 70 x 50 | spray in the face from a wall of white water; three falls side by side from a high ledge NE, a pool that runs W into the lake, a path round it | S CasseroyaShore, W CasseroyaIslands, N Socarrat, E GlaseadoWest | 22 | 22 `eri` to GlaseadoWest |
 
 ### SOCARRAT TRAIL
 
@@ -596,8 +596,39 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Socarrat | 120 x 36 | rocks wound like shells in a wood without a sound; a green lowland W, a bare massif in the middle with a loop path round it, snow E | S CasseroyaHeadlands, S CasseroyaFalls, door Socarrat_GroundblightShrine | 22 | 22 `eri` to slope-trail |
+| Socarrat | 120 x 36 | rocks wound like shells in a wood without a sound; a green lowland W, a bare massif in the middle with a loop path round it, snow E | S CasseroyaHeadlands, S CasseroyaFalls, E GlaseadoIceLake, door Socarrat_GroundblightShrine | 22 | 22 `eri` to GlaseadoIceLake |
 | Socarrat_GroundblightShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door Socarrat | 22 | - |
+
+### GLASEADO MOUNTAIN
+
+10 maps, 8 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| GlaseadoWest | 60 x 60 | four fingers of rock that reach out of the snow; the GRASP on a shelf W, ice sheets, a cliff N with the mouth of a cave, the road from S to N | S Medali, W CasseroyaFalls, N GlaseadoIceLake, N Montenevera, E GlaseadoSouth, door IceCave | 18 | 19 `ryme` to GlaseadoSouth |
+| GlaseadoIceLake | 60 x 40 | a lake so cold that half of it stands still; a round lake half under ice, the road along its N side | W Socarrat, S GlaseadoWest | 18 | 20 `grusha` to north-three |
+| SnowStair | 30 x 60 | one flight of steps after the other into the white; four cliffs across the map, a stair in each, now W, now E | S DalizapaWest, N GlaseadoSouth | 19 | - |
+| GlaseadoSouth | 110 x 40 | a blue hall alone on a white field, and flags that snap in the wind; a long open field, the hall and the piste in the middle, ruins E, the road along the S | S TagtreeThicket, W GlaseadoWest, W Montenevera, S SnowStair, N GlaseadoPeak, N GlaseadoEast, door GlaseadoSouth_Gym | 19 | 19 `ryme` to GlaseadoPeak; 20 `grusha` to GlaseadoEast |
+| GlaseadoPeak | 50 x 60 | the highest place in PALDEA, and nobody there; three hills on one another, the stair on another side each time, the road round the foot | W Montenevera, S GlaseadoSouth, E GlaseadoEast, N GlaseadoShore | 19 | 20 `grusha` to GlaseadoEast; 20 `grusha` to GlaseadoShore |
+| GlaseadoEast | 50 x 60 | a black stream that never freezes; a stream from N to S with two bridges, shelves E and W of it | S GlaseadoSouth, W GlaseadoPeak, N GlaseadoShore | 20 | 21 `ortega` to north-one-ledge |
+| GlaseadoShore | 100 x 40 | grey sand, grey sea, and a wind that comes straight from the ice; a long beach under one long low cliff with a cave mouth | S GlaseadoPeak, S GlaseadoEast, door IceCave | 20 | 20 `grusha` to ice-cave; 23 `dondozo` to sea-north |
+| IceCave | 40 x 40 | light that comes through the walls; a bent hall with two sheets of ice to slide over, a pool, the way out N | door GlaseadoWest, door GlaseadoShore | 18 | - |
+| GlaseadoSouth_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door GlaseadoSouth_Piste, door GlaseadoSouth | 19 | - |
+| GlaseadoSouth_Piste | 24 x 36 | ice underfoot and a flag at every turn; a long run of ice sheets with gates, a floor at its N end | door GlaseadoSouth_Gym | 19 | - |
+
+### MONTENEVERA
+
+7 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Montenevera | 50 x 40 | a beat one hears before one sees the village; streets like a Y, the stage at its fork, a hill of graves NE | S GlaseadoWest, E GlaseadoSouth, E GlaseadoPeak, door Montenevera_Gym, door Montenevera_Deli, door Montenevera_Supply, door Montenevera_SingersHouse, door Montenevera_LanternHouse | 18 | 19 `ryme` to GlaseadoSouth; 19 `ryme` to GlaseadoPeak |
+| Montenevera_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Montenevera_Graves, door Montenevera | 18 | - |
+| Montenevera_Graves | 24 x 20 | a court between old graves, lit by paper; a paved court, graves in rows on both sides, the way in S | door Montenevera_Gym | 18 | - |
+| Montenevera_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Montenevera | 18 | - |
+| Montenevera_Supply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Montenevera | 18 | - |
+| Montenevera_SingersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Montenevera | 18 | - |
+| Montenevera_LanternHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Montenevera | 18 | - |
 
 ### Choices that are the owner's
 

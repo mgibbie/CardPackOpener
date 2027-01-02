@@ -37,7 +37,6 @@ wait('sea-lake', 'CasseroyaHeadlands', 'West Paldean Sea', 'dondozo', 'left', 35
 neck('dondozo', 'CasseroyaHeadlands', 'sea-lake', 'the race in the strait turns every swimmer back', more='strait', width=3)
 later('Socarrat', 'West Paldean Sea', 'dondozo', 'its shores are cliffs: by the strait of the headlands')
 later('Socarrat', 'North Paldean Sea', 'dondozo', 'its shores are cliffs: by the N shore of GLASEADO')
-later('Socarrat', 'Glaseado North shore', 'eri', 'over the W slope')
 later('CasseroyaFalls', 'North Province, Area Three', 'eri', 'over the ice lake above the falls')
 
 shared('Socarrat', S, 'GroundblightShrine', 'TREASURE_SHRINE')
@@ -47,14 +46,14 @@ batch('D1', 'the lake, S', 'CasseroyaShore', 'CasseroyaIslands')
 batch('D2', 'the lake, W and E', 'CasseroyaHeadlands', 'CasseroyaFalls')
 batch('D3', 'the SOCARRAT TRAIL', 'Socarrat', 'Socarrat_GroundblightShrine')
 
-OVER = {}
+OVER = {('Glaseado North shore', 'Socarrat Trail'): 'over the W slope and its ice lake'}
 QUIET = {'Socarrat_GroundblightShrine': 'only TING-LU sleeps here, and the stakes decide when'}
 ROOM = ['the shared room']
 HOLDS = {
     'CasseroyaShore': ['a road along the lake', 'a CENTER', 'the watch tower on a spit', 'two bridges, one S, one E, barred until ERI falls', 'TM162, TM168, TM078', 'wild: CHANSEY, SCYTHER, SWALOT, SKUNTANK, TOXICROAK, GOGOAT, HAWLUCHA, SLIGGOO, KILOWATTREL, HOUNDSTONE; GYARADOS, VELUZA, DREDNAW in the lake; rare LUMINAY'],
     'CasseroyaIslands': ['the great island with a hill', 'the island of the TITAN with the egg-timer rock', 'small islands, each with one thing on it', 'two stakes', 'TM164, TM098, TM141', 'wild: DONDOZO, TATSUGIRI, GOLDUCK, GASTRODON, DRAGONAIR, VAPOREON, BELLIBOLT, FLAMIGO; rare AQUALISK, SNAELSTROM'],
     'CasseroyaHeadlands': ['two heads and the strait', 'ruins NW', 'a beach SW', 'LIFE ORB', 'TM076, TM002', 'wild: VENOMOTH, FORRETRESS, ALTARIA, STARAPTOR, BRONZONG, DRAKLOAK; SLOWBRO, AZUMARILL in the water; rare LUMINAY'],
-    'CasseroyaFalls': ['three falls and a pool', 'a rope bridge', 'the way up to the snow, barred', 'TM160, TM058', 'wild: TROPIUS, BERGMITE, AVALUGG, COPPERAJAH, HAWLUCHA, GOGOAT; DRATINI, DREDNAW in the pool; rare SNAELSTROM'],
+    'CasseroyaFalls': ['three falls and a pool', 'a causeway over the narrows', 'the way up to the snow, barred', 'TM160, TM058', 'wild: TROPIUS, BERGMITE, AVALUGG, COPPERAJAH, HAWLUCHA, GOGOAT; DRATINI, DREDNAW in the pool; rare SNAELSTROM'],
     'Socarrat': ['a massif with a loop path', 'shell rocks and a ruin W', 'the GROUNDBLIGHT SHRINE', 'snow at the E end', 'TM087, TM105, TM028', 'wild: RAICHU, SUDOWOODO, HERACROSS, SLAKING, SAWSBUCK, AMOONGUSS, LURANTIS, SPIDOPS, GRAFAIAI, TOEDSCRUEL, TINKATUFF; rare NOHFACE, EMBIRCH'],
     'Socarrat_GroundblightShrine': ROOM,
 }
