@@ -142,7 +142,7 @@ export const MODELS = {
 	pawttimes: { size: [6, 9, 8], top: 19, draw(S) { S.paint('#d8bf7a').block(0, 0, 0, 6, 17.5, 8, { bay: 3, floor: 3.5 }); S.paint('#e9e4d6').slab(0, 17.5, 0, 6.3, 0.8, 8.3).slab(0, 4, -8.05, 6, 0.4, 0.1).slab(0, 0, -8.1, 1.6, 4, 0.1); S.paint('#2c3644').slab(0, 0, -8.2, 1, 3, 0.05); } },
 	// The Elks Lodge, 1926: Spanish Renaissance in buff brick and cast stone, three storeys over a row of shopfronts
 	elkslodge: { size: [8, 6, 7], top: 14.4, draw(S) {
-		S.paint('#d9c08a').block(0, 0, 0, 8, 12, 7, { bay: 2.7, floor: 4 }); S.paint('#2c3644').slab(0, 0.3, -7.05, 7.4, 2.8, 0.06); S.paint('#efe6cf').slab(0, 3.4, -7.1, 8.1, 0.5, 0.12).slab(0, 12, 0, 8.2, 0.5, 7.2).slab(0, 12.5, -6.6, 2.6, 1.2, 0.4).slab(0, 13.7, -6.6, 1.4, 0.6, 0.4);
+		S.paint('#d9c08a').block(0, 0, 0, 8, 12, 7, { bay: 2.7, floor: 4 }); S.paint('#2c3644').slab(0, 0.3, -7.05, 7.4, 2.8, 0.06).show(-7.3, 7.3, 0.35, 3.05, 0, { z: 7.14, units: 2 }); S.paint('#efe6cf').slab(0, 3.4, -7.1, 8.1, 0.5, 0.12).slab(0, 12, 0, 8.2, 0.5, 7.2).slab(0, 12.5, -6.6, 2.6, 1.2, 0.4).slab(0, 13.7, -6.6, 1.4, 0.6, 0.4);
 		S.paint('#a8502f').slab(0, 12.5, 0.5, 7.6, 0.3, 6);
 	} },
 	// The Gately Building: a three-storey brick flatiron where Bayley Street leaves Main Street
@@ -763,7 +763,7 @@ export const MODELS = {
 	// Oddfellows' Hall, 1889: Shingle Style. Two and a half storeys of shingle over a shopfront, a hipped roof, and bays
 	// that push out of the upper floor and break through the eaves
 	oddfellows: { size: [8, 5.5, 10], top: 15, draw(S) {
-		S.paint('#6f7f72').block(0, 0, 0, 8, 9.6, 10, { bay: 2.7, floor: 3.2 }); S.paint('#e9e2cf').slab(0, 3.3, -10.1, 8.1, 0.5, 0.2).slab(8.05, 3.3, -4, 0.2, 0.5, 6); S.paint('#2c3644').slab(0, 0.4, -10.06, 7, 2.6, 0.06);
+		S.paint('#6f7f72').block(0, 0, 0, 8, 9.6, 10, { bay: 2.7, floor: 3.2 }); S.paint('#e9e2cf').slab(0, 3.3, -10.1, 8.1, 0.5, 0.2).slab(8.05, 3.3, -4, 0.2, 0.5, 6); S.paint('#2c3644').slab(0, 0.4, -10.06, 7, 2.6, 0.06).show(-6.9, 6.9, 0.45, 2.95, 0, { z: 10.15, units: 3 });
 		S.paint('#4a4038').hip(0, 9.6, 0, 8, 10, 4.4, 0.5);
 		S.paint('#6f7f72').cyl(0, 3.8, -10, 2.2, 7.6, 8, 2.2, { bay: 1.7, floor: 3.6 }); S.paint('#4a4038').cone(0, 11.4, -10, 2.5, 2.4, 8);
 		for (const x of [-5.4, 5.4]) { S.paint('#6f7f72').block(x, 3.8, -10.3, 1.5, 7.4, 0.6, { bay: 3, floor: 3.6 }); S.paint('#4a4038').gable(x, 11.2, -10.3, 1.5, 0.6, 1.6, { along: 'z', over: 0.2, wall: '#6f7f72' }); }
@@ -850,7 +850,7 @@ export const MODELS = {
 	safedeposit: { size: [6, 9, 7], top: 20, draw(S) {
 		S.paint('#a4553d').block(0, 0, 0, 6, 17, 7, { bay: 2.4, floor: 3.4 }); S.paint(COPPER).slab(0, 13.6, 0, 6.3, 0.5, 7.3); S.paint('#7a3c2e').slab(0, 17, 0, 6.2, 0.5, 7.2);
 		S.paint(SLATE).hip(0, 17.5, 0, 6, 7, 1.4, 0.7, 0); S.paint('#a4553d'); for (const x of [-3.6, 0, 3.6]) S.gable(x, 17.5, -6.4, 1.1, 0.6, 1.5, { along: 'z', over: 0, wall: '#a4553d' });
-		S.paint('#2c3644').slab(0, 0.3, -7.05, 5.4, 2.8, 0.06); S.paint('#e9e4d6').slab(0, 3.3, -7.08, 6.1, 0.35, 0.1);
+		S.paint('#2c3644').slab(0, 0.3, -7.05, 5.4, 2.8, 0.06).show(-5.3, 5.3, 0.35, 3.05, 0, { z: 7.14, kind: 'lobby' }); S.paint('#e9e4d6').slab(0, 3.3, -7.08, 6.1, 0.35, 0.1);
 	} },
 	// Church Hill Grammar School, 1889 (flats now): tall red brick trimmed in granite, a cross-gabled slate roof, and a
 	// bell tower under a pyramid roof
@@ -1139,7 +1139,7 @@ export const MODELS = {
 	// The Kinyon-McDevitt Building, Broad Street at Main: three storeys of brick with sandstone lintels, eleven bays, a
 	// corner tower that has lost its cupola, an Art Deco shop front
 	kinyon: { size: [13, 5, 6], top: 14, draw(S) {
-		S.paint('#9c5540').block(0, 0, 0, 13, 10.2, 6, { bay: 2.3, floor: 3.4 }); S.paint('#c9b89a').slab(0, 10.2, 0, 13.2, 0.45, 6.2); S.paint('#2c3644').slab(0, 0.3, -6.06, 12.4, 2.6, 0.06); S.paint('#d9d2bf').slab(0, 2.9, -6.1, 13, 0.5, 0.1);
+		S.paint('#9c5540').block(0, 0, 0, 13, 10.2, 6, { bay: 2.3, floor: 3.4 }); S.paint('#c9b89a').slab(0, 10.2, 0, 13.2, 0.45, 6.2); S.paint('#2c3644').slab(0, 0.3, -6.06, 12.4, 2.6, 0.06).show(-9.3, 12.3, 0.35, 2.85, 0, { z: 6.15, units: 3 }); S.paint('#d9d2bf').slab(0, 2.9, -6.1, 13, 0.5, 0.1);
 		S.paint('#9c5540').block(-11.6, 0, -4.6, 2.2, 12.6, 2.2, { bay: 2.2, floor: 3.4 }); S.paint('#c9b89a').slab(-11.6, 12.6, -4.6, 2.4, 0.4, 2.4); S.paint('#4a4d52').slab(-11.6, 13, -4.6, 1.9, 0.3, 1.9);
 	} },
 	// The Beswick Building, 1891, on a five-sided lot at the foot of Exchange Street: granite below, brick above

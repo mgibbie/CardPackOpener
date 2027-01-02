@@ -4,7 +4,7 @@
 //   buildTown(THREE, { buildings, walls, ... })     what stands in the town and the shadows it throws, a square of the map at a time
 //   buildGround(THREE, layers, half)                what lies flat (the streets, the river), a square at a time
 //   plantTown(R, plan, nearest, opts)               where the trees and the street lamps stand (no drawing: a plan)
-//   grassSheet(doc)                                 the ground's speckle
+//   grassMaterial(THREE, colour, across)            the ground's grass (grassSheet: its picture)
 //   makeBlobs(THREE, max)                           the soft shadow under each car and each person, drawn in one go
 //   makeSky(THREE)                                  a sky that is deeper overhead than at the horizon, and a few clouds
 //
@@ -67,6 +67,7 @@ function hullOf(pts) {
 const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((x + half[0]) / (half[0] * 2) * n))) + n * Math.max(0, Math.min(n - 1, Math.floor((z + half[1]) / (half[1] * 2) * n)));
 
 import { alone, heightOf, dress, stripes } from './fronts.js';
+import { cellOf, cellsAcross, kindOf, lampSheet, tradeWindow, windowsSheet } from './shopwindows.js';
 import { shaper } from './shapes.js';
 import { modelOf } from './landmarks.js';
 import { drawHome } from './homes.js';
@@ -83,11 +84,13 @@ import { dressLand, greenAt, railDist } from './land.js';
  * A wall has whole windows: as many bays as fit, a row a floor. Where two shadows cross the ground is darkened once
  * (the stencil: the page's renderer is made with one).
  */
+/** How brightly the shop windows are lit from inside, by day and after dark. */
+export const LIT = Object.freeze({ DAY: 0.28, NIGHT: 0.85 });
 /** Whatever stands on the ground is darker where it meets it (each corner under UNDER metres up is SHADE as bright): a wall, a trunk, a post. */
 export const FOOT = Object.freeze({ UNDER: 0.3, SHADE: 0.78 });
 export function buildTown(THREE, { buildings, props = [], walls = [], trees = [], lamps = [], bits = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
 	const BAY = 3.2, W = [0, 0], col = new THREE.Color(), at = squareOf(half, n), kx = -sun.x / sun.y, kz = -sun.z / sun.y;
-	const bins = []; for (let i = 0; i < n * n; i++) bins.push({ pos: [], nor: [], uv: [], col: [], shade: [] });
+	const bins = []; for (let i = 0; i < n * n; i++) bins.push({ pos: [], nor: [], uv: [], col: [], shade: [], fpos: [], fnor: [], fuv: [] });
 	let into = bins[0], ref = [0, 0, 0], doors = 0, awnings = 0;
 	// a triangle, facing away from `ref` (a point inside whatever it is a face of)
 	const tri = (a, b, c, ua, ub, uc) => {
@@ -104,7 +107,21 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		const A = P(-hx, -hy, -hz), B = P(hx, -hy, -hz), C = P(hx, -hy, hz), D = P(-hx, -hy, hz), E = P(-hx, hy, -hz), F = P(hx, hy, -hz), G = P(hx, hy, hz), H = P(-hx, hy, hz);
 		quad(A, B, F, E); quad(B, C, G, F); quad(C, D, H, G); quad(D, A, E, H); quad(E, F, G, H);
 	};
-	const kit = { col, box, quad, tri, ref: (x, yy, z) => { ref = [x, yy, z]; } };
+	let windows = 0;
+	/** A stretch of shop window on building b's front: from x0 to x1 along it, y0 to y1 up it, `out` metres off its wall. gap: how far either side of the middle is left for a door. */
+	// panes: where each building's are in its square, so a shop can be given another trade once its sign is known (trade)
+	const panes = new Map();
+	const show = (b, x0, x1, y0, y1, out, { gap = 0, eats = false, units = 0, z = null, kind: only = null } = {}) => {
+		if (z != null) out = z - b.hz;   // (a landmark's own front may stand before or behind its plot's edge. only: what it sells, said outright)
+		const c = Math.cos(b.yaw), s = Math.sin(b.yaw), P = (x, yy) => [b.x + x * c - (b.hz + out) * s, yy, b.z - x * s - (b.hz + out) * c], mine = []; panes.set(b, { bin: into, list: mine }); let i = 0;
+		for (const [a, e] of gap > 0 ? [[x0, -gap], [gap, x1]] : [[x0, x1]]) if (e - a > 0.6) for (const [l, r] of cellsAcross(a, e)) {
+			// (seen from the street its right-hand end is on the left: the picture runs the other way)
+			// (units: a plaza is several shops side by side, each so many panes wide)
+			const kind = only || kindOf(units ? { ...b, tone: b.tone + Math.floor(i / units) } : b, eats), [u0, v0, u1, v1] = cellOf(kind, i); mine.push([into.fpos.length / 3, i++, (l + r) / 2]); const A = P(r, y0), B = P(l, y0), C = P(l, y1), D = P(r, y1); windows++;
+			for (const [p, u, v] of [[A, u0, v0], [B, u1, v0], [C, u1, v1], [A, u0, v0], [C, u1, v1], [D, u0, v1]]) { into.fpos.push(p[0], p[1], p[2]); into.fnor.push(-s, 0, -c); into.fuv.push(u, v); }
+		}
+	};
+	const kit = { col, box, quad, tri, show, ref: (x, yy, z) => { ref = [x, yy, z]; } };
 	const shadeOf = (b, h) => {   // its shadow: its outline, dragged along the ground away from the sun
 		const c = Math.cos(b.yaw), s = Math.sin(b.yaw), dx = kx * h, dz = kz * h, Q = [[-b.hx, -b.hz], [b.hx, -b.hz], [b.hx, b.hz], [-b.hx, b.hz]].map(([x, z]) => [b.x + x * c + z * s, b.z - x * s + z * c]), far = Q.map(([x, z]) => [x + dx, z + dz]);
 		// (the outline and where it is dragged to make a six-sided patch: the hull of the eight corners, in four triangles)
@@ -143,7 +160,7 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		// the front, at street level: a shop's window band, a triple-decker's porch
 		col.set(look.front(b));
 		if (sty) dress(kit, b, sty, h);
-		else { const fz = b.hz + 0.12, fh = decker ? h : 2.6; box(b.x - Math.sin(b.yaw) * fz, fh / 2, b.z - Math.cos(b.yaw) * fz, b.yaw, b.hx * (decker ? 1.1 : 1.84), fh, 0.3); }
+		else { const fz = b.hz + 0.12, fh = decker ? h : 2.6; box(b.x - Math.sin(b.yaw) * fz, fh / 2, b.z - Math.cos(b.yaw) * fz, b.yaw, b.hx * (decker ? 1.1 : 1.84), fh, 0.3); if (b.kind === 'shop' && !b.name) show(b, -b.hx * 0.92, b.hx * 0.92, 0.12, 2.56, 0.29, { gap: 0.56 }); }
 		// a door in the middle of the front (a restaurant's is city.js's own: look.door says none); a shop also has an awning
 		// over its pavement and, if its roof has the room, a box of machinery on it
 		{
@@ -269,6 +286,10 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		color: '#0b1020', transparent: true, opacity: SHADE, depthWrite: false, side: THREE.DoubleSide,
 		stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp,
 	});
+	// (the shop windows, shopwindows.js: lit from inside, a little by day and brightly after dark)
+	const pane = windows ? windowsSheet(doc) : null, paneTex = (cv) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+	const frontMaterial = windows ? new THREE.MeshLambertMaterial({ map: paneTex(pane), emissive: '#000000', emissiveMap: paneTex(lampSheet(doc)) }) : null;
+	if (frontMaterial) frontMaterial.emissive.setScalar(LIT.DAY);
 	const group = new THREE.Group(), squares = [];
 	for (const bin of bins) {
 		if (!bin.pos.length) continue;
@@ -279,16 +300,28 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		const solid = new THREE.Mesh(geo, material); group.add(solid);
 		let shade = null;
 		if (bin.shade.length) { const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(bin.shade, 3)); sg.computeBoundingSphere(); shade = new THREE.Mesh(sg, shadeMaterial); shade.renderOrder = 1; group.add(shade); }
-		const bs = geo.boundingSphere; squares.push({ solid, shade, x: bs.center.x, z: bs.center.z, r: bs.radius + (shade ? 20 : 0) });
+		let front = null;
+		if (bin.fpos.length) { const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(bin.fpos, 3)); fg.setAttribute('normal', new THREE.Float32BufferAttribute(bin.fnor, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(bin.fuv, 2)); fg.computeBoundingSphere(); front = new THREE.Mesh(fg, frontMaterial); group.add(front); bin.front = front; }
+		const bs = geo.boundingSphere; squares.push({ solid, shade, front, x: bs.center.x, z: bs.center.z, r: bs.radius + (shade ? 20 : 0) });
 	}
 	return {
-		group, squares, material, shadeMaterial, sheet, models, homes, buildings: buildings.length, trees: trees.length, lamps: lamps.length, bits: bits.length, doors, awnings,
+		group, squares, material, shadeMaterial, frontMaterial, sheet, pane, windows, models, homes, buildings: buildings.length, trees: trees.length, lamps: lamps.length, bits: bits.length, doors, awnings,
 		/** Where each street lamp's light is (scenery's evening hangs a glow there). */
 		heads: lamps.map((l) => ({ x: l.x + Math.sin(l.yaw) * 1.6, y: 5.92, z: l.z + Math.cos(l.yaw) * 1.6 })),
+		/** The real shops whose boards hang on building b [{ kind, slot, of }] (business.js): each one's stretch of window shows its trade. */
+		trade(b, shops) {
+			const q = panes.get(b); if (!q || !q.bin.front || !shops.length) return [];
+			const uv = q.bin.front.geometry.attributes.uv, now = [];
+			for (const [at, i, x] of q.list) {
+				const at0 = (t) => Math.abs((t.slot - (t.of - 1) / 2) * b.hx * 2 / t.of - x), t = shops.reduce((a, e) => (at0(e) < at0(a) ? e : a)), kind = tradeWindow(t.kind, b.tone + t.slot), [u0, v0, u1, v1] = cellOf(kind, i); now.push(kind);
+				[[u0, v0], [u1, v0], [u1, v1], [u0, v0], [u1, v1], [u0, v1]].forEach(([u, v], k) => uv.setXY(at + k, u, v));
+			}
+			uv.needsUpdate = true; return now;
+		},
 		/** How much the windows glow, 0 (day) to 1. */
-		glow(k) { material.emissive.setScalar(Math.max(0, Math.min(1, k))); },
+		glow(k) { const q = Math.max(0, Math.min(1, k)); material.emissive.setScalar(q); if (frontMaterial) frontMaterial.emissive.setScalar(LIT.DAY + (LIT.NIGHT - LIT.DAY) * q); },
 		/** Once a frame: only the squares within `far` of (x, z) are drawn (and, of those, three.js draws the ones in view). */
-		show(x, z, far) { for (const q of squares) { const on = Math.hypot(q.x - x, q.z - z) - q.r < far; q.solid.visible = on; if (q.shade) q.shade.visible = on; } },
+		show(x, z, far) { for (const q of squares) { const on = Math.hypot(q.x - x, q.z - z) - q.r < far; q.solid.visible = on; if (q.shade) q.shade.visible = on; if (q.front) q.front.visible = on; } },
 	};
 }
 
@@ -510,15 +543,38 @@ export function plantTown(R, plan, nearest, { sidewalk = 3, seed = 4711, step = 
 	return { trees, lamps, bits };
 }
 
-/** The ground's speckle: grass, seen from a car. White-ish, so the ground's own colour shows through it. */
+/**
+ * The ground's grass, seen from a car: tufts of blades on a loose grid, clover and a few flowers, and stretches with
+ * nothing on them. Pale, so the ground's own colour shows through it; it joins itself on every side.
+ */
 export function grassSheet(doc) {
-	const S = 128, cv = doc.createElement('canvas'); cv.width = cv.height = S;
-	const g = cv.getContext('2d'); g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, S, S);
+	const S = 256, cv = doc.createElement('canvas'); cv.width = cv.height = S;
+	const g = cv.getContext('2d'); g.fillStyle = '#e4e8d8'; g.fillRect(0, 0, S, S);
 	let s = 77; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-	for (let i = 0; i < 900; i++) { const v = 205 + Math.floor(r() * 50); g.fillStyle = 'rgb(' + (v - 14) + ',' + v + ',' + (v - 26) + ')'; g.fillRect(Math.floor(r() * S), Math.floor(r() * S), 1 + Math.floor(r() * 3), 1 + Math.floor(r() * 3)); }
-	for (let i = 0; i < 26; i++) { g.fillStyle = 'rgba(120, 150, 90, 0.16)'; g.beginPath(); g.arc(r() * S, r() * S, 5 + r() * 10, 0, 7); g.fill(); }
+	const put = (c, x, y, w, h) => { g.fillStyle = c; for (const ox of [0, -S, S]) for (const oy of [0, -S, S]) if (x + ox > -12 && x + ox < S && y + oy > -12 && y + oy < S) g.fillRect(Math.round(x) + ox, Math.round(y) + oy, w, h); };
+	for (let i = 0; i < 150; i++) { const x = r() * S, y = r() * S, w = 6 + Math.floor(r() * 12); put(r() < 0.5 ? '#dbe2c9' : '#eceee0', x, y, w, Math.ceil(w * 0.5)); put(r() < 0.5 ? '#dbe2c9' : '#eceee0', x + 2, y - 2, Math.max(2, w - 5), 2); }   // soft patches
+	for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) {
+		const q = r(), x = (i + r()) * 16, y = (j + r()) * 16;
+		if (q < 0.5) for (const [dx, dy, h, c] of [[-3, 1, 4, '#a9bb86'], [-1, -1, 6, '#9cb178'], [1, 0, 5, '#b4c592'], [3, 2, 3, '#a9bb86'], [0, -2, 2, '#fbfdf0'], [2, -1, 1, '#fbfdf0']]) put(c, x + dx, y + dy, 1, h);   // a tuft, lit at its tips
+		else if (q < 0.58) { put('#a4b884', x, y, 4, 3); put('#c3d3a2', x, y, 3, 1); }                                                       // clover
+		else if (q < 0.605) { put(q < 0.59 ? '#fff6c0' : '#ffffff', x, y, 2, 2); put('#a9bb86', x, y + 2, 1, 2); }                           // a flower
+	}
 	return cv;
 }
+/** Grass of a colour over a plane `across` metres wide: the sheet near to, and wide patches of it paler and deeper so it never looks tiled. */
+export function grassMaterial(THREE, colour, across, doc = globalThis.document) {
+	const tex = new THREE.CanvasTexture(grassSheet(doc)); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(across / GRASS.TILE, across / GRASS.TILE); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+	const wide = new THREE.CanvasTexture(groundSheets(doc).grain); wide.wrapS = wide.wrapT = THREE.RepeatWrapping;
+	const material = new THREE.MeshLambertMaterial({ color: colour, map: tex });
+	material.onBeforeCompile = (shader) => {
+		shader.uniforms.uWide = { value: wide };
+		shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uWide;').replace('#include <map_fragment>', '#include <map_fragment>\n' +
+			'float big = texture2D( uWide, vMapUv * ' + (GRASS.TILE / 61).toFixed(4) + ' ).g * 0.6 + texture2D( uWide, vMapUv.yx * ' + (GRASS.TILE / 23).toFixed(4) + ' ).g * 0.4;\n' +
+			'diffuseColor.rgb *= mix( vec3( 0.80, 0.90, 0.74 ), vec3( 1.14, 1.08, 1.0 ), big );');
+	};
+	return material;
+}
+export const GRASS = Object.freeze({ TILE: 9, TOWN: '#8fbf78', COUNTRY: '#82b26e' });
 
 /** The soft shadow under whatever moves. begin(); put(x, z, yaw, half width, half length, y?) for each; end(). */
 export function makeBlobs(THREE, max, doc = globalThis.document) {
