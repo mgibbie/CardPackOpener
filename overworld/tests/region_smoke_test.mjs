@@ -58,10 +58,12 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise(r => server.listen(PORT, r));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-// a sturdy mid-game lead: fixed ability (no HUSTLE misses) and plain Tackle
+// a mid-game lead that cannot lose: fixed ability (no HUSTLE misses), plain Tackle and the highest stats. JohKanto raises its
+// wilds to the party's level, and with a real Lapras's stats the Pidgey there sometimes won: a blackout to New Bark Town,
+// and the position check failed by chance (2026-12-31). The level stays 50, so the wilds are the ones a player meets.
 const LEAD = { speciesId: 'lapras', name: 'LAPRAS', level: 50, gender: 'M', friend: 70, types: ['Water', 'Ice'], ability: 'waterabsorb',
-	ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 190, atk: 105, def: 95, spa: 105, spd: 115, spe: 75 },
-	maxHP: 190, curHP: 190, exp: 125000, moves: [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }], sprite: 's131.png', num: 131 };
+	ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 999, atk: 999, def: 999, spa: 999, spd: 999, spe: 999 },
+	maxHP: 999, curHP: 999, exp: 125000, moves: [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }], sprite: 's131.png', num: 131 };
 
 let browser;
 try {
@@ -194,9 +196,10 @@ try {
 				if (a && ['bag', 'switch'].includes(a.phase)) b.key('x'); else b.key('z');
 				await new Promise(r => setTimeout(r, 80));
 			}
-			return { species: slot.id, started, foe, ended: !b.blocking };
+			return { species: slot.id, started, foe, ended: !b.blocking, hp: W.party[0].curHP / W.party[0].maxHP };
 		}, R.route);
 		A(wild.started && wild.foe === wild.species && wild.ended, `${tag}: a wild ${wild.species || '?'} from ${R.route} starts and the battle ends`, JSON.stringify(wild));
+		A(wild.hp >= 0.75, `${tag}: the battle was never in doubt, so no blackout can move the player`, JSON.stringify(wild));
 		await settle();
 
 		// 6. the position is saved
