@@ -67,16 +67,16 @@ export function dress(kit, b, look, h) {
 	// ---- the front, at street level
 	if (F === 'diner') {
 		col.set(trim); lbox(0, 0.65, 0, hx * 2 + 0.12, 1.3, hz * 2 + 0.12);   // (the band of colour under the windows, all round)
-		col.set(GLASS); lbox(0, 1.9, 0, hx * 2 + 0.1, 0.95, hz * 2 + 0.1);   // (the row of windows, all round)
+		col.set(GLASS); lbox(0, 1.9, 0, hx * 2 + 0.1, 0.95, hz * 2 + 0.1); if (kit.show) kit.show(b, -hx, hx, 1.44, 2.38, 0.07, { gap: 0.58, eats: true });   // (the row of windows, all round)
 		if (look.stripe) { col.set(look.stripe); lbox(0, 2.52, 0, hx * 2 + 0.14, 0.16, hz * 2 + 0.14); lbox(0, 1.36, 0, hx * 2 + 0.16, 0.1, hz * 2 + 0.16); }
 		col.set(trim); lbox(0, h + 0.75, -hz + 0.6, Math.min(hx * 1.7, 10), 1.25, 0.25);   // (the board on the roof the name is on)
 	} else if (F === 'front' || F === 'mill') {
 		col.set(wall); lbox(0, 1.8, -hz - 0.12, hx * 1.9, 3.6, 0.3);   // (the painted surround)
-		col.set(GLASS); lbox(0, 1.3, -hz - 0.2, hx * 1.45, 2.2, 0.3);
+		col.set(GLASS); lbox(0, 1.3, -hz - 0.2, hx * 1.45, 2.2, 0.3); if (kit.show) kit.show(b, -hx * 0.725, hx * 0.725, 0.44, 2.38, 0.37, { gap: 0.58, eats: true });
 		col.set(trim); lbox(0, 0.22, -hz - 0.24, hx * 1.5, 0.44, 0.3); lbox(0, 3.62, -hz - 0.16, hx * 1.94, 0.16, 0.4);   // (the stall riser under the window, the cornice over the name)
 		if (F === 'mill') { col.set(look.body || '#9a4b35'); lbox(hx * 0.55, h + 3, hz * 0.4, 1.5, 6, 1.5); col.set(DARK); lbox(hx * 0.55, h + 6.1, hz * 0.4, 1.8, 0.25, 1.8); }
 	} else {
-		col.set(GLASS); lbox(0, 1.3, -hz - 0.12, hx * 1.84, 2.6, 0.3);
+		col.set(GLASS); lbox(0, 1.3, -hz - 0.12, hx * 1.84, 2.6, 0.3); if (kit.show) kit.show(b, -hx * 0.92, hx * 0.92, 0.12, 2.56, 0.29, { gap: 0.58, eats: true });
 		// (posts between the panes, in the trim's colour, so the glass reads as a shopfront and not a hole)
 		col.set(look.post || trim); const n = Math.max(2, Math.round(hx * 1.84 / 2.4)); for (let k = 0; k <= n; k++) lbox(-hx * 0.92 + k * hx * 1.84 / n, 1.3, -hz - 0.16, 0.14, 2.6, 0.3);
 		if (look.shutters) { col.set(look.shutters); for (const x of [-hx * 0.97, hx * 0.97]) lbox(x, 1.6, -hz - 0.2, 0.5, 2.0, 0.2); }
