@@ -1,0 +1,69 @@
+{
+ "name": "RanseiFontaine_Boatbuilder",
+ "about": "the boatbuilder's: a ship that fills the room",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "ship on its stocks",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "ladder",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "fishing net",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "blue cushion",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "heap of cotton",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 13,
+   "y": 3
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

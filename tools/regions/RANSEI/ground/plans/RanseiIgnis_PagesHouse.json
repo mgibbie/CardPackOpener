@@ -1,0 +1,81 @@
+{
+ "name": "RanseiIgnis_PagesHouse",
+ "about": "the three pages' house: three beds and two lines on the floor",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "red futon",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "blue futon",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "red futon",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "line on the floor",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "what": "line on the floor",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "low table",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "spears",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,0 +1,60 @@
+{
+ "name": "RanseiOldCoastEast_OldLadysHut",
+ "about": "the old lady's hut: cotton in every corner",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "heap of cotton",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "cotton with eyes",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "heap of cotton",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "hearth",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "green futon",
+   "x": 8,
+   "y": 4
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

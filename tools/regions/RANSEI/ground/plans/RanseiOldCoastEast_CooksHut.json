@@ -1,0 +1,60 @@
+{
+ "name": "RanseiOldCoastEast_CooksHut",
+ "about": "the cook's hut: a pan wide enough for a MAGIKARP",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "great pan",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "rice pots",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "rice pots",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

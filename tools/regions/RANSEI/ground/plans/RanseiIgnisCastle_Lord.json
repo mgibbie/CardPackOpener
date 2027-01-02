@@ -1,0 +1,104 @@
+{
+ "name": "RanseiIgnisCastle_Lord",
+ "about": "the lord's room of IGNIS: a screen of flames, bowls of fire",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInIgnis",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "painted screen on carpet",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "seat on carpet",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "banner on the wall",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "fire bowl",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "fire bowl",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "spears",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "spears",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "cushion",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "cushion",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "stone beast",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "what": "stone beast",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "low table",
+   "x": 12,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {
+  "lord": [
+   7,
+   7
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "name": "RanseiFontaineFarm_SluiceHouse",
+ "about": "the sluice house: a wheel and a chart of the dykes",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "hand wheel",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "chart of the dykes",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

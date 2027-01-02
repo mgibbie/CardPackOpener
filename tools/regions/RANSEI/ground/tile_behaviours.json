@@ -7,9 +7,19 @@
   "emerald secondary gTileset_RanseiAuroraFarm": {"tiles":311,"0x02":"3-4 50-51 107-127","0x10":"30-49","0x69":"179 198"},
   "emerald secondary gTileset_RanseiAuroraField": {"tiles":221,"0x02":"3-4 30-31","0x21":"46-67","0x65":"140-142","0x69":"136"},
   "emerald secondary gTileset_RanseiAuroraRavine": {"tiles":208,"0x02":"3-4 50-51","0x10":"30-49","0x13":"106-118","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"123 142 145"},
+  "emerald secondary gTileset_RanseiCinderCauseway": {"tiles":483,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
+  "emerald secondary gTileset_RanseiIgnis": {"tiles":464,"0x02":"3-4 30-31","0x21":"80-101","0x38":"64-65","0x39":"62-63","0x3B":"57-61","0x69":"310 337 383 390"},
+  "emerald secondary gTileset_RanseiIgnisCave": {"tiles":217,"0x10":"85-104","0x65":"127-129","0x69":"134 140"},
+  "emerald secondary gTileset_RanseiIgnisField": {"tiles":444,"0x02":"3-4 30-31","0x21":"46-67","0x65":"342-344","0x69":"268 310"},
   "emerald secondary gTileset_RanseiInAurora": {"tiles":80,"0x64":"75-76","0x65":"77-79"},
+  "emerald secondary gTileset_RanseiInFontaine": {"tiles":88,"0x64":"83-84","0x65":"85-87"},
+  "emerald secondary gTileset_RanseiInGardens": {"tiles":175,"0x64":"132-133","0x65":"172-174"},
+  "emerald secondary gTileset_RanseiInGreenleaf": {"tiles":80,"0x64":"75-76","0x65":"77-79"},
   "emerald secondary gTileset_RanseiInHomes": {"tiles":160,"0x64":"121-122","0x65":"157-159"},
+  "emerald secondary gTileset_RanseiInIgnis": {"tiles":88,"0x64":"83-84","0x65":"85-87"},
   "emerald secondary gTileset_RanseiInShops": {"tiles":126,"0x65":"123-125"},
-  "emerald secondary gTileset_RanseiPaddyRoad": {"tiles":312,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"}
+  "emerald secondary gTileset_RanseiMine": {"tiles":223,"0x10":"63-82","0x65":"113-115","0x69":"120 126"},
+  "emerald secondary gTileset_RanseiPaddyRoad": {"tiles":312,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
+  "emerald secondary gTileset_RanseiSkyRock": {"tiles":259,"0x02":"3-4 30-31","0x69":"136 145 169 193 217"}
  }
 }

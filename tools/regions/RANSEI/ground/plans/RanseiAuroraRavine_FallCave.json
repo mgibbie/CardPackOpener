@@ -1,0 +1,51 @@
+{
+ "name": "RanseiAuroraRavine_FallCave",
+ "about": "the hollow behind the fall: wet stone, an old door",
+ "kind": "cave",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiMine"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [10, 14], "name": "way-out"},
+  {"what": "old stone door", "x": 5, "y": 1},
+  {"what": "pebbles", "x": 11, "y": 7},
+  {"what": "small boulder", "x": 4, "y": 9},
+  {"what": "small boulder", "x": 13, "y": 6}
+ ],
+ "exits": [],
+ "marks": {"ruins-door": [7, 6]},
+ "height": [
+  "                    ",
+  "                    ",
+  "                    ",
+  "         000        ",
+  "      00000000000   ",
+  "  0000000000000000  ",
+  " 00000000000000000  ",
+  " 00000000000000000  ",
+  " 00000000000000000  ",
+  " 0000000000000000000",
+  " 0000000000000000000",
+  "  0000000000000000  ",
+  "    0000000000000   ",
+  "         000        ",
+  "         000        "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCWWWCCCCCCCC",
+  "CCCCCCWWWWWWWWWWWCCC",
+  "CCWWWWWWW...WWWWWWCC",
+  "CWWWWW...........WCC",
+  "CW................CC",
+  "C.................CC",
+  "C...........ppp...WW",
+  "C...........pppp..WW",
+  "C...........pppp....",
+  "C............ppp....",
+  "CC................CC",
+  "CCCC.............CCC",
+  "CCCCCCCCC...CCCCCCCC",
+  "CCCCCCCCC...CCCCCCCC"
+ ]
+}

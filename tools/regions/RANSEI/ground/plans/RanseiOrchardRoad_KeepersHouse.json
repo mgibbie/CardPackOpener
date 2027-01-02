@@ -1,0 +1,86 @@
+{
+ "name": "RanseiOrchardRoad_KeepersHouse",
+ "about": "the orchard keeper's: pears on a table, four chairs",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "table with pears",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "rice pots",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "ladder",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "green futon",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "bookcase",
+   "x": 2,
+   "y": 0
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

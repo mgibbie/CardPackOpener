@@ -1,0 +1,81 @@
+{
+ "name": "RanseiGreenleaf_GardenersHouse",
+ "about": "the gardener's: the maze drawn on the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "plan of the maze",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "flower pots",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "more flower pots",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "green futon",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "ladder",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

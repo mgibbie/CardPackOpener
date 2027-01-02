@@ -1,0 +1,60 @@
+{
+ "name": "RanseiOrchardRoad_TollHouse",
+ "about": "the toll house: a pile of stamped tickets",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "pile of tickets",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "chair",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,0 +1,43 @@
+{
+ "name": "RanseiOldCoast_WreckHold",
+ "about": "the hold of the wreck: a lantern still lit",
+ "kind": "cave",
+ "sheet": ["hoenn", "RanseiMine"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [6, 9], "name": "way-out"},
+  {"what": "lantern", "x": 2, "y": 4},
+  {"what": "small boulder", "x": 9, "y": 6},
+  {"what": "pebbles", "x": 4, "y": 6},
+  {"what": "pebbles", "x": 8, "y": 4}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 8, "y": 5, "item": "WATER STONE"}
+ ],
+ "marks": {"meowth": [3, 5], "diary": [7, 4]},
+ "height": [
+  "            ",
+  "            ",
+  "            ",
+  "  00000000  ",
+  "  00000000  ",
+  "  00000000  ",
+  "  00000000  ",
+  "  00000000  ",
+  "     000    ",
+  "     000    "
+ ],
+ "plan": [
+  "CCCCCCCCCCCC",
+  "CCWWWWWWWWCC",
+  "CCWWWWWWWWCC",
+  "CC........CC",
+  "CC........CC",
+  "CC........CC",
+  "CC........CC",
+  "CC........CC",
+  "CCCCC...CCCC",
+  "CCCCC...CCCC"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "name": "RanseiGreenleafFarm_SeedHouse",
+ "about": "the seed house: a thousand seedlings under glass",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "table of seedlings",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "table of seedlings",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "table of seedlings",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "table of seedlings",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "flower pots",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

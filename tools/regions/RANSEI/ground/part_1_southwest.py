@@ -47,7 +47,7 @@ link('ship', 'Aurora', 'captain', None, None, None, 'the captain on the bench by
 
 castle('Aurora', A, ('a zigzag of white wall round a yard of raked sand', 'a yard the wall folds round three times, the keep\'s foot along its N side'),
        ('hay stacked as high as a house, and nobody\'s side yet', 'a mown field between log fences, hay in heaps'),
-       'an empty dais, and a cushion on it that nobody has sat on for years', (24, 20))
+       'an empty dais, and a cushion on it that nobody has sat on for years', (24, 20), yard='Aurora')
 own('Aurora', A, 'Lodge', 'house', 15, 10, 'InHomes', 'an old couple who have waited all day to see the new lord')
 shared('Aurora', A, 'Shop', 'SHOP'), shared('Aurora', A, 'Ponigiri', 'PONIGIRI'), shared('Aurora', A, 'Smith', 'SMITH'), shared('Aurora', A, 'Bank', 'BANK')
 own('Aurora', A, 'Mill', 'house', 11, 9, 'InHomes', 'the great cogs of the mill turning behind the flour sacks')

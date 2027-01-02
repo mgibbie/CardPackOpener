@@ -184,11 +184,12 @@ def own(town, place, rname, kind, w, h, sheet, memo, places=(), da=None, name=No
     return n
 
 
-def castle(town, place, court, field, lord, size=(24, 20), sheet=None, step=None):
-    """the four maps of a castle, one behind the other: gate hall, court, battlefield, the lord's room. court, field, lord: what one remembers of each"""
+def castle(town, place, court, field, lord, size=(24, 20), sheet=None, step=None, yard=None):
+    """the four maps of a castle, one behind the other: gate hall, court, battlefield, the lord's room. court, field, lord: what one remembers of each.
+    The court and the battlefield stand on one set, `<Town>Field`: the town's own has no room for the walls (`yard`: another set for the court)"""
     c = town + 'Castle'
     own(town, place, 'Hall', 'hall', 15, 14, 'In' + town, 'a gate hall with the colours of %s hung from its beams, a statue at either hand' % town.upper(), da='castle-door', name=c + '_Hall')
-    out(c + '_Court', place, 'roof', 30, 24, sheet or town, court[0], shape=court[1])
+    out(c + '_Court', place, 'roof', 30, 24, yard or (sheet or town) + 'Field', court[0], shape=court[1])
     door(c + '_Hall', 'court-door', c + '_Court', 'hall-door')
     out(c + '_Field', place, 'roof', *size, (sheet or town) + 'Field', field[0], shape=field[1])
     door(c + '_Court', 'field-door', c + '_Field', 'way-in')

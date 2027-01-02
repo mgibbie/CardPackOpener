@@ -1,0 +1,87 @@
+{
+ "name": "RanseiFontaine_Lodge",
+ "about": "the LODGE of FONTAINE: a floor of glass over the water",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "glass in the floor",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "healer's desk",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "blue cushion",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "blue futon",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "blue futon",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 9,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

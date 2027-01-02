@@ -26,12 +26,15 @@ sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'paldea_tiles'), os.path.join(
 
 
 def found():
-    out = []
+    """{set: (file, function)}. A file of sets/ holds one `make(general)`, which is named as the file is, or a kingdom's `make_<set>(general)`, many"""
+    out = {}
     for f in sorted(os.listdir(OWN)):
         if f.endswith('.py') and not f.startswith('_'):
             with open(os.path.join(OWN, f), encoding='utf8') as h:
-                if re.search(r'^def make\(', h.read(), re.M):
-                    out.append(f[:-3])
+                for many in re.findall(r'^def make(_\w+)?\(', h.read(), re.M):
+                    name = many[1:] if many else f[:-3]
+                    assert name not in out, 'two sets are called ' + name
+                    out[name] = (f[:-3], 'make' + many)
     return out
 
 
@@ -39,10 +42,12 @@ SETS = found()
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location('ransei_set_' + name, os.path.join(OWN, name + '.py'))
+    """the function that makes the set"""
+    file, call = SETS[name]
+    spec = importlib.util.spec_from_file_location('ransei_set_' + file, os.path.join(OWN, file + '.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module
+    return getattr(module, call)
 
 
 def main():
@@ -58,7 +63,7 @@ def main():
         feet_on = json.load(f)
     stems, bad = [], False
     for name in a.sets or SETS:
-        s, notes = load(name).make(general)
+        s, notes = load(name)(general)
         own = len(s.meta)
         s.feet_on = feet_on.get(s.name, ())
         hisui.finish(s)

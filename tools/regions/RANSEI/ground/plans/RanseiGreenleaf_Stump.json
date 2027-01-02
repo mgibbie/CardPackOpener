@@ -1,0 +1,66 @@
+{
+ "name": "RanseiGreenleaf_Stump",
+ "about": "inside the stump: a stair cut round the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInGardens",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "ladder",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "more flower pots",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -34,29 +34,29 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
 - `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
 - `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank.
-- `RanseiMine`: NOT DRAWN YET. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave.
-- `RanseiIgnis`: NOT DRAWN YET. On it: Ignis, IgnisCastle_Court.
-- `RanseiCinderCauseway`: NOT DRAWN YET. On it: CinderCauseway.
-- `RanseiInIgnis`: NOT DRAWN YET. On it: IgnisCastle_Hall, IgnisCastle_Lord.
-- `RanseiIgnisField`: NOT DRAWN YET. On it: IgnisCastle_Field.
-- `RanseiIgnisCave`: NOT DRAWN YET. On it: IgnisCave_1F, IgnisCave_B1F.
-- `RanseiSkyRock`: NOT DRAWN YET. On it: IgnisFloatingRock.
-- `RanseiGreenleaf`: NOT DRAWN YET. On it: Greenleaf, GreenleafCastle_Court, Greenleaf_Woodlands.
+- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave.
+- `RanseiIgnis`: IGNIS: the keep of black wood and gold, the stair with the red carpet, a cone that runs over, the black bridge, olives. On it: Ignis.
+- `RanseiCinderCauseway`: the causeway of cooled lava between IGNIS and GREENLEAF: black pillows, cracks with fire in them, the Half Tree. On it: CinderCauseway.
+- `RanseiInIgnis`: the castle of IGNIS inside. On it: IgnisCastle_Hall, IgnisCastle_Lord.
+- `RanseiIgnisField`: the battlefield of IGNIS: a cross of black rock in a lake of lava. On it: IgnisCastle_Court, IgnisCastle_Field.
+- `RanseiIgnisCave`: the caves under IGNIS: pale rock, a lake of lava, hot springs. On it: IgnisCave_1F, IgnisCave_B1F.
+- `RanseiSkyRock`: slabs in a red sky round a pink crystal, plates of light. On it: IgnisFloatingRock.
+- `RanseiGreenleaf`: NOT DRAWN YET. On it: Greenleaf, Greenleaf_Woodlands.
 - `RanseiOrchardRoad`: NOT DRAWN YET. On it: OrchardRoad.
 - `RanseiOrchardBridge`: NOT DRAWN YET. On it: OrchardBridge.
 - `RanseiOldCoast`: NOT DRAWN YET. On it: OldCoastWest, OldCoastEast.
 - `RanseiGreenleafFarm`: NOT DRAWN YET. On it: GreenleafFarm.
 - `RanseiGreenleafRavine`: NOT DRAWN YET. On it: GreenleafRavine.
-- `RanseiInGreenleaf`: NOT DRAWN YET. On it: GreenleafCastle_Hall, GreenleafCastle_Lord.
-- `RanseiGreenleafField`: NOT DRAWN YET. On it: GreenleafCastle_Field.
+- `RanseiInGreenleaf`: the castle of GREENLEAF inside. On it: GreenleafCastle_Hall, GreenleafCastle_Lord.
+- `RanseiGreenleafField`: NOT DRAWN YET. On it: GreenleafCastle_Court, GreenleafCastle_Field.
 - `RanseiInGardens`: homes of GREENLEAF, FONTAINE and the coast between: flowers, pages, nets, a ship. On it: Greenleaf_Lodge, Greenleaf_GardenersHouse, Greenleaf_Bookbinder, Greenleaf_Stump, GreenleafFarm_SeedHouse, OrchardRoad_KeepersHouse, OrchardRoad_TollHouse, OldCoastEast_NetLoft, OldCoastEast_CooksHut, OldCoastEast_OldLadysHut, Fontaine_Lodge, Fontaine_Boatbuilder, Fontaine_InstrumentMaker, FontaineFarm_SluiceHouse.
-- `RanseiFontaine`: NOT DRAWN YET. On it: Fontaine, FontaineCastle_Court.
+- `RanseiFontaine`: NOT DRAWN YET. On it: Fontaine.
 - `RanseiFallsRoad`: NOT DRAWN YET. On it: FallsRoadNorth, FallsRoadSouth.
 - `RanseiReedRoad`: NOT DRAWN YET. On it: ReedRoadNorth, ReedRoadSouth.
 - `RanseiFontaineFarm`: NOT DRAWN YET. On it: FontaineFarm.
 - `RanseiFontaineRavine`: NOT DRAWN YET. On it: FontaineRavine.
-- `RanseiInFontaine`: NOT DRAWN YET. On it: FontaineCastle_Hall, FontaineCastle_Lord.
-- `RanseiFontaineField`: NOT DRAWN YET. On it: FontaineCastle_Field.
+- `RanseiInFontaine`: the castle of FONTAINE inside. On it: FontaineCastle_Hall, FontaineCastle_Lord.
+- `RanseiFontaineField`: NOT DRAWN YET. On it: FontaineCastle_Court, FontaineCastle_Field.
 
 ## Choices that are the owner's, and what stands here
 
@@ -158,7 +158,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiCinderCauseway** (field, 100 x 20, `RanseiCinderCauseway`, opens after step 2). Remember: the Half Tree, green on one side and burnt on the other. Shape: three wide bends of cooled black lava across the sea.
   - joins: right to IGNIS, 9 to 11, offset -20, cream rock; left to ORCHARD_ROAD, 6 to 10, offset 0, cream rock
   - holds: cooled lava between rock stacks, steam from cracks; the Half Tree with the border stone; grass from the W; RED SHARD, HYPER POTION; hidden STARDUST; wild: grass in the W half, water
-- **RanseiIgnisCastle_Court** (roof, 30 x 24, `RanseiIgnis`, opens after step 1). Remember: flame in iron bowls along a red bridge. Shape: a bridge over a moat of lava between two terraces.
+- **RanseiIgnisCastle_Court** (roof, 30 x 24, `RanseiIgnisField`, opens after step 1). Remember: flame in iron bowls along a red bridge. Shape: a bridge over a moat of lava between two terraces.
   - doors: `field-door` to IGNIS_CASTLE_FIELD `way-in`; `hall-door` to IGNIS_CASTLE_HALL `court-door`
   - holds: a moat of lava, the red bridge, fire bowls
 - **RanseiIgnisCastle_Field** (roof, 30 x 24, `RanseiIgnisField`, opens after step 1). Remember: pillars of lava that rise and sink on a cross of rock. Shape: a cross of black rock in a lake of lava, a terrace at its far end.
@@ -245,7 +245,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `castle-door` to GREENLEAF_CASTLE_HALL `mat`; `lodge-door` to GREENLEAF_LODGE `mat`; `ponigiri-door` to GREENLEAF_PONIGIRI `mat`; `bank-door` to GREENLEAF_BANK `mat`; `gold-mine-door` to GREENLEAF_GOLD_MINE `mat`; `gardeners-house-door` to GREENLEAF_GARDENERS_HOUSE `mat`; `bookbinder-door` to GREENLEAF_BOOKBINDER `mat`; `stump-door` to GREENLEAF_STUMP `mat`; `woodlands` to GREENLEAF_WOODLANDS `way-out`
   - holds: the maze (12-29, 10-29) with four gaps, the dome and the castle in its middle; the ring path with lodge, rice-ball shop, bank, gold mine, gardener, bookbinder; the stump (3-8, 28-33), the pool with lotus, the grove in the SE; LEAF STONE, MIRACLE SEED; hidden SUN STONE, ENERGYPOWDER
   - spots: `choke-greenleaf`, `fly-landing`, `lodge`
-- **RanseiGreenleafCastle_Court** (roof, 30 x 24, `RanseiGreenleaf`, opens after step 2). Remember: pale blue flags under a roof of glass, palms in tubs. Shape: a round court under the dome, a pool in its middle.
+- **RanseiGreenleafCastle_Court** (roof, 30 x 24, `RanseiGreenleafField`, opens after step 2). Remember: pale blue flags under a roof of glass, palms in tubs. Shape: a round court under the dome, a pool in its middle.
   - doors: `field-door` to GREENLEAF_CASTLE_FIELD `way-in`; `hall-door` to GREENLEAF_CASTLE_HALL `court-door`
   - holds: flags, palms, the pool, the glass overhead
 - **RanseiGreenleafCastle_Field** (roof, 28 x 28, `RanseiGreenleafField`, opens after step 2). Remember: a vine that folds and unfolds over a pit. Shape: three knolls with a banner each, grass tunnels between them.
@@ -343,7 +343,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `castle-door` to FONTAINE_CASTLE_HALL `mat`; `lodge-door` to FONTAINE_LODGE `mat`; `shop-door` to FONTAINE_SHOP `mat`; `ponigiri-door` to FONTAINE_PONIGIRI `mat`; `bank-door` to FONTAINE_BANK `mat`; `boatbuilder-door` to FONTAINE_BOATBUILDER `mat`; `instrument-maker-door` to FONTAINE_INSTRUMENT_MAKER `mat`
   - holds: the round place (12-24, 14-24) with the fountain of eight jets; the keep in the SE with water down its front into a moat; the arch of water in the E; red bridges; two OSHAWOTT of stone; lodge, two shops on stilts, the panning shallows, bank, boatbuilder, instrument maker; WATER STONE; hidden BIG PEARL, SEA INCENSE
   - spots: `choke-fontaine-arch`, `fly-landing`, `lodge`
-- **RanseiFontaineCastle_Court** (roof, 30 x 24, `RanseiFontaine`, opens after step 3). Remember: eight spouts into one long basin, and a red bridge over it. Shape: a long basin, a walk along either side.
+- **RanseiFontaineCastle_Court** (roof, 30 x 24, `RanseiFontaineField`, opens after step 3). Remember: eight spouts into one long basin, and a red bridge over it. Shape: a long basin, a walk along either side.
   - doors: `field-door` to FONTAINE_CASTLE_FIELD `way-in`; `hall-door` to FONTAINE_CASTLE_HALL `court-door`
   - holds: the basin, spouts, a red bridge
 - **RanseiFontaineCastle_Field** (roof, 30 x 24, `RanseiFontaineField`, opens after step 3). Remember: two dams, and a river that is high, low or gone. Shape: a river N to S through the middle, a bank on either side.
