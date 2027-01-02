@@ -100,7 +100,7 @@ export const LANES = [
 	{ name: 'marblefall', paths: /^marblefall\//, suites: /^marblefall_|^designwiki_marblefall/, smoke: ['marblefall_engine_test.mjs', 'marblefall_ui_test.mjs'] },
 	// Pocket Enhanced (/pocketenhanced/, the 2-4 player Pokémon TCG Pocket battle simulator): its rules engine, card
 	// data and computer player, and the page in a browser
-	{ name: 'pocketenhanced', paths: /^pocketenhanced\//, suites: /^pocketenhanced_/, smoke: ['pocketenhanced_engine_test.mjs', 'pocketenhanced_ui_test.mjs'] },
+	{ name: 'pocketenhanced', paths: /^pocketenhanced\//, suites: /^pocketenhanced_/, smoke: ['pocketenhanced_engine_test.mjs', 'pocketenhanced_ui_test.mjs', 'phone_screens_test.mjs'] },
 	// (Battlecards' engine has its own node suite, battlecards/tests/run-all.mjs, with its own CI job;
 	// its pages are exercised by the suites that load battlecards/index.html, see selectSuites.)
 	// Battlecards' controls (keyboard / controller / touch, controls sweep B3): its pages + /collection/
@@ -110,11 +110,11 @@ export const LANES = [
 	// site/plat/ (the core the platformers share: Descent, Flatlands): fixed-point math, seeded streams, grid, tapes + exact resume
 	{ name: 'plat', paths: /^site\/plat\//, suites: /^plat_/, smoke: ['plat_core_test.mjs'] },
 	// Descent (/descent/, the cave platformer on site/plat/; Plans/DESCENT_PLAN.md): its controller, level generator, engine and page
-	{ name: 'descent', paths: /^descent\/|^tools\/descent_|^server\/relay\/|^designwiki\/games\/descent/, suites: /^descent_|^designwiki_descent/, smoke: ['descent_engine_test.mjs', 'descent_page_test.mjs'] },
+	{ name: 'descent', paths: /^descent\/|^tools\/descent_|^server\/relay\/|^designwiki\/games\/descent/, suites: /^descent_|^designwiki_descent/, smoke: ['descent_engine_test.mjs', 'descent_page_test.mjs', 'phone_screens_test.mjs'] },
 	// Flatlands (/flatlands/, the dig-and-build sandbox on site/plat/; Plans/FLATLANDS_PLAN.md): its world generator, controller, engine and page
-	{ name: 'flatlands', paths: /^flatlands\/|^designwiki\/games\/flatlands/, suites: /^flatlands_|^designwiki_flatlands/, smoke: ['flatlands_engine_test.mjs', 'flatlands_page_test.mjs', 'flatlands_packui_test.mjs'] },
+	{ name: 'flatlands', paths: /^flatlands\/|^designwiki\/games\/flatlands/, suites: /^flatlands_|^designwiki_flatlands/, smoke: ['flatlands_engine_test.mjs', 'flatlands_page_test.mjs', 'flatlands_packui_test.mjs', 'phone_screens_test.mjs'] },
 	// b333ps simulator (/b333ps/, the 3D delivery game on three.js and Rapier; Plans/B333PS_SIMULATOR_PLAN.md): stage 0 is its car and the test lot
-	{ name: 'b333ps', paths: /^b333ps\/|^designwiki\/games\/b333ps|^tools\/b333ps_/, suites: /^b333ps_|^designwiki_b333ps/, smoke: ['b333ps_car_test.mjs', 'b333ps_lot_test.mjs'] },
+	{ name: 'b333ps', paths: /^b333ps\/|^designwiki\/games\/b333ps|^tools\/b333ps_/, suites: /^b333ps_|^designwiki_b333ps/, smoke: ['b333ps_car_test.mjs', 'b333ps_lot_test.mjs', 'phone_screens_test.mjs'] },
 	{ name: 'geekchess', paths: /^geekchess\//, suites: /^geekchess_|^designwiki_geekchess/, smoke: ['geekchess_engine_test.mjs', 'geekchess_page_test.mjs'] },   // (Geek Chess, Plans/GEEK_CHESS_PLAN.md)
 	{ name: 'overworld', paths: /^overworld\//, suites: null, smoke: [] },   // null: every suite the other lanes don't claim; SMOKE is its smoke
 ];

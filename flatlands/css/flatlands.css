@@ -124,6 +124,7 @@ body.fl-side .fl-coop-status { top: auto; bottom: 34px; max-width: calc(100vw - 
 /* (the list of controls: each name over what does it, in place of the menu's buttons) */
 :is(.fl-up, .fl-side) #fl-pause-main[hidden] { display: none; }
 .fl-up .fl-keys :is(tbody, tr, th, td) { display: block; } .fl-up .fl-keys th { padding: 8px 0 0; } .fl-up .fl-keys td { padding: 0; }
+:is(.fl-up, .fl-side) .fl-panel { box-sizing: border-box; }
 .fl-side #fl-pause .fl-panel { width: min(560px, 100%); }
 .fl-side #fl-pause-main { display: grid; grid-template-columns: 1fr 1fr; } .fl-side #fl-pause-main #fl-resume { grid-column: 1 / -1; }
 /* (the pack: the buttons over the grid, where they are never under the fold; slots as large as the screen lets them be) */

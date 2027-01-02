@@ -820,6 +820,7 @@
 .pe.phone.landscape .modal-box { position: relative; } .pe.phone.landscape .modal-title ~ .b-back { position: absolute; left: 14px; top: 10px; width: auto; min-width: 130px; min-height: 52px; margin: 0; z-index: 5; } .pe.phone.landscape .modal-title { line-height: 52px; padding: 0 150px; }
 .pe.phone .modal-box > * :is(.pe-list, .pe-grid, .pe-col, .pe-tpick, .pe-binder, .pe-logfull) { max-height: none; overflow: visible; width: auto; min-width: 0; }
 .pe.phone .pe-note { font-size: 19px; }
+.pe.phone .pe-newtag { font-size: 16px; }
 .pe.phone .pe-opt .why, .pe.phone .pe-advice { font-size: 18px; }
 .pe.phone .modal-box .btn .muted, .pe.phone .modal-box .pe-opt .muted { color: #e8f0f1; }
 .pe.phone .pe-db { width: 100%; height: auto; flex-direction: column; }

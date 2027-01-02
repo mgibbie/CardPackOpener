@@ -644,7 +644,7 @@ export function makeRenderer(canvas) {
 				for (let i = 0; i < 9; i++) { const ang = i * 0.7 + time / 900, r = (6 + (i % 3) * 6) * k, bx = cx + Math.cos(ang) * r, by = cy + Math.sin(ang * 1.3) * r * 0.6; ctx.fillStyle = 'rgba(200,222,140,' + (0.16 * fade) + ')'; ctx.beginPath(); ctx.arc(bx, by, (8 + (i % 4) * 2) * k, 0, Math.PI * 2); ctx.fill(); }
 			}
 			motes(ctx, s, k, time, false);   // (what the light shows in the air: dust, drips; the shade darkens them away from it)
-			// ---- light: the lantern, the doors' glow; everything else falls to near-black
+			// ---- light: the lantern, the doors' glow; everything else falls to dusk (on a pitch dark level, to black)
 			const lx0 = Math.floor(s.cam.x / T) - 2, ly0 = Math.floor(s.cam.y / T) - 2;
 			const src = [{ x: Math.floor((p.x / 256 + 5) / T), y: Math.floor((p.y / 256 + 8) / T), level: 255, c: GLOW.lantern }];
 			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) src.push({ x: Math.floor((m.p.x / 256 + 5) / T), y: Math.floor((m.p.y / 256 + 8) / T), level: 255, c: GLOW.lantern });   // their lanterns
@@ -665,13 +665,17 @@ export function makeRenderer(canvas) {
 			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255, c: GLOW.boom });
 			const dark = s.layer === 0 && s.lvl.feature === 'pitch dark';   // (a feeling, rules 11: the light low; its torches burn)
 			if (dark) for (const tc of s.lvl.torches || []) src.push({ x: tc.x, y: tc.y, level: 200, c: GLOW.torch });
-			lights.compute(lx0, ly0, (x, y) => isSolid(g.get(x, y)), src, { fall: dark ? 22 : 15, wallFall: 60, ambient: dark ? 10 : 72 });
+			lights.compute(lx0, ly0, (x, y) => isSolid(g.get(x, y)), src, { fall: dark ? 22 : 15, wallFall: 60, ambient: dark ? 10 : 125 });
 			const px = simg.data;
 			for (let i = 0; i < lights.v.length; i++) { px[i * 4] = 4; px[i * 4 + 1] = 6; px[i * 4 + 2] = 9; px[i * 4 + 3] = Math.max(0, 242 - lights.v[i] * 1.25); }
 			sctx.putImageData(simg, 0, 0);
 			ctx.imageSmoothingEnabled = true;
 			ctx.drawImage(shade, (lx0 * T - s.cam.x - T / 2) * k, (ly0 * T - s.cam.y - T / 2) * k, lights.w * t, lights.h * t);
 			ctx.imageSmoothingEnabled = false;
+			if (!dark) {   // (the rock's own colours are near black: the picture laid over itself lifts its darks and leaves the lit things their colour; owner, 2027-01-01)
+				ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.drawImage(canvas, 0, 0, W, H, 0, 0, W, H);
+				ctx.fillStyle = 'rgb(7,10,13)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+			}
 			glows(ctx, src, s, k, time, W, H);   // (coloured light, over the shade: stage B)
 			motes(ctx, s, k, time, true);                     // (what glows in the air: embers, spores, motes)
 			// ---- the Hollowing: from 2:30 the edges of the view darken; from 3:00 the shade is here

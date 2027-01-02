@@ -67,9 +67,11 @@ async function open(url, vp, ctx) {
 	t.shot = async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
 	t.settled = () => page.waitForFunction(() => window.__flatlands.state().p.mode === 'ground' && window.__flatlands.state().t > 5, { timeout: 8000 }).catch(() => {});
 	/** Where a tile's middle is on the page (CSS px). */
-	t.tilePx = (tx, ty) => page.evaluate((tx, ty) => { const f = window.__flatlands, s = f.state(), r = document.getElementById('fl-canvas').getBoundingClientRect(); return [r.left + (tx * 16 + 8 - s.cam.x) * r.width / 640, r.top + (ty * 16 + 8 - s.cam.y) * r.height / 360]; }, tx, ty);
+	t.tilePx = (tx, ty) => page.evaluate((tx, ty) => { const f = window.__flatlands, s = f.state(), r = document.getElementById('fl-canvas').getBoundingClientRect(); return [r.left + (tx * 16 + 8 - s.cam.x) * r.width / 640, r.top + (ty * 16 + 8 - s.cam.y) * r.width / 640]; }, tx, ty);
 	/** Where a hotbar slot's middle is on the page (CSS px). */
-	t.slotPx = (i) => page.evaluate((i) => { const r = document.getElementById('fl-canvas').getBoundingClientRect(); return [r.left + (6 + i * 26 + 12) * r.width / 640, r.top + 18 * r.height / 360]; }, i);
+	t.slotPx = (i) => page.evaluate((i) => { const r = document.getElementById('fl-canvas').getBoundingClientRect(); const b = document.body.classList, c = r.width / 640, z = Math.max(1, 34 / (24 * c)) * c, u = r.width / 360;
+		if (b.contains('fl-up')) return [r.left + (6 + i * 35 + 16) * u, r.top + 360 * c + 24 * u];   // (a phone held upright: the line of slots is in the strip under the view)
+		const k = b.contains('fl-side') ? z : c; return [r.left + (6 + i * 26 + 12) * k, r.top + 18 * k]; }, i);
 	return t;
 }
 const centre = (page, sel) => page.evaluate((s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2, b.width, b.height, b.y, b.bottom]; }, sel);
@@ -372,7 +374,7 @@ try {
 		const t = await open('/flatlands/?seed=7&calm=1', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 		await t.settled();
 		const hurt = (n) => t.F(async (n) => { const f = window.__flatlands, s = f.state(), IT = await import('/flatlands/js/items.js'); if (!s.inv.some((x) => x && x.k === 'draught')) IT.give(s.inv, 'draught', 5); s.safe = 0; s.sick = 0; f.E.hurt(s, n, 'was tested', 0, true); f.run().keyframe(); return s.hp; }, n);
-		const bar = () => t.F(() => { const c = document.getElementById('fl-canvas'), k = window.__flatlands.scale(), d = c.getContext('2d').getImageData(8 * k, 50 * k, 110 * k, 8 * k).data; let red = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] < 120) red++; return red / (d.length / 4); });
+		const bar = () => t.F(() => { const c = document.getElementById('fl-canvas'), k = window.__flatlands.scale() * Math.max(1, 34 / (24 * c.getBoundingClientRect().width / 640)), d = c.getContext('2d').getImageData(8 * k, 50 * k, 110 * k, 8 * k).data; let red = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] < 120) red++; return red / (d.length / 4); });
 		await t.frames(4); const fullBar = await bar();
 		const h0 = await hurt(60); await t.frames(50); const lowBar = await bar();
 		A(h0 === 40 && fullBar > 0.9 && lowBar > 0.3 && lowBar < 0.5, 'health is drawn: a full bar, and 40 of 100 after a blow of 60', J([h0, fullBar, lowBar]));
