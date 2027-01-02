@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-275 maps, 133 under the sky and 142 inside, on 208 plans; 116 necks for 54 chokes. Sizes in tiles, a screen is 15 x 10.
+299 maps, 143 under the sky and 156 inside, on 229 plans; 127 necks for 60 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -779,6 +779,44 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Mossui_RadishHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
 | Mossui_WellHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
 | Mossui_HillHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
+
+### BLUEBERRY ACADEMY
+
+11 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| BlueberryDeck | 30 x 22 | steel, gulls, and sea on every side; a round steel deck in the sea, a lift house in its middle, a pier S | door BlueberryHall | 54 | - |
+| BlueberryHall | 31 x 19 | a round floor, blue and white, and fish behind the glass | door SavannaSouth, door BlueberryCorridor, door Blueberry_ClubRoom, door BlueberryDeck | 54 | 55 `lacey1` to gates; 60 `drayton` to club-door |
+| BlueberryCorridor | 31 x 11 | a tube of glass, and a whale going by | door Blueberry_Cafeteria, door Blueberry_Store, door BlueberryCorridor_ClassOne, door BlueberryCorridor_ClassThree, door BlueberryCorridor_YourRoom, door BlueberryCorridor_CarminesRoom, door BlueberryCorridor_KieransRoom, door BlueberryHall | 54 | - |
+| Blueberry_ClubRoom | 21 x 15 | sofas nobody dares to sit on | door BlueberryHall | 60 | - |
+| Blueberry_Cafeteria | 21 x 15 | plum pizza, and it is good | door BlueberryCorridor | 54 | - |
+| Blueberry_Store | 11 x 9 | the one shop under the sea | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_ClassOne | 15 x 12 | rows of desks, and squid at the window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_ClassThree | 15 x 12 | rows of desks, and squid at the window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_YourRoom | 9 x 8 | a bed under a round window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_CarminesRoom | 9 x 8 | a bed under a round window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_KieransRoom | 9 x 8 | a bed under a round window | door BlueberryCorridor | 54 | - |
+
+### TERARIUM
+
+13 maps, 9 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| SavannaNorth | 80 x 30 | yellow grass, and a sky that is a lamp; a valley between two curved cliffs, a swamp E | W TerariumPlaza, N CoastalSouth, S SavannaSouth | 55 | 57 `lacey2` to TerariumPlaza; 56 `crispin` to CoastalSouth |
+| SavannaSouth | 100 x 40 | flat trees, and the gate of the school in the glass; three swamps, stacks of rock W, a plaza W of the middle, the gate SE | N SavannaNorth, W CanyonSouth, door BlueberryHall | 55 | 58 `carmine3` to CanyonSouth |
+| CoastalNorth | 100 x 40 | a beach with a wall behind the sea; a long island W, another E, shallow sea between and a bar of sand | W PolarNorth, S CoastalSouth, door TorchlitLower | 56 | 59 `amarys` to PolarNorth |
+| CoastalSouth | 80 x 30 | a lake as clear as the glass over it; a lake in a bowl of cliffs, palms, a way round it | N CoastalNorth, W TerariumPlaza, S SavannaNorth, door TorchlitUpper | 56 | 57 `lacey2` to TerariumPlaza |
+| TerariumPlaza | 40 x 60 | a crystal as big as a house hangs over everything; a round court on white steps, a ramp to each corner | W PolarSouth, E CoastalSouth, W CanyonNorth, E SavannaNorth | 57 | 59 `amarys` to PolarSouth; 58 `carmine3` to CanyonNorth |
+| CanyonNorth | 80 x 30 | black stone N, red stone S; a river gorge W to E with one bridge of rock | E TerariumPlaza, N PolarSouth, S CanyonSouth, door ChargestoneUpper | 58 | 59 `amarys` to PolarSouth |
+| CanyonSouth | 100 x 40 | a round green hill between red walls; water W with the plaza on an island, a raised round lawn in the middle, mesas E | N CanyonNorth, E SavannaSouth, door ChargestoneLower | 58 | - |
+| PolarNorth | 100 x 40 | a cold sea under a painted sky; a sea with ice islands in the middle, a shore round it | E CoastalNorth, S PolarSouth | 59 | - |
+| PolarSouth | 80 x 30 | a round mountain of snow; a mountain in three rings W, a valley E | N PolarNorth, E TerariumPlaza, S CanyonNorth, door ChargestoneUpper | 59 | - |
+| TorchlitUpper | 50 x 40 | torches nobody lit; a maze of halls round a stair | door TorchlitLower, door CoastalSouth | 56 | - |
+| TorchlitLower | 50 x 50 | four square stones and a crack overhead; four pillars in a hall, a water path E, a way out S | door TorchlitUpper, door CoastalNorth | 56 | - |
+| ChargestoneUpper | 50 x 40 | stones as big as houses that hum; one great stone in the middle, a way round it on both sides | door ChargestoneLower, door PolarSouth, door CanyonNorth | 58 | 59 `amarys` to cold-end |
+| ChargestoneLower | 50 x 40 | sparks in the dark; three rooms on a bent corridor | door CanyonSouth, door ChargestoneUpper | 58 | - |
 
 ### Choices that are the owner's
 

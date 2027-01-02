@@ -1,0 +1,136 @@
+{
+ "name": "PaldeaBlueberryCorridor",
+ "about": "the long corridor: a tube of glass under the sea, seven doors",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInBlueberry",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "...............................",
+  "...............................",
+  "...............................",
+  "..mmmmmmmmmmmmmmmmmmmmmmmmmmm..",
+  "..mmmmmmmmmmmmmmmmmmmmmmmmmmm..",
+  "...............................",
+  "...............................",
+  "...............................",
+  "..............................."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 14,
+   "y": 10,
+   "name": "mat"
+  },
+  {
+   "what": "door",
+   "x": 1,
+   "y": 0,
+   "name": "cafeteria-door"
+  },
+  {
+   "what": "door",
+   "x": 5,
+   "y": 0,
+   "name": "store-door"
+  },
+  {
+   "what": "door",
+   "x": 9,
+   "y": 0,
+   "name": "class-one-door"
+  },
+  {
+   "what": "door",
+   "x": 14,
+   "y": 0,
+   "name": "class-three-door"
+  },
+  {
+   "what": "door",
+   "x": 19,
+   "y": 0,
+   "name": "your-room-door"
+  },
+  {
+   "what": "door",
+   "x": 23,
+   "y": 0,
+   "name": "carmines-room-door"
+  },
+  {
+   "what": "door",
+   "x": 27,
+   "y": 0,
+   "name": "kierans-room-door"
+  },
+  {
+   "what": "round window to the sea",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "what": "sofa",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "sofa",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 21,
+   "y": 8
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

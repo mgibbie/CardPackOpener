@@ -1,0 +1,43 @@
+{
+ "name": "PaldeaBlueberryDeck",
+ "about": "the deck of the BLUEBERRY ACADEMY: a round plate of steel in the open sea, a lift, a pier",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "PaldeaBluedeck"],
+ "stamps": [
+  {"what": "lift house", "x": 13, "y": 5, "name": "lift-door"},
+  {"what": "gate post", "x": 8, "y": 4},
+  {"what": "gate post", "x": 20, "y": 4},
+  {"what": "bench", "x": 7, "y": 12},
+  {"what": "bench", "x": 21, "y": 12},
+  {"what": "parasol with a table", "x": 21, "y": 7},
+  {"what": "drinks machine", "x": 7, "y": 8},
+  {"what": "sign", "x": 12, "y": 13}
+ ],
+ "exits": [],
+ "marks": {"captain": [14, 18]},
+ "plan": [
+  "pppppppppppppppppppppppppppppp",
+  "pppppppppppppppppppppppppppppp",
+  "ppppppppppp........ppppppppppp",
+  "pppppppp..............pppppppp",
+  "pppppp.....########.....pppppp",
+  "ppppp....############....ppppp",
+  "pppp....##############....pppp",
+  "pppp...################...pppp",
+  "pppp...################...pppp",
+  "pppp...################...pppp",
+  "pppp...################...pppp",
+  "pppp....##############....pppp",
+  "ppppp....############....ppppp",
+  "pppppp.....########.....pppppp",
+  "pppppppp..............pppppppp",
+  "ppppppppppp........ppppppppppp",
+  "ppppppppppppp....ppppppppppppp",
+  "ppppppppppppp....ppppppppppppp",
+  "ppppppppppppp....ppppppppppppp",
+  "ppppppppppppp....ppppppppppppp",
+  "pppppppppppppppppppppppppppppp",
+  "pppppppppppppppppppppppppppppp"
+ ]
+}

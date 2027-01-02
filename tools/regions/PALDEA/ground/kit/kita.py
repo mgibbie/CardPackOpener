@@ -35,3 +35,17 @@ def flat(M, shelves):
     for y in range(M.h):
         for x in range(M.w):
             if M.g[y][x] == 'C': M.height[y][x] = ' '
+
+
+def dome(M, name, on='.,bw~p'):
+    """the wall of the TERARIUM along every edge, one piece deep"""
+    M.fringe(name, 'T', 1, on=on, second=0)
+
+
+def mesa(x0, y0, x1, y1, *steps, n=3):
+    """a rock with a flat top, x0..x1 by y0..y1, whose foot goes down or up by one at each of `steps` ((x, y), W to E): faces that stay whole, unlike a limb of `C`"""
+    o = [[x0, y0], [x0, y1]]
+    y = y1
+    for x, b in steps:
+        o += [[x, y], [x, b]]; y = b
+    return faces(o + [[x1, y], [x1, y0]], n)

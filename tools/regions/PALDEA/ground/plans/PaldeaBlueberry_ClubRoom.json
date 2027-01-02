@@ -1,0 +1,108 @@
+{
+ "name": "PaldeaBlueberry_ClubRoom",
+ "about": "the LEAGUE CLUB room: sofas round a carpet, a computer, a great screen",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInBlueberry",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWW",
+  ".....................",
+  ".....................",
+  ".....................",
+  "......mmmmmmmmm......",
+  "......mmmmmmmmm......",
+  "......mmmmmmmmm......",
+  "......mmmmmmmmm......",
+  "......mmmmmmmmm......",
+  "......mmmmmmmmm......",
+  "......mmmmmmmmm......",
+  ".....................",
+  ".....................",
+  "....................."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 10,
+   "y": 14,
+   "name": "mat"
+  },
+  {
+   "what": "dead screen",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "sofa",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "sofa",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "what": "sofa",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "what": "sofa",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "what": "computer",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 20,
+   "y": 12
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "kieran": [
+   10,
+   6
+  ]
+ }
+}

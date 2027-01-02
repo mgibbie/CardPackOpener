@@ -143,7 +143,7 @@ def check_maps():
                 bad.append('%s is a corridor: %d x %d' % (n, w, h))
         elif not any(n in (d[0], d[2]) for d in DOORS):
             bad.append('%s has no door' % n)
-        if m['kind'] != 'roof' and n in AT and not any(n in (j[0], j[2]) for j in JOINS) and not any(w['a'] == n for w in WAIT.values()):
+        if m['kind'] != 'roof' and n in AT and not any(n in (j[0], j[2]) for j in JOINS) and not any(w['a'] == n for w in WAIT.values()) and not any(n in (x['a'], x['b']) for x in LINKS):
             bad.append('%s joins nothing' % n)
         s = m['sheet']
         if (len(s) == 3) != (m['kind'] in ('house', 'shop', 'hall')):

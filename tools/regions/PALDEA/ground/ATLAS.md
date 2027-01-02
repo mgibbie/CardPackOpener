@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-275 maps, 133 under the sky and 142 inside, on 208 plans; 167 joins, 167 doors, 116 necks for 54 chokes, 80 sets.
+299 maps, 143 under the sky and 156 inside, on 229 plans; 179 joins, 185 doors, 127 necks for 60 chokes, 89 sets.
 
 ## Chokes
 
@@ -58,6 +58,12 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 51 `munechika`: FellhornGorge `choke-munechika` (1 wide, door): the clan's rope and mask over the red gate
 - 52 `hasebe`: MossfellRiver `choke-hasebe` (1 wide, door): the clan's rope and mask over the red gate
 - 53 `masamune`: KitakamiHall `choke-masamune` (1 wide, door): the clan's rope and mask over the red gate
+- 55 `lacey1`: BlueberryHall `choke-lacey1` (2 wide, door): the TERARIUM gates read no pass of yours
+- 56 `crispin`: SavannaNorth `choke-crispin` (3 wide, border): the shutter to the coast: one seal
+- 57 `lacey2`: CoastalSouth `choke-lacey2` (3 wide, border): the shutter of the NE ramp: two seals; SavannaNorth `choke-lacey2-ramp` (3 wide, border): the same shutter on the SE ramp
+- 58 `carmine3`: TerariumPlaza `choke-carmine3` (3 wide, border): two club pupils keep the SW ramp; SavannaSouth `choke-carmine3-west` (3 wide, border): two club pupils before the gateway
+- 59 `amarys`: CoastalNorth `choke-amarys-coast` (3 wide, border): the shutter to the cold: three seals; TerariumPlaza `choke-amarys-ramp` (3 wide, border): the same shutter on the NW ramp; CanyonNorth `choke-amarys-seam` (3 wide, border): the same shutter in the seam; ChargestoneUpper `choke-amarys` (1 wide, door): a steel shutter at the cold end
+- 60 `drayton`: BlueberryHall `choke-drayton` (2 wide, door): KIERAN lets in no one but a challenger
 - 61 `kieran5`: ZeroLab_Machine `choke-kieran5` (2 wide, door): the lift goes no deeper without the disk
 - 62 `terapagos`: Mossui_KieransHouse `choke-terapagos` (2 wide, door): KIERAN's door is locked
 
@@ -145,6 +151,15 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaTimeless`: TIMELESS WOODS: blue dusk under black firs, trunks as thick as a house, pale flowers. On it: TimelessWoods.
 - `PaldeaColdhead`: CHILLING WATERHEAD: cold blue-green rock, a stream under the mountain. On it: ChillingWaterhead, UnderPool, FezandipitiCave, KotetsuFloor.
 - `PaldeaInKita`: the rooms of KITAKAMI: pale straw mats, dark wood, paper lamps, drums and masks. On it: Mossui_CommunityCenter, Mossui_GuestRoom, Mossui_Peachys, Mossui_KieransHouse, Mossui_KieransRoom, Mossui_RadishHouse, Mossui_WellHouse, Mossui_HillHouse, KitakamiHall_DrumHouse.
+- `PaldeaBluedeck`: the deck of the BLUEBERRY ACADEMY: steel in the open sea. On it: BlueberryDeck.
+- `PaldeaSavanna`: the SAVANNA BIOME: yellow grass, flat trees, green swamps, stacks of rock, behind glass. On it: SavannaNorth, SavannaSouth.
+- `PaldeaTerracoast`: the COASTAL BIOME: white sand, palms, a clear shallow sea, behind glass. On it: CoastalNorth, CoastalSouth.
+- `PaldeaTeraplaza`: the CENTRAL PLAZA: white steps, clean grass, and the great crystal over them. On it: TerariumPlaza.
+- `PaldeaTerracanyon`: the CANYON BIOME: red rock in steps, turquoise water, behind glass. On it: CanyonNorth, CanyonSouth.
+- `PaldeaTerrapolar`: the POLAR BIOME: snow with blue shade, a cold sea, tables of ice, behind glass. On it: PolarNorth, PolarSouth.
+- `PaldeaTorchlit`: the TORCHLIT LABYRINTH: yellow stone, torches nobody lit. On it: TorchlitUpper, TorchlitLower.
+- `PaldeaChargestone`: CHARGESTONE CAVERN: night-blue rock, stones that hum and glow. On it: ChargestoneUpper, ChargestoneLower.
+- `PaldeaInBlueberry`: the school under the sea: white walls with a blue band, round windows, fish going by. On it: BlueberryHall, BlueberryCorridor, Blueberry_ClubRoom, Blueberry_Cafeteria, Blueberry_Store, BlueberryCorridor_ClassOne, BlueberryCorridor_ClassThree, BlueberryCorridor_YourRoom, BlueberryCorridor_CarminesRoom, BlueberryCorridor_KieransRoom.
 
 ## Choices that are the owner's, and what stands here
 
@@ -1571,6 +1586,126 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `steps` to MOSSFELL_RIVER `ring-gate`
   - holds: a floor to fight on; a gate back
   - spots: `master`
+
+### N1. the deck and the school
+
+- **PaldeaBlueberryDeck** (field, 30 x 22, `PaldeaBluedeck`, opens after step 54). Remember: steel, gulls, and sea on every side. Shape: a round steel deck in the sea, a lift house in its middle, a pier S.
+  - doors: `lift-door` to BLUEBERRY_HALL `mat`
+  - holds: the lift; the pier with the captain
+  - spots: `captain`
+- **PaldeaBlueberryHall** (hall, 31 x 19, `PaldeaInBlueberry`, opens after step 54). Remember: a round floor, blue and white, and fish behind the glass.
+  - doors: `gates` to SAVANNA_SOUTH `school-gate`; `terminal-door` to BLUEBERRY_CORRIDOR `mat`; `club-door` to BLUEBERRY_CLUB_ROOM `mat`; `mat` to BLUEBERRY_DECK `lift-door`
+  - holds: a desk; the TERARIUM gates; the club room's door
+  - spots: `choke-drayton`, `choke-lacey1`, `desk`
+- **PaldeaBlueberryCorridor** (hall, 31 x 11, `PaldeaInBlueberry`, opens after step 54). Remember: a tube of glass, and a whale going by.
+  - doors: `cafeteria-door` to BLUEBERRY_CAFETERIA `mat`; `store-door` to BLUEBERRY_STORE `mat`; `class-one-door` to BLUEBERRY_CORRIDOR_CLASS_ONE `mat`; `class-three-door` to BLUEBERRY_CORRIDOR_CLASS_THREE `mat`; `your-room-door` to BLUEBERRY_CORRIDOR_YOUR_ROOM `mat`; `carmines-room-door` to BLUEBERRY_CORRIDOR_CARMINES_ROOM `mat`; `kierans-room-door` to BLUEBERRY_CORRIDOR_KIERANS_ROOM `mat`; `mat` to BLUEBERRY_HALL `terminal-door`
+  - holds: a tube of glass, seven doors
+- **PaldeaBlueberry_ClubRoom** (hall, 21 x 15, `PaldeaInBlueberry`, opens after step 60). Remember: sofas nobody dares to sit on.
+  - doors: `mat` to BLUEBERRY_HALL `club-door`
+  - holds: sofas, a computer
+  - spots: `kieran`
+- **PaldeaBlueberry_Cafeteria** (hall, 21 x 15, `PaldeaInBlueberry`, opens after step 54). Remember: plum pizza, and it is good.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `cafeteria-door`
+  - holds: tables, a counter
+- **PaldeaBlueberry_Store** (shop, 11 x 9, `PaldeaInBlueberry`, opens after step 54). Remember: the one shop under the sea.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `store-door`
+  - holds: a counter, shelves
+- **PaldeaBlueberryCorridor_ClassOne** (hall, 15 x 12, `PaldeaInBlueberry`, opens after step 54). Remember: rows of desks, and squid at the window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `class-one-door`
+  - holds: desks, a board
+
+### N2. the savanna
+
+- **PaldeaSavannaNorth** (field, 80 x 30, `PaldeaSavanna`, opens after step 55). Remember: yellow grass, and a sky that is a lamp. Shape: a valley between two curved cliffs, a swamp E.
+  - joins: left to TERARIUM_PLAZA, 14 to 16, offset -30, trodden earth; up to COASTAL_SOUTH, 50 to 52, offset 0, trodden earth; down to SAVANNA_SOUTH, 30 to 35, offset -20, trodden earth
+  - holds: the outdoor classroom; a rest stop; TM221, TM204, TM218, TM181; wild: VENONAT, DODUO, EXEGGCUTE, RHYHORN, SCYTHER, TAUROS, GIRAFARIG, TRAPINCH, SANDILE, BLITZLE; rare KANGALOOP
+  - spots: `choke-crispin`, `choke-lacey2-ramp`, `classroom`, `rest`
+- **PaldeaSavannaSouth** (field, 100 x 40, `PaldeaSavanna`, opens after step 55). Remember: flat trees, and the gate of the school in the glass. Shape: three swamps, stacks of rock W, a plaza W of the middle, the gate SE.
+  - joins: up to SAVANNA_NORTH, 50 to 55, offset 20, trodden earth; left to CANYON_SOUTH, 16 to 18, offset 0, trodden earth
+  - doors: `school-gate` to BLUEBERRY_HALL `gates`
+  - holds: the plaza of CRISPIN; the gate of the school; a rest stop; TM067, TM069, TM074, TM229; wild: CHANSEY, ELECTABUZZ, MAGMAR, SMEARGLE, DEERLING, LITLEO, VULLABY, RUFFLET, RELLOR, DEWPIDER; rare RAITORA
+  - spots: `choke-carmine3-west`, `plaza`, `rest`
+  - seams: TERARIUM_PLAZA: glass and steel
+- **PaldeaBlueberryCorridor_YourRoom** (house, 9 x 8, `PaldeaInBlueberry`, opens after step 54). Remember: a bed under a round window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `your-room-door`
+  - holds: a bed, a desk
+
+### N4. the labyrinth, the plaza
+
+- **PaldeaTorchlitUpper** (cave, 50 x 40, `PaldeaTorchlit`, opens after step 56). Remember: torches nobody lit. Shape: a maze of halls round a stair.
+  - doors: `stair` to TORCHLIT_LOWER `stair`; `south` to COASTAL_SOUTH `labyrinth`
+  - holds: a maze; a stair down; TM144, TM145; wild: DIGLETT, MAGMAR, SMEARGLE, NUMEL, CAMERUPT, TORKOAL, INKAY, FLETCHLING; rare DIALITH
+  - spots: `maze`
+- **PaldeaTorchlitLower** (cave, 50 x 50, `PaldeaTorchlit`, opens after step 56). Remember: four square stones and a crack overhead. Shape: four pillars in a hall, a water path E, a way out S.
+  - doors: `stair` to TORCHLIT_UPPER `stair`; `south` to COASTAL_NORTH `labyrinth`
+  - holds: four square stones; a water path; TM146, TM223, TM106; wild: DUGTRIO, SLOWPOKE, BLISSEY, SLAKOTH, ROTOM, ARAQUANID, MINIOR; rare TACTITE
+  - spots: `stones`
+- **PaldeaBlueberryCorridor_ClassThree** (hall, 15 x 12, `PaldeaInBlueberry`, opens after step 54). Remember: rows of desks, and squid at the window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `class-three-door`
+  - holds: desks, a board
+
+### N6. the plaza, the cavern
+
+- **PaldeaTerariumPlaza** (field, 40 x 60, `PaldeaTeraplaza`, opens after step 57). Remember: a crystal as big as a house hangs over everything. Shape: a round court on white steps, a ramp to each corner.
+  - joins: left to POLAR_SOUTH, 12 to 14, offset 0, trodden earth; right to COASTAL_SOUTH, 12 to 14, offset 0, trodden earth; left to CANYON_NORTH, 44 to 46, offset 30, trodden earth; right to SAVANNA_NORTH, 44 to 46, offset 30, trodden earth
+  - holds: the great crystal; SYNCLAIRE's corner; TM171, TM074, TM053
+  - spots: `choke-amarys-ramp`, `choke-carmine3`, `core`
+  - seams: POLAR_NORTH: glass and steel; COASTAL_NORTH: glass and steel; CANYON_SOUTH: glass and steel; SAVANNA_SOUTH: glass and steel
+- **PaldeaChargestoneUpper** (cave, 50 x 40, `PaldeaChargestone`, opens after step 58). Remember: stones as big as houses that hum. Shape: one great stone in the middle, a way round it on both sides.
+  - doors: `stair` to CHARGESTONE_LOWER `stair`; `cold-end` to POLAR_SOUTH `cavern`; `south` to CANYON_NORTH `cavern`
+  - holds: the giant stone; the steel shutter; TM136, TM086; wild: MAGNEMITE, ELECTABUZZ, PLUSLE, MINUN, JOLTIK, TYNAMO, GOLETT, DRILBUR; rare SLOTHOHM
+  - spots: `choke-amarys`, `stone`
+- **PaldeaChargestoneLower** (cave, 50 x 40, `PaldeaChargestone`, opens after step 58). Remember: sparks in the dark. Shape: three rooms on a bent corridor.
+  - doors: `south` to CANYON_SOUTH `cavern`; `stair` to CHARGESTONE_UPPER `stair`
+  - holds: three rooms; TM126, TM210; wild: MAGNETON, PORYGON, SCIZOR, BELDUM, ROTOM, GALVANTULA, EELEKTRIK, MINIOR; rare MONOHM
+  - spots: `room`
+- **PaldeaBlueberryCorridor_CarminesRoom** (house, 9 x 8, `PaldeaInBlueberry`, opens after step 54). Remember: a bed under a round window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `carmines-room-door`
+  - holds: a bed, a desk
+
+### N7. the cold
+
+- **PaldeaPolarNorth** (field, 100 x 40, `PaldeaTerrapolar`, opens after step 59). Remember: a cold sea under a painted sky. Shape: a sea with ice islands in the middle, a shore round it.
+  - joins: right to COASTAL_NORTH, 12 to 14, offset 0, trodden earth; down to POLAR_SOUTH, 60 to 65, offset 0, trodden earth
+  - holds: the plaza of DRAYTON; ice islands; TM222, TM209, TM212, TM087; wild: SEEL, LAPRAS, QWILFISH, SNOVER, CUBCHOO, SNUBBULL, HORSEA, CRABOMINABLE, SOLOSIS, DURALUDON; rare PUFLUFF
+  - spots: `plaza`
+  - seams: TERARIUM_PLAZA: glass and steel
+- **PaldeaPolarSouth** (field, 80 x 30, `PaldeaTerrapolar`, opens after step 59). Remember: a round mountain of snow. Shape: a mountain in three rings W, a valley E.
+  - joins: up to POLAR_NORTH, 60 to 65, offset 0, trodden earth; right to TERARIUM_PLAZA, 12 to 14, offset 0, trodden earth; down to CANYON_NORTH, 50 to 52, offset 0, trodden earth
+  - doors: `cavern` to CHARGESTONE_UPPER `cold-end`
+  - holds: a mountain in rings; the outdoor classroom; the cavern's cold mouth; TM013, TM135, TM078, TM143; wild: SANDSHREW, VULPIX, PORYGON, RHYDON, NUMEL, BELDUM, GOLETT, AXEW, MILCERY, SINISTEA; rare TITANICE
+  - spots: `classroom`
+- **PaldeaBlueberryCorridor_KieransRoom** (house, 9 x 8, `PaldeaInBlueberry`, opens after step 54). Remember: a bed under a round window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `kierans-room-door`
+  - holds: a bed, a desk
+
+### N3. the coast
+
+- **PaldeaCoastalNorth** (field, 100 x 40, `PaldeaTerracoast`, opens after step 56). Remember: a beach with a wall behind the sea. Shape: a long island W, another E, shallow sea between and a bar of sand.
+  - joins: left to POLAR_NORTH, 12 to 14, offset 0, trodden earth; down to COASTAL_SOUTH, 50 to 55, offset 20, pale sand
+  - doors: `labyrinth` to TORCHLIT_LOWER `south`
+  - holds: the plaza of LACEY; a rest stop on the E land; a bar of sand; TM206, TM214, TM215, TM075; wild: TENTACOOL, SLOWPOKE, HORSEA, FINNEON, LUVDISC, EXEGGUTOR, CRABRAWLER, BRUXISH, ALOMOMOLA, PIKIPEK; rare CORSOREEF
+  - spots: `choke-amarys-coast`, `plaza`, `rest`
+  - seams: TERARIUM_PLAZA: glass and steel
+- **PaldeaCoastalSouth** (field, 80 x 30, `PaldeaTerracoast`, opens after step 56). Remember: a lake as clear as the glass over it. Shape: a lake in a bowl of cliffs, palms, a way round it.
+  - joins: up to COASTAL_NORTH, 30 to 35, offset -20, pale sand; left to TERARIUM_PLAZA, 12 to 14, offset 0, trodden earth; down to SAVANNA_NORTH, 50 to 52, offset 0, trodden earth
+  - doors: `labyrinth` to TORCHLIT_UPPER `south`
+  - holds: the outdoor classroom; a lake in a bowl; the mouth of the labyrinth; TM063, TM154, TM058, TM190; wild: ODDISH, GRIMER, SLAKOTH, TORKOAL, ZANGOOSE, SEVIPER, COTTONEE, GOTHITA, ORICORIO, COMFEY; rare CORIBALIS
+  - spots: `choke-lacey2`, `classroom`
+
+### N5. the canyon
+
+- **PaldeaCanyonNorth** (field, 80 x 30, `PaldeaTerracanyon`, opens after step 58). Remember: black stone N, red stone S. Shape: a river gorge W to E with one bridge of rock.
+  - joins: right to TERARIUM_PLAZA, 14 to 16, offset -30, trodden earth; up to POLAR_SOUTH, 50 to 52, offset 0, trodden earth; down to CANYON_SOUTH, 30 to 35, offset 0, trodden earth
+  - doors: `cavern` to CHARGESTONE_UPPER `south`
+  - holds: a bridge of rock; a rest stop; a mouth of the cavern; TM219, TM210, TM220, TM216; wild: MAGNEMITE, HITMONLEE, HITMONCHAN, SKARMORY, BELDUM, AXEW, GOLETT, DRILBUR, KLEAVOR, MINIOR; rare JUNGORE
+  - spots: `choke-amarys-seam`, `rest`
+- **PaldeaCanyonSouth** (field, 100 x 40, `PaldeaTerracanyon`, opens after step 58). Remember: a round green hill between red walls. Shape: water W with the plaza on an island, a raised round lawn in the middle, mesas E.
+  - joins: up to CANYON_NORTH, 30 to 35, offset 0, trodden earth; right to SAVANNA_SOUTH, 16 to 18, offset 0, trodden earth
+  - doors: `cavern` to CHARGESTONE_LOWER `south`
+  - holds: the plaza of AMARYS; the NATURE PRESERVE; the outdoor classroom; TM049, TM165, TM117, TM089; wild: PLUSLE, MINUN, SWABLU, SCRAGGY, MINCCINO, JOLTIK, ESPURR, CHINCHOU, CRANIDOS, SHIELDON; rare SHARMOR
+  - spots: `plaza`, `preserve`
+  - seams: TERARIUM_PLAZA: glass and steel
 
 ### H4. the UNDERDEPTHS
 

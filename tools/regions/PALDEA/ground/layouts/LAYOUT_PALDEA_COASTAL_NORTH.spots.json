@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_COASTAL_NORTH","spots":{"plaza":[40,20],"rest":[86,23]},"doors":{"labyrinth":{"at":[[26,14]],"from":"up"}},"areas":{"choke-amarys-coast":[0,12,0,14]},"edges":{"west":{"from":12,"to":14},"south":{"from":50,"to":55}}}

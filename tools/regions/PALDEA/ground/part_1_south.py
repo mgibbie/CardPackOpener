@@ -23,7 +23,6 @@ grid('PocoPath', 'up', 'LighthouseHill', 24, 3, EARTH)
 seam('InletBeach', 'LighthouseHill', 'the cliff over the cove, trees on top')
 ONE_WAY = [('PocoPath', 'InletBeach')]
 link('ship', 'CaboPoco', 'captain', None, None, None, 'the captain on the beach, the S.S. ANNE out at sea; to and from VERMILION HARBOR in KANTO')
-later('CaboPoco', 'Blueberry Academy, deck', 'muramasa', 'the captain lies to at the school\'s deck once CYRANO has asked for you')
 wait('sea-capo', 'CaboPoco', 'South Paldean Sea', 'dondozo', 'left', 35, 3, WATER, 'between two reefs in the SW corner')
 neck('nemona1', 'CaboPoco', 'PocoPath', 'NEMONA\'s iron gate, shut; she stands before it', width=3)
 neck('grotto', 'CaboPoco', 'InletBeach', 'fallen rock in the gap of a ledge that crosses the canyon; one hops down the ledge to the beach, never up', more='canyon', width=1)
