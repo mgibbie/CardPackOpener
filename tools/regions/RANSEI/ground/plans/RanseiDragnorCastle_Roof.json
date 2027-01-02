@@ -6,8 +6,8 @@
  "stamps": [
   {"what": "mast", "x": 6, "y": 3},
   {"what": "plate that leads away", "x": 7, "y": 11, "name": "way-down"},
-  {"what": "tooth of rock", "x": 3, "y": 2},
-  {"what": "tooth of rock", "x": 11, "y": 2},
+  {"what": "tooth of rock", "x": 4, "y": 2},
+  {"what": "tooth of rock", "x": 10, "y": 2},
   {"what": "tooth of rock", "x": 2, "y": 7},
   {"what": "tooth of rock", "x": 12, "y": 7},
   {"what": "small cloud", "x": 0, "y": 0},

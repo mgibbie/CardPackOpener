@@ -339,7 +339,8 @@ def _pair(board, x, y, c, rule):
 def _mask(board, x, y, c, rule):
     """fences and hedges: by which of the four sides go on (N, E, S, W in that order)"""
     near = {'N': NORTH, 'E': EAST, 'S': SOUTH, 'W': WEST}
-    name = ''.join(k for k, (a, b) in near.items() if board.at(x + a, y + b) == c and 0 <= x + a < board.w and 0 <= y + b < board.h)
+    inside = lambda u, v: rule.get('runs on') or 0 <= u < board.w and 0 <= v < board.h      # `runs on`: a road, which goes on in the next map
+    name = ''.join(k for k, (a, b) in near.items() if board.at(x + a, y + b) == c and inside(x + a, y + b))
     m = rule['mask']
     less = name if name in m else next((k for k in sorted(m, key=len, reverse=True) if set(k) <= set(name)), '')
     tile = m.get(less, next(iter(m.values())))

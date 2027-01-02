@@ -63,6 +63,7 @@ def make_dragnorgarden(general):
     s = caves.sky_rock('DragnorGarden', T, STORM, caves.crystal_bank('fcf0b0', 'f8d050', 'c08c2c', '78502c', '3c2830'), general, banks={**BANKS, 'air': wind.AIR_COLOURS})
     gold.put_road(s, 'g')
     s.letters['O']['joins'] += 'g'
+    s.letters['m']['joins'] = s.letters['m'].get('joins', '') + 'g'       # the stone runs up to the gold without a rim, so that things stand on plain stone
     s.squeeze(3)
     gold.put(s, 'mast', 'clock that has stopped')
     s.squeeze(3)
