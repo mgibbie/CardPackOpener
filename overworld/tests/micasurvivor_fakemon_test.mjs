@@ -42,12 +42,19 @@ for (const f of ['js/core/util.js', 'js/data/pokedex.js', 'js/data/families.js',
 	vm.runInContext(fs.readFileSync(path.join(MS, f), 'utf8'), ctx, { filename: f });
 const G = ctx.G, FK = G.FAKEMON, L = G.ExpLeague;
 const battle = JSON.parse(fs.readFileSync(path.join(AROOT, 'overworld/data/species_battle.json'), 'utf8'));
-A(FK.length >= 39 && FK.every(p => p.dex === 20000 - battle[p.ow].num && p.dex > 20000 && p.dex < 21000 && G.DEX_BY[p.dex] === p && G.DEX.includes(p) && p.gen === 10 && p.fk && p.name === battle[p.ow].name
+A(FK.length === 153 && FK.every(p => p.dex === 20000 - battle[p.ow].num && p.dex > 20000 && p.dex < 21000 && G.DEX_BY[p.dex] === p && G.DEX.includes(p) && p.gen === 10 && p.fk && p.name === battle[p.ow].name
 	&& p.types.join() === battle[p.ow].types.map(t => t.toLowerCase()).join()), `${FK.length} playable fakemon, each a G.DEX entry of its own: 20000 + its number, its overworld name and types, gen 10`);
 A(new Set(FK.flatMap(p => p.types)).size === 18 && [1, 2, 3, 4, 5].every(r => FK.some(p => p.rarity === r)), 'every type and every rarity has one (the gacha banner needs the five)');
 const ids = FK.map(p => p.dex);
 A(ids.every(d => L.FAM[d] === G.Families.rootOf(d) && L.BY[L.FAM[d]] && L.statsOf(d).hp > 70) && FK.filter(p => p.from).every(p => L.BY[L.FAM[p.dex]].evo[p.from].some(([to, lv]) => to === p.dex && lv === p.lv)),
 	'each line is a family and a League member; a later stage is reached from the one before, at its level');
+// (a stage with no finished sheet is left out and the line goes on without it: gen_fakemon.mjs)
+{
+	const at = k => FK.find(p => p.ow === k), next = k => L.nextOf(L.BY[L.FAM[at(k).dex]], at(k).dex).map(e => e[0]);
+	A(next('cupra').join() === String(at('aurumoth').dex) && at('aurumoth').from === at('cupra').dex && !at('argalis') && !next('sheebit').includes(20248) && !next('terrabbit').length && !at('voltasu').from && L.BY[at('voltasu').dex] && next('voltasu').join() === String(at('yatagaryu').dex),
+		'a line with a stage not drawn yet: Cupra evolves past Argalis, Terrabbit stops before Laissure, Voltasu starts its line');
+	A(Object.keys(G.SPRITE_META).map(Number).filter(d => d > 20000 && d < 21000).every(d => G.DEX_BY[d]), 'every fakemon with a finished sheet is playable');
+}
 A(G.FAKEMON_LEAGUE.every(m => m.kit.length === 4 && new Set(m.kit).size === 4 && m.kit.every(k => G.Moves.BY_ID[k]) && G.Moves.BY_ID[m.kit[0]].type === G.DEX_BY[m.dex].types[0]), 'each member\'s kit is four real moves, the first of its own type');
 A(ids.every(d => G.Abilities.FX[G.DEX_BY[d].ab] && G.Abilities.of(d) === G.DEX_BY[d].ab), 'each has an ability the game knows');
 A(FK.every(p => G.OW_SPECIES[p.ow] === p.dex), 'catching one in the overworld unlocks it (G.OW_SPECIES)');
@@ -141,10 +148,10 @@ try {
 	const foe = await E(async () => {
 		const pl = G.Game.player, T = G.Enemies.TIERS[0]; let n = 0;
 		const made = [];
-		for (const d of [20104, 20177, 20122, 20111, 20171, 20225, 20106, 20185]) { const a = n++ / 8 * 6.283, e = new G.Enemy({ ...G.Enemies.defFor(G.DEX_BY[d], T, 0), hp: 1e6 }, pl.x + Math.cos(a) * 190, pl.y + Math.sin(a) * 130, { hp: 1, spd: 1, dmg: 1 }); G.EnemyMgr.add(e); made.push(e.dex); }
+		for (const d of [20104, 20197, 20141, 20033, 20246, 20169, 20162, 20067]) { const a = n++ / 8 * 6.283, e = new G.Enemy({ ...G.Enemies.defFor(G.DEX_BY[d], T, 0), hp: 1e6 }, pl.x + Math.cos(a) * 190, pl.y + Math.sin(a) * 130, { hp: 1, spd: 1, dmg: 1 }); G.EnemyMgr.add(e); made.push(e.dex); }
 		return { made };
 	});
-	A(foe.made.includes(20104) && await waitFor(() => E(() => [20104, 20122, 20185].every(d => G.Sprites.sheet(d, 'Walk').ready)), 15000), 'Survival: fakemon enemies, drawn from their sheets', foe);
+	A(foe.made.includes(20104) && await waitFor(() => E(() => [20104, 20197, 20141, 20033, 20246, 20169, 20162, 20067].every(d => G.Sprites.sheet(d, 'Walk').ready)), 15000), 'Survival: fakemon enemies, drawn from their sheets', foe);
 	await shot('2d-survival.png');
 
 	const ex = await E(async () => {
@@ -165,8 +172,8 @@ try {
 	await waitFor(() => E(() => !!document.getElementById('rx-name').textContent), 15000);   // (the HUD writes the name with its next frame, which may come after the sheet)
 	const f = await E(() => ({ form: window.__m3d.run.lg.form, name: document.getElementById('rx-name').textContent, types: window.__m3d.world.pl.mon.types.join() }));
 	A(up && lead && f.form === 20146 && f.name === 'Baashaun' && f.types === 'dark,fighting', '3D: a run as Baashaun, its sheet loaded, its name on screen', f);
-	await E(() => { const m = window.__m3d, s = m.state; m.run.plan.events = []; m.run.acc = -1e9; m.world.enemies.length = 0; m.world.pl.maxHp = m.world.pl.hp = 1e9; [20105, 20124, 20187, 20178].forEach((d, i) => m.addEnemy(d, s.x - 4 + i * 2.6, s.z + 4, { dummy: true, hp: 1e5 })); });
-	A(await waitFor(() => E(() => [20105, 20124, 20187, 20178].every(d => { const s = window.__m3d.sheets.get(d + '/Walk'); return s && s.img && s.batch.geometry.instanceCount >= 1; })), 20000), '3D: fakemon foes are drawn');
+	await E(() => { const m = window.__m3d, s = m.state; m.run.plan.events = []; m.run.acc = -1e9; m.world.enemies.length = 0; m.world.pl.maxHp = m.world.pl.hp = 1e9; [20254, 20134, 20127, 20068].forEach((d, i) => m.addEnemy(d, s.x - 4 + i * 2.6, s.z + 4, { dummy: true, hp: 1e5 })); });
+	A(await waitFor(() => E(() => [20254, 20134, 20127, 20068].every(d => { const s = window.__m3d.sheets.get(d + '/Walk'); return s && s.img && s.batch.geometry.instanceCount >= 1; })), 20000), '3D: fakemon foes are drawn');
 	await shot('3d-expedition.png');
 	A(!errors.length, 'no page errors, no missing sheet', errors.slice(0, 5).join(' | '));
 } catch (e) {
