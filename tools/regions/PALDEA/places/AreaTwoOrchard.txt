@@ -1,0 +1,39 @@
+place Area Two Orchard   kind route, ground LAYOUT_PALDEA_AREA_TWO_ORCHARD, title South Province Area Two, music sinnoh_MUS_DPP_ROUTE205
+	east -> Area Two South, offset -4
+	north -> Cortondo, offset -5
+	west -> West Mills, offset 0
+	shut @choke-katy, back right, until katy bested "An olive lies on the bridge. It is as high as a house. Somebody has rolled it a little too well. KATY HAS TO SEE THIS, says a note. She is behind her GYM in CORTONDO."
+	person OLD_MAN_1#p1 @30,13, faces down
+		before katy bested: "That is the biggest one that we ever had. It wanted to go west. We could not talk it out of it."
+		then: "KATY came with twenty people and a cheer. Now it lies in the town square. Children slide down it."
+	trainer ANGELINES WOMAN_3 @36,21, faces down, sees 3
+		COMBEE, SMOLIV
+		meet "I cook with what falls from the trees! You have just fallen out of the blue!"
+		beaten "Bitter! But good!"
+		talk "SMOLIV squirts oil when it gets a fright. I go round the corner and say boo. And then I have a salad."
+	trainer MANUEL student-f @21,30, faces down, sees 3
+		SPEWPA, FLITTLE
+		meet "I am going to have a VIVILLON by tomorrow! I have promised it!"
+		beaten "It has not hatched out of pure fright."
+		talk "SPEWPA has looked at me. Once. I am sure of it."
+	trainer ALBA MAN @48,32, faces up, sees 3
+		PICHU, IGGLYBUFF
+		meet "I wait on tables in CORTONDO! Here I do not have to wait for anybody!"
+		beaten "The bill, please."
+		talk "Two cakes and a battle, that is what KATY has for breakfast. She is twice as fast as the three of us."
+	trainer SERGIO HIKER @14,30, faces down, sees 3
+		WOOPER_PALDEA, DIGLETT
+		meet "I am on the wrong side of the river! I am taking it out on you!"
+		beaten "And still on the wrong side."
+		talk "My office is in the east. I have a strong feeling that I shall not go back there."
+	read @view "Terrace under terrace, all silver. Far in the west a mountain with a flat top. On the top something white turns in circles."
+	sign @bridge-sign "WEST: THE THREE MILLS, AREA ONE."
+	sign @orchard-sign "THE GRAND OLIVE ORCHARD." "SIGHT NUMBER FOUR OF PALDEA. PLEASE DO NOT TASTE THEM FROM THE TREE. YOU WILL SEE WHY."
+	item TM Drill Run @56,3
+	item TM Stealth Rock @13,13
+	item Zinc @46,24
+	item TM Grassy Terrain @56,43
+	hidden Rare Candy @24,12
+	wild grass: HAPPINY 24, FIDOUGH 18, MEOWTH 14, SHROODLE 12, JIGGLYPUFF 10, SUNKERN 8, MASCHIFF 6, VESPIQUEN 5, MURKROW 4, DRIFLOON 4, KITLING 4, BIRBIE 4, BERRYUM 4
+	wild water: CHEWTLE 24, MARILL 18, SURSKIT 14, PSYDUCK 12, TADBULB 10, BUIZEL 8
+	wild rods: CHEWTLE 24, MARILL 18, SURSKIT 14, PSYDUCK 12, TADBULB 10

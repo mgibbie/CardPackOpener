@@ -1,0 +1,15 @@
+place West Sea Bay   kind route, ground LAYOUT_PALDEA_WEST_SEA_BAY, title West Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	east -> Round Bay, offset 20
+	north -> West Sea Strait, offset -10
+	south -> West Sea Port, offset -40
+	trainer ISAURA SWIMMER_F_LAND @26,18, faces left, sees 3
+		LAPRAS, PRIMARINA
+		meet "I swam round the cape! Nobody SAW it! So now I have to swim round YOU!"
+		beaten "You saw it. That will do."
+		talk "A big black bird keeps dropping me rocks here. I think that it means well."
+	read @isle "Three stacks on one piece of sand. Every gull sits on the third one. There seems to be a reason."
+	item TM Phantom Force @21,12
+	item Max Revive @43,10
+	hidden Iron @28,18
+	wild water: VELUZA 24, CHOMPAL 18, LUMINEON 14, PELIPPER 12, GYARADOS 10, BARRASKEWDA 8
+	wild rods: VELUZA 24, CHOMPAL 18, LUMINEON 14, PELIPPER 12, GYARADOS 10

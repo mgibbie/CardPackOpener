@@ -1,0 +1,15 @@
+place Masamune Bamboo   kind route, ground LAYOUT_PALDEA_MASAMUNE_BAMBOO, title Mossfell Confluence, music sinnoh_MUS_DPP_ROUTE216
+	door @steps -> Mossfell River@ring-gate, open ground
+	person MASAMUNE ogre-a#masamune @master, faces down
+		before cut seven: "Shoes off! And shut your eyes! It is a SURPRISE!"
+		then: "Number eight... I do not think that there IS one, sweetheart. I have only ever heard of him from the other seven. And you know what THEY are like."
+	scene The seventh cut   once, talk to MASAMUNE, if cut six and not cut seven
+		MASAMUNE faces you
+		MASAMUNE "He! HE said that I am made of IRON? I correct his postcards because he cannot spell KISSES! Two S in the middle!"
+		MASAMUNE "I am MASAMUNE. I have got ribbons on my sword. I had to learn for thirty years until I could tie a bow that nobody can UNDO. Look at it, and weep!"
+		battle MASAMUNE (GRIMMSNARL, GARDEVOIR, RIBOMBEE, CLEFABLE)
+			beaten "Undone! You have UNDONE me!"
+		"The seventh notch. She ties a ribbon round it. It matches your bag. How did she know that?"
+		give Choice Band "Another ribbon. But this one is a DANGEROUS one."
+		set cut seven
+		MASAMUNE "NUMBER EIGHT. They say that he sits at the shrine, at the KITAKAMI HALL, behind a black mask. I have knocked there. It was so quiet. Nobody is that quiet, sweetheart. There is nobody there."

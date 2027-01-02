@@ -1,0 +1,20 @@
+place Mossfell Waters   kind route, ground LAYOUT_PALDEA_MOSSFELL_WATERS, title Mossfell Confluence, music sinnoh_MUS_DPP_ROUTE210
+	west -> Mossfell River, offset -40
+	trainer UMEKO OLD_WOMAN @13,34, faces left, sees 3
+		TENTACRUEL, LUDICOLO, SWANNA
+		meet "For seventy years I have done my washing where the rivers meet! It gets clean from BOTH sides!"
+		beaten "Wrung out."
+		talk "The left sleeve goes into the cold river, the right one into the warm one. In the middle it comes out ironed."
+	person SYRUP kita-f#syrup @26,34, faces down
+		"Syrupy apples! Well, and other things! One has to live off something until the apples are ripe!" ; sells Moomoo Milk, Fresh Water, Soda Pop, Lemonade, Hyper Potion, Revive
+	person kita-old#n34-40 @34,40, faces left
+		"I live in the hut up there. I have got one chair, one cup and two rivers. That is one more than I need."
+	read @25,37
+		before wonder waters: "ONE OF THE SIX WONDERS. MOSSFELL CONFLUENCE. TWO RIVERS MEET HERE AND DO NOT QUARREL. You watch for a while. They do quarrel a little." ; set wonder waters
+		then: "MOSSFELL CONFLUENCE. ONE OF THE SIX WONDERS."
+	item TM Seed Bomb @16,9
+	item TM Rock Blast @35,54
+	item TM Shadow Claw @4,53
+	wild grass: SEEDOT 24, NOIBAT 18, PACHIRISU 14, CUTIEFLY 12, WEEPINBELL 10, RIBOMBEE 8, KRICKETOT 6, STANTLER 5, COLARVA 4
+	wild water: MAGIKARP 24, CORPHISH 18, QUAGSIRE 14, BARBOACH 12, CAIMANOE 4, POLIWHIRL 8
+	wild rods: MAGIKARP 24, CORPHISH 18, QUAGSIRE 14, BARBOACH 12, CAIMANOE 10

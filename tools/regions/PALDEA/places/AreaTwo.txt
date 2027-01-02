@@ -1,0 +1,47 @@
+place Area Two   kind route, ground LAYOUT_PALDEA_AREA_TWO, title South Province Area Two, music sinnoh_MUS_DPP_ROUTE205
+	east -> Mesagoza, offset -4
+	north -> League, offset 15
+	west -> Cortondo, offset 10
+	south -> Area Two South, offset 15
+	trainer ROI YOUNGSTER @37,23, faces up, sees 3
+		KRICKETOT, LECHONK
+		meet "Everybody goes west now! I have been standing here so that somebody fights me!"
+		beaten "Worth the wait!"
+		talk "The guard says, do not run on the bridge. So I skip."
+	trainer NOA student-f2 @28,27, faces left, sees 3
+		SCATTERBUG, DRIFLOON
+		meet "My treasure hunt starts here! It starts with YOU!"
+		beaten "It starts again tomorrow, then."
+		talk "I have a list of treasures. So far it says: one stick."
+	trainer DAVID MAN @23,35, faces down, sees 3
+		PHANPY, FIDOUGH
+		meet "I have taken a day off from the office! I have already taken eleven!"
+		beaten "I shall have to go back on Monday."
+		talk "They have not rung me up once. I do not know whether that is good."
+	person WOMAN_3#p4 @39,29, faces left
+		before katy bested: "You smell that? Honey and hot butter. That is KATY. Follow your nose, and when it begins to drip, you are there."
+		then: "You have KATY's BADGE? She gave you cake as well. Do not say no. It is on your chin."
+	trainer ALEX HIKER @24,13, faces right, sees 3
+		GROWLITHE, SABLEYE
+		meet "There is a way up there to the LEAGUE! Straight up the cliff! I have tried!"
+		beaten "I have come down again. Twice, now."
+		talk "One would need something that climbs. I need something with cushions."
+	person OLD_MAN_1#p6 @47,31, faces up
+		"That stream comes out of the red wall. My grandmother said it comes from AREA ZERO. She never drank from it. She grew to be a hundred and two."
+	sign @bridge-sign "EAST: MESAGOZA." "NORTH: THE LEAGUE. THERE IS NO LIFT."
+	sign @cortondo-sign "WEST: CORTONDO. OLIVES, CAKE, BUGS." "SOUTH: THE PRESS HOUSE."
+	item TM Electro Ball @5,24
+	item TM Fake Tears @48,9
+	item Poke Ball @42,38
+	item Antidote @2,43
+	hidden Fresh Water @13,17
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: HATENNA 24, PICHU 18, PHANPY 14, VESPIQUEN 12, BOUNSWEET 10, MEOWTH 8, HAPPINY 6, APPLIN 5, MISDREAVUS 4, DRIFLOON 4, KITLING 4, BIRBIE 4, BERRYUM 4
+	wild water: BARBOACH 24, WOOPER 18, CHEWTLE 14, BUIZEL 12, MARILL 10, PSYDUCK 8
+	wild rods: BARBOACH 24, WOOPER 18, CHEWTLE 14, BUIZEL 12, MARILL 10

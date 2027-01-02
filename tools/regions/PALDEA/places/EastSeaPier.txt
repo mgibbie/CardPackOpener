@@ -1,0 +1,12 @@
+place East Sea Pier   kind route, ground LAYOUT_PALDEA_EAST_SEA_PIER, title East Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	west -> Levincia, offset 0
+	north -> East Sea Cape, offset -10
+	south -> East Sea Beach, offset -30
+	person SCIENTIST#p1 @27,49, faces up
+		"Columns. Somebody put a whole COURT out here, in the middle of the sea. Either the sea was somewhere else at the time, or they were very bad at planning."
+	read @isle "A stone floor just under the water, with a pattern of six-sided plates. Nobody can have known that pattern, back then."
+	item Rare Candy @27,17
+	item TM Grass Pledge @27,44
+	hidden Nugget @25,20
+	wild water: TOXAPEX 24, QWILFISH 18, SWIRLPOOL 14, VELUZA 12, ELETUX 10, MAREANIE 8
+	wild rods: TOXAPEX 24, QWILFISH 18, SWIRLPOOL 14, VELUZA 12, ELETUX 10

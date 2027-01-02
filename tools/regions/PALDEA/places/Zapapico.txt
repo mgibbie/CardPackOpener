@@ -1,0 +1,40 @@
+place Zapapico   kind town, ground LAYOUT_PALDEA_ZAPAPICO, music sinnoh_MUS_DPP_ROUTE206
+	east -> Quarry, offset -20
+	west -> Dalizapa East, offset 0
+	door @mart-door -> room Mart
+	door @miners-house-door -> room Miners House
+	door @collectors-house-door -> room Collectors House
+	shut @choke-atticus, back right, until navi left "A violet tent right across the road, and an old sentence on it: HE WHO WOULD PASS, LET HIM FIRST SEEK THE STAR IN THE WOOD. Underneath, smaller: closed, sorry."
+	person HIKER#p1 @8,12, faces right
+		"They call it a town because there is a CENTER. Before that it was a hole with a cook."
+	person MAN#p2 @17,15, faces left
+		before orthworm bested: "My grandfather's pick has his name on it. Yesterday I found it bitten off in the middle. By something without teeth."
+		then: "Somebody has caught the worm! My pick is glued. It says GRAND on it now. FATHER is still in the worm."
+	person OLD_MAN_1#p3 @16,11, faces down
+		"The wheel turns when somebody goes down, and it turns when somebody comes up. When it stands still I cannot sleep."
+	person WOMAN_3#p4 @23,20, faces left
+		before navi left: "I wash coal dust out of everything, every day. Then those children hang up a violet tent, and it is WHITE underneath. White! Here!"
+		then: "The tent has gone. ATTICUS has given me the cloth. It makes eleven shirts."
+	person BOY#p5 @11,22, faces up
+		"I want to be a miner! Or the worm!"
+	sign @pass-sign "WEST: DALIZAPA PASSAGE. SPRINGS, SNOW, MEDALI."
+	sign @town-sign "ZAPAPICO." "WE ARE ONLY BLACK ON THE OUTSIDE."
+	item Nugget @26,24
+	item TM Acrobatics @2,24
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Mart   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN#p1 @2,3, faces down
+			"Lamps, rope, soup in tins, soup in BALLs. No, that was a joke. We have no tins." ; sells Ultra Ball, Dusk Ball 1000, Heavy Ball 300, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 600, Hard Stone 1000
+	room Miners House   ground LAYOUT_PALDEA_HOME
+		person OLD_WOMAN#p1 @3,6, faces down
+			"My husband comes up at six. At five to six I put the water on. At six he says: is that soup? That is what forty years are like. I would do it again."
+	room Collectors House   ground LAYOUT_PALDEA_HOME
+		person WOMAN_3#p1 @3,6, faces down
+			once: "A thousand stones, and every one of them looks like a face to me. This one looks like you. Take it. It has begun to look at me." ; give Hard Stone
+			then: "Now there is a gap in the shelf. It looks like a face."

@@ -158,7 +158,7 @@ function mapFile(ctx, u) {
 	const out = u.outdoor, cave = u.kind === 'cave';
 	const m = {
 		id: u.mapId, name: u.stem, layout: u.layoutId, music: u.music, region_map_section: `MAPSEC_${ctx.R}_${key(u.section)}`, requires_flash: u.dark, weather: `WEATHER_${u.weather}`,
-		map_type: mapType(u), allow_cycling: out || cave, allow_escaping: cave, allow_running: true, show_map_name: out || cave, battle_scene: 'MAP_BATTLE_SCENE_NORMAL', title: u.path,
+		map_type: mapType(u), allow_cycling: out || cave, allow_escaping: cave, allow_running: true, show_map_name: out || cave, battle_scene: 'MAP_BATTLE_SCENE_NORMAL', title: u.title || u.path,
 		connections: u.edges.length ? u.edges.map(e => ({ map: e.target.mapId, offset: e.offset, direction: { north: 'up', south: 'down', west: 'left', east: 'right' }[e.side] })) : null,
 		object_events: objects(ctx, u),
 		warp_events: u.warps.map(w => { const d = w.door; return { x: w.x, y: w.y, elevation: 0, dest_map: d ? d.target.unit.mapId : u.mapId, dest_warp_id: String(d ? (d.mate ? d.mate.row : d.land) : 0), ...(d ? {} : { inert: true }) }; }),

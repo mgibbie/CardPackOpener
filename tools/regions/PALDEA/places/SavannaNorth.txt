@@ -1,0 +1,64 @@
+place Savanna North   kind route, ground LAYOUT_PALDEA_SAVANNA_NORTH, title Savanna Biome, music sinnoh_MUS_DPP_ROUTE228
+	west -> Terarium Plaza, offset -30
+	north -> Coastal South, offset 0
+	south -> Savanna South, offset -20
+	shut @choke-crispin, back down, until crispin bested "A shutter in the seam between two climates. On this side it is dusty, and through the crack comes a breath of salt. ONE SEAL, says a lamp."
+	shut @choke-lacey2-ramp, back right, until lacey bested twice "The ramp to the middle. Up there the big crystal is shining. TWO SEALS, says the lamp. It says it in a friendly way."
+	person CRISPIN crispin#kitchen @classroom, faces down
+		before fee paid: "HOT! HOT! Get out of the way! ...Are you entered for the LEAGUE? No? Then stand back two steps! That one BITES!"
+		before dish hot: "It needs an ONION! It needs OIL! It needs a PEPPER! And I cannot leave the PAN! CARMELA has got the onion, down in the south! ROUX grows the pepper! JULIENNE has got the oil, right here by the water!"
+		before crispin bested: "One more bite, and then we battle! I can feel it in my EARS already!"
+		then: "I have called it THE CHALLENGER! It is on the menu from Monday! Nobody is allowed to order it unless a teacher is standing next to them!"
+	scene Hotter   once, talk to CRISPIN, if fee paid and CARMELA beaten and ROUX beaten and JULIENNE beaten and not dish hot
+		CRISPIN faces you
+		CRISPIN "ONION! OIL! PEPPER! You have got them ALL! And you still have eyebrows! Right! Now this is a TEST! You cook, I shout!"
+		choose "CRISPIN: What goes into the pan FIRST?" The oil, The onion, The pepper
+			The oil: CRISPIN "YES! Hear it? That is the sound of HAPPINESS!"
+			The onion: CRISPIN "Without OIL? It is sticking! It is screaming! Start AGAIN!" ; end for now
+			The pepper: CRISPIN "Everybody OUT! OUT of the kitchen! ...All right. You can come back in. AGAIN!" ; end for now
+			leave: CRISPIN "The pan is waiting! The pan does not LIKE waiting!" ; end for now
+		choose "CRISPIN: The smoke goes up! It is BLACK! What now?" Stir, Water on it, Run
+			Stir: CRISPIN "STIR! Like a STORM! Like YES!"
+			Water on it: shake ; CRISPIN "...Right. You have learnt something there, and so has the ceiling. AGAIN!" ; end for now
+			Run: CRISPIN "That is what LACEY did as well! AGAIN!" ; end for now
+			leave: CRISPIN "You cannot leave NOW! Oh. You can. AGAIN!" ; end for now
+		choose "CRISPIN: And how much of the PEPPER?" A bit, Half, All of it
+			A bit: CRISPIN "A BIT? Are you my GRANDMOTHER? Again!" ; end for now
+			Half: CRISPIN "Hm. Warm. It is WARM. Warm is for FEET! Again!" ; end for now
+			All of it: CRISPIN "...All of it. ALL of it. Nobody has ever said ALL OF IT."
+			leave: CRISPIN "It is a hard question, I know! Think it over!" ; end for now
+		"You each take a bite. For a while there is nothing there. Then there is everything there, all at once, and somewhere a bell is ringing, and it is your head."
+		CRISPIN "I cannot... feel my... NAME! It is PERFECT! I am CRYING! NOW we battle! As long as we are still BURNING!"
+		set dish hot
+	scene CRISPIN and the fire   once, talk to CRISPIN, if dish hot and not crispin bested
+		CRISPIN "FIRE! Fire is not ANGRY, you know! Everybody thinks that! Fire is GLAD! It is so glad that it cannot sit STILL!"
+		battle CRISPIN (TALONFLAME, ROTOM_HEAT, MAGMORTAR, CAMERUPT, BLAZIKEN)
+			beaten "Well DONE! That is a joke! Well DONE! Because of the PAN!"
+		CRISPIN "The SAVANNA SEAL! I have only scorched it on the one side! Hold it up to the shutter in the north, and then it goes to the COAST! LACEY is next! She has got QUESTIONS!"
+		give TM Burning Jealousy "From the cookery book. Page one. There is only page one left."
+		set crispin bested
+	trainer JULIENNE blue-f @70,14, faces left, sees 3
+		CAMERUPT, EELEKTROSS
+		meet "I am the CHEF's taster! I have not tasted anything since MARCH!"
+		beaten "That was spicy. I think."
+		talk "The OIL? For CRISPIN? Take the whole can. And tell him that I did not say AGAIN when he asked me how it was. I said A GAIN."
+	trainer MICHAEL blue-m @37,10, faces left, sees 3
+		BASTIODON, FLYGON
+		meet "Old against NEW! I have brought something with me from a very long time ago!"
+		beaten "It would like to go back there."
+		talk "I found the fossil in the store cupboard of Class Three. It was being used as a doorstop."
+	trainer SOPHIE blue-f @21,10, faces left, sees 3
+		BLISSEY, FARIGIRAF, ARAQUANID
+		meet "I shall heal you if you lose! And I shall heal you if you WIN! I want to be a NURSE!"
+		beaten "Now I have to heal myself. That is part of the exam."
+		talk "I have put a plaster on ten people today. Three of them had something."
+	person blue-m#n74-4 @74,4, faces down
+		"One can hear the sea through the shutter. I put my ear to it. Then I get homesick for a sea that is twenty metres away."
+	read @36,19 "NORTH: THE COAST. WEST: THE CENTRAL PLAZA. SOUTH: THE SCHOOL."
+	item TM Throat Chop @75,25
+	item TM Double-Edge @44,9
+	item TM Expanding Force @4,26
+	item TM Knock Off @56,4
+	wild grass: BRAVIARY 24, RELLOR 18, EELEKTRIK 14, EXEGGCUTE 12, SCYTHER 10, FARIGIRAF 8, RUFFLET 6, RABSCA 5, ROWLET 3, KANGALOOP 4, RAITORA 4
+	wild water: QUAGSIRE 24, LOMBRE 18, BRUXISH 14, DEWPIDER 12
+	wild rods: QUAGSIRE 24, LOMBRE 18, BRUXISH 14, DEWPIDER 12

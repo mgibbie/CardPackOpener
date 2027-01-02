@@ -1,0 +1,109 @@
+place Cortondo   kind town, ground LAYOUT_PALDEA_CORTONDO, music sinnoh_MUS_DPP_SANDGEM
+	east -> Area Two, offset -10
+	south -> Area Two Orchard, offset 5
+	door @gym-door -> room Gym
+	door @bakery-door -> room Bakery
+	door @deli-door -> room Deli
+	door @patisserie-door -> room Patisserie
+	door @millers-house-door -> room Millers House
+	door @pickers-house-door -> room Pickers House
+	door @coopers-house-door -> room Coopers House
+	badge BUG BADGE
+	leader KATY katy @katy, faces down, from olive rolled
+		TAROUNTULA, NYMBLE, TEDDIURSA
+		meet "Oh, hello! You have rolled my olive! You have flour on you already, you will do well here." "People say, KATY, how can you make such fine sugar flowers with such strong arms? I say, they are very STRONG flowers." "My bugs are small. Everything that is small grows, if one is patient. I am very patient. ...No. I am not. Let us START!"
+		beaten "Oh! Burnt on top and raw in the middle! That was ME!"
+		won: badge ; give TM Pounce ; set katy bested
+		talk "You know what I like about dough? One hits it, and it gets bigger. You are like that too, I think." "The barrels are gone from the causeway, and the big olive is off the bridge. West of it there is a mountain that throws stones, they say. Take some cake with you."
+	person WOMAN_3#p1 @15,28, faces right
+		before katy bested: "Olive oil! Green as a BULBASAUR!" ; sells Oran Berry 80, Pecha Berry 80, Honey 300
+		then: "Olive oil for Champions! It is the same oil. It sounds better." ; sells Oran Berry 80, Pecha Berry 80, Honey 300
+	person OLD_MAN_1#p2 @37,28, faces left
+		"I have been sitting here since my wedding. It was a good place for a party. They forgot to fetch me."
+	person SINNOH_LASS#p3 @19,16, faces up
+		before olive rolled: "You have to go through the GYM and roll the olive! Right, left, right, left! Oh. I was not supposed to tell you that."
+		then: "You DID it! My brother rolled it into the counter of the bakery. You can still see where."
+	person student-m2#p4 @31,10, faces right
+		"NEMONA did the olive in nineteen seconds. Then she asked whether there was a bigger one."
+	person OFFICIAL league-f @43,13, faces right
+		before ROI beaten and NOA beaten and ALEX beaten and ANGELINES beaten and RAUL beaten: "I am from the LEAGUE. I count battles, out in Area Two. Beat ROI, NOA, ALEX, ANGELINES and RAUL, and I have something for you in my bag."
+		once: "Five out of five! It gets lonely, in this job, when nobody comes to collect." ; give TM Brick Break
+		then: "I have sent off my report. It says: GOOD. They never read more than one word."
+	person SINNOH_POKEFAN_F#p6 @24,34, faces up
+		"My FIDOUGH is the sister of the one in the window. She is jealous of it. It is made of marzipan."
+	person OLD_WOMAN#p7 @33,32, faces up
+		"I was a picker for fifty years. Do you know what one sees in the end, when one shuts one's eyes? Leaves. It is very restful."
+	sign @gym-sign "CORTONDO GYM. LEADER: KATY." "THE BAKER WITH ALL THOSE LEGS."
+	sign @town-sign "CORTONDO." "MIND THE BARRELS. MIND THE CAKE."
+	item Big Root @47,12
+	item TM Draining Kiss @5,31
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Gym   ground LAYOUT_PALDEA_GYM
+		door @field-door -> room Olive Run
+		person AIDE aide-f @desk+2,1, faces down
+			before olive rolled: "Welcome! The test: a very big olive, a very long run, one basket. Through that door. KATY stands outside behind the house and pretends that she is not watching."
+			before katy bested: "You have rolled it! KATY is waiting for you outside, up by the wall!"
+			then: "I have hung your picture up. You have cake on your chin in it."
+	room Olive Run   ground LAYOUT_PALDEA_CORTONDO_OLIVE_RUN
+		trainer ESMERALDA student-f @13,20, faces left, sees 3
+			KRICKETUNE, NYMBLE
+			meet "Halt! Here everybody gets a tune first!"
+			beaten "That was a very short tune."
+			talk "After the gate you go left. I am allowed to say that, now."
+		trainer ANTONIO YOUNGSTER @5,13, faces right, sees 3
+			VENONAT, SPEWPA
+			meet "I am the last corner! I am a very mean corner!"
+			beaten "I have been rounded."
+			talk "The basket is up there. If it lands next to it, it lands on ME."
+		person OLIVE olive @start, faces down, until olive rolled
+			"An olive. It is as tall as you are, and it shines."
+		scene The great olive   once, talk to OLIVE, if not olive rolled
+			"You lean against the olive. It thinks about it. Then it starts to move."
+			choose "It rumbles up to the first wall. Where is the gap?" Left, Right
+				Left: shake ; "It bumps into the wall, comes back, and stops exactly where it lay before. You are lying beside it." ; end for now
+				Right: "Through! It gets faster."
+				leave: "You let go of it. It rolls back into its dent." ; end for now
+			choose "The second wall! Where now?" Left, Right
+				Left: "Through! You have to run now."
+				Right: shake ; "The wall wins. The olive comes back, a good deal faster than it went. You let it pass." ; end for now
+				leave: "You let go of it, and jump. It rolls home." ; end for now
+			choose "The third wall!" Left, Right
+				Left: shake ; "A dull sound. And then it rolls all the way back, like a thing that has forgotten its hat." ; end for now
+				Right: "Through! Somebody on the wall cheers."
+				leave: "You let go of it, and jump. It rolls home." ; end for now
+			choose "The last one! It is as fast as a cart!" Left, Right
+				Left: shake ; "The basket groans, and holds. IN! Oil runs out at the bottom. They have put a jug under it. They know how this goes."
+				Right: shake ; "Oh, that was nearly your whole life. It comes back. You run in front of it the whole way down." ; end for now
+				leave: "You let go of it, and jump. It rolls home." ; end for now
+			set olive rolled
+			black
+			OLIVE vanishes
+			light
+			"Over the wall a voice: OH, NICELY done! Come out, come out! I am behind the house, up the steps!"
+		sign @rules "THE OLIVE RUN." "ONE OLIVE. FOUR WALLS. THE GAP IS NEVER WHERE IT WAS LAST TIME. WALK IT FIRST. NOBODY EVER DOES."
+	room Bakery   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"KATY learnt here. Now I learn from her. That is how it should be. I only cry on Sundays." ; sells Lava Cookie, Old Gateau, Moomoo Milk
+	room Deli   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Olives in oil, olives in salt, olives in olives. What would you like?" ; sells Moomoo Milk, Berry Juice, Lemonade
+	room Patisserie   ground LAYOUT_PALDEA_CORTONDO_PATISSERIE
+		person SINNOH_LASS#p1 @11,6, faces up
+			"I come every day and do not buy anything. I only breathe in."
+		person BAKER chef @katy, faces down
+			"KATY is at the GYM. She is always at the GYM when the eclairs have to be filled. Here, this is hers, she says I may." ; sells Lava Cookie, Old Gateau, Honey 300
+	room Millers House   ground LAYOUT_PALDEA_HOME
+		person OLD_MAN_2#n3-6 @3,6, faces down
+			"The mill has been turning on an empty stone for an hour. I know. I like the sound."
+	room Pickers House   ground LAYOUT_PALDEA_HOME
+		person SINNOH_LASS#n3-6 @3,6, faces down
+			"I can pick with both hands at once! And with both feet I can hold on! Mother said, stop at the feet."
+	room Coopers House   ground LAYOUT_PALDEA_HOME
+		person hiker#n3-6 @3,6, faces down
+			"A barrel is only a wall that has come round to its own beginning. I say that to everybody. Nobody has asked me to say it."

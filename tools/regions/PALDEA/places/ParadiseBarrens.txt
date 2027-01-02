@@ -1,0 +1,49 @@
+place Paradise Barrens   kind route, ground LAYOUT_PALDEA_PARADISE_BARRENS, title Paradise Barrens, music sinnoh_MUS_DPP_ROUTE228
+	south -> Wistful North, offset 0
+	south-2 -> Infernal Pass, offset 50
+	west -> Barrens Pit, offset 10
+	east -> Kitakami Wilds, offset 0
+	door @ring-gate -> Kanemitsu Crater@steps, open ground
+	shut @choke-festival-barrens, back up, until tale told "A red gate with a heavy bar, just like the one down in the fields. Behind it there is steam. ONLY WITH A REASON."
+	shut @choke-munkidori, back right, until wellspring held "Blue slag, heaped up over the ramp, as high as a house. It is still warm. Something behind it is snoring, or eating. Perhaps both."
+	shut @choke-okidogi, back left, until cornerstone held "A boulder lies in the gap between the hills, as round as a ball. On it there are the marks of very large teeth."
+	shut @choke-kunitsuna, back down, until cut two "A red gate, a straw rope, a mask with its tongue out. A voice behind it says: NOT YET! I AM NOT DRESSED!"
+	person KIERAN kieran#two @28,40, faces right, here if sign one read and not sign two read
+		"This one is the best. This is where the ogre gets a NAME. Well. Not a name. But nearly."
+	scene The second sign   once, talk to KIERAN#two, if sign one read and not sign two read
+		KIERAN "THE THREE FOUGHT FOR A DAY AND A NIGHT. IN THE MORNING THE OGRE DROPPED ALL ITS MASKS BUT ONE, AND FLED UP THE MOUNTAIN."
+		KIERAN "BUT THE THREE WERE TIRED UNTO DEATH. THEY LAY DOWN, AND DID NOT GET UP AGAIN. THE TOWN WEPT, AND BUILT THEM A SHRINE."
+		"He has done all the voices. The ogre had the best one. It sounded a little like his own."
+		KIERAN "It still lives up there, they say. In a DEN. I go there sometimes. I take an apple with me and put it down. I have never told anybody that. Sis thinks that I am at the DENTIST."
+		KIERAN "Do you want to see it? I could show you. AFTER the third sign. It is on REVELER'S ROAD, over the red bridge. They have to let us across now. We have got TWO!"
+		"He holds up his hand, quite flat, in the air. It takes you a moment. He has never done this before. You slap it."
+		KIERAN "...Wowzers."
+		set sign two read
+		black
+		KIERAN vanishes
+		light
+	trainer SATORU SINNOH_RUIN_MANIAC @13,16, faces right, sees 3
+		NOSEPASS, SHIFTRY, PROBOPASS
+		meet "They dug here for three hundred years! For GOLD! Do you know what they found?"
+		beaten "Nothing. They found nothing. Like me."
+		talk "The holes are supposed to be very valuable. Each of them is at least a hundred years old."
+	trainer NANAMI LASS @43,30, faces right, sees 3
+		MANDIBUZZ, HONCHKROW
+		meet "My birds circle over whoever LOSES! Look up!"
+		beaten "...They are circling over ME."
+		talk "They do not mean it. They are only practising for later."
+	trainer HOKUTO BLACKBELT @34,22, faces left, sees 3
+		GURDURR, CONKELDURR
+		meet "I carry stones from here to there! And when I am there, I carry them BACK!"
+		beaten "Put down. At last."
+		talk "In the evening it looks just as it did in the morning. Only I do not."
+	person blue-f#n34-46 @34,46, faces left
+		"Pair number two. We have been waiting here since yesterday so that we can read sign two after you. My partner has built a little wall."
+	read @29,39
+		before town told: "THE SECOND SIGN. THE THREE LAY DOWN AND DID NOT GET UP AGAIN. THE TOWN WEPT."
+		then: "THE SECOND SIGN. Somebody has added in chalk: AND SHE WEPT AS WELL. NOBODY ASKED."
+	item TM Dragon Tail @56,5
+	item TM Aura Sphere @6,30
+	item TM Stone Edge @42,35
+	item TM Acid Spray @5,46
+	wild grass: YANMA 24, PETILIL 18, KIRLIA 14, GEODUDE 12, TIMBURR 10, GROWLITHE 8, INDEEDEE 6, SHINX 5, GROZARD 4, COSTRAW 4

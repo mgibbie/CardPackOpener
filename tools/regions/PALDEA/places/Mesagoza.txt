@@ -1,0 +1,175 @@
+place Mesagoza   kind town, ground LAYOUT_PALDEA_MESAGOZA, music sinnoh_MUS_DPP_JUBILIFE
+	south -> Stair Road, offset 15
+	north -> Mesagoza Stair, offset 15
+	west -> Area Two, offset 4
+	east -> Area Three, offset 0
+	door @bakery-door -> room Bakery
+	door @deli-door -> room Deli
+	door @delibird-presents-door -> room Delibird Presents
+	door @chansey-supply-door -> room Chansey Supply
+	door @boutique-door -> room Boutique
+	door @hair-salon-door -> room Hair Salon
+	door @west-flat-door -> room West Flat
+	door @east-flat-door -> room East Flat
+	door @sandwich-bar-door -> room Sandwich Bar
+	door @court-door -> room Court
+	shut @choke-treasure-west, back right, until hunt begun by LORENZO "Pupils go out after the assembly and not before. It is in the school rules. I have read them all. It took me a year."
+	shut @choke-giacomo-east, back left, until segin left "Two carts, chained together across the bridge, with loudspeakers as big as doors. TEAM STAR! STAR! STAR! they shout, and then somebody coughs, and it begins again."
+	shut @choke-league, back down, until geeta bested "A red rope before the arcade. THE COURT IS KEPT FREE FOR A NEW CHAMPION. THE LEAGUE."
+	person LORENZO student-m#west @2,24, faces down, until hunt begun
+		"I am only standing here until the assembly. I have a plant at home that needs water."
+	person GENTLEMAN#p1 @33,24, faces right
+		"They say that the city is one half of a wheel. The other half would be inside the crater. I prefer this half. It has pastry."
+	person student-f#p2 @41,28, faces up
+		before hunt begun: "Have you been up the stair yet? It gets better after the third landing. That is to say, it gets WORSE, but you stop noticing."
+		then: "Everybody is off on the TREASURE HUNT! I am looking for mine here, beside the fountain. I am looking sitting down."
+	person WOMAN_3#p3 @26,41, faces up
+		"Oranges! Lemons! Oranges that look like lemons!" ; sells Oran Berry 80, Sitrus Berry 300, Pecha Berry 80, Lum Berry 500, Leppa Berry 400
+	person FAT_MAN#p4 @30,41, faces up
+		"Empanadas! Hot! Blow on them first!" ; sells Lava Cookie 250, Fresh Water, Lemonade
+	person WOMAN_2#p5 @12,15, faces up
+		"My balcony is the one with the red flowers. My neighbour's is the one with the red flowers as well. We do not speak."
+	person student-m2#p6 @22,25, faces right
+		before segin left: "TEAM STAR used to be five pupils in my class and the one below. They skip school, and they will not say why. Nobody asked them, either."
+		then: "GIACOMO sat in class today. He had written all of his homework in verse."
+	person WOMAN_3#p7 @48,26, faces left
+		"I count the people who go up the stair, and the people who come down. It has never once been the same number."
+	person MAN#p8 @57,26, faces up
+		"MART at the CENTERs, pots at the market, coats in the north. And questions you can ask me. That was one. That was the answer."
+	person LITTLE_BOY#p9 @35,13, faces right
+		"I can go all the way round the fountain without breathing! Nearly! I fell in."
+	person SINNOH_POKEFAN_M#p10 @51,14, faces right
+		if LECHONK in the party: "May I measure that one? Hm! Hm. A very respectable LECHONK. It is exactly as long as it thinks."
+		then: "I measure POKéMON. The biggest, the smallest. Come back with a LECHONK. I have a weakness."
+	person student-m#p11 @66,25, faces left
+		before segin left: "I have to get to ARTAZON, and there is a loudspeaker in my way, and it knows my NAME."
+		then: "The east bridge is open! Somebody has stuck a flower on the loudspeaker."
+	person BLACK_BELT_FRLG#p12 @58,41, faces up
+		"Twenty times round the moat every morning! The water always comes along for the first half."
+	person OLD_WOMAN#p13 @16,41, faces left
+		"They built the stair so long so that the children would have time to think on the way up. And the teachers would have time to hide."
+	person HIKER#p14 @10,27, faces right
+		before katy bested: "West of here it is all olives. The hunt book sends everybody that way first, and CORTONDO smells of cake. You will see."
+		then: "You have been in CORTONDO. There is icing sugar on your sleeve."
+	person SINNOH_LASS#p15 @62,14, faces down
+		"Look, a new coat! I wear it on the right days of the week. Now I need a pair of shoes for the other ones."
+	person OLD_MAN_1#p16 @37,38, faces right
+		before machine off: "My old friend went down into AREA ZERO, with a sandwich in a tin. Twelve years ago. I still have the lid."
+		then: "I have thrown the lid into the moat, last night. It floated. I think that he would have laughed."
+	sign @city-sign "MESAGOZA. WELCOME, TREASURES!"
+	sign @west-sign "WEST: SOUTH PROVINCE, AREA TWO. CORTONDO."
+	sign @east-sign "EAST: SOUTH PROVINCE, AREA THREE. ARTAZON."
+	sign @court-sign "THE COURT." "BATTLES OF STATE, AND ON SUNDAYS ROLLER SKATES."
+	item TM Amnesia @7,41
+	item TM Disarming Voice @71,42
+	item Nugget @68,6
+	person nurse#west-center @west-center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#west-center @west-center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	person nurse#east-center @east-center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#east-center @east-center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Bakery   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Warm bread! It is always warm. I have never found out who buys the cold one." ; sells Lava Cookie, Old Gateau, Moomoo Milk
+	room Deli   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Ham? That one has hung there since before you were born. It is not for sale. It is the boss." ; sells Moomoo Milk, Lemonade, Berry Juice
+	room Delibird Presents   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN#p1 @2,3, faces down
+			"For somebody you like, or for somebody who bites?" ; sells Everstone, Soothe Bell, Leftovers, Shell Bell, Smoke Ball
+	room Chansey Supply   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN_2#p1 @2,3, faces down
+			"Everything here is good for you. That is why it tastes like that." ; sells HP Up, Protein, Iron, Calcium, Zinc, Carbos, PP Up 9800, X Attack, X Defend, X Speed
+	room Boutique   ground LAYOUT_PALDEA_BOUTIQUE
+		person WOMAN_2#p1 @1,3, faces down
+			"I see you in red. But then you see yourself in red too, it seems. Very consistent. I have nothing to sell you."
+	room Hair Salon   ground LAYOUT_PALDEA_BOUTIQUE
+		person WOMAN_2#p1 @1,3, faces down
+			"Under that cap there is hair, and I would so like to KNOW."
+	room West Flat   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_3#p1 @2,4, faces right
+			"From the balcony I see them all go out in spring, and come back in autumn. They always come back with one POKéMON that is much too big for the stair."
+	room East Flat   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_3#p1 @2,4, faces right
+			"My daughter is in TEAM STAR, she says. I said, is it warm there? She said that they have a tent. So I knitted them a blanket. All of them. One blanket."
+	room Sandwich Bar   ground LAYOUT_PALDEA_MESAGOZA_SANDWICH_BAR
+		person MAN_2#p1 @11,6, faces up
+			"I have eaten here every day for thirty years, and the sandwich has always been longer than I am."
+		person COOK chef#bar @cook, faces down
+			before bombirdier bested: "There are five herbs in PALDEA that grow where nobody would want to go. A pinch of one, and a dead horse gets up. There is a lad from the ACADEMY who keeps asking me about them. He never says what for."
+			before dondozo bested: "Bitter, sweet, salty, sour, spicy. That is the right order, I think. You smell of one of them already. Where have you BEEN?"
+			then: "All five! Then he has done it. He came in yesterday with his dog, and the dog ate eleven ham rolls. I did not charge him. I had to go into the back for a moment."
+	room Court   ground LAYOUT_PALDEA_MESAGOZA_COURT
+		person student-f#p1 @3,9, faces right
+			before geeta bested: "You are not allowed in here yet! Neither am I!"
+			then: "This is where NEMONA became a Champion. Nobody has lent her a proper fight in here since."
+		person student-m#p2 @20,8, faces left
+			"I was here first. I have a cushion."
+		person LASS_FRLG#p3 @20,11, faces left
+			"I bet on both. That way I am always right, and always sad."
+		person YOUNGSTER#p4 @3,12, faces right
+			"The BALL in the paving is real silver. I have tried to pick it up."
+		person NEMONA nemona @nemona, faces left, here if geeta bested and not nemona equal
+			"..."
+		scene Champion against Champion sprigatito   once, talk to NEMONA, if geeta bested and not nemona equal and sprigatito chosen
+			NEMONA faces you
+			NEMONA "You came. Hello. I practised what I was going to say, and now I do not remember one word of it."
+			NEMONA "When I became a Champion I stood here, in the middle, and everybody clapped. And then they all went home. And I thought, is that the END of it?"
+			NEMONA "I held back with everyone after that. With you too. In CABO POCO, and on the causeway. I was so afraid that you would stop liking it."
+			NEMONA "I am not going to hold back today. This is my own team, the one that got me here, and the one that grew up with YOURS. Please do not hold back either."
+			battle NEMONA#equal-sprigatito (LYCANROC, GOODRA, DUDUNSPARCE, ORTHWORM, PAWMOT, QUAQUAVAL)
+				beaten "...So this is what it feels like! From the OTHER side!"
+			NEMONA "I lost with everything I have. Everything! And look at my hands, they are shaking, and I want to go AGAIN!"
+			NEMONA heart
+			NEMONA "I have been looking for a treasure since the assembly, like everybody else. I thought that it was something one wins."
+			NEMONA "It is you. I mean, it is having somebody. Somebody to lose to, and to win against, and who comes back the next day. It IS you. So there."
+			set nemona equal
+			NEMONA "The telephone! No, yours. It is ARVEN. He never rings ANYBODY."
+			"ARVEN: I am at the lighthouse. I have brought the key. I do not want to open it by myself. ...That is all. Goodbye."
+			black
+			NEMONA vanishes
+			light
+		scene Champion against Champion fuecoco   once, talk to NEMONA, if geeta bested and not nemona equal and fuecoco chosen
+			NEMONA faces you
+			NEMONA "You came. Hello. I practised what I was going to say, and now I do not remember one word of it."
+			NEMONA "When I became a Champion I stood here, in the middle, and everybody clapped. And then they all went home. And I thought, is that the END of it?"
+			NEMONA "I held back with everyone after that. With you too. In CABO POCO, and on the causeway. I was so afraid that you would stop liking it."
+			NEMONA "I am not going to hold back today. This is my own team, the one that got me here, and the one that grew up with YOURS. Please do not hold back either."
+			battle NEMONA#equal-fuecoco (LYCANROC, GOODRA, DUDUNSPARCE, ORTHWORM, PAWMOT, MEOWSCARADA)
+				beaten "...So this is what it feels like! From the OTHER side!"
+			NEMONA "I lost with everything I have. Everything! And look at my hands, they are shaking, and I want to go AGAIN!"
+			NEMONA heart
+			NEMONA "I have been looking for a treasure since the assembly, like everybody else. I thought that it was something one wins."
+			NEMONA "It is you. I mean, it is having somebody. Somebody to lose to, and to win against, and who comes back the next day. It IS you. So there."
+			set nemona equal
+			NEMONA "The telephone! No, yours. It is ARVEN. He never rings ANYBODY."
+			"ARVEN: I am at the lighthouse. I have brought the key. I do not want to open it by myself. ...That is all. Goodbye."
+			black
+			NEMONA vanishes
+			light
+		scene Champion against Champion quaxly   once, talk to NEMONA, if geeta bested and not nemona equal and quaxly chosen
+			NEMONA faces you
+			NEMONA "You came. Hello. I practised what I was going to say, and now I do not remember one word of it."
+			NEMONA "When I became a Champion I stood here, in the middle, and everybody clapped. And then they all went home. And I thought, is that the END of it?"
+			NEMONA "I held back with everyone after that. With you too. In CABO POCO, and on the causeway. I was so afraid that you would stop liking it."
+			NEMONA "I am not going to hold back today. This is my own team, the one that got me here, and the one that grew up with YOURS. Please do not hold back either."
+			battle NEMONA#equal-quaxly (LYCANROC, GOODRA, DUDUNSPARCE, ORTHWORM, PAWMOT, SKELEDIRGE)
+				beaten "...So this is what it feels like! From the OTHER side!"
+			NEMONA "I lost with everything I have. Everything! And look at my hands, they are shaking, and I want to go AGAIN!"
+			NEMONA heart
+			NEMONA "I have been looking for a treasure since the assembly, like everybody else. I thought that it was something one wins."
+			NEMONA "It is you. I mean, it is having somebody. Somebody to lose to, and to win against, and who comes back the next day. It IS you. So there."
+			set nemona equal
+			NEMONA "The telephone! No, yours. It is ARVEN. He never rings ANYBODY."
+			"ARVEN: I am at the lighthouse. I have brought the key. I do not want to open it by myself. ...That is all. Goodbye."
+			black
+			NEMONA vanishes
+			light

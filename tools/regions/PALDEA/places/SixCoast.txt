@@ -1,0 +1,35 @@
+place Six Coast   kind route, ground LAYOUT_PALDEA_SIX_COAST, title South Province Area Six, music sinnoh_MUS_DPP_ROUTE209
+	east -> Alfornada, offset -10
+	north -> West Coast, offset -25
+	west -> West Sea Islets, offset 0
+	shut @choke-dondozo-sea, back right, until dondozo bested "Between the islets the sea shoots through as if through a keyhole. Your POKéMON looks at it, and then at you, and then sits down."
+	trainer CAMILO CAMPER @34,17, faces down, sees 3
+		SWANNA, MUDSDALE
+		meet "To the edge and back! Every morning! One has to be able to STOP!"
+		beaten "I could not stop."
+		talk "Once I did not stop. There is a strip of sand down there. It is softer than it looks. Not by much."
+	person WOMAN_3#p2 @12,19, faces left
+		"I pick heather. It smells of honey here and of sea there, and where the two meet I have put a chair."
+	person TUBER_M_LAND#p3 @25,27, faces down
+		"I am looking for the end of the sea! It is NOT HERE! I shall look over there next!"
+	trainer ESTRELLA SINNOH_PSYCHIC_F @22,18, faces up, sees 3
+		GRAFAIAI, HATTERENE
+		meet "The sea has told me something about you! It said: SPLASH!"
+		beaten "It says that to everybody, it turns out."
+		talk "Before the sea began to run it used to say longer things."
+	person GENTLEMAN#p5 @43,20, faces up
+		"I have come all the way from MESAGOZA to look at this head. It is a fine head. I have brought my wife a picture of it. Of the back of it."
+	person STAKE stake-yellow @11,23, faces down, until yellow four
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if yellow one and yellow two and yellow three: "On the very last rock, in front of nothing but air, there is a post with yellow rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set yellow four ; set yellow open
+		then: "On the very last rock, in front of nothing but air, there is a post with yellow rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set yellow four
+	sign @town-sign "EAST: ALFORNADA."
+	sign @sand-sign "STEPS TO THE SAND. NUMBER OF STEPS: ENOUGH."
+	item TM Hyper Voice @9,25
+	item Shiny Stone @33,30
+	item TM Earth Power @46,3
+	item TM Play Rough @13,4
+	hidden Pearl @23,31
+	wild grass: PAWMO 24, CLODSIRE 18, BOMBIRDIER 14, HONCHKROW 12, BRONZONG 10, VESPIQUEN 8, DRATINI 6, SYLVEON 5, GEOMOSS 4, SKOWL 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

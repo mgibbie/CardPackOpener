@@ -1,0 +1,56 @@
+place West Mills   kind route, ground LAYOUT_PALDEA_WEST_MILLS, title West Province Area One, music sinnoh_MUS_DPP_ROUTE205
+	east -> Area Two Orchard, offset 0
+	west -> Open Sky Mountain, offset -10
+	south -> West Road, offset 0
+	north -> Segin Camp, offset 5
+	shut @choke-bombirdier, back down, until bombirdier bested "Boulders on the bridge, as big as carts, and white feathers between them. They come from the mountain in the west, out of the AIR."
+	trainer ORIOL MAN @31,24, faces up, sees 3
+		CORVISQUIRE, SQUAWKABILLY
+		meet "My taxi flies, and it does not fly in THIS! Stones! From above! So I have time for you!"
+		beaten "Now I have even more time."
+		talk "I have driven through hail and fog. I have never had a boulder ask me for a lift."
+	trainer TRISTAN YOUNGSTER @44,24, faces left, sees 3
+		SALANDIT, MANKEY
+		meet "If you can beat me, you can go up to the titan! I have decided that just now!"
+		beaten "Then go up! And tell me what it looked like!"
+		talk "I saw its shadow. It took a while to go past."
+	trainer ESTEBAN BLACKBELT @18,18, faces down, sees 3
+		RIOLU, MEDITITE
+		meet "These arms turn the mill, when there is no wind!"
+		beaten "It was the wind, I think."
+		talk "I go up to the top shelf each morning and come down with a stone on my back. I did not take it with me. It took me."
+	trainer FELIPE SCIENTIST @12,27, faces right, sees 3
+		GULPIN, MAGNEMITE
+		meet "Three mills! And I have worked out what they do!"
+		beaten "They turn. That is what they do."
+		talk "One grinds corn, one grinds olives. The third one goes the other way round, and nobody has ever dared to ask the miller."
+	person FISHER#p5 @18,41, faces right
+		"The bird comes at six, flies off at seven, and throws three stones. One could set a mill by it. I do not fish at seven any more."
+	trainer MAYA student-f @34,7, faces left, sees 3
+		FOMANTIS, FLAAFFY
+		meet "You go to the black fort? Is GIACOMO there? Could you give him this? No! Do not give it to him!"
+		beaten "Then I shall keep it."
+		talk "It was only a letter. It says: your music is loud. Underneath it says: I like it."
+	person ARVEN arven @14,35, faces right, here if katy bested and not bombirdier bested
+		"So you came. Good. I mean, I knew you would. The first TITAN is up on that mountain, in the west. It is a bird. It throws things." "I am going ahead. I have to carry the stove."
+	sign @mills-sign "WEST PROVINCE, AREA ONE. THE THREE MILLS."
+	sign @fort-sign "NORTH: CASCARRAFA." "Over it, in violet: NO WAY. STAR!"
+	sign @river-sign "EAST: CORTONDO. WEST: OPEN SKY MOUNTAIN."
+	sign @road-sign "SOUTH: THE COAST. WEST: THE MOUNTAIN. LOOK UP."
+	read @mill "The door is shut. Inside something heavy goes round, very slowly, and somebody is humming along."
+	item TM Tailwind @19,12
+	item TM Dig @50,34
+	item TM Grass Knot @33,41
+	item TM Ice Fang @56,9
+	item X Speed @6,12
+	hidden Nugget @48,32
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: PRIMEAPE 24, FALINKS 18, HAPPINY 14, VOLTORB 12, SKIDDO 10, PHANPY 8, MAKUHITA 6, BRONZOR 5, MODRILLE 4, VOLCHIK 4
+	wild water: BUIZEL 24, MARILL 18, HAUNTER 14, DRIFLOON 12, ARROKUDA 10, WIGLETT 8
+	wild rods: BUIZEL 24, MARILL 18, HAUNTER 14, DRIFLOON 12, ARROKUDA 10

@@ -1,0 +1,47 @@
+place Five Swamp   kind route, ground LAYOUT_PALDEA_FIVE_SWAMP, title South Province Area Five, music sinnoh_MUS_DPP_ROUTE209
+	north -> Five Canyon, offset 0
+	east -> Secluded Beach, offset 0
+	trainer RAMONA FISHER @23,17, faces right, sees 3
+		GOLDUCK, HAUNTER
+		meet "Shh! Something is looking at me! From UNDER the plank!"
+		beaten "It was you, upside down."
+		talk "In tea-coloured water one catches tea-coloured fish. One has to take the WATER'S word for it."
+	trainer GABRIELA student-f2 @19,33, faces down, sees 3
+		FOONGUS, CROAGUNK
+		meet "I have lost a boot! It was THIS plank! Or that one!"
+		beaten "I have lost the other one as well."
+		talk "It said BLUB. I have put it into my essay."
+	person MAN_2#p3 @40,34, faces left
+		"I lay the planks. One every day at the front. One sinks every day at the back. In ten years I shall be at the sea."
+	person WOMAN_3#p4 @42,24, faces up
+		"I have a hut on the rim, and when the frogs sing I sing the second voice. Last week they asked me for the first."
+	trainer KENJI BLACKBELT @27,35, faces left, sees 3
+		CROAGUNK, MACHOKE
+		meet "One does not wrestle with the MUD! One lets it WIN! That is the trick!"
+		beaten "And now I have let you win."
+		talk "Up to the knees: refreshing. Up to the chest: educational."
+	person HIKER#p6 @6,19, faces up
+		"Behind that rim there is white sand. No sign says so. I have been asked not to say so either."
+	person STAKE stake-purple @46,26, faces down, until purple four
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if purple one and purple two and purple three: "On the dry rim, among the reeds, a post with purple rings. No frog sits near it. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set purple four ; set purple open
+		then: "On the dry rim, among the reeds, a post with purple rings. No frog sits near it. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set purple four
+	sign @canyon-sign "NORTH: THE RED CANYON."
+	sign @beach-sign "EAST: NOTHING. REALLY. TURN ROUND."
+	sign @planks-sign "NEW PLANKS. OLD WATER."
+	item TM Sandstorm @4,31
+	item TM Rain Dance @32,45
+	item TM Air Cutter @38,12
+	item TM Stealth Rock @10,38
+	item Super Potion @46,41
+	hidden Big Mushroom @21,45
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: LARVITAR 24, LITLEO 18, SHROOMISH 14, LUXIO 12, MAKUHITA 10, SEVIPER 8, MUDBRAY 6, AXEW 5, TALKOO 4
+	wild water: MAGIKARP 24, PSYDUCK 18, FINJOY 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, FINJOY 4

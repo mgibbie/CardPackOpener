@@ -49,7 +49,7 @@ export function healPoint() {
 /** How a place is said out loud: a map's name is its file's (KalosVanivilleTown, PewterCity_PokemonCenter_1F) */
 export function saidPlace(name) {
 	const m = /^(.*?)_?(?:Pok[eé]mon_?|Poke)?Cent(?:er|re)(?=$|_|\d).*$/i.exec(name), bare = (m && m[1]) || name;
-	const said = bare.replace(/^(Hisui|Galar|Alola|Kalos|Unova|Sinnoh|Hoenn2|JohKanto)_?(?=[A-Z])/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([a-zA-Z])(\d)/g, '$1 $2').toUpperCase();
+	const said = bare.replace(/^(Paldea|Hisui|Galar|Alola|Kalos|Unova|Sinnoh|Hoenn2|JohKanto)_?(?=[A-Z])/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([a-zA-Z])(\d)/g, '$1 $2').toUpperCase();
 	return m && m[1] ? 'the POKeMON CENTER of ' + said : said;
 }
 // Losing every POKeMON: heal, pay the toll, and wake up at the last centre.

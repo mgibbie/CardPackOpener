@@ -1,0 +1,40 @@
+place Round Bay   kind route, ground LAYOUT_PALDEA_ROUND_BAY, title West Province Area Two, music sinnoh_MUS_DPP_ROUTE213
+	east -> Cliffs, offset 0
+	west -> Porto Marinada, offset 10
+	west-2 -> West Sea Bay, offset -20
+	shut @choke-dondozo-bay, back right, until dondozo bested "Out past the sand the tide race draws a white line from cliff to cliff. A buoy has been going round and round in it since the spring."
+	trainer LINA student-m @21,11, faces left, sees 2
+		CUBCHOO, CLAUNCHER
+		meet "Whoever gets wet first has lost!"
+		beaten "I have got wet."
+		talk "The bay is as round as a plate, and every evening the sun is served up on it. That is from my essay."
+	person TUBER_F#p2 @13,18, faces up
+		"A whale washed up here! Well, a WAILMER. Well, a ball. But it was THIS big."
+	trainer DIEGO MAN_2 @29,28, faces down, sees 3
+		KRABBY, GOLDUCK
+		meet "I haul nets, and now they are EMPTY! Somebody must pay for that!"
+		beaten "I shall pay, then."
+		talk "Everything that swims is hiding in the bay, and outside there is something that swallows. I do not want to know what."
+	person WOMAN_1#p4 @25,33, faces up
+		before kofu bested: "A large man with a white apron came running through here this morning. He had a wooden spoon in his hand and was shouting SEAWEED. I thought that it was a fire."
+		then: "The large man came by again! With a crate on his shoulder, and singing. He gave me a prawn."
+	person FISHER#p5 @7,32, faces up
+		"One casts in here, and it comes out over there. It is so ROUND."
+	sign @port-sign "WEST: PORTO MARINADA."
+	sign @bay-sign "THE ROUND BAY. IT HAS BEEN MEASURED."
+	sign @cliff-sign "EAST: THE WINDY CLIFFS."
+	item TM Grassy Terrain @36,3
+	item TM Stored Power @4,16
+	item TM Bullet Seed @4,45
+	item TM Zen Headbutt @35,44
+	hidden Pearl @18,17
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: FLAMIGO 24, CROAGUNK 18, ROTOM 14, FALINKS 12, CRABRAWLER 10, GABITE 8, NOIBAT 6, TROPIUS 5, SOLOTL 4, FAWNIFER 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

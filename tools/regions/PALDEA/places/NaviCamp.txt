@@ -1,0 +1,68 @@
+place Navi Camp   kind route, ground LAYOUT_PALDEA_NAVI_CAMP, title Navi Squad Base, music sinnoh_MUS_DPP_GALACTIC_HQ
+	east -> Tagtree Thicket, offset -10
+	shut @34,16..@34,21, back right, until navi gate won "A gate of bamboo, and a little brass bell on a silk ribbon. It looks very much as if somebody here had taste."
+	person CLIVE clive @39,26, faces up, from orthworm bested, until navi left
+		before navi gate won: "Yo. CLIVE. They have measured me. For a COAT. I only asked the way. The young man said that I had the shoulders of a much older man. I said: that is from CARRYING BOOKS."
+		then: "Tea, comrade? Is that what one says?" ; heal "Excellent. That is to say: yo."
+	person YOUSSEF star-navi#gate @gate, faces right, until navi gate won
+		"Halt, O wanderer."
+	scene The silk bell   once, talk to YOUSSEF, if orthworm bested and not navi gate won
+		YOUSSEF "Halt, O wanderer! Who... who cometh there? Goeth? Is it COMETH, when they are already here?"
+		YOUSSEF "He makes us all talk like that. I am from ZAPAPICO. I do my best."
+		battle YOUSSEF (GULPIN, SHROODLE)
+			beaten "Thou hast... you won."
+		"He pulls on the silk ribbon. The bell makes a sound like a drop falling into a bowl. In the wood round the fort forty pairs of feet begin to run, on tiptoe."
+		"CASSIOPEIA: ATTICUS. He makes our coats. THEIR coats. He did not ask anybody for a single measurement and every one of them fitted. CASSIOPEIA out."
+		set navi gate won
+		black
+		YOUSSEF vanishes
+		light
+	trainer MARTA star-navi @33,17, faces right, sees 3
+		SKUNTANK, VENONAT
+		meet "Out of the shadows! Like the wind! Ouch! That was a tent peg!"
+		beaten "The wind has died down."
+		talk "At night we walk through the wood without a lamp. There are so many of us that nobody is afraid. Everybody thinks that only he is."
+	trainer LEO star-navi @33,21, faces right, sees 3
+		GRIMER_ALOLA, CROAGUNK
+		meet "My blade is silent! Also I have not got one!"
+		beaten "And now I have not got anything."
+		talk "He sewed my name into the collar. My real one. I had told nobody what it was."
+	trainer AITANA star-navi @12,18, faces right, sees 3
+		TOXEL, SEVIPER
+		meet "You may pass, if thou... if you can say who sewed this!"
+		beaten "That was a trick question. They are all by him."
+		talk "There is one coat hanging in the tent that nobody is allowed to put on. It is the smallest of them all."
+	trainer FELIX star-navi @24,20, faces left, sees 3
+		FOONGUS, GRAFAIAI
+		meet "The last of the four! I step out of the tree trunk! ...I am stuck."
+		beaten "You could still pull me out."
+		talk "The BOSS says: whoever is different has to stand closer to the others. Not further away. I have embroidered that on a cushion."
+	person MAN#p5 @43,24, faces up
+		before navi left: "I have been cutting wood here for thirty years. Since those children came the wood says GOOD MORNING to me. In verse."
+		then: "It is quiet again. I said good morning myself. It was not the same."
+	person ATTICUS atticus @atticus, faces down, until navi left
+		"First my retinue. Then I."
+	scene ATTICUS of the NAVI SQUAD   once, talk to ATTICUS, if MARTA beaten and LEO beaten and AITANA beaten and FELIX beaten
+		ATTICUS faces you
+		ATTICUS "So hast thou come through my four, as a needle cometh through silk. I have long awaited thee. I have hemmed a banner for it."
+		ATTICUS "I speak thus because thus I like to speak. They laughed at me for it. Well. Let him laugh who hath a better coat."
+		shake
+		battle ATTICUS (SKUNTANK, MUK, REVAVROOM)
+			beaten "The thread... is cut."
+		"ATTICUS kneels down and picks up a button that has come off in the battle. He threads a needle, there and then."
+		ATTICUS "The day we swore the oath I sewed six coats. Five were put on. I never knew who our sixth was. I have only heard her voice, over a telephone. So I made hers by EAR."
+		ATTICUS "It hangeth there still. If thou shouldst meet her... I mean: if you ever see her. Tell her that it has a hood. She sounded as if she would like a hood."
+		give TM Gunk Shot
+		set navi raided
+		set atticus bested
+		"For a long while there is nothing on the telephone. Then: CASSIOPEIA: ...The road is open. I have to hang up now."
+		set navi left
+		black
+		ATTICUS vanishes
+		light
+	person PENNY penny @gate+4,2, faces left, here if navi left and not kofu bested
+		once: "Here. Antidotes. And money. I did not listen. I was only there, in the bush, by chance. ...A hood. Who wants a HOOD." ; give Antidote 5 ; give Nugget
+		then: "It is not cold. My eyes are always like this, in woods."
+	sign @camp-sign "NAVI SQUAD. STAR FORTRESS THREE." "PULL GENTLY."
+	item TM Grassy Terrain @31,29
+	item Black Sludge @47,34

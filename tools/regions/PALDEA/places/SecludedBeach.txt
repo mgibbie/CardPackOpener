@@ -1,0 +1,14 @@
+place Secluded Beach   kind route, ground LAYOUT_PALDEA_SECLUDED_BEACH, title Secluded Beach, music sinnoh_MUS_DPP_ROUTE213
+	west -> Five Swamp, offset 0
+	south -> East Sea Sand, offset 0
+	shut @choke-dondozo-sea, back up, until dondozo bested "Outside the reefs it roars. In here one hears it only as if somebody had left a tap running."
+	person TUBER_F#p1 @18,14, faces down
+		"Nobody knows this beach! Only me, and Grandad, and the man with the newspaper, and now YOU! That is FOUR!"
+	person FISHER#p2 @9,16, faces down
+		"I did not want to tell anybody about this beach. So I have only told my granddaughter. So now you are here."
+	sign @beach-sign "THIS IS NOT A BEACH." "PLEASE TAKE YOUR SAND WITH YOU."
+	item TM Mud Shot @26,11
+	item Pearl @10,21
+	wild grass: RUFFLET 24, IGGLYBUFF 18, SHINX 14, SKIDDO 12, SCATTERBUG 10, STARLY 8, SUNKERN 6, RALTS 5, SPARRUFF 4, CUBBUG 4
+	wild water: SLOWPOKE 24, DREEPY 18, WOOPER 14, PSYDUCK 12, CHEWTLE 10, GOOMY 8, FLOATOY 4
+	wild rods: SLOWPOKE 24, DREEPY 18, WOOPER 14, PSYDUCK 12, CHEWTLE 10

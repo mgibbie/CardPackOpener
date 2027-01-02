@@ -1,0 +1,60 @@
+place Tagtree Thicket   kind route, ground LAYOUT_PALDEA_TAGTREE_THICKET, music sinnoh_MUS_DPP_ETERNA_FOREST
+	east -> Quarry, offset 40
+	west -> Navi Camp, offset 10
+	south -> Dalizapa East, offset -20
+	north -> Glaseado South, offset -80
+	north-2 -> Tower Hill, offset 30
+	shut @choke-atticus-wood, back up, until navi left "Violet ropes from trunk to trunk, and on every rope a little bell. In the undergrowth somebody whispers: NOW? And somebody else: NOT YET!"
+	shut @choke-ryme-snow, back down, until ryme bested "Snow across the whole path, as high as the trees. Out of it there sticks a post with a paper on it. CONCERT! MONTENEVERA! and the rest is under the snow."
+	shut @choke-ortega-wood, back down, until ruchbah left "A pink barrier in the black wood. It looks like a cake that has got lost. TOLL, it says. FROM THOSE WHO HAVE EVERYTHING."
+	trainer PEPO BUG_CATCHER @27,38, faces up, sees 3
+		VENONAT, SPIDOPS
+		meet "Do not touch that tree! It has just been painted! By a GRAFAIAI!"
+		beaten "It has painted ME."
+		talk "Blue paw: my tree. Pink paw: also my tree. They have been arguing for a hundred years, and it is getting prettier."
+	trainer TOBIAS BUG_CATCHER @51,29, faces left, sees 3
+		LOKIX, FORRETRESS
+		meet "Shh! There is a beetle on your hat! It wants to FIGHT!"
+		beaten "It wants to go home."
+		talk "It is back on your hat. I think that it has moved in."
+	trainer MALAK CHANNELER @12,33, faces up, sees 3
+		MIMIKYU, GASTLY
+		meet "Something in this wood has been breathing behind you the whole time... It was me."
+		beaten "Booo. That was a sad one."
+		talk "I live here because it is dark. But they paint everything. It GLOWS. One cannot even be gloomy in peace."
+	person BEAUTY#p4 @55,37, faces left
+		before navi left: "I wanted to have a coat made by the boy in the violet fort. He can sew like nobody else. He said, IT SHALL BE SO, in three weeks. Like a prince."
+		then: "My coat! Look at it! In the lining it says: FORGIVE THE DELAY. I WAS BESIEGED."
+	trainer POL CAMPER @66,56, faces up, sees 3
+		PELIPPER, STUNKY
+		meet "I have a parcel for the lady in the CENTER! Until she comes back I am FREE!"
+		beaten "Sign here, please."
+		talk "The parcel smells. The parcel is a STUNKY. The lady had wanted it."
+	trainer UNAI SINNOH_GUITARIST @11,50, faces right, sees 3
+		JUMPLUFF, PUPITAR, UMBREON
+		meet "My song is in E minor, like the wood!"
+		beaten "The wood has clapped. That was the wind."
+		talk "At the last post, turn left, and there are tents. They have asked me to play there. I am afraid of drummers."
+	person FISHER#p7 @50,17, faces up
+		"This lake is so dark that the fish do not know whether it is night. They bite all day. I am so tired."
+	sign @quarry-sign "EAST: THE QUARRY."
+	sign @camp-sign "WEST: " "The rest has been painted over in violet: THE ABODE OF THE NAVI SQUAD."
+	sign @snow-sign "NORTH: GLASEADO MOUNTAIN. BRING MORE THAN THAT."
+	sign @north-sign "NORTH-EAST: THE COAST."
+	sign @pass-sign "SOUTH: DALIZAPA PASSAGE."
+	item TM Reflect @42,12
+	item TM Amnesia @59,33
+	item TM Iron Defense @10,42
+	item TM Take Down @67,44
+	item Leaf Stone @53,6
+	hidden Big Mushroom @23,33
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: SUNFLORA 24, PINECO 18, ZORUA 14, FOONGUS 12, GREEDENT 10, KOMALA 8, VENONAT 6, FOMANTIS 5, MURKROW 4, MISDREAVUS 4, NECTURINE 4, MIASMITE 4, TANCOON 4
+	wild water: BELLIBOLT 24, BUIZEL 18, PSYDUCK 14, CLODSIRE 12, BARBOACH 10
+	wild rods: BELLIBOLT 24, BUIZEL 18, PSYDUCK 14, CLODSIRE 12, BARBOACH 10

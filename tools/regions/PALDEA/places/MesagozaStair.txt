@@ -1,0 +1,65 @@
+place Mesagoza Stair   kind town, ground LAYOUT_PALDEA_MESAGOZA_STAIR, title Mesagoza, music sinnoh_MUS_DPP_JUBILIFE
+	south -> Mesagoza, offset -15
+	north -> Academy, offset 5
+	door @league-tunnel -> League Cave@way-out
+	person SOL star-segin @recruits+-1,0, faces right, until recruits bested
+		"Join TEAM STAR! You get a tent!"
+	person LUZ star-segin @recruits+2,0, faces left, until recruits bested
+		"You get HALF a tent."
+	person PENNY penny @penny, faces up, until recruits bested
+		"..."
+	scene Two stars and a rucksack   once, step on @21,32..@28,32, if not recruits bested
+		you walk to @25,31
+		SOL "You have been standing there for an hour with that bag. Somebody who stands about like that wants to JOIN something."
+		PENNY "No, thank you. I would like to go past, please."
+		LUZ "She said PLEASE. What do we do when they say please?"
+		SOL "We do not know. It has never come up. ...Hey! You in the cap! Are you with her?"
+		PENNY ?
+		SOL "We were told to be frightening. We are going to be frightening at you NOW."
+		battle SOL (YUNGOOS, SHROODLE)
+			beaten "That was us being frightening."
+		LUZ "My turn! I have got one of these things on a CAR at home! It is not here, though!"
+		battle LUZ (MURKROW, VAROOM)
+			beaten "I should have brought the car."
+		LUZ "We have to ring the boss. Do you have any credit? No? I have none either. We shall have to WALK."
+		black
+		SOL vanishes
+		LUZ vanishes
+		light
+		PENNY faces down
+		PENNY "You did not have to do that. ...They are not like that, you know. Not really. They are only bad at it."
+		PENNY ...
+		PENNY "I have to go. Thank you. I said thank you. Goodbye."
+		set recruits bested
+		black
+		PENNY vanishes
+		light
+	person OLD_MAN_1#p4 @8,37, faces down
+		"I go up one flight a day. On Fridays I am at the top. On Saturdays I have forgotten what I wanted there."
+	person student-f#p5 @41,20, faces left
+		"It has become a sport. NEMONA holds the record. She was carrying a friend."
+	person GENTLEMAN#p6 @12,12, faces up
+		before dondozo bested: "In the wall back here there is a tunnel, up to the LEAGUE. At the far end there is a cliff as smooth as a plate. They say that it is the first test. I say that somebody forgot the stairs."
+		then: "You have a beast that climbs walls? So THAT is how the young people do it. In my time we stood before the cliff and felt modest."
+	person SINNOH_POKEFAN_F#p7 @20,45, faces up
+		"I am only waiting for my knees. They come after."
+	person OLD_WOMAN#p8 @42,29, faces left
+		"These oranges are bitter. We all know it. Every year each of us tries one."
+	person SINNOH_PSYCHIC_M#p9 @8,20, faces down
+		"I see that you will go up. Then I see that you will come down. I am never wrong, here."
+	person WOMAN_2#p10 @33,38, faces left
+		"I told the boy, take the rucksack. Now he has taken it. Now he comes back for the lunch."
+	person BUG_CATCHER#p11 @30,11, faces down
+		"A butterfly sat on the banner! Well, it was a VIVILLON! Well, it was a SPEWPA. It is GOING to be a VIVILLON."
+	person MAN#p12 @41,38, faces up
+		"I water the gardens of four terraces. The water runs down by itself. I am the only one here who works DOWNHILL."
+	person student-m#p13 @22,4, faces down
+		before hunt begun: "Nearly there! I have been saying that since I was twelve."
+		then: "My treasure is at the bottom of the stair. I only noticed up here."
+	person FISHER#p14 @9,47, faces up
+		"There are fish in this pond. They are made of stone. It is a question of patience."
+	sign @tunnel-sign "TO THE POKéMON LEAGUE." "EIGHT BADGES ARE ASKED FOR, AND SOUND SHOES."
+	item TM Ice Fang @45,29
+	item TM Electro Ball @3,37
+	item Soothe Bell @46,10
+	item Rare Candy @3,19

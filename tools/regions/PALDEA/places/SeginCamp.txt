@@ -1,0 +1,81 @@
+place Segin Camp   kind route, ground LAYOUT_PALDEA_SEGIN_CAMP, title Segin Squad Base, music sinnoh_MUS_DPP_GALACTIC_HQ
+	south -> West Mills, offset -5
+	north -> West Canyon, offset 0
+	shut @25,31..@27,31, back down, until segin gate won "Spikes, and a gate between them. There is a bell. The music is so loud that the bell shivers by itself."
+	person CLIVE clive @33,34, faces left, from bombirdier bested, until segin left
+		before segin gate won: "Yo. My name is CLIVE. I am a pupil. I am here by chance, as pupils are. Are you going in THERE? I would never stop you. I would only say: be careful. Yo."
+		then: "I was a pupil here before you as well. I mean: I am one. Shall I see to your team? I have tea in a flask. All of us young people have tea in a flask." ; heal "There you are. Yo."
+	person MARCO star-segin#gate @gate, faces down, until segin gate won
+		"..."
+	scene The bell   once, talk to MARCO, if not segin gate won
+		MARCO "Halt! This is the SEGIN SQUAD! Here nobody comes in who does not know the sign!"
+		"You do not know the sign."
+		MARCO "No? Oh. I thought you might tell me what it is. I was off sick that day."
+		battle MARCO (MURKROW, SHROODLE)
+			beaten "Then ring the bell. It is the thing that looks like a bell."
+		"You ring. The music stops, in the middle of a beat."
+		"VOICE: Attention, SEGIN SQUAD! Somebody is at the gate! Everybody out! ...EVERYBODY, DANI, not only you!"
+		"Your telephone hums. CASSIOPEIA: They all come at once. That is how they do it. Beat all four of them, and GIACOMO has to come down from his stage himself. That is the rule. I... have read the rule."
+		set segin gate won
+		black
+		MARCO vanishes
+		light
+	trainer DANI star-segin @22,24, faces down, sees 3
+		MURKROW, STUNKY
+		meet "For SEGIN! For the night! For my turn with the drum!"
+		beaten "And it was my turn!"
+		talk "I never used to say a word in class. Here I have a DRUM."
+	trainer PIA star-segin @30,24, faces down, sees 3
+		SNEASEL, IMPIDIMP
+		meet "We are the dark ones! We even have curtains!"
+		beaten "Could you shut the curtain behind you?"
+		talk "In the dark you can sit beside anybody. Nobody gets up and moves away."
+	trainer IKER star-segin @34,18, faces left, sees 3
+		SABLEYE, NUZLEAF
+		meet "You want to see the BOSS? So do I! I have to ask him something!"
+		beaten "I shall ask him tomorrow."
+		talk "I only wanted to ask whether it is all right if I go and see my mother on Sunday."
+	trainer ZOE star-segin @21,16, faces right, sees 3
+		POOCHYENA, PAWNIARD
+		meet "Number four! After me there is only GIACOMO, and he has a CAR!"
+		beaten "Go on, then. Mind the cables."
+		talk "The car took us all summer. ORTEGA built it. I held the torch."
+	person GIACOMO giacomo @giacomo, faces down, until segin left
+		"Hey, hey, hey. First the crew. Then me. That is how a set is built."
+	scene GIACOMO of the SEGIN SQUAD   once, talk to GIACOMO, if DANI beaten and PIA beaten and IKER beaten and ZOE beaten
+		GIACOMO faces you
+		GIACOMO "My whole crew. In one evening. You have got a rhythm, I will give you that."
+		GIACOMO "I make the music here. Before that I made the rules. Pupil council! Me! I wrote a nice clean list of them, and then it turned out that they only counted for some people."
+		GIACOMO "So: last number! Lights! LOUD! Somebody push the car!"
+		shake
+		battle GIACOMO (PAWNIARD, MURKROW, REVAVROOM)
+			beaten "And... fade out."
+		"The music stops. It is so quiet that one can hear the grass."
+		GIACOMO "A boss who loses goes. That is OUR rule. I typed it myself."
+		GIACOMO "You know how it began? With a wall. Somebody had written something about me on it. I wrote STAR over it, in violet, as big as I could. The next morning there were five more people standing in front of it."
+		GIACOMO "Here. And the badge of the squad. Do not let it get dusty."
+		give TM Foul Play
+		set segin raided
+		set giacomo bested
+		"CASSIOPEIA: ...You did it. I am sending you the reward. It is rather a lot. ...Did he say anything? About being sad?"
+		"CASSIOPEIA: I am ringing the carts at MESAGOZA. The east bridge will be open. CASSIOPEIA out."
+		set segin left
+		GIACOMO "I am going home, then. I have forgotten which bus it is."
+		black
+		GIACOMO vanishes
+		light
+	person PENNY penny @gate+-3,2, faces right, here if segin left and not brassius bested
+		once: "I was told to bring you this. By somebody. I do not know who. ...It is from the kitty, I suppose. Bye." ; give Ether ; give Nugget
+		then: "He took the wrong bus. GIACOMO. Somebody ought to have gone with him. ...I only happened to see it."
+	sign @fort-sign "SEGIN SQUAD. STAR FORTRESS ONE." "RING. WE CANNOT HEAR YOU KNOCK."
+	sign @canyon-sign "NORTH: THE CANYON, CASCARRAFA." "SOUTH: THE THREE MILLS."
+	item TM Foul Play @17,29
+	item Ether @42,29
+	item Dusk Stone @46,4
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center

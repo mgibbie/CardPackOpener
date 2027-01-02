@@ -1,0 +1,139 @@
+place Stony Cliffs   kind route, ground LAYOUT_PALDEA_STONY_CLIFFS, title South Province Area Three, music sinnoh_MUS_DPP_ROUTE203
+	south -> Valley Lakes, offset -10
+	north -> Area Three, offset 0
+	east -> Stony Plateau, offset 10
+	south-2 -> Five Canyon, offset 50
+	shut @choke-klawf-canyon, back up, until klawf bested "Where the cliff goes down into the canyon there lies a red block that was not on the map. It has little legs. They have drawn themselves in."
+	trainer ARNAU HIKER @13,30, faces up, sees 3
+		LARVITAR, NACLI
+		meet "This cliff is mine! I have hung my hat on it!"
+		beaten "Somebody has walked off with my hat. Together with the cliff."
+		talk "It has EYES. I am telling you. I hung my hat on an EYE."
+	trainer RAYAN student-m @26,30, faces up, sees 3
+		DIGLETT, LUXIO
+		meet "I am doing my homework on stones! Say something about stones!"
+		beaten "Hard. That was the right answer."
+		talk "There is something up there that comes down to eat, at noon. I am writing everything down. From here."
+	trainer MIGUEL BLACKBELT @39,20, faces left, sees 3
+		CRABRAWLER, MEDITITE
+		meet "I have come to box with the big one! You are the warm-up!"
+		beaten "I am going home. I am warm."
+		talk "It has one big claw, and it lets go of it when it is frightened. And then it is frightened AND angry."
+	trainer SEVERINO MAN_2 @29,52, faces down, sees 3
+		JIGGLYPUFF, SKIDDO
+		meet "I am only on a walk! In my good shoes! Do not make me run!"
+		beaten "They were my good shoes."
+		talk "My doctor says, stones are good for the eyes. He is a stone doctor, I think."
+	trainer CLARA-LUZ student-f2 @25,9, faces up, sees 3
+		HOPPIP, SALANDIT, BARBOACH
+		meet "Did the cliff just move? You saw it too!"
+		beaten "I was looking at the cliff. That does not count."
+		talk "It MOVED. I have been saying that for an hour. Nobody is ever there when it moves."
+	trainer SAMUEL HIKER @53,33, faces down, sees 3
+		STARLY, TINKATINK
+		meet "To the right there is nothing but rock, and behind that the sea! I have come back specially to tell somebody!"
+		beaten "I could have told you afterwards."
+		talk "One ruin and a lot of wind. I had a sandwich there. The wind had it, I mean."
+	trainer BENJAMIN YOUNGSTER @20,39, faces right, sees 3
+		SUNKERN, BONSLY
+		meet "I am hiding from the cliff!"
+		beaten "Now it knows where I am."
+		talk "If you stand quite still it goes past you. I know, because I have been standing here since Tuesday."
+	person ARVEN arven @20,30, faces right, here if segin left and not klawf bested
+		"There you are. It is supposed to be somewhere here, in the middle. A crab. As big as a cliff. I have looked everywhere. I have even leant on the cliff." "...Why are you looking at me like that?"
+	person KLAWF KLAWF @klawf, faces down, here if segin left and not klawf bested
+		"A piece of red cliff. There is a hat hanging on it."
+	scene The Stony Cliff Titan scarlet   once, talk to KLAWF, if segin left and not klawf bested and scarlet chosen
+		"You knock on the rock. The rock opens an eye."
+		shake
+		KLAWF !
+		"It was never a cliff."
+		battle wild KLAWF, boss, no catching
+			gone: "It lets go of its claw, snatches it up again, and runs sideways, straight into the wall. The wall gives in first."
+			ran: "It closes its eye, and is a cliff again. The hat still hangs there." ; end for now
+		shake
+		"In the hole in the wall something glows red. You hear it chew."
+		ARVEN walks to @klawf+1,1
+		ARVEN "I LEANT on that! Never mind! It has found the herb, it is coming out again, and it is BIGGER! Here, all of you, eat!"
+		heal "Rice, with everything. It is gone before you have tasted it."
+		ARVEN "SHELLDER, the eyes! And you, the claw!"
+		battle wild KLAWF, boss, no catching
+			gone: "It sinks down and becomes smaller and smaller, until at last a very ordinary crab stands there, with a hat on. It walks off sideways. It keeps the hat."
+			ran: "You jump behind ARVEN. ARVEN has nobody to jump behind." ; ARVEN goes home ; end for now
+		KLAWF vanishes
+		ARVEN "Two. Two out of five. Come round, I am cooking right here. My hands are shaking. It is the cold."
+		black
+		wait 1
+		light
+		ARVEN "The SWEET one. It says in the book: gives strength to the weary limb. I have read that page so often that it has come out."
+		KORAIDON appears at @klawf
+		ARVEN "I have made one for YOU. There. That one. So that you leave the other ones ALONE."
+		KORAIDON heart
+		"KORAIDON eats its own, and looks at the others, and does not touch them. It costs it a good deal."
+		"Then it walks up to a red block as high as a door, lowers its head, and goes straight through."
+		ARVEN "...All right. That is new."
+		"He wraps up the last bite. It takes him three tries to fold the paper."
+		set klawf fled
+		set klawf bested
+		set herb two eaten
+		ARVEN "The next one is in a mine, a long way east. It will be a while. ...I have to go. He has to have it while it is still warm."
+		"HE, he said. Then he was gone."
+		black
+		ARVEN vanishes
+		KORAIDON vanishes
+		light
+	scene The Stony Cliff Titan violet   once, talk to KLAWF, if segin left and not klawf bested and violet chosen
+		"You knock on the rock. The rock opens an eye."
+		shake
+		KLAWF !
+		"It was never a cliff."
+		battle wild KLAWF, boss, no catching
+			gone: "It lets go of its claw, snatches it up again, and runs sideways, straight into the wall. The wall gives in first."
+			ran: "It closes its eye, and is a cliff again. The hat still hangs there." ; end for now
+		shake
+		"In the hole in the wall something glows red. You hear it chew."
+		ARVEN walks to @klawf+1,1
+		ARVEN "I LEANT on that! Never mind! It has found the herb, it is coming out again, and it is BIGGER! Here, all of you, eat!"
+		heal "Rice, with everything. It is gone before you have tasted it."
+		ARVEN "SHELLDER, the eyes! And you, the claw!"
+		battle wild KLAWF, boss, no catching
+			gone: "It sinks down and becomes smaller and smaller, until at last a very ordinary crab stands there, with a hat on. It walks off sideways. It keeps the hat."
+			ran: "You jump behind ARVEN. ARVEN has nobody to jump behind." ; ARVEN goes home ; end for now
+		KLAWF vanishes
+		ARVEN "Two. Two out of five. Come round, I am cooking right here. My hands are shaking. It is the cold."
+		black
+		wait 1
+		light
+		ARVEN "The SWEET one. It says in the book: gives strength to the weary limb. I have read that page so often that it has come out."
+		MIRAIDON appears at @klawf
+		ARVEN "I have made one for YOU. There. That one. So that you leave the other ones ALONE."
+		MIRAIDON heart
+		"MIRAIDON eats its own, and looks at the others, and does not touch them. It costs it a good deal."
+		"Then it walks up to a red block as high as a door, lowers its head, and goes straight through."
+		ARVEN "...All right. That is new."
+		"He wraps up the last bite. It takes him three tries to fold the paper."
+		set klawf fled
+		set klawf bested
+		set herb two eaten
+		ARVEN "The next one is in a mine, a long way east. It will be a while. ...I have to go. He has to have it while it is still warm."
+		"HE, he said. Then he was gone."
+		black
+		ARVEN vanishes
+		MIRAIDON vanishes
+		light
+	sign @north-sign "NORTH: AREA THREE. CENTER, ARTAZON."
+	sign @cliffs-sign "THE STONY CLIFFS. PLEASE DO NOT LEAN ON THEM."
+	sign @lakes-sign "SOUTH: THE THREE LAKES."
+	sign @plateau-sign "EAST: THE PLATEAU. BRING A HAT WITH A STRING."
+	person STAKE stake-purple @44,26, faces down, until purple two
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if purple one and purple three and purple four: "Next to the tower there is a post with purple rings. The grass leans away from it. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set purple two ; set purple open
+		then: "Next to the tower there is a post with purple rings. The grass leans away from it. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set purple two
+	read @tower "From the tower you see the C of the red cliffs, and in the middle a bare ring. Something has walked round in it. Sideways."
+	item TM Metronome @46,23
+	item TM Dig @18,42
+	item Moon Stone @48,42
+	item TM Snarl @16,17
+	item Hard Stone @34,30
+	item TM Flash Cannon @56,6
+	hidden Star Piece @18,31

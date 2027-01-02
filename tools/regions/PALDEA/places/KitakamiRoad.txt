@@ -1,0 +1,85 @@
+place Kitakami Road   kind route, ground LAYOUT_PALDEA_KITAKAMI_ROAD, title Kitakami Road, music sinnoh_MUS_DPP_ROUTE209
+	north -> Mossui, offset 0
+	west -> Apple Hills, offset -20
+	north-2 -> Revelers Road, offset 60
+	door @low-caves -> Low Caves@south
+	shut @choke-carmine1, back down, until carmine bested once "The only lane into the town runs between two paddies, and somebody is standing in it with folded arms."
+	shut @choke-kieran1-orchard, back right, until kieran bested once "A straw rope across the path. ONLY IN PAIRS, says a strip of paper on it. You are one. You count again."
+	shut @choke-kieran2-east, back down, until sign two read "A straw rope across the road to the east. FIRST THE FIRST TWO SIGNS. THEN THE THIRD. THE CARETAKER."
+	scene The coach in the rice   once, on enter, if trip drawn and not briar met
+		"The coach coughs twice and stops. It is quiet. In the flat water on both sides of the road there stands a second sky, and somebody has planted rice in it."
+		"One mountain, blue, with a cloud on it like a hat. It smells of apples and of smoke."
+	person DRIVER MAN#driver @captain, faces right
+		ask "DRIVER: Back to the boat, and to CABO POCO? If she starts."
+			yes: black ; warp to Cabo Poco@37,31
+			no: "DRIVER: Good. She has only just fallen asleep."
+	person BRIAR briar#stop @briar, faces left, here if trip drawn and not briar met
+		"Three, four, five... and where is six?"
+	scene One pupil short   once, talk to BRIAR#stop, if trip drawn and not briar met
+		BRIAR faces you
+		BRIAR "...and SIX! You are my sixth! I am BRIAR. I teach at the BLUEBERRY ACADEMY, and I have been counting these children since yesterday. It comes out differently every time."
+		BRIAR "You are the one from PALDEA. You have been down THERE. In the crater. All the way. You must tell me about it! Not now. Tonight. No, now! No. Tonight."
+		BRIAR "My great-great-grandfather wrote a book about what lies under it. They laughed at him. So did I, to be quite honest, until I had read it."
+		BRIAR "But first the trip. The town is up that lane. Go on ahead, I have got to find number four. Four likes frogs."
+		set briar met
+		black
+		BRIAR vanishes
+		light
+	person CARMINE carmine#lane @31,3, faces down, here if briar met and not carmine bested once
+		"Stop."
+	person KIERAN kieran#lane @32,3, faces down, here if briar met and not carmine bested once
+		"Uh. H-hello."
+	scene No strangers   once, talk to CARMINE#lane, if briar met and not carmine bested once
+		CARMINE faces you
+		CARMINE "Stop. That is OUR town there. It is small and it is quiet and it has got no room for people who take pictures of cows."
+		KIERAN "Sis... they have only just got off the coach."
+		CARMINE "KIERAN, behind me. And you, whoever you are. CARMINE. I go to the BLUEBERRY ACADEMY, and I have got the best marks there in everything except BEHAVIOUR."
+		CARMINE "If you beat me, you may come in. You will not beat me. So that is settled."
+		battle CARMINE#lane (MIGHTYENA, NINETALES, POLTCHAGEIST)
+			beaten "That does not count! The SUN was in my eyes! It is BEHIND me! That makes it WORSE!"
+		"Behind her back the boy has put both hands over his mouth. He is trying with all his might not to look delighted."
+		KIERAN "That was... wow. Uh. I mean. I am sorry, Sis."
+		CARMINE "Tsk. FINE. I keep my word. You may come in. You may walk in the MIDDLE of the road. And do not touch the apples."
+		KIERAN "You may touch the apples a bit."
+		set carmine bested once
+		black
+		CARMINE vanishes
+		KIERAN vanishes
+		light
+	trainer KAZUO kita-m @12,23, faces right, sees 3
+		GOLEM, MUDSDALE
+		meet "You came by the coach? So you have SAT for three hours! Here one STANDS!"
+		beaten "I have to sit down."
+		talk "My grandfather laid out this paddy. It is exactly level. You can tell, because the sky does not run out of it."
+	trainer MAKOTO kita-m @9,33, faces left, sees 3
+		POLIWRATH, VOLBEAT, LUDICOLO
+		meet "The frogs taught me to battle! They sit quite still, and then they do NOT!"
+		beaten "Ribbit."
+		talk "There are forty-one frogs in this pond. A lady with a list was here earlier and counted them with me."
+	trainer MAYU kita-f @29,45, faces left, sees 3
+		MASQUERAIN, CHIMECHO
+		meet "I am practising my festival dance! You may be the DRUM!"
+		beaten "Out of step."
+		talk "Left, left, turn, and do not fall into the paddy. The last bit is the difficult one."
+	trainer SHIN UNOVA_ROUGHNECK @65,21, faces left, sees 3
+		QUAGSIRE, ARBOK, SEISMITOAD
+		meet "This road belongs to ME! ...Until five. Then I have to help with the rice."
+		beaten "It is five."
+		talk "I am only so grumpy because my boots are wet. They have been wet since I was eleven."
+	person kita-old#n27-22 @27,22, faces left
+		"I make chairs. Out of straw. Nobody ever sits in them, because they are so beautiful. I should have learnt to make ugly ones."
+	person kita-gran#n51-21 @51,21, faces left
+		before three awake: "Do you hear the drums at night? That is for the THREE who saved us. Up at the plaza stand their stones. I take them rice cakes. The cakes are always gone in the morning."
+		before town told: "They have got up! The three! They ate all my rice cakes and then they ate the PLATE!"
+		then: "I have taken my rice cakes up the other path since then. To the den. She brings the plate back. WASHED."
+	person kita-child#n43-17 @43,17, faces left
+		"If you throw in a stone, the sky goes round. I have thrown in eleven."
+	read @34,17 "NORTH: MOSSUI TOWN. WEST: THE ORCHARDS. EAST: REVELER'S ROAD. SOUTH: WHERE YOU HAVE COME FROM."
+	read @27,28 "KITAKAMI ROAD. PLEASE DO NOT FEED THE SCARECROWS."
+	item TM Grassy Terrain @67,46
+	item TM Trick @8,9
+	item TM Acrobatics @33,46
+	item TM X-Scissor @47,9
+	wild grass: SEWADDLE 24, SENTRET 18, SANDSLASH 14, CUTIEFLY 12, ILLUMISE 10, APPLIN 8, BELLSPROUT 6, FOMANTIS 5, MOUSKROW 4, TRICWE 4
+	wild water: WOOPER_PALDEA 24, POLIWHIRL 18, POLIWAG 14, CORPHISH 12, DUCKLETT 10
+	wild rods: WOOPER_PALDEA 24, POLIWHIRL 18, POLIWAG 14, CORPHISH 12, DUCKLETT 10

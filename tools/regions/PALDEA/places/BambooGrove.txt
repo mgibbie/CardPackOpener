@@ -1,0 +1,52 @@
+place Bamboo Grove   kind route, ground LAYOUT_PALDEA_BAMBOO_GROVE, title Bamboo Grove, music sinnoh_MUS_DPP_ROUTE225
+	west -> Tower Hill, offset 0
+	north -> North Lakes, offset -10
+	east -> Caph Camp, offset -10
+	east-2 -> Crater Lake, offset 30
+	door @firescourge-shrine-door -> room Firescourge Shrine   closed until blue open "A round stone door with four rings. It is hot. Somebody has tried to fry an egg on it, and it worked."
+	person BEAUTY#p1 @24,15, faces left
+		"The light falls in stripes, so I have put on stripes. Now I cannot find myself."
+	person OLD_MAN_2#p2 @35,27, faces up
+		"Every stalk here is as old as I am. They bow in the wind. I can do that too, but then I do not come up again."
+	trainer TAKEO BLACK_BELT_FRLG @53,21, faces left, sees 3
+		SCIZOR, SNEASLER
+		meet "I cut bamboo with my HAND! It hurts EVERY time!"
+		beaten "Ow. And ow."
+		talk "The girl over there in the fort cuts three at once. She says: it is a matter of SHOUTING."
+	trainer JUNE student-f2 @10,23, faces down, sees 3
+		LEAFEON, SCYTHER
+		meet "Shh! Something is rustling! It is ME! Ha!"
+		beaten "It was you behind me."
+		talk "There was a great red fish swimming through the wood last night. Through the AIR. I have not told anybody at school."
+	person MAN_2#p5 @49,36, faces right
+		before caph left: "I look at the falls. At the same time I am listening to that bell. Ding. I always think that my lunch break is over."
+		then: "It is quiet. Only the falls now. I have been here since noon and I have no idea what time it is. Wonderful."
+	sign @lakes-sign "NORTH: THE LAKE OF BIRCHES."
+	sign @hill-sign "WEST: TOWER HILL."
+	sign @cross-sign "SOUTH-EAST: THE CRATER LAKE."
+	sign @cape-sign "EAST: THE LAST CAPE. CAPH SQUAD. GOOD LUCK."
+	sign @falls-sign "FURY FALLS. THEY ARE NOT ANGRY. THEY ARE ONLY LOUD."
+	item TM Amnesia @12,35
+	item TM Calm Mind @34,11
+	item TM Outrage @10,46
+	item TM Waterfall @56,21
+	item TM Wild Charge @56,31
+	hidden Rare Candy @25,35
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: PUPITAR 24, DRAGONITE 18, ARCANINE 14, HERACROSS 12, SHELGON 10, BAMBOON 4, KITSUNOH 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18
+	room Firescourge Shrine   ground LAYOUT_PALDEA_TREASURE_SHRINE, title Bamboo Grove Firescourge Shrine
+		standing CHIYU @pedestal
+			"Four red beads hang in the air and burn. Between them swims a goldfish, and the floor under it runs like butter. It looks at you with such envy that you go quite warm."
+			cry CHIYU
+			fight, boss
+				gone: "It swims up through the rock as if it were water. Where it went there is a round hole, and a star in it."
+				caught: "You have to let the BALL cool down for a moment before you put it away."
+				ran: "It blows you a bubble. The bubble is on fire."

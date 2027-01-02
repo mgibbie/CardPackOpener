@@ -1,0 +1,42 @@
+place Apple Hills   kind route, ground LAYOUT_PALDEA_APPLE_HILLS, title Apple Hills, music sinnoh_MUS_DPP_ROUTE209
+	east -> Kitakami Road, offset 20
+	east-2 -> Mossui, offset -30
+	north -> Loyalty Plaza, offset 20
+	door @raikiri-cave -> Raikiri Cave@south
+	shut @choke-carmine2, back down, until plaque given "A straw rope over the mouth of the cave, and in the middle of it a wooden mask that grins. Something crackles behind it. WHOEVER HAS NO PLAQUE, says the mask, HAS NO BUSINESS. It is a very good mask."
+	trainer TATSUO kita-m @48,18, faces left, sees 3
+		VICTREEBEL, LUDICOLO
+		meet "I am guarding the apples! From YOU! And from the birds! More from the birds!"
+		beaten "And now they are all unguarded."
+		talk "The top apple belongs to the birds. The bottom one belongs to the ground. What is in between belongs to my aunt."
+	trainer KOSEI kita-m @14,15, faces left, sees 3
+		KRICKETUNE, KRICKETUNE, LURANTIS
+		meet "Do you know the song of the apple harvest? It has got SIXTY verses! ONE!"
+		beaten "We shall leave out the other fifty-nine."
+		talk "In verse forty somebody falls off the ladder. That is the funny one."
+	trainer MINAMI kita-f @11,21, faces left, sees 3
+		APPLETUN, FLAPPLE, DIPPLIN
+		meet "I pick one, and it has EYES! I pick the next one, and it has EYES!"
+		beaten "And this one has given up."
+		talk "You can tell them apart, it is easy. An apple does not look offended when you put it in the basket."
+	trainer KAYA KALOS_PUNK_GIRL @50,28, faces left, sees 3
+		MIGHTYENA, SHIFTRY
+		meet "You there! Give me your apple! ...You have not got one? Then TAKE one of mine!"
+		beaten "You are supposed to be AFRAID of me."
+		talk "I am the terror of the orchard. I have got a badge that says so. I made it myself, out of an apple."
+	trainer KANAME KALOS_PUNK_GUY @57,9, faces left, sees 3
+		ARIADOS, LYCANROC
+		meet "We are a GANG! There are TWO of us! She is over there by the trees!"
+		beaten "One of us has lost."
+		talk "We only once stole anything. Then we were given the whole basket, because we looked so thin. That was terrible."
+	person kita-gran#n19-46 @19,46, faces left
+		"Left orchard: sweet. Right orchard: sour. In the middle grows one tree that cannot make up its mind. I like that one best."
+	person kita-old#n54-23 @54,23, faces left
+		before plaque given: "In the cave up there by the fall lives somebody with a mask on. It flashes in there at night. I do not go there. I have got a metal roof."
+		then: "You have got the plaque of the OGRE CLAN? Then you know more than I do. I only know that they buy a great many onions."
+	read @40,12 "UP THE HILL: LOYALTY PLAZA. DOWN THE HILL: APPLES. IN THE CAVE: NO."
+	item TM Dig @29,8
+	item TM Rest @41,28
+	item TM Sunny Day @5,45
+	item TM Grassy Glide @55,46
+	wild grass: GASTLY 24, SPINARAK 18, HATENNA 14, FOMANTIS 12, MORPEKO 10, POOCHYENA 8, PICHU 6, ILLUMISE 5, CUBBLFLY 4, BERRYUM 4

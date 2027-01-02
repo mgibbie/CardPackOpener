@@ -1,0 +1,47 @@
+place Area Four Lakes   kind route, ground LAYOUT_PALDEA_AREA_FOUR_LAKES, title South Province Area Four, music sinnoh_MUS_DPP_ROUTE205
+	east -> Valley, offset 20
+	north -> Area Two South, offset 5
+	south -> Area Four Beach, offset 0
+	trainer JAIME HIKER @32,11, faces left, sees 3
+		ORICORIO, STARAVIA, SLOWKING
+		meet "I have been in every region with a rucksack! They all have ONE lake too many!"
+		beaten "Here it is three too many."
+		talk "You come from over the sea? On a SHIP? I walked. I got wet."
+	trainer PATRICIA student-f @25,33, faces right, sees 3
+		SKWOVET, PETILIL
+		meet "You are looking at my notebook! Nobody looks at my notebook!"
+		beaten "You may have a look."
+		talk "It says: lake, lake, fall, lake. That is a poem. Nobody in my class understood that either."
+	trainer JULEN FISHER @35,29, faces right, sees 2
+		TADBULB, EEVEE
+		meet "Whoever catches less has to carry the other one's rod!"
+		beaten "Give me the rod."
+		talk "You do not HAVE a rod? So now I am carrying nothing. That is heavier than you would think."
+	trainer IAGO BLACKBELT @18,46, faces down, sees 3
+		FALINKS, MAKUHITA
+		meet "One, two! One, two! You! Three!"
+		beaten "Four. Oh dear."
+		talk "I am teaching FALINKS to count. They count themselves and always come to one."
+	trainer MARC YOUNGSTER @44,49, faces down, sees 3
+		GREAVARD, MUDBRAY
+		meet "Woof! That was my dog! It was not me!"
+		beaten "Now it was me."
+		talk "There is a candle on its head. It followed me out of the graveyard. I call it DARLING."
+	person MAN#p6 @57,33, faces left
+		"From up there I saw something run round and round in the desert. It was so fast that it was nearly standing still."
+	sign @north-sign "NORTH: THE OLIVES."
+	sign @ways-sign "EAST: HOME. SOUTH: THE BEACH. WEST: YOUR OWN FAULT."
+	person STAKE stake-yellow @22,13, faces down, until yellow one
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if yellow two and yellow three and yellow four: "A post on the hill, with yellow rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set yellow one ; set yellow open
+		then: "A post on the hill, with yellow rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set yellow one
+	read @tower "The ladder of the watch tower has nine rungs. You can count the gaps."
+	item TM Fire Spin @56,29
+	item Everstone @12,28
+	item TM Rock Tomb @4,11
+	item Super Potion @56,5
+	item TM Aura Sphere @40,47
+	hidden Nugget @52,35
+	wild grass: PHANPY 24, PERSIAN 18, FLITTLE 14, ARCANINE 12, PACHIRISU 10, TOXEL 8, GRUMPIG 6, FLOETTE 5, KANGALOOP 4
+	wild water: BARBOACH 24, FLAMIGO 18, TADBULB 14, DREEPY 12, BASCULIN 10, CHEWTLE 8, BUBBALO 4
+	wild rods: BARBOACH 24, FLAMIGO 18, TADBULB 14, DREEPY 12, BASCULIN 10

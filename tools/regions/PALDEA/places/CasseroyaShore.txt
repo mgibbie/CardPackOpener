@@ -1,0 +1,56 @@
+place Casseroya Shore   kind route, ground LAYOUT_PALDEA_CASSEROYA_SHORE, title Casseroya Lake, music sinnoh_MUS_DPP_ROUTE225
+	south -> Cliffs, offset 10
+	east -> River Moor, offset 0
+	north -> Casseroya Islands, offset 0
+	north-2 -> Casseroya Falls, offset 60
+	trainer DOLORES student-f @22,28, faces up, sees 3
+		CHANSEY, AZUMARILL
+		meet "I have been sent to MEASURE the lake! I have got a RULER!"
+		beaten "Thirty centimetres so far."
+		talk "It was full last year. Now one walks where there used to be fish. Something is drinking it."
+	trainer LUNA-MARIA HIKER @50,26, faces up, sees 3
+		GARGANACL, WHISCASH
+		meet "The egg-timer on the island! I have heard it SHOUT! I have a WITNESS! I AM the witness!"
+		beaten "I withdraw my statement."
+		talk "I AM THE LORD OF THE LAKE, it shouted. In a very high voice, for something that size."
+	trainer IVAN-JOSE FISHER @35,15, faces left, sees 3
+		FLOATZEL, PYUKUMUKU
+		meet "The bite of the CENTURY! It has taken the BOAT as well!"
+		beaten "I still had my hat."
+		talk "I had a boat, a net and a sandwich. It took all three in one go. I saw it come back for the crumbs."
+	trainer OSCAR MAN_2 @41,35, faces left, sees 3
+		COPPERAJAH, WUGTRIO
+		meet "My flying taxi does not fly in this spray! It SWIMS! Badly!"
+		beaten "We have sunk."
+		talk "I fly round the lake now. It costs more. I am sorry. It is the distance."
+	trainer YAIZA BEAUTY @63,20, faces up, sees 3
+		CRYOGONAL, CLOYSTER, FROSMOTH
+		meet "All blue on one side! I have got a blue dress, a blue hat and a blue TEAM!"
+		beaten "Now I have the blues."
+		talk "The photographer said: step back a little. I have been cold since."
+	trainer LEANDRO student-m2 @66,11, faces left, sees 3
+		MISMAGIUS, GOTHITELLE
+		meet "I am reading the last page FIRST! It says: YOU LOSE!"
+		beaten "It did not say who."
+		talk "The falls are over that causeway. It is a wall of water with a path along it. One comes out clean."
+	sign @cross-sign "LAKE CASSEROYA. THE LARGEST IN PALDEA. IT USED TO BE LARGER."
+	sign @bridge-sign "SOUTH: THE CLIFFS."
+	sign @moor-sign "EAST: THE RIVER, MEDALI."
+	sign @falls-sign "NORTH: THE THREE FALLS."
+	sign @tower-sign "THE SPIT. MIND THE EDGE. THERE ARE TWO."
+	read @tower "From the tower you see islands, and between them a shadow that is as long as a street. It opens its mouth, and for a moment the whole lake leans."
+	item TM Bug Buzz @40,7
+	item TM Solar Beam @4,38
+	item TM Dragon Claw @64,40
+	item TM Giga Drain @53,20
+	hidden Big Pearl @16,22
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: HOUNDSTONE 24, AVALUGG 18, SWALOT 14, SLIGGOO 12, STARAPTOR 10, GOGOAT 8, FORRETRESS 6, DRAKLOAK 5, HONCHKROW 4, AZUMARILL 4, LUMINAY 4
+	wild water: MAGIKARP 24, PSYDUCK 18, AQUALISK 4, SNAELSTROM 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, AQUALISK 4, SNAELSTROM 4

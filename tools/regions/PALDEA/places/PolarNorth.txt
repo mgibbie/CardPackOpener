@@ -1,0 +1,53 @@
+place Polar North   kind route, ground LAYOUT_PALDEA_POLAR_NORTH, title Polar Biome, music sinnoh_MUS_DPP_ROUTE216
+	east -> Coastal North, offset 0
+	south -> Polar South, offset 0
+	person DRAYTON drayton#ice @plaza, faces down, here if not drayton bested
+		before amarys bested: "Hmm? You have not got enough seals yet. Nor have I got enough sleep."
+		before borrowed team won: "Three friends of mine are standing about here in the snow. WINTER, down in the south. RAY, by the sea. CRAIG, over in the east. Beat them all. That is my trial. I have thought for a long time about how I need not get up for it."
+		then: "Right. Now I do have to get up."
+	scene A dragon in no hurry   once, talk to DRAYTON#ice, if amarys bested and WINTER beaten and RAY beaten and CRAIG beaten and not borrowed team won
+		DRAYTON faces you
+		DRAYTON "All three? Already? WINTER rang me up. She was laughing so much that I did not understand a word. Haven't heard that for a while."
+		DRAYTON "I shall tell you what the trial was. They were supposed to have FUN. You never noticed, did you? That is how good you are at it."
+		set borrowed team won
+		DRAYTON "Give me a minute. I have to find my other shoe. Then talk to me again."
+	scene DRAYTON gets up   once, talk to DRAYTON#ice, if borrowed team won and not drayton bested
+		"He gets up. He is much taller than you had thought. He yawns, and somewhere under the ice something yawns back."
+		DRAYTON "My grandfather leads a GYM. Strictest man in the world. He says, DRAYTON, a dragon does not lie about on a sofa. I say, Grandpa, have you ever SEEN a dragon? They do nothing ELSE."
+		DRAYTON "But once a year or so they do get up. And then everybody ought to stand well back. ...Two steps would be enough. Three."
+		battle DRAYTON#ice (DRAGONITE, FLYGON, SCEPTILE, HAXORUS, KINGDRA, ARCHALUDON)
+			beaten "Aah. That was good. I am going to lie down again."
+		DRAYTON "The POLAR SEAL. That makes four. I let him win back then, you know. No. I did not. I only tell myself that. He was so strong that I felt cold. And then he did not even look glad. THAT is what gave me a turn."
+		DRAYTON "He is sitting in the club room. He has been sitting there since you got the first seal. Go and wake him up."
+		give TM Dragon Cheer "Shouted lying down, it works just as well."
+		set drayton bested
+		black
+		DRAYTON vanishes
+		light
+	trainer RAY blue-m @31,4, faces right, sees 3
+		ZEBSTRIKA, MAGNEZONE
+		meet "RAY! Like the SUN! That is why I have been put HERE!"
+		beaten "Sunset."
+		talk "DRAYTON asked if I had had fun. I said, WHAT? He said, think about it. I have thought about it. YES!"
+	trainer CRAIG blue-m @79,21, faces left, sees 3
+		RAMPARDOS, BASTIODON
+		meet "I have got two fossils with me! They have been through an ICE AGE! This is NOTHING!"
+		beaten "They would like a blanket."
+		talk "I have got to ring DRAYTON and tell him that I have lost. He is going to be so PLEASED. Odd boy."
+	trainer CATHY blue-f @86,10, faces left, sees 3
+		GRANBULL, CINCCINO, MAMOSWINE
+		meet "Whoever loses has to go into the WATER!"
+		beaten "...I meant that as a JOKE."
+		talk "It is not so bad. After a minute one does not feel a thing. After two minutes LAPRAS brings one out."
+	person blue-f#n20-35 @20,35, faces right
+		"On the other side of this wall is the real sea. It is warmer than in here. One has to let that sink in."
+	read @18,21 "POLAR PLAZA. IF SOMEBODY IS LYING HERE, IT IS DRAYTON. PLEASE GO ROUND HIM."
+	read @66,29 "ICE: THICK. ICE OVER THERE: LESS THICK."
+	item TM Breaking Swipe @49,22
+	item TM Muddy Water @66,15
+	item TM Triple Axel @91,27
+	item TM Taunt @16,32
+	fly @fly-landing
+	wild grass: SNUBBULL 24, SOLOSIS 18, CUBCHOO 14, DURALUDON 12, SANDSHREW_ALOLA 10, VULPIX_ALOLA 8, METANG 6, BEARTIC 5, PUFLUFF 4
+	wild water: FINNEON 24, SEEL 18, DEWGONG 14, LAPRAS 12, HORSEA 10, QWILFISH 8, TITANICE 4
+	wild rods: FINNEON 24, SEEL 18, DEWGONG 14, LAPRAS 12, HORSEA 10

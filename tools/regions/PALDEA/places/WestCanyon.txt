@@ -1,0 +1,32 @@
+place West Canyon   kind route, ground LAYOUT_PALDEA_WEST_CANYON, title West Province Area One, music sinnoh_MUS_DPP_ROUTE205
+	south -> Segin Camp, offset 0
+	north -> Cascarrafa, offset 15
+	north-2 -> Asado East, offset -45
+	shut @choke-kofu, back down, until kofu bested "The city gate is shut. Somebody is arguing behind it. ...WITHOUT THE WALLET! ...THE WHOLE KITCHEN! ...then run AFTER him! It sounds as though they had other things to do."
+	shut @choke-larry, back down, until geeta spoke "The warden of the desert shakes his head. Out there something runs round in a ring. He shows you his hat. Half of it is missing."
+	trainer RENATO HIKER @27,33, faces up, sees 3
+		GLIGAR, LUNATONE
+		meet "I am going up this fall! Against the water! First I shall go up YOU!"
+		beaten "Neither of the two."
+		talk "Behind the water there ought to be a cave. I have looked. My hair will never be the same."
+	person MAN#p2 @10,11, faces left
+		before kofu bested: "I wait for fish here every Tuesday. What day is it? No, do not tell me."
+		then: "Fish! It was Tuesday after all!"
+	person WOMAN_1#p3 @16,12, faces down
+		"I was born in this canyon. When somebody shouts good night, one hears it three times. One never felt lonely here."
+	trainer MATEA CAMPER @22,7, faces up, sees 3
+		EEVEE, GIRAFARIG, MABOSSTIFF
+		meet "That is the gate to the city! It is SHUT! Shall we do something else until then?"
+		beaten "I had not thought that far."
+		talk "I asked them over the wall when it opens. A fish came back."
+	sign @desert-sign "NORTH: THE ASADO DESERT."
+	sign @city-sign "NORTH: CASCARRAFA, SOUTH GATE."
+	sign @canyon-sign "SOUTH: THE BLACK FORT. THE THREE MILLS."
+	item TM Flamethrower @32,18
+	item Thunder Stone @43,10
+	item TM Trick @24,13
+	item TM Air Cutter @47,37
+	hidden Big Pearl @35,23
+	wild grass: SWABLU 24, FLITTLE 18, ROCKRUFF 14, LARVITAR 12, PRIMEAPE 10, MAKUHITA 8, GIBLE 6, YUNGOOS 5, MODRILLE 4, VOLCHIK 4
+	wild water: MARILL 24, HYPNO 18, CHEWTLE 14, BASCULIN 12, TSAREENA 10, PSYDUCK 8
+	wild rods: MARILL 24, HYPNO 18, CHEWTLE 14, BASCULIN 12, TSAREENA 10

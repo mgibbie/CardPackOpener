@@ -1,0 +1,73 @@
+place Zero Hall   kind cave, ground LAYOUT_PALDEA_ZERO_HALL, title Area Zero, music sinnoh_MUS_DPP_LAKE
+	door @lab-door -> Zero Lab@mat
+	door @mouth -> Crystal Cavern@tunnel
+	shut @choke-door, back down, until waves held "A yellow door with six corners. Crystal has grown over it like ice over a window. THE LOCKS ARE OPEN, a voice says. THE DOOR IS NOT."
+	person ARVEN arven#door @middle+-2,0, faces right, here if lock four open and not four home
+		before waves held: "That door there. Behind it is my whole childhood. Let us get it over with."
+		then: "Go in. I am coming after you, as soon as the last of them has gone. I have got something to say in there. I have been practising it for eleven years."
+	person NEMONA nemona#door @middle+2,0, faces left, here if lock four open and not four home
+		before waves held: "There is something MOVING! Up there in the dark! A LOT of something! Say when!"
+		then: "We hold the door! All THREE of us! I have got a TEAM! Go!"
+	person PENNY penny#door @middle+1,2, faces up, here if lock four open and not four home
+		before waves held: "Three signals. All of them large. I suggest that we stand in a circle. I have seen that in a film."
+		then: "I can hold the door open for eleven minutes. Perhaps twelve. Hurry, but do not RUN. Running makes NEMONA run."
+	scene Three waves SCARLET scarlet   once, talk to NEMONA#door, if lock four open and not waves held and scarlet chosen
+		NEMONA "You take the middle! I am on your left! ARVEN right! PENNY at the back! THERE THEY COME!"
+		shake
+		cry GREATTUSK
+		NEMONA "The FIRST one! That one is MINE! I mean OURS! I mean OURS!"
+		battle wild GREATTUSK, boss, no catching
+			gone: "NEMONA: Left, right, and GONE! Did you SEE us?"
+			ran: "You all run behind the nearest pillar. The dark goes quiet again, and waits." ; end for now
+		ARVEN "Chew! Swallow! NEXT one!"
+		heal "He pushes something into everybody's mouth. It is hot."
+		shake
+		cry BRUTEBONNET
+		PENNY "The second one is for me. You have to go for the top. Trust me. I have been looking at it for eight seconds."
+		battle wild BRUTEBONNET, boss, no catching
+			gone: "PENNY: Down. Told you. ...My knees are shaking. That is only the adrenaline. I LIKE it. How terrible."
+			ran: "You all run behind the nearest pillar. The dark goes quiet again, and waits." ; end for now
+		heal "ARVEN has still got something in the other pocket."
+		shake
+		cry FLUTTERMANE
+		"The third one makes no sound at all. It is simply suddenly there, and the light round it grows thin."
+		ARVEN "My turn. I am NOT twelve any more. MABOSSTIFF, take the LEFT!"
+		battle wild FLUTTERMANE, boss, no catching
+			gone: "It goes out like a lamp. In the whole hall one hears nothing but four people breathing."
+			ran: "You all run behind the nearest pillar. The dark goes quiet again, and waits." ; end for now
+		"PROFESSOR SADA: That was the last one for now. More will come. They always come. Please be quick."
+		"The crystal on the yellow door cracks from top to bottom. It opens by a hand, and then sticks."
+		PENNY "I shall hold it. With the computer and with my foot. {player}, you go first. It was you whom they called, after all."
+		heal "ARVEN: And this one is for the way. Chew it PROPERLY."
+		set waves held
+	scene Three waves VIOLET violet   once, talk to NEMONA#door, if lock four open and not waves held and violet chosen
+		NEMONA "You take the middle! I am on your left! ARVEN right! PENNY at the back! THERE THEY COME!"
+		shake
+		cry IRONTREADS
+		NEMONA "The FIRST one! That one is MINE! I mean OURS! I mean OURS!"
+		battle wild IRONTREADS, boss, no catching
+			gone: "NEMONA: Left, right, and GONE! Did you SEE us?"
+			ran: "You all run behind the nearest pillar. The dark goes quiet again, and waits." ; end for now
+		ARVEN "Chew! Swallow! NEXT one!"
+		heal "He pushes something into everybody's mouth. It is hot."
+		shake
+		cry IRONHANDS
+		PENNY "The second one is for me. You have to go for the top. Trust me. I have been looking at it for eight seconds."
+		battle wild IRONHANDS, boss, no catching
+			gone: "PENNY: Down. Told you. ...My knees are shaking. That is only the adrenaline. I LIKE it. How terrible."
+			ran: "You all run behind the nearest pillar. The dark goes quiet again, and waits." ; end for now
+		heal "ARVEN has still got something in the other pocket."
+		shake
+		cry IRONJUGULIS
+		"The third one makes no sound at all. It is simply suddenly there, and the light round it grows thin."
+		ARVEN "My turn. I am NOT twelve any more. MABOSSTIFF, take the LEFT!"
+		battle wild IRONJUGULIS, boss, no catching
+			gone: "It goes out like a lamp. In the whole hall one hears nothing but four people breathing."
+			ran: "You all run behind the nearest pillar. The dark goes quiet again, and waits." ; end for now
+		"PROFESSOR TURO: That was the last one for now. More will come. They always come. Please be quick."
+		"The crystal on the yellow door cracks from top to bottom. It opens by a hand, and then sticks."
+		PENNY "I shall hold it. With the computer and with my foot. {player}, you go first. It was you whom they called, after all."
+		heal "ARVEN: And this one is for the way. Chew it PROPERLY."
+		set waves held
+	item TM Dragon Dance @7,22
+	item TM Earth Power @43,23

@@ -1,0 +1,82 @@
+place Glaseado South   kind route, ground LAYOUT_PALDEA_GLASEADO_SOUTH, title Glaseado Mountain, music sinnoh_MUS_DPP_ROUTE216
+	south -> Tagtree Thicket, offset 80
+	west -> Glaseado West, offset 20
+	west-2 -> Montenevera, offset -20
+	south-2 -> Snow Stair, offset 0
+	north -> Glaseado Peak, offset 0
+	north-2 -> Glaseado East, offset 50
+	door @gym-door -> room Gym
+	badge ICE BADGE
+	shut @choke-ryme-foot, back down, until ryme bested "The slope to the peak. Every time that the bass drum sounds, down in the village, a little snow comes loose up there. You had better wait until the concert is over."
+	shut @choke-grusha, back down, until grusha bested "A gate across the old north run. It has been locked for years. RUN CLOSED. G. The lock is the only thing here that has no snow on it."
+	leader GRUSHA grusha @grusha, faces down, from piste run
+		FROSMOTH, BEARTIC, CETITAN, ALTARIA
+		meet "You were fast. Too fast at the third gate. I saw it." "I used to be the best at that. Then I fell, once. Since then I measure everything first. The snow, the wind, people." "I have measured you too. It does not add up. ...Let us see what is wrong with the sum."
+		beaten "...I see. I had left something out. I always leave that out."
+		won: badge ; give TM Ice Spinner ; set grusha bested ; "He pulls a key out from under his scarf. It is warm."
+		talk "This is the key to the old run. That was mine. That is where I fell." "I have not been up there since. Maybe one should open it again. Maybe one should only let somebody go through first who does not think so much." "...Thank you. I shall wax the board tonight. Only to see."
+	trainer EDUARDO student-m @36,27, faces up, sees 3
+		POLTEAGEIST, DUDUNSPARCE
+		meet "A student of snow! Each flake is different, they say! I have checked! Up to NINE!"
+		beaten "Number ten was a snowball."
+		talk "Number four and number seven were the same. I have told nobody."
+	trainer XABIER BEAUTY @66,28, faces left, sees 3
+		STARAPTOR, WEAVILE
+		meet "Every time the flags snap I think that they mean ME!"
+		beaten "And this time they did."
+		talk "I came to do a turn on the run. I have been drinking cocoa at the bottom of it for three weeks."
+	person CAMPER#p3 @56,22, faces right
+		before piste run: "You want to go to GRUSHA? Then up the piste first. He watches from here. He pretends to be looking at the hall."
+		before grusha bested: "He NODDED! When you came down! He has not nodded since I have been working here!"
+		then: "He has been up on the old run. I saw the track. One single line, right down the middle."
+	trainer EDGAR HIKER @88,24, faces down, sees 3
+		DELIBIRD, BEARTIC
+		meet "The ruins over there are full of wind! And I am full of TEA!"
+		beaten "One more, then."
+		talk "Here they built a city once, out of ice. Then there came a warm Thursday."
+	trainer MARKEL OLD_MAN_1 @25,8, faces left, sees 3
+		MABOSSTIFF, VAPOREON, WEAVILE
+		meet "At my age one does not go round a young person any more! One goes THROUGH!"
+		beaten "Round would have been better."
+		talk "The snow stair, every morning. Down to buy bread and up again. By then it is toast."
+	trainer IGNACIO SCIENTIST @101,27, faces left, sees 3
+		MAGNEZONE, MUK, HYPNO
+		meet "It is minus eleven and I am not allowed to go in until it is minus TWELVE!"
+		beaten "Minus twelve. I felt it, just then."
+		talk "I measured the snow for LEVINCIA, too. Nil. Every day, nil. They still pay."
+	person MAN#p7 @10,31, faces up
+		before ryme bested: "My wagon with the coats is stuck here. Until the singing stops, nobody is allowed up to the peak. I have put on all of the coats."
+		then: "Sold out! It was so cold at the concert. I have only this one left, and I am IN it."
+	sign @gym-sign "GLASEADO GYM. LEADER: GRUSHA." "THE COLD SHOULDER OF THE MOUNTAIN."
+	sign @cross-sign "WEST: MONTENEVERA. SOUTH: THE SNOW STAIR."
+	sign @run-sign "NORTH: THE OLD RUN. NO SLEDGES, NO SINGING."
+	sign @wood-sign "SOUTH: TAGTREE THICKET."
+	sign @stair-sign "SOUTH: THE SNOW STAIR, DALIZAPA PASSAGE."
+	sign @peak-sign "NORTH: THE PEAK."
+	item TM Overheat @100,8
+	item TM Poison Jab @105,35
+	item TM Ice Beam @4,14
+	item TM Baton Pass @64,12
+	item TM Liquidation @80,36
+	item Shiny Stone @25,36
+	hidden Nugget @85,8
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: AVALUGG 24, FRIGIBAX 18, KLEFKI 14, ZWEILOUS 12, DELIBIRD 10, GABITE 8, BEARTIC 6, WEAVILE 5, MISMAGIUS 4, DRIFBLIM 4, FAFURR 4, SNOPACH 4, ALPICO 4
+	room Gym   ground LAYOUT_PALDEA_GYM, title Glaseado Mountain Gym
+		door @field-door -> room Piste
+		person AIDE aide-m @desk+2,1, faces down
+			before ryme bested: "GRUSHA does not see anybody today. Everybody is at the concert anyway. He is not. He says that he can hear it from here." ; "...You still have to see to RYME, I think."
+			before piste run: "Test: the piste, through the door at the back. All the way up, over the ice. At the top somebody has a stopwatch. It is not about the time. That is what HE says. Everybody else says that it is about the time."
+			before grusha bested: "He is outside in front of the hall. Do not ask him about the fall. Everybody asks him about the fall."
+			then: "The stopwatch was under his pillow. He has given it back. He says he does not need it at the moment."
+	room Piste   ground LAYOUT_PALDEA_GLASEADO_SOUTH_PISTE, title Glaseado Mountain Piste
+		person MAN_2#p1 @11,5, faces down
+			before piste run: "All the way up! Without a board! On FOOT! ...Stop! One minute twenty-nine! Or thirty-nine. My glove was on it. It counts! Down with you, GRUSHA has seen it!" ; set piste run
+			then: "His own time still stands on the board. Nobody has beaten it. He has asked me to wipe it off. I have only pretended."
+		sign @rules "THE PISTE." "THE ICE DECIDES WHERE YOU GO. YOU ONLY DECIDE WHEN."

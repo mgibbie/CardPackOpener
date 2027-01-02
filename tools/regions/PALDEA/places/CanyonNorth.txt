@@ -1,0 +1,95 @@
+place Canyon North   kind route, ground LAYOUT_PALDEA_CANYON_NORTH, title Canyon Biome, music sinnoh_MUS_DPP_ROUTE206
+	east -> Terarium Plaza, offset -30
+	north -> Polar South, offset 0
+	south -> Canyon South, offset 0
+	door @cavern -> Chargestone Upper@south
+	shut @choke-amarys-seam, back down, until amarys bested "The seam between the sand and the snow. A shutter as thick as an arm. THREE SEALS, says the lamp."
+	person AMARYS amarys#course @rest, faces down
+		before carmine bested four times: "You are not on my timetable yet. I do not say that to be unkind. I say it at 14:02."
+		before course run: "Good day. You are on time. That is a good beginning."
+		before amarys bested: "You have got forty seconds to catch your breath. Thirty-nine."
+		then: "I have put a gap in my timetable. 15:00 to 15:10. It says NOTHING there. I have been looking at it all morning. It is thrilling."
+	scene Ten rings over the canyon SCARLET scarlet   once, talk to AMARYS, if carmine bested four times and not course run and scarlet chosen
+		AMARYS faces you
+		AMARYS "I am AMARYS. I want to become a pilot. A pilot has to do two things: the right thing, and at the right time. Everybody else practises the first one."
+		AMARYS "Ten rings hang over the canyon. You ride through them on your animal. You have got one minute. I have prepared a herb for it. With that it can stay up in the air a little longer. It tastes of soap. I have told it so beforehand."
+		"KORAIDON sniffs at the herb, eats it, makes a face, and then there is suddenly a great deal of air under its feet."
+		choose "The first ring hangs low. The wind comes from the left." Lean left, Lean right, Close your eyes
+			Lean left: "Through! And through the next one as well, and the one after that!"
+			Lean right: "The ring is on the left. You are on the right. Then you are in the river." ; AMARYS "Eleven seconds. Once more, please." ; end for now
+			Close your eyes: "It was a beautiful feeling. Then it was a wet one." ; AMARYS "Four seconds. Once more, please." ; end for now
+			leave: AMARYS "A start can be put off. A landing cannot. I shall wait." ; end for now
+		choose "Ring five is full of MAGNEMITE. They hum. They look friendly." Straight through, Round them, Hum back
+			Straight through: "Bzzt. Your hair is standing on end, and so is KORAIDON's, which does not have any." ; AMARYS "Too early by far. Once more, please." ; end for now
+			Round them: "Round them, up, and through from behind! Nobody had said that one has to go through from the FRONT!"
+			Hum back: "They are so surprised that they let you through, and hum the second part with you."
+			leave: AMARYS "You are turning back? That is also punctual, in its way. I shall wait." ; end for now
+		choose "Ring ten, right at the end, and the wing is getting heavy. Six seconds." Dive, Climb, Ask nicely
+			Dive: "You fold yourselves up and FALL, and the last ring comes up like a well, and THROUGH!"
+			Climb: "You are very high up. The ring is very far down. It is a wonderful view." ; AMARYS "Sixty-eight seconds. Once more, please." ; end for now
+			Ask nicely: "You say PLEASE into its ear. Nobody has ever said that to it up here. It gives you everything that it has got, and THROUGH!"
+			leave: AMARYS "Nine rings. Nine is a good number. It is not ten. I shall wait." ; end for now
+		AMARYS "Fifty-nine seconds. That leaves ONE. What did you do with it?"
+		"You say that you looked down. It was very beautiful there."
+		AMARYS "...I have flown this course four hundred times. I have never looked down. Please give me a moment. Do talk to me again after it."
+		set course run
+	scene Ten rings over the canyon VIOLET violet   once, talk to AMARYS, if carmine bested four times and not course run and violet chosen
+		AMARYS faces you
+		AMARYS "I am AMARYS. I want to become a pilot. A pilot has to do two things: the right thing, and at the right time. Everybody else practises the first one."
+		AMARYS "Ten rings hang over the canyon. You ride through them on your animal. You have got one minute. I have prepared a herb for it. With that it can stay up in the air a little longer. It tastes of soap. I have told it so beforehand."
+		"MIRAIDON sniffs at the herb, eats it, makes a face, and then there is suddenly a great deal of air under its feet."
+		choose "The first ring hangs low. The wind comes from the left." Lean left, Lean right, Close your eyes
+			Lean left: "Through! And through the next one as well, and the one after that!"
+			Lean right: "The ring is on the left. You are on the right. Then you are in the river." ; AMARYS "Eleven seconds. Once more, please." ; end for now
+			Close your eyes: "It was a beautiful feeling. Then it was a wet one." ; AMARYS "Four seconds. Once more, please." ; end for now
+			leave: AMARYS "A start can be put off. A landing cannot. I shall wait." ; end for now
+		choose "Ring five is full of MAGNEMITE. They hum. They look friendly." Straight through, Round them, Hum back
+			Straight through: "Bzzt. Your hair is standing on end, and so is MIRAIDON's, which does not have any." ; AMARYS "Too early by far. Once more, please." ; end for now
+			Round them: "Round them, up, and through from behind! Nobody had said that one has to go through from the FRONT!"
+			Hum back: "They are so surprised that they let you through, and hum the second part with you."
+			leave: AMARYS "You are turning back? That is also punctual, in its way. I shall wait." ; end for now
+		choose "Ring ten, right at the end, and the wing is getting heavy. Six seconds." Dive, Climb, Ask nicely
+			Dive: "You fold yourselves up and FALL, and the last ring comes up like a well, and THROUGH!"
+			Climb: "You are very high up. The ring is very far down. It is a wonderful view." ; AMARYS "Sixty-eight seconds. Once more, please." ; end for now
+			Ask nicely: "You say PLEASE into its ear. Nobody has ever said that to it up here. It gives you everything that it has got, and THROUGH!"
+			leave: AMARYS "Nine rings. Nine is a good number. It is not ten. I shall wait." ; end for now
+		AMARYS "Fifty-nine seconds. That leaves ONE. What did you do with it?"
+		"You say that you looked down. It was very beautiful there."
+		AMARYS "...I have flown this course four hundred times. I have never looked down. Please give me a moment. Do talk to me again after it."
+		set course run
+	scene AMARYS to the second   once, talk to AMARYS, if course run and not amarys bested
+		AMARYS "The moment is over. It took nineteen seconds. I have looked. You were right."
+		AMARYS "I shall tell you something that I have calculated. If KIERAN goes on like this he will collapse in eleven days. I have told him so. He said, then I have got ten. Please be strong. I mean that precisely."
+		battle AMARYS (SKARMORY, EMPOLEON, REUNICLUS, SCIZOR, METAGROSS)
+			beaten "Four minutes, twelve seconds. My shortest defeat. And my best."
+		AMARYS "The CANYON SEAL. It weighs exactly thirty grams. The shutter in the seam will open in three, two, one."
+		"Somewhere something goes CLACK. Cold air runs over the sand."
+		AMARYS "DRAYTON is the last one. He is in the POLAR part. He will be lying down. Do not let that deceive you. He had everything worked out long before I had even switched on my watch."
+		give TM Hard Press "Three seconds of it are enough."
+		set amarys bested
+	trainer RAMONA blue-f @32,10, faces left, sees 3
+		HITMONTOP, SCRAFTY
+		meet "Round and round and round and ROUND! That is how one digs a CANYON!"
+		beaten "I am dizzy."
+		talk "Water did the same thing. It only took longer, and it did not get dizzy."
+	trainer CHUN blue-m @48,11, faces left, sees 3
+		PLUSLE, MINUN, ELECTIVIRE
+		meet "Plus and minus! What does that make? Right! TROUBLE!"
+		beaten "That makes nought."
+		talk "They hold hands when they sleep. If one lets go the light goes out."
+	trainer DANYO blue-m @32,19, faces right, sees 3
+		GOLURK, MAGNEZONE
+		meet "I have climbed right to the TOP! There is a CEILING there!"
+		beaten "And now I am at the bottom again."
+		talk "I knocked on it. Something knocked BACK. It was only the WAILORD."
+	person blue-f#n77-15 @77,15, faces left
+		"From here you can see how it snows over there, and here I have got sunburn. I have drawn a line on my arm."
+	read @38,9 "CANYON. NORTH: THE COLD. SOUTH: THE PLAZA AND THE GARDEN. IN THE ROCK: PLEASE DO NOT TOUCH ANYTHING THAT SPARKS."
+	item TM Skitter Smack @26,5
+	item TM Supercell Slam @4,20
+	item TM Meteor Beam @75,11
+	item TM Feather Dance @74,26
+	fly @44,11
+	wild grass: FLETCHLING 24, JOLTIK 18, DRILBUR 14, CRANIDOS 12, SINISTEA 10, SCRAGGY 8, MALAMAR 6, GOLETT 5, TREECKO 3, JUNGORE 4, SHARMOR 4
+	wild water: HORSEA 24, ALOMOMOLA 18, BASCULIN 14, LANTURN 12, CHINCHOU 10
+	wild rods: HORSEA 24, ALOMOMOLA 18, BASCULIN 14, LANTURN 12, CHINCHOU 10

@@ -1,0 +1,159 @@
+place Underdepths   kind cave, ground LAYOUT_PALDEA_UNDERDEPTHS, title Underdepths, music sinnoh_MUS_DPP_LAKE
+	door @shaft -> Zero Lab Machine@shaft
+	scene Under the lowest floor   once, on enter, if disk given and not descent begun
+		BRIAR appears at @12,6
+		CARMINE appears at @14,6
+		KIERAN-CHAMPION appears at @15,7
+		"The disk goes into the slot. The lift thinks about it. Then it goes down, further than you would have thought possible, and when the door opens, it SINGS in here."
+		BRIAR "It is true. It is all TRUE. He wrote: THE WALLS HUM. They HUM! Do you hear that? That is a G!"
+		CARMINE "It is beautiful. I hate it. I have got no reception down here."
+		BRIAR "Everybody stays together! That is the most important rule! I have written it down for you! Everybody has got a... where is KIERAN?"
+		KIERAN-CHAMPION leaves south
+		CARMINE "KIERAN! He is just going OFF! He has not said a WORD the whole way down! {player}, you are faster than I am. Please."
+		set descent begun
+		black
+		BRIAR vanishes
+		CARMINE vanishes
+		light
+	standing GLIMMORA @13,13, here if descent begun
+		"A flower of crystal stands in the middle of the stone bridge. It turns its head."
+		fight, boss
+			gone: "The petals fold up, one after another. The bridge is free."
+			ran: "It goes on standing there. Flowers have got time."
+	standing NOIVERN @20,31, here if descent begun
+		"Something is hanging from the roof with its ears towards you. It has been able to hear you since the lift."
+		fight, boss
+			gone: "A beat of wings, and then only the humming."
+			ran: "It pulls its wings up over its eyes again."
+	standing GARGANACL @24,55, here if descent begun
+		"A tower of salt. It has got arms. It lifts one of them, politely."
+		fight, boss
+			gone: "It sits down beside the path and lets you by."
+			ran: "It lowers its arm again."
+	person KIERAN kieran-champion#deep @8,43, faces up, here if descent begun and not kieran bested deep
+		"Stay where you are."
+	scene To be first for once   once, talk to KIERAN#deep, if descent begun and not kieran bested deep
+		KIERAN faces you
+		KIERAN "I want to be there first. Just ONCE. You were the first one with HER. You were the first one down here in the crater. You are always already standing there when I arrive."
+		KIERAN "If I get there first, and it comes to ME... then it was worth it. All those nights. Do you understand? Then there would be something that is only mine."
+		KIERAN "I know that I am going to lose. I have calculated it. I am doing it all the same. Perhaps I am too tired to do it right, and then it will go right."
+		battle KIERAN#deep (INCINEROAR, DRAGONITE, GRIMMSNARL, PORYGON-Z, HYDRAPPLE)
+			beaten "That was the best one of all. And it was STILL not enough."
+		"He laughs, quite briefly. It is not a good laugh. Then he looks past you, into the dark, where it is shining, and runs."
+		KIERAN leaves south
+		set kieran bested deep
+	person KIERAN kieran-champion#bottom @23,46, faces up, here if kieran bested deep and not terapagos calm
+		before terapagos loose: "It is so SMALL. Look. It is asleep."
+		then: "I did that. That was me. It was ASLEEP."
+	person TERAPAGOS TERAPAGOS#asleep @bottom, faces down, here if kieran bested deep and not terapagos calm
+		before terapagos loose: "A little tortoise of crystal, no bigger than a loaf of bread. It is breathing. Every time it breathes the whole cave gets a little lighter."
+		then: "A whole world of crystal stands on its back, with seas and mountains, and it turns. Underneath, quite small, two eyes. They are afraid."
+	scene The thing in the jewel box   once, talk to KIERAN#bottom, if kieran bested deep and not terapagos loose
+		BRIAR enters from north to @21,45
+		CARMINE enters from north to @22,47
+		BRIAR "There... there it is. HEATH. He drew it EXACTLY like that. TERAPAGOS. Oh, Great-great-grandfather. They wrote FANCY."
+		KIERAN "I was here first."
+		CARMINE "KIERAN. Do not. Let it sleep."
+		KIERAN "I was here FIRST!"
+		"He throws. It is a MASTER BALL, and it does not miss. It does not shake, not even once. It clicks."
+		black
+		TERAPAGOS vanishes
+		light
+		KIERAN "I have... I have got it. It is mine. {player}, I have GOT it! Now battle me! Now I am... TERAPAGOS! Show them! Show them EVERYTHING!"
+		TERAPAGOS appears at @bottom
+		"It comes out and blinks. It does not understand what he wants. He holds the big crystal up over it, the one that makes things shine. And it shines. And it goes on shining. And it does not stop."
+		shake
+		KIERAN "That... that is enough. STOP. That is enough! It does not HEAR me! The BALL... the BALL has burst!"
+		BRIAR "It is taking in the light of the whole CRATER! Everybody back! KIERAN, LET GO!"
+		cry TERAPAGOS
+		battle wild TERAPAGOS, boss, no catching
+			gone: "It staggers. For one breath it is small again. Then all the crystals in the cave begin to ring at once."
+			ran: "You all throw yourselves behind the crystal tree. The light runs over you like water. It is looking for its way home." ; BRIAR vanishes ; CARMINE vanishes ; end for now
+		set terapagos loose
+		black
+		BRIAR vanishes
+		CARMINE vanishes
+		light
+	scene Side by side with KIERAN   once, talk to KIERAN#bottom, if terapagos loose and not terapagos calm
+		"He is sitting on the floor. His hair has fallen into his face. He looks as he did on the first day, between the paddies."
+		KIERAN "I always thought that one only has to get STRONG, and then it all comes right. And now I am strong, and look at it. It is crying. I made it cry."
+		"You hold out your hand to him. He looks at it. It takes a while. Then he takes it, and you pull."
+		KIERAN "...Together? Uh. I have never... I do not know how one does that. I only know you from the FRONT."
+		CARMINE enters from north to @22,47
+		CARMINE "SINISTCHA! Tea for everybody! And YOU two, stop TALKING, and do SOMETHING!"
+		heal "It tastes of grass and of home. Your team stands up again, one after another."
+		shake
+		KIERAN "HYDRAPPLE! Left! {player}, RIGHT! We are NOT hurting it! We are only bringing it HOME!"
+		cry TERAPAGOS
+		battle wild TERAPAGOS, boss
+			gone: "The great crystal world goes out, mountain by mountain. What is left is a little tortoise, and it is so tired that it lays its chin on your shoe. Then it looks at your belt. It finds an empty BALL by itself and climbs in." ; give pokemon TERAPAGOS
+			caught: "The great crystal world goes out, mountain by mountain, and then it is in the BALL, and it is dark in there, and quiet, and it is asleep before it has stopped shaking."
+			ran: "You pull each other behind the crystal tree. KIERAN does not let go of your sleeve." ; CARMINE vanishes ; end for now
+		black
+		TERAPAGOS vanishes
+		light
+		"It is quiet. Only the walls are still humming. A G."
+		KIERAN "I was jealous."
+		KIERAN "I have never said that out loud. I was so jealous of you that my stomach hurt. You could do everything. And you were NICE as well. If you had been mean it would have been so much easier."
+		KIERAN "And I thought, if I am like you, then she will like me. Then everybody will. And then I was not like you at all. I was only alone, with a good average."
+		CARMINE "We ought to have told you about HER. On the same evening. That was my fault, KIERAN. I am... I am sorry."
+		"She has said it. It is only one word, if one says it quickly. He looks at her as if she had just grown wings."
+		KIERAN "...Did you get that written down somewhere, Sis?"
+		BRIAR enters from north to @21,45
+		BRIAR "I have been crying behind that crystal for ten minutes. I have written eleven pages. They are all wet. HEATH was RIGHT. He was right about EVERYTHING. I am going to write it all down, and nobody is ever going to put FANCY in the margin again."
+		KIERAN "{player}. Could we... I know that one cannot do that. But could we start again? From the beginning? As FRIENDS?"
+		"He holds up his hand, quite flat, in the air. This time it does not take you a moment."
+		KIERAN "Wowzers."
+		set terapagos calm
+		"The way up is long. CARMINE counts the steps, and BRIAR counts the people, and it comes out right. Four. On the last step KIERAN asks what you actually have on your sandwiches."
+		black
+		KIERAN vanishes
+		CARMINE vanishes
+		BRIAR vanishes
+		warp to Zero Gate@15,13
+	standing WALKINGWAKE @43,10, here if terapagos calm
+		"Long legs, a long neck, and a crest like a wave just before it breaks. Where it treads there are puddles, and the puddles are boiling."
+		cry WALKINGWAKE
+		fight, boss
+			gone: "It strides away over the water, and the water lets it."
+			caught: "It is steaming a little out of the BALL. It smells of bath."
+			ran: "It takes ONE step after you. It is as long as your whole run."
+	standing IRONLEAVES @42,24, here if terapagos calm
+		"It has got antlers of green light, and it does not stand on the ground. It stands a hand above it, so as not to step on anything."
+		cry IRONLEAVES
+		fight, boss
+			gone: "It jumps, and does not come down again."
+			caught: "On the BALL there is growing, very small, a leaf. You do not water it. It grows."
+			ran: "It looks at you like somebody who has got plenty of time, and a sword on each side."
+	standing GOUGINGFIRE @8,45, here if terapagos calm
+		"It has got a mane of smoke, and a beard of fire, and it is sitting there like somebody by his own hearth."
+		cry GOUGINGFIRE
+		fight, boss
+			gone: "It gets up, sighs, and takes its fire with it. It gets cold at once."
+			caught: "Your belt is warm now. In winter you will be glad of it."
+			ran: "It pokes about in its beard until it burns properly again."
+	standing RAGINGBOLT @24,32, here if terapagos calm
+		"First you see the legs. Then for a long time neck. Then, far up, somebody who is looking down at you as if from a balcony."
+		cry RAGINGBOLT
+		fight, boss
+			gone: "The neck goes round the corner first. The rest follows, a good while later."
+			caught: "You hold the BALL against your ear. In there it is thundering, far away, over somebody else's hills."
+			ran: "It can see you for a very long way."
+	standing IRONBOULDER @15,55, here if terapagos calm
+		"A block of stone with edges like a knife. It is the only thing down here that has not got one speck of dust on it."
+		cry IRONBOULDER
+		fight, boss
+			gone: "It turns on the spot, exactly halfway, and goes."
+			caught: "The BALL lies quite still in your hand. It does not roll any more, whichever way you hold it."
+			ran: "It stands there. It is good at that."
+	standing IRONCROWN @43,44, here if terapagos calm
+		"It is wearing a crown, and it has sharpened it. It looks at your shoes, then at your hair. It has seen better."
+		cry IRONCROWN
+		fight, boss
+			gone: "It takes one step back. For a king that is a great deal."
+			caught: "It goes into the BALL as one gets into a coach."
+			ran: "It has not noticed that you are leaving. It WANTS you to know that it has not noticed."
+	read @24,41 "A tree of crystal, and it has every colour there is. Something under it is asleep."
+	item Protein @43,12
+	item Full Restore @29,53
+	item Max Elixir @6,38

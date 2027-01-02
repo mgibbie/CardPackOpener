@@ -1,0 +1,14 @@
+place South Sea Palms   kind route, ground LAYOUT_PALDEA_SOUTH_SEA_PALMS, title South Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	east -> Cabo Poco, offset 0
+	north -> South Sea Reef, offset -20
+	trainer ELIAN SWIMMER_M_LAND @37,29, faces up, sees 3
+		FLOATZEL, MANTINE
+		meet "Three islands! I swim one round a day! You are my FOURTH!"
+		beaten "I am going under. In a dignified way."
+		talk "The palm in the middle has exactly one coconut. I have been waiting for it since May."
+	read @isle "Half buried in the sand, a bottle with a letter in it: WHOEVER FINDS THIS, I AM FINE, I ONLY WANTED TO WRITE TO SOMEBODY."
+	item TM Iron Head @18,12
+	item Calcium @35,24
+	hidden Big Pearl @14,34
+	wild water: BUIZEL 24, SANDRAY 18, QWILFISH 14, STARPHIN 12, ARROKUDA 10, SKRELP 8
+	wild rods: BUIZEL 24, SANDRAY 18, QWILFISH 14, STARPHIN 12, ARROKUDA 10

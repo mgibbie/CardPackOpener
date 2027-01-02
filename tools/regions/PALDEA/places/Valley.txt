@@ -1,0 +1,72 @@
+place Valley   kind route, ground LAYOUT_PALDEA_VALLEY, title South Province Area One, music sinnoh_MUS_DPP_ROUTE201
+	south -> Lighthouse Hill, offset 30
+	north -> Los Platos, offset 20
+	east -> Valley Lakes, offset -20
+	east-2 -> Valley Ruins, offset 30
+	west -> Area Four Lakes, offset -20
+	shut @choke-katy-south, back right, until katy bested "A farm gate over the track. OLIVES ROLLING, says a board. ASK IN CORTONDO."
+	scene On its back scarlet   once, on enter by south, if ball given and not ride ridden and scarlet chosen
+		"The BALL on your belt rattles. It opens by itself."
+		KORAIDON appears at @46,55
+		KORAIDON jumps
+		"KORAIDON stretches one leg after the other. Then it lies down across the road and looks at you over its shoulder."
+		"It cannot fight. But it can RUN."
+		give BICYCLE "The school's telephone calls it a RIDE PERMIT, and puts it with your things. You ride KORAIDON as you would ride a bicycle. It is a good deal warmer."
+		set ride ridden
+		KORAIDON vanishes
+	scene On its back violet   once, on enter by south, if ball given and not ride ridden and violet chosen
+		"The BALL on your belt rattles. It opens by itself."
+		MIRAIDON appears at @46,55
+		MIRAIDON jumps
+		"MIRAIDON stretches one leg after the other. Then it lies down across the road and looks at you over its shoulder."
+		"It cannot fight. But it can RUN."
+		give BICYCLE "The school's telephone calls it a RIDE PERMIT, and puts it with your things. You ride MIRAIDON as you would ride a bicycle. It is a good deal warmer."
+		set ride ridden
+		MIRAIDON vanishes
+	trainer LUKA FISHER @43,51, faces left, sees 3
+		CHEWTLE, YUNGOOS
+		meet "My CHEWTLE bites everything once!"
+		beaten "It bit itself."
+		talk "It has bitten the bridge, the sign and me. It is a sort of handshake."
+	trainer PAULA PICNICKER @24,42, faces left, sees 3
+		SLAKOTH, FIDOUGH
+		meet "Sit down and have a biscuit! After the battle!"
+		beaten "Oh well, the biscuit then."
+		talk "The dog IS the dough. Do not eat the dog. I have to say that to everybody."
+	trainer LUCIA HIKER @26,34, faces up, sees 3
+		ROLYCOLY, NACLI
+		meet "I climb hills, and then I carry pieces of them home!"
+		beaten "My knees have given in before I did."
+		talk "One of these eats stones and the other one IS a stone. They get on well."
+	trainer AXEL student-m2 @39,31, faces left, sees 3
+		SQUAWKABILLY, FLETCHLING
+		meet "You are new! New people always look left and right at the same time!"
+		beaten "Lost! My bird will tell everybody!"
+		talk "It is. Listen to it. Up there. It is telling everybody."
+	trainer RUBEN GENTLEMAN @34,9, faces left, sees 3
+		GULPIN, WOOPER_PALDEA
+		meet "I sweep up at the ACADEMY. On my day off I let others make the mess!"
+		beaten "And now I have to sweep up after THAT."
+		talk "That BALL on the tower has nine hundred panes. Ask me how I know."
+	trainer PERE FISHER @43,14, faces left, sees 3
+		AZURILL, HOUNDOUR
+		meet "Shh! You are frightening the... Oh, there it goes."
+		beaten "There goes the other one too."
+		talk "There is a spring behind the western hill. Somebody throws coins into it. Somebody else takes them out. I do not know anything about that."
+	person STAKE stake-purple @12,23, faces down, until purple one
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if purple two and purple three and purple four: "By the spring there is a post with purple rings. All the coins lie on the other side. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set purple one ; set purple open
+		then: "By the spring there is a post with purple rings. All the coins lie on the other side. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set purple one
+	sign @lakes-sign "EAST: THE THREE LAKES."
+	sign @ruins-sign "SOUTH-EAST: THE OLD COLUMNS. PLEASE DO NOT PULL ANYTHING OUT OF THE GROUND THERE. ANYTHING AT ALL."
+	sign @valley-sign "SOUTH PROVINCE, AREA ONE." "NORTH: LOS PLATOS. SOUTH: THE LIGHTHOUSE."
+	item Zinc @10,45
+	item TM Protect @54,27
+	item Poke Ball @6,57
+	item Super Potion @54,9
+	item Antidote @36,42
+	hidden Fresh Water @7,20
+	hidden Nugget @25,15
+	wild grass: SHROODLE 24, HATENNA 18, COMBEE 14, SQUAWKABILLY 12, APPLIN 10, MASCHIFF 8, MANKEY 6, ROOKIDEE 5, SPARRUFF 4, CUBBUG 4
+	wild water: FLAMIGO 24, SLOWPOKE 18, DREEPY 14, MAGIKARP 12, BUIZEL 10, GOOMY 8, FLOATOY 4
+	wild rods: FLAMIGO 24, SLOWPOKE 18, DREEPY 14, MAGIKARP 12, BUIZEL 10

@@ -1,0 +1,31 @@
+place East Beach   kind route, ground LAYOUT_PALDEA_EAST_BEACH, title East Province Area One, music sinnoh_MUS_DPP_ROUTE213
+	west -> East Slopes, offset 0
+	east -> East Sea Beach, offset 0
+	shut @choke-dondozo-sea, back left, until dondozo bested "The first wave pushes you back, the second one turns you round, and the third one puts you on the sand with your shoes side by side."
+	person TUBER_F#p1 @21,23, faces right
+		"I have built a castle for my FINIZEN! It does not fit in! It says that it is the thought that counts!"
+	trainer OMAR FISHER @20,36, faces right, sees 3
+		VAROOM, MAREANIE
+		meet "I fly the taxi between here and the city! When I have a bite, you have to WAIT!"
+		beaten "I have not got a bite. I have got you."
+		talk "One WATTREL took my sandwich and my timetable. It has been flying my route ever since."
+	trainer MONICA SWIMMER_M_LAND @22,17, faces left, sees 3
+		SHELLOS, FINIZEN
+		meet "I swim to the reef and back! Every day! The back part is done by the sea!"
+		beaten "It has thrown me out again."
+		talk "Past the reef one cannot get at all. It is like swimming up a waterfall that lies on its side."
+	trainer ROSARIO student-f @10,27, faces up, sees 3
+		ORICORIO, HOUNDOOM
+		meet "Here I can read in peace! Until you came, I mean!"
+		beaten "Chapter four. She loses."
+		talk "It ends well, I think. I always read the end first, and then I know whether I want to go there."
+	sign @beach-sign "THE LONG BEACH." "IF YOU MEET YOURSELF, YOU HAVE TURNED ROUND."
+	sign @reef-sign "THE REEF. UP TO HERE."
+	item TM Sunny Day @18,46
+	item TM Seed Bomb @3,9
+	item Pearl @23,11
+	item TM Thunder Fang @4,44
+	hidden Heart Scale @24,29
+	wild grass: MURKROW 24, SPIDOPS 18, DEERLING 14, SHROODLE 12, GULPIN 10, PIKACHU 8, TANDEMAUS 6, MAKUHITA 5, AGNITE 4, SCURLEY 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

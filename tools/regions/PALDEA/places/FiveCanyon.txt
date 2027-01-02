@@ -1,0 +1,44 @@
+place Five Canyon   kind route, ground LAYOUT_PALDEA_FIVE_CANYON, title South Province Area Five, music sinnoh_MUS_DPP_ROUTE209
+	west -> Valley Lakes, offset 0
+	north -> Stony Cliffs, offset -50
+	east -> Spiral Mountain, offset 0
+	south -> Five Swamp, offset 0
+	trainer LEIRE BLACKBELT @15,24, faces down, sees 3
+		GALLADE, HAWLUCHA
+		meet "The path is exactly as wide as I am! Come on!"
+		beaten "It is wider than I thought."
+		talk "Two blocks of red stone. They used to be one, before the river wanted to go through."
+	trainer MAR HIKER @35,30, faces left, sees 3
+		HITMONLEE, MUDBRAY
+		meet "I have walked from the lakes without putting my bag down ONCE!"
+		beaten "So. Now I have put it down."
+		talk "In it there is a bigger bag."
+	trainer RICARDO student-m2 @17,37, faces right, sees 3
+		BOUNSWEET, CHEWTLE
+		meet "I am NOT reading! I am FISHING! The book is the bait!"
+		beaten "It has been eaten as far as chapter two."
+		talk "On the island in the lake there is something round. I have sworn not to swim there until I have finished the chapter."
+	trainer IVAN MAN_2 @39,12, faces right, sees 3
+		KLEFKI, WIGGLYTUFF
+		meet "I am walking home from work! For the third day! I think that I got off one stop too early!"
+		beaten "It was the wrong line."
+		talk "The view is so much better than in the train. There is also more of it."
+	trainer VALENTINA WOMAN_3 @51,29, faces left, sees 3
+		SINISTEA, APPLIN
+		meet "I have been boiling this egg since noon! Keep me company!"
+		beaten "It is done. So am I."
+		talk "Hard. Just as my mother made them. She was not a good cook."
+	person HIKER#p6 @16,15, faces down
+		"Before these canyons were swamp, they were sea. And before that, mountain. I find that very restful."
+	sign @canyon-sign "SOUTH PROVINCE, AREA FIVE."
+	sign @swamp-sign "SOUTH: THE PLANK SWAMP. WALK ON THE PLANKS. THEY ARE THE FLAT ONES."
+	sign @hill-sign "EAST: SPIRAL MOUNTAIN."
+	item TM Water Pulse @41,41
+	item TM Drain Punch @51,17
+	item TM Calm Mind @11,6
+	item TM Rest @7,34
+	item Hyper Potion @57,46
+	hidden Nugget @37,5
+	wild grass: LITLEO 24, AXEW 18, PAWNIARD 14, SCATTERBUG 12, CRABRAWLER 10, STARAPTOR 8, TALONFLAME 6, CROAGUNK 5, TALKOO 4
+	wild water: MAGIKARP 24, PSYDUCK 18, FINJOY 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, FINJOY 4

@@ -1,0 +1,59 @@
+place Area Three   kind route, ground LAYOUT_PALDEA_AREA_THREE, title South Province Area Three, music sinnoh_MUS_DPP_ROUTE203
+	west -> Mesagoza, offset 0
+	south -> Stony Cliffs, offset 0
+	east -> Artazon, offset 0
+	shut @choke-klawf, back left, until klawf bested "Red blocks all over the road, and prints beside them that go from right to left and from right to left. It is the thing in the cliffs, south of here."
+	trainer NICO student-m2 @27,23, faces up, sees 3
+		LUXIO, SHROOMISH
+		meet "I wanted to go to ARTAZON to draw flowers! Now I am drawing rubble!"
+		beaten "You may have the rubble."
+		talk "I have drawn forty-one stones. Number nine is rather good."
+	trainer NORA student-f @37,26, faces up, sees 3
+		LUVDISC, IGGLYBUFF
+		meet "My partner and I have a song! One, two..."
+		beaten "We lost the beat. We lost everything."
+		talk "There is somebody in LEVINCIA who can talk for nine hours without a pause. It is my dream."
+	trainer ADRIAN MAN_2 @45,14, faces left, sees 3
+		LITLEO, YUNGOOS
+		meet "I work in the city. I came here to shout at a wall! Now I have found somebody!"
+		beaten "That felt good, actually."
+		talk "The red wall gives back everything you shout. Three seconds later, and politer."
+	person SINNOH_POKEFAN_F#p4 @33,34, faces left
+		before klawf bested: "I sell flowers in MESAGOZA. That is to say, I sell what was left of the flowers after four days on THIS road."
+		then: "Road open! Tulips! Fresh ones! Sunflowers that do not even bite!"
+	trainer AMAIA student-f @12,26, faces up, sees 3
+		HAPPINY, FLABEBE
+		meet "HAPPINY has an egg, and I have a stone, and we have swapped!"
+		beaten "We are swapping back."
+		talk "It is a very good stone. It says thank you, in its way."
+	trainer LAIA HIKER @40,21, faces up, sees 3
+		TOXEL, SPOINK
+		meet "I am on my way up to the wall, to look OVER it!"
+		beaten "I am still too short."
+		talk "They say that on a clear night light comes out of it. I have a tent, a flask, and a cousin."
+	person OFFICIAL league-m @center+4,2, faces down
+		before NICO beaten and NORA beaten and ADRIAN beaten and AMAIA beaten and LAIA beaten: "The LEAGUE wants to know how the trainers out here are getting on. Beat NICO, NORA, ADRIAN, AMAIA and LAIA, and I can write that down. I have a prize, and it rings when I walk."
+		once: "All five! Here. Now I can creep up on POKéMON again." ; give Shell Bell
+		then: "Quiet, is it not? I miss it a little."
+	person STAKE stake-purple @8,18, faces down, until purple three
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if purple one and purple two and purple four: "Under the red wall, in the long grass, a post with purple rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set purple three ; set purple open
+		then: "Under the red wall, in the long grass, a post with purple rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set purple three
+	sign @cliffs-sign "SOUTH: THE STONY CLIFFS."
+	sign @ways-sign "WEST: MESAGOZA. EAST: ARTAZON. NORTH: NOTHING THAT CONCERNS YOU."
+	sign @town-sign "ARTAZON. THE TOWN THAT IS IN BLOOM."
+	item TM Reflect @54,12
+	item TM Electric Terrain @50,28
+	item Great Ball @6,35
+	item TM Power Gem @45,17
+	hidden Nugget @46,13
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: LITLEO 24, SHINX 18, YUNGOOS 14, SPOINK 12, LECHONK 10, PAWMI 8, PACHIRISU 6, BAGON 5, JIGGLYPUFF 4, MURKROW 4, BAREWL 4, CRAGOAT 4
+	wild water: GOOMY 24, MAGIKARP 18, TADBULB 14, BASCULIN 12
+	wild rods: GOOMY 24, MAGIKARP 18, TADBULB 14, BASCULIN 12

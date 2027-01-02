@@ -1,0 +1,181 @@
+place Medali   kind city, ground LAYOUT_PALDEA_MEDALI, music sinnoh_MUS_DPP_OREBURGH
+	east -> Dalizapa West, offset 20
+	west -> River Moor, offset -10
+	north -> Glaseado West, offset 0
+	door @gym-door -> room Gym
+	door @eatery-door -> room Eatery
+	door @mart-door -> room Mart
+	door @deli-door -> room Deli
+	door @north-flat-door -> room North Flat
+	door @south-flat-door -> room South Flat
+	door @cooks-house-door -> room Cooks House
+	badge NORMAL BADGE
+	shut @choke-tulip, back down, until pass given "The north gate is full of people in coats. RYME'S CONCERT! TICKETS, PLEASE! You have no ticket. Nobody has a ticket. They are standing here in case one falls down."
+	person FAT_MAN#p1 @30,23, faces up
+		before dish ordered: "I ate the secret dish once. I do not know what it was. I know only one thing: MEDIUM. Not small, not large. I have thought about it ever since."
+		then: "They say that the wall turned round! For thirty years I have been leaning against that wall!"
+	person GENTLEMAN#p2 @22,24, faces right
+		before dish ordered: "The gentleman who eats alone at the end of the counter always says: EXTRA CRISPY. He says it as though it were a weather forecast."
+		then: "He is the GYM LEADER! LARRY! I have sat next to him for four years and asked him every day what he does. He said: this and that."
+	person WOMAN_3#p3 @39,30, faces up
+		"I carry plates. Four on the left, four on the right, one on the head. The one on the head is for tips."
+	person OLD_WOMAN#p4 @44,30, faces up
+		before dish ordered: "LEMON, child. With everything. My mother had it with lemon, and she saw the man who thought of the dish."
+		then: "With lemon, was it not? Nobody ever listens to me, and then it is LEMON."
+	person student-m#p5 @46,14, faces down
+		before dish ordered: "The school cup said that the secret dish has grilled RICE BALLS in it. We have written it on the wall. We were made to wash it off."
+		then: "What did it TASTE like? Medium? MEDIUM is not a taste!"
+	person LITTLE_BOY#p6 @10,18, faces up
+		"I can eat seven! Seven what? SEVEN!"
+	person LASS_FRLG#p7 @20,13, faces down
+		"Five restaurants, and I am allowed into one a day. Today was the red one. Tomorrow is the other red one."
+	person SINNOH_POKEFAN_F#p8 @53,27, faces left
+		"Everybody gives this dog something to eat. It was a small dog when I came to town."
+	person MAN_2#p9 @8,22, faces left
+		"I am from PORTO MARINADA. I only came to deliver a crate. That was in the summer."
+	person BLACKBELT#p10 @23,35, faces up
+		"I train on the square. Everybody eats and looks at me. They have begun to throw me shrimps."
+	person NEMONA nemona#court @court, faces right, here if larry bested and not geeta spoke
+		"You are out! You have WON! I could see it through the window! I could not see ANYTHING, but I could HEAR it!"
+	scene Not one more minute sprigatito   once, talk to NEMONA#court, if larry bested and not geeta spoke and sprigatito chosen
+		NEMONA faces you
+		NEMONA "Five BADGES! And I wanted to wait until you had had a rest! I have waited ELEVEN MINUTES! Is that enough? It is enough!"
+		battle NEMONA#fourth-sprigatito (LYCANROC, GOOMY, PAWMO, QUAQUAVAL)
+			beaten "Oh, that was CLOSE! Was it close? It FELT close!"
+		GEETA appears at @court+4,0
+		GEETA "It was close. I was counting."
+		NEMONA !
+		NEMONA "MADAME GEETA! How long have you been standing there?"
+		GEETA "Since the crate. I also wanted fish. ...So this is how the two of you fight. She looks ahead, and you look at what is there. Between you you would see everything."
+		GEETA "The desert has been shut because something is in it that stands in no book. I have sent wardens. They came back with half their hats. I think that it is time to send somebody who does not wear one. Or at least, one who knows how to hold on to it."
+		give TM Tera Blast "It is from the LEAGUE. Nobody has asked you to deserve it. You have, though."
+		set nemona bested four times
+		set geeta spoke
+		GEETA "I have told my wardens to step aside. All three gates. Good appetite."
+		black
+		GEETA vanishes
+		NEMONA vanishes
+		light
+	scene Not one more minute fuecoco   once, talk to NEMONA#court, if larry bested and not geeta spoke and fuecoco chosen
+		NEMONA faces you
+		NEMONA "Five BADGES! And I wanted to wait until you had had a rest! I have waited ELEVEN MINUTES! Is that enough? It is enough!"
+		battle NEMONA#fourth-fuecoco (LYCANROC, GOOMY, PAWMO, MEOWSCARADA)
+			beaten "Oh, that was CLOSE! Was it close? It FELT close!"
+		GEETA appears at @court+4,0
+		GEETA "It was close. I was counting."
+		NEMONA !
+		NEMONA "MADAME GEETA! How long have you been standing there?"
+		GEETA "Since the crate. I also wanted fish. ...So this is how the two of you fight. She looks ahead, and you look at what is there. Between you you would see everything."
+		GEETA "The desert has been shut because something is in it that stands in no book. I have sent wardens. They came back with half their hats. I think that it is time to send somebody who does not wear one. Or at least, one who knows how to hold on to it."
+		give TM Tera Blast "It is from the LEAGUE. Nobody has asked you to deserve it. You have, though."
+		set nemona bested four times
+		set geeta spoke
+		GEETA "I have told my wardens to step aside. All three gates. Good appetite."
+		black
+		GEETA vanishes
+		NEMONA vanishes
+		light
+	scene Not one more minute quaxly   once, talk to NEMONA#court, if larry bested and not geeta spoke and quaxly chosen
+		NEMONA faces you
+		NEMONA "Five BADGES! And I wanted to wait until you had had a rest! I have waited ELEVEN MINUTES! Is that enough? It is enough!"
+		battle NEMONA#fourth-quaxly (LYCANROC, GOOMY, PAWMO, SKELEDIRGE)
+			beaten "Oh, that was CLOSE! Was it close? It FELT close!"
+		GEETA appears at @court+4,0
+		GEETA "It was close. I was counting."
+		NEMONA !
+		NEMONA "MADAME GEETA! How long have you been standing there?"
+		GEETA "Since the crate. I also wanted fish. ...So this is how the two of you fight. She looks ahead, and you look at what is there. Between you you would see everything."
+		GEETA "The desert has been shut because something is in it that stands in no book. I have sent wardens. They came back with half their hats. I think that it is time to send somebody who does not wear one. Or at least, one who knows how to hold on to it."
+		give TM Tera Blast "It is from the LEAGUE. Nobody has asked you to deserve it. You have, though."
+		set nemona bested four times
+		set geeta spoke
+		GEETA "I have told my wardens to step aside. All three gates. Good appetite."
+		black
+		GEETA vanishes
+		NEMONA vanishes
+		light
+	sign @west-sign "WEST: THE RIVER, THE MOOR."
+	sign @east-sign "EAST: DALIZAPA PASSAGE."
+	sign @snow-sign "NORTH: GLASEADO MOUNTAIN, MONTENEVERA."
+	sign @menu "THE TREASURE EATERY." "TODAY: WHAT WE HAVE. SECRET DISH: WE DO NOT TALK ABOUT THAT. ASK THE PEOPLE IN THE SQUARE."
+	sign @court-sign "MEDALI, CITY OF THE GRILL." "PLEASE DO NOT FEED THE ATHLETE."
+	item Leftovers @14,6
+	item TM Trick @4,35
+	item Nugget @55,35
+	hidden Rare Candy @5,14
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Gym   ground LAYOUT_PALDEA_GYM
+		door @field-door -> room Yard   closed until dish ordered "Behind this door somebody is carrying tables about. It is not locked. It is held shut."
+		person AIDE aide-f @desk+2,1, faces down
+			before dish ordered: "Our test is a riddle: the secret dish of the TREASURE EATERY. Four words, and four people in this city each know one of them. Put them together and order. Say it to the cook as if you had always eaten it."
+			before larry bested: "You have ORDERED it? The wall? Did it turn? Then go through here! He only has an hour for lunch!"
+			then: "He came back and signed out at one o'clock exactly. Then he signed in again. He had not finished his rice."
+	room Yard   ground LAYOUT_PALDEA_MEDALI_YARD
+		leader LARRY larry @middle, faces down, from dish ordered
+			KOMALA, DUDUNSPARCE, STARAPTOR
+			meet "Excuse me. You are sitting... no. You are standing. That is all right." "LARRY. I work here. I also work elsewhere. It is my lunch hour, and it is forty minutes long, and I have used up six." "I have nothing against plain things. One can rely on them. Shall we?"
+			beaten "I see. I should have had the large one."
+			won: badge ; give TM Facade ; set larry bested
+			talk "You ordered well. Most people take it with too much of everything." "I have to be back at my desk at one. I have a second job that I do not talk about. ...You will find out. It is at the top of a cliff."
+		trainer SANTI GENTLEMAN @11,5, faces down, sees 3
+			DUNSPARCE, GREEDENT
+			meet "I set the tables here! No battle before the SALT is on the table!"
+			beaten "The salt has fallen over. That was your fault."
+			talk "LARRY always sits at the end. He says, from there one sees when the rice is coming."
+		trainer DONA FAT_MAN @8,9, faces right, sees 3
+			PORYGON2, MAUSHOLD
+			meet "One bill, one battle! One after the other!"
+			beaten "Then the battle is on the house."
+			talk "He always leaves the same tip. To the coin. I have framed one of them."
+		read @menu "RICE BALLS, GRILLED. MEDIUM. EXTRA CRISPY. LEMON. Somebody has chalked a little smiling face next to it, and somebody else a very small, very neat L."
+	room Eatery   ground LAYOUT_PALDEA_FOOD_SHOP
+		person COOK chef @7,6, faces left
+			before kofu bested: "No fish today. Sit down and look sad with the rest of them." ; heal "Here, soup. On the house."
+			before dish ordered: "KOFU's fish! The city is saved! You look like somebody who wants to ORDER something."
+			then: "The usual? We have put it on the card now. Nobody orders it. It was only good as long as it was secret." ; heal "Here. Medium."
+		scene The secret dish   once, talk to COOK, if kofu bested and not dish ordered
+			COOK "Well? What will it be?"
+			choose "Everybody at the counter stops chewing." Fish, Rice balls, Noodles
+				Fish: COOK "Fish, fish, fish. That is what they all say today. Next!" ; end for now
+				Rice balls: COOK "...Grilled. Hm. Go on."
+				Noodles: COOK "We are out of those since the spring. Next!" ; end for now
+				leave: COOK "Take your time. The fire does not go out." ; end for now
+			choose "He has put the knife down." Small, Medium, Large
+				Small: COOK "For a small POKéMON, perhaps. Next!" ; end for now
+				Medium: COOK "...Medium. Nobody says medium."
+				Large: COOK "They all say large. They all leave half. Next!" ; end for now
+				leave: COOK "Take your time. The fire does not go out." ; end for now
+			choose "It is so quiet that you can hear the rice." As it comes, Extra crispy
+				As it comes: COOK "As it comes, as it comes. So does everything. Next!" ; end for now
+				Extra crispy: COOK "Who told you THAT?"
+				leave: COOK "Take your time. The fire does not go out." ; end for now
+			choose "He bends right over the counter. With..." Salt, Honey, Lemon
+				Salt: COOK "...Oh. And I had almost hoped. Next!" ; end for now
+				Honey: COOK "HONEY? OUT!" ; end for now
+				Lemon: COOK "With lemon. WITH LEMON! Clear the counter, boys!"
+				leave: COOK "Take your time. The fire does not go out." ; end for now
+			shake
+			"Something rumbles behind the counter. The whole back wall turns round, with the bottles, the clock and a customer."
+			COOK "The yard is open! Through the GYM, over there, the door at the back! He has been waiting for somebody to order that since the day he started!"
+			set dish ordered
+	room Mart   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN#p1 @2,3, faces down
+			"Everything for after a meal! And for before the next one!" ; sells Ultra Ball, Timer Ball, Hyper Potion, Full Heal, Revive, Max Repel, Silk Scarf 1000, Leftovers 20000, X Attack, X Defend, X Speed, X Special
+	room Deli   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Lemons! Since this morning all of MEDALI wants lemons!" ; sells Lemonade, Berry Juice, Lava Cookie
+	room North Flat   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_3#p1 @2,4, faces right
+			"The smell comes up through the floorboards. I have put on nine kilos and have never been out."
+	room South Flat   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_3#p1 @2,4, faces right
+			"My neighbour across the landing is called LARRY. He comes home at eight, he leaves at seven, and at the weekend I can hear him putting a chair straight."
+	room Cooks House   ground LAYOUT_PALDEA_HOME
+		person GENTLEMAN#p1 @3,6, faces down
+			"I have cooked for this city for fifty years. At home I eat bread and butter. Do not write that down."

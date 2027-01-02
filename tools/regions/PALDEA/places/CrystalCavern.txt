@@ -1,0 +1,100 @@
+place Crystal Cavern   kind cave, ground LAYOUT_PALDEA_CRYSTAL_CAVERN, title Area Zero, music sinnoh_MUS_DPP_LAKE
+	door @station-four-door -> room Station Four
+	door @tunnel -> Zero Hall@mouth
+	door @mouth -> Area Zero Low@cavern-mouth
+	standing IRONTHORNS @20,15, here if four home
+		"A mountain with a plug. It is standing among the crystals with its mouth open, and between its teeth it is sparking."
+		cry IRONTHORNS
+		fight, boss
+			gone: "It shuts its mouth. It gets dark, and then you hear it stamp off."
+			caught: "All the hairs on your arm are standing up. Then they lie down again, one after another."
+			ran: "It goes on charging."
+	standing ROARINGMOON @11,24, here if terapagos calm
+		"It has got wings like two sickles, red, and feathers where nobody else has got any. It is asleep standing up. Now it is not asleep any more."
+		cry ROARINGMOON
+		fight, boss
+			gone: "It spreads its wings. There is one single gust of wind, and you are alone, and your hat is somewhere else."
+			caught: "In the BALL it turns round three times, like a dog, and lies down."
+			ran: "It shuts one eye. The other one stays open."
+	standing IRONVALIANT @49,12, here if terapagos calm
+		"Somebody is standing there as if at a ball, quite straight, with one hand on its heart. In the other hand it is holding a blade of light."
+		cry IRONVALIANT
+		fight, boss
+			gone: "It bows. The blade goes out. One has to say that it has got manners."
+			caught: "It kneels down before it goes into the BALL. You nearly do the same."
+			ran: "It lowers the blade and waits until you are ready. It waits very politely."
+	shut @choke-station4, back down, until lock four open "The last wall of light. In it, like a watermark, a figure: 4. It is flickering."
+	scene About a rival   once, on enter, if lock three open and not rivals talked
+		ARVEN appears at @9,37
+		PENNY appears at @10,37
+		NEMONA appears at @8,37
+		"Blue. Everything is blue, and the floor is so smooth that you can see yourselves walking, upside down."
+		PENNY "NEMONA. What is that, exactly, a RIVAL? You say it about {player} fifty times a day. I have been counting. I count things."
+		NEMONA "It is... well! It is somebody who... Hm. HM."
+		"She has stopped. That does not happen often."
+		NEMONA "When I run, and I look round, there has always been nobody there. And now there is somebody there. And then I do not have to look round any more. THAT."
+		ARVEN "That is called a friend, NEMONA."
+		NEMONA "REALLY? With everybody? You have had this the whole TIME?"
+		set rivals talked
+		black
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	person KORAIDON KORAIDON#four @choke-station4+0,2, faces up, here if scarlet chosen and rivals talked and not lock four open
+		"It has lain down across the path. It is looking at the light and does not blink."
+	person MIRAIDON MIRAIDON#four @choke-station4+0,2, faces up, here if violet chosen and rivals talked and not lock four open
+		"It has lain down across the path. It is looking at the light and does not blink."
+	person ARVEN arven#four @choke-station4+-1,2, faces right, here if rivals talked and not lock four open
+		"It will not go on. It has come with us this whole way, and now it will not. ...I do know that feeling."
+	person NEMONA nemona#four @choke-station4+1,3, faces left, here if rivals talked and not lock four open
+		"We have got TIME! Haven't we? We have all the time in the WORLD!"
+	person PENNY penny#four @choke-station4+-1,4, faces right, here if rivals talked and not lock four open
+		"The fourth lock is not locked at all. One only has to press. But it will not let anybody go past."
+	scene The fourth lock SCARLET scarlet   once, talk to KORAIDON#four, if rivals talked and not lock four open and scarlet chosen
+		"KORAIDON is trembling. Down there, behind the light, something lives which is just like it, and bigger. It has driven it out of its own house."
+		"Nobody pulls. Nobody pushes. ARVEN unpacks a sandwich and sits down. PENNY sits down. Even NEMONA sits down."
+		ARVEN "This is the last one. It is a bit squashed. I do not need it back."
+		"It sniffs at it. It does not eat. It takes the whole sandwich in its mouth, very carefully, and carries it over to you, and lays it at your feet."
+		KORAIDON heart
+		"Then it gets up. It still trembles. It puts its forehead against the wall of light, and PENNY reaches past it and presses the switch."
+		PENNY "Fourth lock. Open. That was the nicest hack of my life."
+		set lock four open
+		black
+		KORAIDON vanishes
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	scene The fourth lock VIOLET violet   once, talk to MIRAIDON#four, if rivals talked and not lock four open and violet chosen
+		"MIRAIDON is trembling. Down there, behind the light, something lives which is just like it, and bigger. It has driven it out of its own house."
+		"Nobody pulls. Nobody pushes. ARVEN unpacks a sandwich and sits down. PENNY sits down. Even NEMONA sits down."
+		ARVEN "This is the last one. It is a bit squashed. I do not need it back."
+		"It sniffs at it. It does not eat. It takes the whole sandwich in its mouth, very carefully, and carries it over to you, and lays it at your feet."
+		MIRAIDON heart
+		"Then it gets up. It still trembles. It puts its forehead against the wall of light, and PENNY reaches past it and presses the switch."
+		PENNY "Fourth lock. Open. That was the nicest hack of my life."
+		set lock four open
+		black
+		MIRAIDON vanishes
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	item TM Giga Drain @6,24
+	item TM Giga Impact @33,10
+	item TM Hyper Beam @55,23
+	wild floor: SALAZZLE 24, FARIGIRAF 18, HONCHKROW 14, BISHARP 12, HOUNDSTONE 10, HYPNO 8, WEAVILE 6, ESPEON 5, PROTAURI 4, COMETILE 4
+	wild water: MILOTIC 24, GOLDUCK 18, BASCULIN 14, SLOWBRO 12
+	wild rods: MILOTIC 24, GOLDUCK 18, BASCULIN 14, SLOWBRO 12
+	room Station Four   ground LAYOUT_PALDEA_STATION, title Area Zero Station Four
+		read @1,4 "LOG, LAST ENTRY: IT HAS ATTACKED THE SMALLER ONE AGAIN. I SHALL GO IN BETWEEN. ONLY FOR A MOMENT. IF ANYBODY READS THIS: THERE IS SOUP."
+		read @9,5
+			ask "A bed. On the pillow lies a photograph, face down. Lie down?"
+				yes: black ; wait 1 ; heal ; light ; "You have slept. You did not turn the photograph over. That is for somebody else to do."
+				no: "You leave it lying."
+		read @7,3
+			choose "A plate of light. A small board: WHERE TO?" Zero Gate, Station Three
+				Zero Gate: black ; warp to Zero Gate@15,13
+				Station Three: black ; warp to Area Zero Low@43,18
+				leave: "You step back. The light goes on humming."

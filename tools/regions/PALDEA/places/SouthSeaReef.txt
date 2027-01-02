@@ -1,0 +1,14 @@
+place South Sea Reef   kind route, ground LAYOUT_PALDEA_SOUTH_SEA_REEF, title South Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	north -> Area Four Beach, offset 0
+	south -> South Sea Palms, offset 20
+	trainer NAIARA SWIMMER_F_LAND @20,29, faces down, sees 3
+		LUMINEON, MILOTIC
+		meet "I am being photographed in this cove! Get OUT of the picture! Or get IN it! With a BATTLE!"
+		beaten "That was the picture. I was blinking."
+		talk "The photographer is in the boat. He gets seasick, so he only takes every second wave."
+	read @isle "A flat stone, warm from the sun. Somebody has carved a fish into it and then, next to it, a better fish."
+	item TM Surf @22,20
+	item Rare Candy @46,34
+	hidden Pearl @10,43
+	wild water: QWILFISH 24, ARROKUDA 18, SHELLDER 14, STARPHIN 12, SKRELP 10, FINIZEN 8
+	wild rods: QWILFISH 24, ARROKUDA 18, SHELLDER 14, STARPHIN 12, SKRELP 10

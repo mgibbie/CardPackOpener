@@ -1,0 +1,328 @@
+place Academy   kind town, ground LAYOUT_PALDEA_ACADEMY, music sinnoh_MUS_DPP_LAB
+	south -> Mesagoza Stair, offset -5
+	door @academy-door -> room Hall
+	person CLAVELL clavell#gate @clavell, faces down, here if recruits bested and not clavell greeted
+		"There you are. Two hundred and some steps. I shall not tell you how many some is."
+	scene Good morning to a Champion   once, talk to CLAVELL#gate, if recruits bested and not clavell greeted
+		CLAVELL faces you
+		CLAVELL "Welcome to the ACADEMY. I saw what you did on the third landing. I was on the second one. I was sitting down."
+		CLAVELL "TEAM STAR. It is a thing that I carry about with me. They are our own pupils. They have built themselves forts out of tents, and they do not come to lessons."
+		CLAVELL "I have sent them letters. I have sent them STERN letters. ...I wonder now whether I should have sent a question."
+		GEETA enters from south to @clavell+-1,2
+		GEETA "Director. And this must be the guest. I had hoped for a look at you."
+		CLAVELL "This is GEETA. She is the chair of the POKéMON LEAGUE, and the highest Champion that we have."
+		GEETA "I only wanted to hear whether you climb stairs quickly or slowly. Slowly, and without stopping. Good. I shall know you again."
+		GEETA leaves south
+		CLAVELL "She talks like that to everybody. It is worse when you get used to it. Now: your class is upstairs, the first door. JACQ has saved you a chair."
+		CLAVELL "And look into the cafeteria. There is a pupil there who cooks. He asked me twice whether you had arrived. He asked it as if he did not care."
+		set clavell greeted
+		black
+		CLAVELL vanishes
+		light
+	person NEMONA nemona#yard @nemona, faces left, here if recruits bested and not hunt begun
+		"Hurry up! You have a CLASS! You have a DESK! It is the one behind mine! I asked for it!"
+	person student-f2#p1 @13,20, faces down
+		"If you lean back far enough you can see the top of the wall. Then you fall over."
+	person student-m2#p2 @27,20, faces left
+		before machine off: "Nobody is allowed into the crater. They only tell you that in the first lesson. And the second. And there is a poster."
+		then: "You were DOWN there? What is it like? No, do not tell me. I want it to stay a poster."
+	person LASS_FRLG#p3 @18,25, faces right
+		"I have forgotten which floor I live on. I am waiting here until I see my own window."
+	person GENTLEMAN#p4 @32,24, faces up
+		"I put in those panes. Nine hundred and four. The four are spare."
+	person WOMAN_2#p5 @7,22, faces left
+		"My boy says that he learns more from his PAWMI than from the teachers. I have asked whether I can send the PAWMI the bill."
+	sign @academy-sign "THE ACADEMY." "FOUNDED EIGHT HUNDRED YEARS AGO. REPAIRED EVERY SUMMER SINCE."
+	item TM Grass Knot @3,15
+	item Zinc @36,10
+	room Hall   ground LAYOUT_PALDEA_ACADEMY_HALL
+		door @stairs-up -> room Upstairs@stairs
+		door @ace-court-door -> room Ace Court   closed until four home "Book tables, piled up to the door handle, and a rope round all of them. CLOSED, says a paper. ASK AGAIN WHEN YOU HAVE GROWN UP. Somebody has added: N."
+		door @directors-office-door -> room Director's Office
+		door @cafeteria-door -> room Cafeteria
+		door @store-door -> room Store
+		door @schoolyard-door -> room Schoolyard   closed until book asked "The gate to the yard is locked. On the other side somebody is clearing his throat."
+		person WOMAN_2#p1 @8,4, faces down
+			before hunt begun: "The desk is for questions. You look as if you had one. The class is up the stair, the first door."
+			then: "You can sign up for lessons here whenever you like. They are all upstairs. Nobody ever has to. They all DO, when it rains."
+		person student-f2#p2 @4,16, faces left
+			"I have been looking for a book for an hour. I know it is red. They are ALL red."
+		person student-m2#p3 @23,12, faces up
+			"The computer tells you which book you want. Then you want a different one."
+		person SINNOH_LASS#p4 @12,13, faces right
+			"That is them, under the glass. The SCARLET BOOK and the VIOLET BOOK. An expedition went down into AREA ZERO two hundred years ago, and that is all that came up." "They say that half of it is made up. Nobody knows which half."
+		read @book "Two old books, open at the same page. On the one a beast in long grass, on the other a beast of iron. Underneath, in the same hand: I HAVE SEEN IT. NOBODY WILL BELIEVE ME."
+		person CLAVELL clavell#hall @20,16, faces down, here if cassiopeia rang and not hunt begun
+			"They are all here. Shall we?"
+		person CLAVELL clavell#later @19,16, faces down, here if hunt begun and not four home
+			before segin left: "The bridge in the west is open to you now. CORTONDO first. It is the custom. It is also the cake."
+			before brassius bested: "GIACOMO came to my office and apologised. I gave him a biscuit. I did not know what else one does."
+			before caph left: "They come back, one tent after another. I have been through the old files, of that year. There are pages missing. I am ashamed of how long it took me to look."
+			then: "You are not finished yet, I think. I told you that we do not believe in it."
+		scene The treasure hunt   once, talk to CLAVELL#hall, if cassiopeia rang and not hunt begun
+			CLAVELL faces you
+			NEMONA appears at @22,16
+			ARVEN appears at @24,18
+			JACQ appears at @18,17
+			"The whole school is in the hall, and on the stair, and on the bookcases."
+			CLAVELL "Good morning. Every year I hold a speech here. It has nine pages. This morning my spectacles are upstairs, so it has one."
+			CLAVELL "Go out. All of you. Go where you like, as far as you like. Find a treasure, and bring it home."
+			CLAVELL "I shall not tell you what it looks like. I have been asked that for thirty years. The truth is that I do not know. It has looked different every time."
+			CLAVELL "The bridges are open. Be home for supper. Any supper."
+			NEMONA "EIGHT GYMS! And then the LEAGUE! You have to go to CORTONDO first, everybody does! I am coming along! Not WITH you, just everywhere you ARE!"
+			ARVEN "Or you come and look for big things that eat herbs. ...With me. If you have nothing better on."
+			"The telephone in your pocket hums. There is no name on it. Only a star."
+			JACQ "Oh! And I have put your POKéDEX in order! All the POKéMON of PALDEA are in there now! That is to say, their NAMES. The POKéMON you have to find yourself."
+			set hunt begun
+			black
+			CLAVELL vanishes
+			NEMONA vanishes
+			ARVEN vanishes
+			JACQ vanishes
+			light
+	room Upstairs   ground LAYOUT_PALDEA_ACADEMY_UPSTAIRS
+		door @classroom-door -> room Classroom
+		door @staff-room-door -> room Staff Room
+		door @biology-lab-door -> room Biology Lab
+		door @art-room-door -> room Art Room
+		door @home-economics-door -> room Home Economics
+		door @nurse-office-door -> room Nurse Office
+		door @your-room-door -> room Your Room
+		door @pennys-room-door -> room Pennys Room
+		person student-m#p1 @12,8, faces left
+			"Classroom, teachers, biology, art, cooking, the nurse, and then beds. I have learnt it by heart. It was the only test that I passed."
+		person LASS_FRLG#p2 @23,8, faces up
+			"No running in the corridor! Do you hear? I said it to NEMONA as well. I said it to the place where she had been."
+	room Ace Court   ground LAYOUT_PALDEA_ACADEMY_ACE_COURT
+		person student-f2#p1 @2,7, faces right
+			"I have a whistle!"
+		person student-m2#p2 @2,13, faces right
+			"I had to promise not to throw anything. So I am holding it."
+		person LASS_FRLG#p3 @21,7, faces left
+			"There are cups for the first four. There were five of us. One has a mug."
+		person GENTLEMAN#p4 @21,13, faces left
+			"We have not had a tournament since she won it three times running and asked for a fourth in the same afternoon."
+		person NEMONA nemona#cup @rival, faces left, here if four home and not cup won
+			"TWO hundred people! And FOUR rounds! And YOU! Say when! Say NOW!"
+		scene The first ACADEMY cup   once, talk to NEMONA#cup, if four home and not cup won
+			NEMONA faces you
+			NEMONA "It is all my idea! CLAVELL only had to move the books! Three battles, and then the last one, and everybody who taught you ANYTHING is sitting over there!"
+			NEMONA walks to @20,9
+			ARVEN enters from south to @rival
+			ARVEN faces you
+			ARVEN "First round. Me. I drew the short straw. It was a breadstick. MABOSSTIFF wanted to come. I said no. He came."
+			battle ARVEN#cup (GREEDENT, CLOYSTER, SCOVILLAIN, TOEDSCRUEL, MABOSSTIFF)
+				beaten "He had fun. Look at him. He thinks that we WON."
+			ARVEN leaves south
+			heal
+			JACQ enters from south to @rival
+			JACQ faces you
+			JACQ "Second round! I have never done this before with people WATCHING. Hello! Hello, everybody! My notes! Where are my notes?"
+			battle JACQ#cup (SWALOT, SLOWKING, MAUSHOLD, FARIGIRAF, ARBOLIVA)
+				beaten "Fascinating! Would you do that again? More slowly? I want to write it down!"
+			JACQ leaves south
+			heal
+			DENDRA enters from south to @rival
+			DENDRA faces you
+			DENDRA "Third! I teach BATTLE! Everything that they know in here they know from ME! Hup!"
+			battle DENDRA#cup (HERACROSS, LUCARIO, PASSIMIAN, FALINKS, HARIYAMA)
+				beaten "HA! Full marks! And I do not GIVE full marks!"
+			DENDRA leaves south
+			heal
+			"Now it gets very quiet. Somebody comes through the door without hurrying."
+			GEETA enters from south to @rival
+			GEETA faces you
+			GEETA "They told me that there was one place left. I was passing by. One should never believe anybody who says that."
+			battle GEETA#cup (ESPATHRA, GOGOAT, VELUZA, AVALUGG, KINGAMBIT, GLIMMORA)
+				beaten "Twice. That is no accident any more. That is a habit."
+			GEETA "I shall say it in front of all of them: this school has a Champion, and it has not been this loud in here for eight hundred years."
+			GEETA leaves south
+			NEMONA walks to @rival
+			NEMONA "And I did not even get a TURN! I made the list myself and I FORGOT to put myself on it! NEXT time! Every TIME!"
+			JACQ enters from south to @rival+0,2
+			JACQ "The winner goes on the list for the school trip! It is a village in the mountains, far away. KITAKAMI. Rice, apples and masks. They only take a few."
+			give Rare Candy 5
+			set cup won
+			JACQ "There! You are on it. In pencil. I shall go over it in ink. The captain in CABO POCO will hear of it when the boat is ready. That may be a while."
+			set trip drawn
+			JACQ leaves south
+			black
+			NEMONA vanishes
+			light
+		person NEMONA nemona#again @rival+1,0, faces left, from cup won
+			"Two hundred people saw that! I have asked eleven of them which part they liked best! The LAST part!"
+	room Director's Office   ground LAYOUT_PALDEA_ACADEMY_DIRECTORS_OFFICE
+		read @screen
+			if scarlet chosen and not machine off: "The screen lights up. A woman in a white coat, and behind her a room without a window. PROFESSOR SADA: So you are the one that it chose. It eats well? Good. Good. ...I have a great deal of work. It was pleasant to see a face."
+			before machine off: "The screen lights up. A man in a white coat, and behind him a room without a window. PROFESSOR TURO: So you are the one that it chose. It eats well? Good. Good. ...I have a great deal of work. It was pleasant to see a face."
+			then: "The screen is dark. Somebody has put a small vase in front of it, with one flower from the top meadow."
+		person CLAVELL clavell#desk @clavell, faces down, from four home
+			once: "Sit down. No, in MY chair. You went down there with three pupils of this school, and you brought three back. I have thought for a week about what one gives for that." ; give Master Ball "There is only the one. It has lain in this drawer since before my time."
+			then: "I have written to every one of the parents of that year. The answers are coming in. Some of them are very long. I read every one of them to the end."
+	room Cafeteria   ground LAYOUT_PALDEA_ACADEMY_CAFETERIA
+		person WOMAN_3#p1 @3,3, faces down
+			"Today there is potato omelette. Yesterday there was potato omelette. Tomorrow I have crossed something out, and there will be potato omelette." ; heal "Eat up!"
+		person student-m#p2 @11,7, faces down
+			"ARVEN cooks for himself in the corner. We all pretend that we do not smell it. I have moved my chair twice. Nearer."
+		person ARVEN arven#canteen @arven, faces down, here if clavell greeted and not hunt begun
+			before arven asked: "Oh. It is you."
+			then: "Five of them. Think about it. I am not BEGGING or anything."
+		scene Five herbs   once, talk to ARVEN#canteen, if clavell greeted and not arven asked
+			ARVEN faces you
+			ARVEN "Oh. It is you. I was going to eat this by myself, but I have made two. By accident. Sit down."
+			"It is the best sandwich that you have ever had in your life. ARVEN watches you eat it, and pretends that he does not."
+			ARVEN "I am looking for something. Herbs. There are five, and they grow in caves that nobody ever finds, because somebody is sitting in front of them."
+			ARVEN "Big ones. TITANS. Some little beast ate of the herb and became as large as a house. I cannot get past them. I have tried. I have a scar, and a burnt pan."
+			ARVEN "You are strong, and that lizard of yours lost its strength. The herbs would do IT good as well. So we both get something. It is a deal. It is not a favour."
+			ARVEN "What I want them for is my own business. ...The first one sits on a mountain in the west. I shall ring you."
+			set arven asked
+	room Store   ground LAYOUT_PALDEA_ACADEMY_STORE
+		person KEEPER CLERK#store @keeper, faces down
+			"Pens, ink, rubbers, POTIONS. All the things that one runs out of in an exam." ; sells Poke Ball, Great Ball, Potion, Super Potion, Full Heal, Revive, Repel, Escape Rope 600
+	room Schoolyard   ground LAYOUT_PALDEA_ACADEMY_SCHOOLYARD
+		person MAN_2#p1 @8,12, faces left
+			"Beans. I planted them for the cookery class. They come up at night. I think that they are afraid of SAGUARO."
+		person student-f#p3 @12,14, faces right
+			"Team Star used to meet here, when nobody was looking. Five of them, and one who was never there, and they always talked about HER most."
+		person student-m2#p4 @25,10, faces left
+			"I can hit the wall of the crater with a ball from here! It does not even notice."
+		person BUG_CATCHER#p5 @29,9, faces down
+			"I am looking for a beetle that lives in the red rock. So far I have the rock."
+		person CLIVE clive @clive, faces down, here if book asked and not clavell bested
+			"Yo. I am a pupil. I am standing here in a pupil sort of way."
+		scene The red cap   once, talk to CLIVE, if book asked and not clavell bested
+			CLIVE faces you
+			CLIVE "Yo! You have been to five forts, and I have been to five forts, and I have to tell you something, one young person to another."
+			CLIVE ...
+			CLIVE "No. I cannot keep it up for one more word. My knees are not in it."
+			black
+			wait 1
+			CLIVE vanishes
+			CLAVELL appears at @clive
+			CLAVELL faces you
+			light
+			CLAVELL "There. I hope that it was not too great a shock."
+			"You try to look shocked. It is the least that you can do."
+			CLAVELL "I wanted to know who they are when no Director is in the room. They were kind to CLIVE. They gave him tea. They told him everything that they had never told me."
+			CLAVELL "They were laughed at in this school, and pushed, and nobody helped. So they helped each other. And those who had pushed ran away from them, and I was not told. And I did not ask why the school was suddenly so quiet."
+			CLAVELL "She is waiting over there. CASSIOPEIA, who wants to break up her own team. I do not know which of us two should talk to her. Let us settle that as one settles things here."
+			battle CLAVELL (ORANGURU, ABOMASNOW, POLTEAGEIST, HOUNDOOM, AMOONGUSS, GYARADOS)
+				beaten "Good. Oh, good. Then it ought to be you."
+			set clive unmasked
+			set clavell bested
+			CLAVELL "I shall stand by the beans. I am rather good at standing by the beans, they tell me."
+			CLAVELL walks to @9,17
+			black
+			CLAVELL vanishes
+			light
+		person PENNY penny#yard @penny, faces down, here if clavell bested and not star forgiven
+			"..."
+		scene CASSIOPEIA   once, talk to PENNY#yard, if clavell bested and not star forgiven
+			PENNY faces you
+			PENNY "So. It is me. I thought that you might have guessed it, what with the rucksack."
+			PENNY "I am CASSIOPEIA. I made TEAM STAR. I found them one by one, over the telephone, all the ones who were eating their lunch in the toilets. I said, there are six of us. That is too many to push."
+			PENNY "And it WORKED. And then I went home for a year, and when I came back they had sworn not to give up until I said so. And they were going to be thrown out. Because of ME."
+			PENNY "So I rang up the strongest person that I could find, and asked you to break it. I did not have the courage to say it to them myself. That is the whole story."
+			PENNY "There is one boss left. The rule is that a boss has to lose. I made that rule. Please do not be nice."
+			battle PENNY (UMBREON, VAPOREON, JOLTEON, FLAREON, LEAFEON, SYLVEON)
+				beaten "...Good. That is over. It was supposed to feel better."
+			set cassiopeia bested
+			GIACOMO appears at @penny+-1,2
+			MELA appears at @penny+1,2
+			ATTICUS appears at @penny+-2,1
+			ORTEGA appears at @penny+2,1
+			ERI appears at @penny+2,0
+			GIACOMO "Big boss! You talk on the telephone for two YEARS, and then you turn out to be THIS small!"
+			PENNY !
+			ERI "We could hear you from behind the beans. All five of us. And the Director. He was crying. I lent him a towel."
+			MELA "You said that it was because of you. It WAS because of you, you twit. I had a good year because of you. I had ONE. That one."
+			ORTEGA "I have had a coat made for you. With a hood. So that you can go on hiding, but PROPERLY."
+			ATTICUS "The star is fallen, and behold, it has landed amongst us."
+			PENNY ...
+			PENNY "You are all so STUPID. ...Thank you. I am not crying either."
+			CLAVELL enters from south to @penny+0,2
+			CLAVELL "On behalf of the ACADEMY. I am sorry. I ought to have said it two years ago. Nobody will be sent away. And there is a job for you: a place where others can go who eat their lunch alone. You would know how it has to look."
+			set star forgiven
+			GIACOMO "With a loudspeaker?"
+			CLAVELL "...With a SMALL loudspeaker."
+			shake
+			"Your telephone rings, and PENNY's, and all the others. Every screen in the yard shows the same room, without a window."
+			"THE PROFESSOR: This is a call to the one who has the ride. The third path is finished. Now I can ask you. Come to the ZERO GATE. There is a tower in the terraces under MEDALI."
+			"THE PROFESSOR: Do not come alone. ...Please. That is not an order. I have looked the word up."
+			set professor called
+			black
+			GIACOMO vanishes
+			MELA vanishes
+			ATTICUS vanishes
+			ORTEGA vanishes
+			ERI vanishes
+			CLAVELL vanishes
+			PENNY vanishes
+			light
+	room Classroom   ground LAYOUT_PALDEA_ACADEMY_CLASSROOM
+		person student-f2#p1 @10,10, faces up
+			"You are the Champion! Can you help me with my mathematics? No? Oh. So it does not help."
+		person JACQ jacq#class @teacher, faces down, from clavell greeted
+			before class seen: "Ah! Ah, yes. Come in, come in. I have your name here. I had it HERE."
+			then: "Biology. First rule: they all eat something. Second rule: do not be it."
+		scene Your desk   once, talk to JACQ#class, if clavell greeted and not class seen
+			JACQ faces you
+			JACQ "Everybody! Quiet! This is {player}! From a long way off! {player} is a CHAMPION, and is going to learn something all the same!"
+			"Twenty faces. Somebody whispers. Somebody else drops a pencil box, and it goes on falling for quite some time."
+			NEMONA enters from @mat to @teacher+2,2
+			NEMONA "That is MY rival! I said it FIRST!"
+			JACQ "NEMONA, you are not even in this class. ...Your desk is the one in the second row, by the window. From there you can see weather coming."
+			NEMONA leaves by @mat
+			JACQ "We shall begin with a question that nobody can answer. Why is the crater there? You have all year."
+			JACQ "And after the bell you go and see your room! The last but one on this corridor. The telephone in there has been ringing since this morning. I did not like to pick it up."
+			set class seen
+		read @your-desk "Your desk. Somebody has scratched a small star into the wood, and somebody else has tried to sand it away."
+	room Staff Room   ground LAYOUT_PALDEA_ACADEMY_STAFF_ROOM
+		person GENTLEMAN#p1 @11,6, faces down
+			"I am looking for the coffee. It is a mystery that I have handed on to three classes."
+		person RAIFORT raifort @staff, faces down
+			before hunt begun: "RAIFORT, history. Come back when they have let you out. I have a story for somebody who gets about."
+			before raifort told: "You get about, do you not? Then listen. Long ago there came a merchant from the east with four treasures, and sold them to a king who already had everything." "A wooden tablet. A broken sword. A bronze bowl. A string of beads. The king wanted them so much that they woke up. All four. And then there was no king." "They are still here. Behind four doors, and in front of every door stand four stakes. PURPLE, YELLOW, GREEN, BLUE. One could pull them out. One would have to be very foolish. ...I would be SO interested." ; set raifort told
+			then: "Purple by the old columns in the valley. Yellow over the sand in the west. Green on the SOCARRAT trail. Blue in the bamboo in the north. I did not tell you that. I would never tell a pupil that. Shall I write it down?"
+	room Biology Lab   ground LAYOUT_PALDEA_ACADEMY_BIOLOGY_LAB
+		person student-m#p1 @2,7, faces up
+			"The last one waves. I wave back. We have been doing it since September."
+		person TYME tyme @jacq, faces down
+			"JACQ is never in here when one wants him. TYME, mathematics. I was a Gym Leader once. My sister is one still. She sings. I calculate."
+			choose "Three POKéMON meet three POKéMON, and everybody shakes hands with everybody, once. How many times?" Nine, Fifteen, Eighteen
+				Nine: "No. You have forgotten that the three know each other as well. Draw it. Everything is easier when you draw it."
+				Fifteen: "Fifteen! Very good. Most people say nine."
+				Eighteen: "No. You have let somebody shake his own hand. Draw it. Everything is easier when you draw it."
+				leave: "One may also say: I do not know. That is a number too, in a way."
+	room Art Room   ground LAYOUT_PALDEA_ACADEMY_ART_ROOM
+		person LASS_FRLG#p1 @8,8, faces up
+			"We are drawing the chair. Nobody is sitting on it. HASSEL says that this is the difficult part."
+		person HASSEL hassel#art @hassel, faces down, until interview passed
+			"Art! Look at this chair! Somebody HAS sat on it! Somebody WILL sit on it! ...Forgive me. I am easily moved. It is the light."
+	room Home Economics   ground LAYOUT_PALDEA_ACADEMY_HOME_ECONOMICS
+		person student-f2#p1 @5,4, faces up
+			"I burnt water. SAGUARO said that it was an achievement."
+		person SAGUARO saguaro @saguaro, faces down
+			daily: "Come, give me a hand with the onions. You can taste it afterwards." ; give one of Lava Cookie, Old Gateau, Moomoo Milk, Fresh Water
+			then: "People look at my arms and think that I lift things. I KNEAD things. It is much harder."
+	room Nurse Office   ground LAYOUT_PALDEA_ACADEMY_NURSE_OFFICE
+		person MIRIAM miriam @miriam, faces down
+			"Sit down. Tea? Everybody who comes in here says that it is only the POKéMON that is tired." ; heal "So. And now you drink the tea."
+	room Your Room   ground LAYOUT_PALDEA_ACADEMY_YOUR_ROOM
+		read @bed
+			ask "Your other bed. From the window you can see the whole city, and nobody can see you. Lie down?"
+				yes: black ; wait 1 ; heal ; light ; "It is a good bed. The springs play three notes."
+				no: "The bed stays where it is."
+		scene A call without a name   once, on enter, if class seen and arven asked and not cassiopeia rang
+			"A small room with a big window. On the desk your telephone is ringing. There is no number on it."
+			"VOICE: Do not say anything. Is that the one who was on the stair this morning? With the cap? ...You did say something. Never mind."
+			"VOICE: You may call me CASSIOPEIA. I want you to break up TEAM STAR."
+			"VOICE: Five crews, five forts, and every one of them has a boss. Their rule says that a boss who loses must go. So: beat them. I shall help you, from here. I am good with machines."
+			"VOICE: Why? That is a fair question. ...I shall pay you well. The first fort is in the west, behind the olives. CASSIOPEIA out."
+			"The line is dead. From somewhere quite near, through the wall, comes the sound of somebody putting down a receiver."
+			set cassiopeia rang
+			"A bell. Out in the corridor two hundred pupils are running at once. THE HALL! EVERYBODY TO THE HALL!"
+	room Pennys Room   ground LAYOUT_PALDEA_ACADEMY_PENNYS_ROOM
+		person PENNY penny#room @penny, faces up, from star forgiven
+			"You can come in. You have to step over the cables. ...That one is EEVEE. That one is a pillow. I get them mixed up as well."
+		read @3,3 "Five screens. On four of them there is a fort made out of tents. On the fifth there is your own face, from above, looking at a screen."

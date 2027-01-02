@@ -1,0 +1,52 @@
+place Socarrat   kind route, ground LAYOUT_PALDEA_SOCARRAT, title Socarrat Trail, music sinnoh_MUS_DPP_ROUTE225
+	south -> Casseroya Headlands, offset 0
+	south-2 -> Casseroya Falls, offset 100
+	east -> Glaseado Ice Lake, offset -4
+	door @groundblight-shrine-door -> room Groundblight Shrine   closed until green open "A round stone door with four rings. The ground in front of it is cracked like an old plate, and something is pacing about behind it. It has hoofs."
+	trainer NATALIA student-f @22,15, faces right, sees 3
+		DACHSBUN, FROSLASS
+		meet "It is so quiet here that I have begun to SHOUT at myself!"
+		beaten "Now it is quiet again."
+		talk "In this wood even the birds go on tiptoe. I do not know why. I have begun to do it too."
+	person WOMAN_3#p2 @58,25, faces down
+		"I pick mushrooms. There are good ones, bad ones, and AMOONGUSS. One only ever gets the AMOONGUSS wrong once."
+	person OLD_MAN_2#p3 @86,28, faces up
+		"The path goes all the way round the mountain and comes back to itself. I walk it every day. I am hoping to come up behind me."
+	trainer HILARIO HIKER @70,6, faces up, sees 3
+		RHYPERIOR, BRUXISH
+		meet "To the top there is NO path! I have LOOKED for it! I AM the path!"
+		beaten "I am a dead end."
+		talk "On the other side there is a door in the rock. I knocked. Something knocked back. With a HORN."
+	trainer BASTIAN BUG_CATCHER @96,9, faces left, sees 3
+		HERACROSS, DURANT
+		meet "It is snowing over there! The beetles are wearing COATS!"
+		beaten "Now mine wants one as well."
+		talk "I have found a beetle that shines green at night. It always flies to the same post. And then it turns round."
+	person STAKE stake-green @13,20, faces down, until green four
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if green one and green two and green three: "Among rocks that are wound like shells, a post with green rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set green four ; set green open
+		then: "Among rocks that are wound like shells, a post with green rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set green four
+	sign @lake-sign "SOUTH: THE TWO HEADS."
+	sign @massif-sign "THE SOCARRAT MASSIF. ONCE ROUND: TWO HOURS. STRAIGHT OVER: NO."
+	sign @loop-sign "STILL THE SAME MOUNTAIN."
+	sign @snow-sign "EAST: THE FROZEN LAKE."
+	sign @falls-sign "SOUTH: THE THREE FALLS."
+	item Shiny Stone @74,10
+	item TM Taunt @50,14
+	item TM X-Scissor @4,5
+	item TM Bulldoze @87,9
+	item TM Ice Beam @116,31
+	item TM Seed Bomb @37,31
+	hidden Star Piece @62,10
+	hidden Big Mushroom @10,26
+	wild grass: HONCHKROW 24, SPIDOPS 18, ZOROARK 14, FORRETRESS 12, SLAKING 10, HAWLUCHA 8, TOEDSCRUEL 6, RAICHU 5, NOHFACE 4, EMBIRCH 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18
+	room Groundblight Shrine   ground LAYOUT_PALDEA_TREASURE_SHRINE, title Socarrat Trail Groundblight Shrine
+		standing TINGLU @pedestal
+			"A bronze bowl as big as a house, and under it, like a hat that is much too heavy, a stag. It takes a step, and the floor sinks by a hand."
+			cry TINGLU
+			fight, boss
+				gone: "The bowl rings, one single time, very deep. When it has died away nobody is there any more. There are four prints in the stone."
+				caught: "You can hardly lift the BALL. Then it thinks better of it, and it is quite light."
+				ran: "It lowers the bowl over its eyes. It does not want to see any more kings."

@@ -1,0 +1,134 @@
+place Casseroya Islands   kind route, ground LAYOUT_PALDEA_CASSEROYA_ISLANDS, title Casseroya Lake, music sinnoh_MUS_DPP_ROUTE225
+	south -> Casseroya Shore, offset 0
+	east -> Casseroya Falls, offset 0
+	west -> Casseroya Headlands, offset 0
+	trainer RICARDA student-m2 @33,27, faces left, sees 3
+		TSAREENA, FLORGES
+		meet "I SWAM over here! With a BOOK on my head!"
+		beaten "It is wet. At the exciting part."
+		talk "There is a very large fish that talks. I asked it for its name. It said: I AM MIGHTY. That is not a name."
+	trainer VICENTE FISHER @34,30, faces down, sees 3
+		GENGAR, BRAVIARY, KINGLER
+		meet "My boat has gone and I have gone with it! That is to say, I have come BACK!"
+		beaten "Away with me again, then."
+		talk "Inside it was quite dry. There was a lamp. I am only telling you what I saw."
+	person WOMAN_3#p3 @50,39, faces down
+		"I came to these islands to be alone with my watercolours. Since then somebody has been shouting over there: LOOK AT ME. So I have painted him. He did not like the nose."
+	person ARVEN arven @47,10, faces right, here if caph left and not dondozo bested
+		"The last one. It is in the water there, by the rock like an egg-timer. It talks. I have never cooked anything that TALKED." "Talk to it. Do not let it make you feel small. It tried that with me."
+	person TATSUGIRI TATSUGIRI @titan, faces left, here if caph left and not dondozo bested
+		"Something small and orange is lying on the shore and pretending not to be there."
+	scene The False Dragon Titan scarlet   once, talk to TATSUGIRI, if caph left and not dondozo bested and scarlet chosen
+		"VOICE: HALT, WORM! I AM THE DRAGON OF THE LAKE! I HAVE DRUNK IT HALF EMPTY! KNEEL!"
+		"You look round. There is nobody here but the small orange thing. It is looking very hard in the other direction."
+		shake
+		DONDOZO appears at @titan+2,0
+		"And then something rises behind it that hides the sun. It has a mouth like a gate. It says nothing at all. It is only HUNGRY."
+		cry DONDOZO
+		battle wild DONDOZO, boss, no catching
+			gone: "The big one rolls on to its back and lets out a breath that lasts a full minute. The lake rises by a hand. Out of its mouth falls a red, glowing bunch of stalks."
+			ran: "VOICE: YES! RUN! TELL EVERYBODY! The big one yawns." ; DONDOZO vanishes ; end for now
+		"VOICE: GET UP! GET UP, YOU GREAT LUMP! ...Oh. You are still here."
+		TATSUGIRI !
+		ARVEN walks to @titan+-1,1
+		ARVEN "It is the SMALL one! It was the small one the whole time! It sits on its TONGUE and does the TALKING!"
+		"The small one has seen the herb. It looks at the herb, and at you, and it swallows it whole. It does not get any bigger. It only gets very, VERY loud."
+		ARVEN "Everybody eat! This is the last pan that I have! GREEDENT, hold my SPOON!"
+		heal "It is the best that he has ever cooked. Nobody will ever know what was in it."
+		battle wild TATSUGIRI, boss, no catching
+			gone: "VOICE: ...I give up. It was HIS idea. The big one looks at it. For a very long time. Then it opens its mouth, takes it in, quite gently, and swims off, and the lake smooths out behind the two of them."
+			ran: "VOICE: HA! You both lie flat in the grass until it has finished laughing." ; ARVEN goes home ; DONDOZO vanishes ; end for now
+		black
+		TATSUGIRI vanishes
+		DONDOZO vanishes
+		light
+		"It is so quiet. You only notice now how the water has been roaring, all these weeks. Out towards the sea, from cliff to cliff, the white line goes out like a candle."
+		set tatsugiri bested
+		ARVEN "The HOT one. Number five. It was in the small one's belly the whole... never mind. I have got a piece. I have it HERE."
+		MABOSSTIFF appears at @titan
+		ARVEN "Come on, old boy. One more bite. It is hot. Blow on it. I have blown on it already."
+		"He eats. Then for a while nothing happens, and ARVEN has stopped breathing."
+		MABOSSTIFF jumps
+		cry MABOSSTIFF
+		"That was no door a long way off. That was a BARK. It goes out over the lake and comes back, and he barks at it, and it barks back."
+		MABOSSTIFF heart
+		"He runs. Once round the rock, twice round the rock, then over ARVEN, and then he stands on top of him and licks him from his chin to his hair."
+		ARVEN "He is RUNNING! Look how he RUNS! He... he knocked me OVER! He has not knocked me over since I was TEN!"
+		KORAIDON appears at @titan+1,-1
+		"KORAIDON sits there and watches the two of them. It has not even looked at the sandwich."
+		ARVEN "...You. Come here. Yes, you. I have always said that it was your fault. That nobody was at home. You were just there, at the time, and big, and I was small."
+		ARVEN "You carried us to every single one of those herbs. So. I am sorry. That is for you. That is all ham."
+		KORAIDON heart
+		"It eats. And then it walks up the bare rock, straight up, as though it were a floor, and looks down on you all from the top. It can CLIMB."
+		set dondozo bested
+		set herb five eaten
+		set mabosstiff well
+		ARVEN "I shall take him for a walk now. A LONG one. ...And then there is one more thing. At the lighthouse. But first you go and become Champion, or whatever it is that you are doing. I can wait. We can wait."
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		KORAIDON vanishes
+		light
+	scene The False Dragon Titan violet   once, talk to TATSUGIRI, if caph left and not dondozo bested and violet chosen
+		"VOICE: HALT, WORM! I AM THE DRAGON OF THE LAKE! I HAVE DRUNK IT HALF EMPTY! KNEEL!"
+		"You look round. There is nobody here but the small orange thing. It is looking very hard in the other direction."
+		shake
+		DONDOZO appears at @titan+2,0
+		"And then something rises behind it that hides the sun. It has a mouth like a gate. It says nothing at all. It is only HUNGRY."
+		cry DONDOZO
+		battle wild DONDOZO, boss, no catching
+			gone: "The big one rolls on to its back and lets out a breath that lasts a full minute. The lake rises by a hand. Out of its mouth falls a red, glowing bunch of stalks."
+			ran: "VOICE: YES! RUN! TELL EVERYBODY! The big one yawns." ; DONDOZO vanishes ; end for now
+		"VOICE: GET UP! GET UP, YOU GREAT LUMP! ...Oh. You are still here."
+		TATSUGIRI !
+		ARVEN walks to @titan+-1,1
+		ARVEN "It is the SMALL one! It was the small one the whole time! It sits on its TONGUE and does the TALKING!"
+		"The small one has seen the herb. It looks at the herb, and at you, and it swallows it whole. It does not get any bigger. It only gets very, VERY loud."
+		ARVEN "Everybody eat! This is the last pan that I have! GREEDENT, hold my SPOON!"
+		heal "It is the best that he has ever cooked. Nobody will ever know what was in it."
+		battle wild TATSUGIRI, boss, no catching
+			gone: "VOICE: ...I give up. It was HIS idea. The big one looks at it. For a very long time. Then it opens its mouth, takes it in, quite gently, and swims off, and the lake smooths out behind the two of them."
+			ran: "VOICE: HA! You both lie flat in the grass until it has finished laughing." ; ARVEN goes home ; DONDOZO vanishes ; end for now
+		black
+		TATSUGIRI vanishes
+		DONDOZO vanishes
+		light
+		"It is so quiet. You only notice now how the water has been roaring, all these weeks. Out towards the sea, from cliff to cliff, the white line goes out like a candle."
+		set tatsugiri bested
+		ARVEN "The HOT one. Number five. It was in the small one's belly the whole... never mind. I have got a piece. I have it HERE."
+		MABOSSTIFF appears at @titan
+		ARVEN "Come on, old boy. One more bite. It is hot. Blow on it. I have blown on it already."
+		"He eats. Then for a while nothing happens, and ARVEN has stopped breathing."
+		MABOSSTIFF jumps
+		cry MABOSSTIFF
+		"That was no door a long way off. That was a BARK. It goes out over the lake and comes back, and he barks at it, and it barks back."
+		MABOSSTIFF heart
+		"He runs. Once round the rock, twice round the rock, then over ARVEN, and then he stands on top of him and licks him from his chin to his hair."
+		ARVEN "He is RUNNING! Look how he RUNS! He... he knocked me OVER! He has not knocked me over since I was TEN!"
+		MIRAIDON appears at @titan+1,-1
+		"MIRAIDON sits there and watches the two of them. It has not even looked at the sandwich."
+		ARVEN "...You. Come here. Yes, you. I have always said that it was your fault. That nobody was at home. You were just there, at the time, and big, and I was small."
+		ARVEN "You carried us to every single one of those herbs. So. I am sorry. That is for you. That is all ham."
+		MIRAIDON heart
+		"It eats. And then it walks up the bare rock, straight up, as though it were a floor, and looks down on you all from the top. It can CLIMB."
+		set dondozo bested
+		set herb five eaten
+		set mabosstiff well
+		ARVEN "I shall take him for a walk now. A LONG one. ...And then there is one more thing. At the lighthouse. But first you go and become Champion, or whatever it is that you are doing. I can wait. We can wait."
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		MIRAIDON vanishes
+		light
+	person STAKE stake-green @40,30, faces down, until green two
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if green one and green three and green four: "On the east side of the great island, where nobody lands, a post with green rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set green two ; set green open
+		then: "On the east side of the great island, where nobody lands, a post with green rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set green two
+	sign @island-sign "THE GREAT ISLAND. POPULATION: SOMEBODY WHO SHOUTS."
+	item TM Brave Bird @35,17
+	item TM Skill Swap @9,7
+	item TM Fire Blast @52,43
+	item TM Reversal @22,42
+	item TM U-turn @6,37
+	item Water Stone @31,7
+	hidden Big Pearl @18,22

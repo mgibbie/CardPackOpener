@@ -1,0 +1,20 @@
+place Stony Plateau   kind route, ground LAYOUT_PALDEA_STONY_PLATEAU, title South Province Area Three, music sinnoh_MUS_DPP_ROUTE203
+	west -> Stony Cliffs, offset -10
+	person student-f2#p1 @21,17, faces up
+		"This ring of columns is a calendar. Or a sheepfold. Our teacher RAIFORT says: both, she is QUITE SURE. She clapped her hands."
+	trainer OSWALDO HIKER @11,33, faces left, sees 3
+		BRAMBLIN, ROLYCOLY
+		meet "Nobody ever comes here! I have prepared a SPEECH!"
+		beaten "I have forgotten it."
+		talk "It began with: WELCOME. It was a short speech."
+	trainer CASIMIRO MAN @28,23, faces left, sees 3
+		PERSIAN, ARBOLIVA
+		meet "I walk up here to get rich! They say, there is a coin under every stone!"
+		beaten "And under that one was you."
+		talk "I have turned over four hundred. In all there were two coins, and a very annoyed KLAWF."
+	sign @ruin-sign "THE PLATEAU. NO RAIL. NO SHADE. NO REASON. LOVELY, ISN'T IT?"
+	read @ruin "In the middle of the ring a flat stone. Four pictures: a tablet, a sword, a bowl, a string of beads. A fifth one, of a king, has been scratched out."
+	item TM Overheat @22,13
+	item Nugget @32,8
+	item Max Potion @36,35
+	wild grass: DROWZEE 24, VIGOROTH 18, SKIPLOOM 14, RUFFLET 12, FLETCHINDER 10, ZANGOOSE 8, SLAKOTH 6, BRONZOR 5, MURKROW 4, GASTLY 4, BAREWL 4, CRAGOAT 4

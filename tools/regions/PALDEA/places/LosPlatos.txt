@@ -1,0 +1,58 @@
+place Los Platos   kind town, ground LAYOUT_PALDEA_LOS_PLATOS, music sinnoh_MUS_DPP_FLOAROMA
+	south -> Valley, offset -20
+	north -> Stair Road, offset -15
+	door @grandmothers-house-door -> room Grandmothers House
+	door @bakers-house-door -> room Bakers House
+	door @potters-house-door -> room Potters House
+	door @farmers-house-door -> room Farmers House
+	door @cafe-door -> room Cafe
+	door @study-house-door -> room Study House
+	person WOMAN_2#p1 @15,16, faces down
+		"Everybody stops here once in his life, on the way to the city. And then once more, on the way back, and then they stay." "My husband stopped here to tie his shoe."
+	person BOY#p2 @7,11, faces up
+		"The ducks are PSYDUCK. They always have a headache when I sing to them. Shall I sing?"
+	person MAN#p3 @21,18, faces left
+		before giacomo bested: "TEAM STAR was here with a loudspeaker last week. Children! They asked me whether I wanted to join. I am sixty-one. I said that I would think about it."
+		then: "The lad with the loudspeaker came back without it, and said sorry to everybody, house by house. He had a list."
+	person OLD_WOMAN#p4 @10,19, faces down
+		"You see the red wall behind the city? It goes all the way round, and in the middle there is a hole that nobody has come up out of again. And here in front there is a cafe. So everybody looks at the cafe."
+	person student-f#p5 @19,9, faces down
+		"I failed the history test, so I walk home slowly. It is three days' walk. I hope that it is enough."
+	person SINNOH_RUIN_MANIAC#p6 @24,26, faces up
+		"I collect BALLs. I have a NEST BALL with a real nest in it. She was not pleased. I go round her now."
+	person NEMONA nemona @nemona, faces left, here if ball given and not nemona bested twice
+		once: "There you are! This is where everybody goes to the CENTER for the first time, so this is where I showed you one! There! I have shown you one!" "And take this. I made it myself, in the machine behind the counter. You put in what wild POKéMON leave lying about. It is mostly fluff." ; give TM Swift
+		then: "I shall wait for you at the bridge in front of the city! You will know why when you are there! It is a BATTLE! Oh, no! Now I have told you!"
+	sign @town-sign "LOS PLATOS." "POPULATION: NEARLY ENOUGH."
+	sign @road-sign "NORTH: THE STAIR ROAD. MESAGOZA."
+	read @lookout "From the wall you can see the whole road up to the city, three great steps, and then the real stair. Somebody has carved into the stone: DO NOT COUNT THEM."
+	item TM Rest @3,10
+	item Potion @26,9
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Grandmothers House   ground LAYOUT_PALDEA_HOME
+		person old_woman#n4-3 @4,3, faces down
+			"Nine grandchildren at the ACADEMY. All nine write to me that the stair is too long. I write back that I had to go up it with a goat."
+	room Bakers House   ground LAYOUT_PALDEA_HOME
+		person fat_man#n4-3 @4,3, faces down
+			"I get up at three, and then I wake up the FIDOUGH. It rises by itself. That is a baker's joke. It is the only one."
+	room Potters House   ground LAYOUT_PALDEA_HOME
+		person WOMAN_3#n4-3 @4,3, faces down
+			"I made eight pots for the old ruin down by the river mouth, and put flowers into them. In the morning the flowers were dead. All eight. I did not go back for the pots."
+	room Farmers House   ground LAYOUT_PALDEA_HOME
+		person MAN#n4-3 @4,3, faces down
+			"My field was full of GIMMIGHOUL this morning. They do not eat anything. They only stand there and hope for money. I know people like that."
+	room Cafe   ground LAYOUT_PALDEA_LOS_PLATOS_CAFE
+		person WOMAN_3#p1 @2,3, faces down
+			"What will you have? We have coffee, coffee with milk, and a long look at you." ; sells Fresh Water, Soda Pop, Lemonade, Moomoo Milk
+		person OLD_MAN_2#p2 @9,5, faces up
+			"They used to sit here with maps, the Professor and the others. Going DOWN into the hole. They laughed a good deal. One year there was one cup less, and after that they did not come any more."
+	room Study House   ground LAYOUT_PALDEA_LOS_PLATOS_STUDY_HOUSE
+		person SCIENTIST#p1 @3,2, faces up
+			before machine off: "I measure the light in the crater. Every night at two there is a flash, without a sound. Something down there is running, and nobody has switched it on." "I wrote to the Professor about it. I had an answer after FOUR SECONDS. That is not how professors write."
+			then: "No flash any more, for the first time in ten years. I had got so used to it. I have gone to bed at two o'clock. It is very pleasant."

@@ -1,0 +1,11 @@
+place West Sea Port   kind route, ground LAYOUT_PALDEA_WEST_SEA_PORT, title West Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	east -> Porto Marinada, offset 0
+	north -> West Sea Bay, offset 40
+	person SAILOR#p1 @21,23, faces right
+		"The lane for the boats is from here to the red buoy. And from the red buoy to here. I have thought of everything."
+	read @isle "A scrap of green with a bench on it. On the bench a small plate: FOR EVERYBODY WHO HAS MISSED THE BOAT."
+	item TM Hex @22,20
+	item HP Up @41,33
+	hidden Pearl @39,31
+	wild water: BARRASKEWDA 24, CHOMPAL 18, LUMINEON 14, PELIPPER 12, VELUZA 10, GYARADOS 8
+	wild rods: BARRASKEWDA 24, CHOMPAL 18, LUMINEON 14, PELIPPER 12, VELUZA 10

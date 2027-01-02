@@ -1,0 +1,15 @@
+place Kunitsuna Pool   kind route, ground LAYOUT_PALDEA_KUNITSUNA_POOL, title Oni Mountain, music sinnoh_MUS_DPP_ROUTE216
+	door @steps -> Oni North@ring-gate, open ground
+	person KUNITSUNA ogre-a#kunitsuna @master, faces down
+		before cut two: "Brrr. Do come closer. You are letting the cold out."
+		then: "KANEMITSU is in the crater in the BARRENS. He lives UNDER WATER, they say. I have never been there. It is so far to walk."
+	scene The second cut   once, talk to KUNITSUNA, if cut one and not cut two
+		KUNITSUNA faces you
+		KUNITSUNA "FIRE? Did RAIKIRI say that? He has never BEEN here. I am KUNITSUNA. ICE and STONE. There is an icicle on my nose and it has been there since the New Year."
+		KUNITSUNA "You have brought WATER with you, have you not? Everybody does. It freezes so beautifully."
+		battle KUNITSUNA (CARBINK, GOLEM, FROSLASS, MAMOSWINE)
+			beaten "Oh. I am melting. How embarrassing."
+		"The second notch. Her fingers are so cold that the wood cracks by itself."
+		give Rare Candy 5 "They were in the pond. One can keep everything in there."
+		set cut two
+		KUNITSUNA "NUMBER THREE, KANEMITSU. The ring in PARADISE BARRENS. Mind you do not drown."

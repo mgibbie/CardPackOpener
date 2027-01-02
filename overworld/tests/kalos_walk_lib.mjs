@@ -29,7 +29,7 @@ const data = (...rel) => { const own = OVER && path.join(OVER, ...rel); return J
 // A Champion of the regions before it, at the level they come at, whose party can learn every field move
 const mv = id => ({ id, name: id.toUpperCase(), pp: 20, maxPp: 20 });
 const mon = (speciesId, level, moves) => { const all = data('species_battle.json'), s = (all.species || all)[speciesId]; return { speciesId, name: speciesId.toUpperCase(), level, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 900, atk: 600, def: 600, spa: 600, spd: 600, spe: 600 }, maxHP: 900, curHP: 900, exp: 0, moves: moves.map(mv), sprite: s.sprite, num: s.num }; };
-export const party = () => [mon('lapras', 255, ['surf', 'waterfall', 'whirlpool', 'strength']), mon('rhyperior', 250, ['flash', 'rocksmash', 'fly', REGION === 'HISUI' ? 'rockclimb' : 'cut'])];
+export const party = () => [mon('lapras', 255, ['surf', 'waterfall', 'whirlpool', 'strength']), mon('rhyperior', 250, ['flash', 'rocksmash', 'fly', ['HISUI', 'PALDEA'].includes(REGION) ? 'rockclimb' : 'cut'])];
 // a field move and how many badges of the region (or which flag of its story) it asks for (regions_extra.json "gates"); ROCK SMASH asks for none
 const GATES = { ...JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).find(r => r.region === REGION).gates };
 GATES.rock = GATES.rocksmash ?? 0;

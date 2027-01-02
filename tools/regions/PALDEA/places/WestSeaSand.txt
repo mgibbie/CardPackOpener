@@ -1,0 +1,14 @@
+place West Sea Sand   kind route, ground LAYOUT_PALDEA_WEST_SEA_SAND, title West Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	east -> West Coast, offset 0
+	south -> West Sea Islets, offset 25
+	trainer OTTO SWIMMER_M_LAND @29,17, faces left, sees 3
+		GOLISOPOD, BARRASKEWDA
+		meet "This sandbar is as long as a street and I am the TRAFFIC!"
+		beaten "Road closed."
+		talk "At high tide it is an arm's length wide. Then one stands here and is very upright."
+	read @isle "The sand has been swept. In the middle stands a broom."
+	item Nugget @28,23
+	item TM Steel Beam @45,8
+	hidden Big Pearl @25,13
+	wild water: VELUZA 24, PELIPPER 18, BRUXISH 14, GYARADOS 12, SHARFIN 10, CLOYSTER 8
+	wild rods: VELUZA 24, PELIPPER 18, BRUXISH 14, GYARADOS 12, SHARFIN 10

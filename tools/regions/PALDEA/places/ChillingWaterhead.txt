@@ -1,0 +1,24 @@
+place Chilling Waterhead   kind cave, ground LAYOUT_PALDEA_CHILLING_WATERHEAD, title Chilling Waterhead, music sinnoh_MUS_DPP_MT_CORONET
+	door @deep -> Under Pool@south
+	door @south -> Oni South@waterhead
+	door @east -> Kitakami Hall@waterhead
+	door @north -> Timeless Woods@waterhead
+	door @gorge -> Fellhorn Gorge@waterhead
+	trainer YOSHINO kita-f @30,26, faces left, sees 3
+		GOODRA, GLACEON
+		meet "It is so COLD in here that one does not notice how WET it is!"
+		beaten "Now I notice it."
+		talk "The fall falls into itself down here. Nobody knows where the water goes. I have thrown in a duck. A wooden one."
+	trainer BUNTA SINNOH_SKIER_M @44,29, faces down, sees 3
+		WEAVILE, MAMOSWINE
+		meet "I am looking for SNOW! I have been told that there is some at the back!"
+		beaten "Then it must be further back."
+		talk "My skis are standing outside. They have been standing there since August."
+	read @25,17 "Behind the falling water the rock is quite smooth, and somebody has drawn a duck on it. Then another one. It gets better with every duck."
+	item TM Flip Turn @37,17
+	item TM Drill Run @52,24
+	item TM Air Cutter @9,22
+	item TM Icicle Spear @30,37
+	wild floor: MIMIKYU 24, BRONZOR 18, CHINGLING 14, DUNSPARCE 12, MAGIKARP 10, QUAGSIRE 8, MIENFOO 6, VULPIX 5, LINKITE 4
+	wild water: QUAGSIRE 24, PILOSWINE 18, GLASLUG 4, GYARADOS 12, BARRASKEWDA 10
+	wild rods: QUAGSIRE 24, PILOSWINE 18, GLASLUG 14, GYARADOS 12, BARRASKEWDA 10

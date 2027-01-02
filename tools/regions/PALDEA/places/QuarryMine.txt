@@ -1,0 +1,139 @@
+place Quarry Mine   kind cave, ground LAYOUT_PALDEA_QUARRY_MINE, title Quarry Mine, music sinnoh_MUS_DPP_MT_CORONET
+	door @foot -> Quarry@mine-mouth
+	door @top -> Quarry@mine-top
+	trainer JUDITH HIKER @26,41, faces left, sees 3
+		DIGLETT, ROLYCOLY, WIGGLYTUFF
+		meet "Quiet! I am listening to the rock! It is saying: FIGHT!"
+		beaten "The rock said that, not me."
+		talk "It hums today. It always hums when something is coming."
+	trainer CRISTOBAL MAN_2 @14,25, faces right, sees 3
+		HYPNO, GOLURK
+		meet "The holes here are not OURS! I have to say that to every inspector!"
+		beaten "Put it in your report."
+		talk "Three holes. It goes into one and comes out of another, and never out of the one where you are standing."
+	trainer ANGELA HIKER @28,12, faces down, sees 3
+		WOOPER_PALDEA, GOLEM
+		meet "That way up to the light! This way down to ME!"
+		beaten "Go on, up with you."
+		talk "There is a pupil down there with a dog as big as a sofa. He carried it on his BACK."
+	person ARVEN arven @20,33, faces up, here if nemona bested thrice and not orthworm bested
+		before iono bested: "You still have to see to that screaming girl? I can wait. I have a soup on."
+		then: "It is in there. It dives down in one hole and comes up in the next one. I have made a drawing. It looks like a lot of holes."
+	person ORTHWORM ORTHWORM @orthworm, faces down, here if iono bested and not orthworm bested
+		"A heap of iron rings, half under the earth. They are breathing."
+	scene The Lurking Steel Titan scarlet   once, talk to ORTHWORM, if iono bested and not orthworm bested and scarlet chosen
+		"You knock on one of the rings. It rings."
+		shake
+		ORTHWORM !
+		black
+		"It is gone. There is a hole, and from the hole comes warm wind."
+		light
+		choose "The floor trembles. Where does it come up?" Here, At the lanterns, At the trucks
+			Here: "You stand quite still. The earth under your feet begins to bulge. You were right, and you jump."
+			At the lanterns: "You run there. Behind your back something laughs, like a goods train. You run back again."
+			At the trucks: "You run there. The trucks tremble. It comes up exactly where you were before."
+			leave: "You would rather go. The floor has something against it."
+		shake
+		battle wild ORTHWORM, boss, no catching
+			gone: "It rattles from head to tail, rams its head into the wall, and stays stuck. And there, in the crack, something salt-white is glowing."
+			ran: "It pulls in its rings. It can wait. It is made of iron." ; end for now
+		shake
+		"It has eaten the whole bunch before it has even got its head out again. Every ring of it swells."
+		ARVEN walks to @orthworm+1,1
+		ARVEN "Number THREE! Do not use earth on it, it EATS earth! Here, warm soup, one sip for each of you!"
+		heal "It is the best soup in PALDEA. He made it in a helmet."
+		ARVEN "TOEDSCOOL, hold on to its tail! ...It HAS a tail?"
+		battle wild ORTHWORM, boss, no catching
+			gone: "It shakes, drops a ring, and another one, and out of the heap crawls a worm as long as your arm. It looks at the two of you. It dives off, without a hole this time."
+			ran: "You crouch behind a truck. The truck drives off." ; ARVEN goes home ; end for now
+		black
+		ORTHWORM vanishes
+		light
+		ARVEN "The SALTY one. It gives back... it says: it gives back the voice. Wait. Do not say anything. I want to show you something."
+		ARVEN "I told you that it was my own business. It is. But you have carried half of it."
+		you walk to @orthworm+0,1
+		MABOSSTIFF appears at @orthworm
+		MABOSSTIFF faces right
+		ARVEN "This is MABOSSTIFF. He was there before everything else. When I was small and there was nobody in the house, HE was in the house."
+		ARVEN "Something hurt him. Down there, in AREA ZERO, where we had no business to be. That was two years ago. No doctor knows what to do. He sleeps, mostly."
+		"ARVEN unpacks a small parcel. Three bites: one bitter, one sweet, one salty. He holds them out on his flat hand."
+		wait 1
+		MABOSSTIFF ...
+		"The old dog opens one eye. And then the other one."
+		cry MABOSSTIFF
+		"It is not much of a bark. It is more like a door, a long way off. ARVEN puts both his hands over his face."
+		ARVEN "He BARKED. You heard it. You did hear it? He has not done that for... I have something in my eye. It is coal."
+		KORAIDON appears at @orthworm+-1,1
+		"KORAIDON has come out by itself. It lies down on the other side of the dog and puts its long neck round him. ARVEN looks at it for a good while. He does not send it away."
+		ARVEN "...There is a piece left over. YOU have it."
+		"KORAIDON eats, stretches, and then jumps on to a ledge as high as a house, just like that, and down again."
+		set orthworm chased
+		set orthworm bested
+		set herb three eaten
+		set mabosstiff seen
+		ARVEN "Two are still missing. The next one runs round the desert, and the desert is shut. I shall ring you. ...Thank you. I do not say that often. I have to practise it."
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		KORAIDON vanishes
+		light
+	scene The Lurking Steel Titan violet   once, talk to ORTHWORM, if iono bested and not orthworm bested and violet chosen
+		"You knock on one of the rings. It rings."
+		shake
+		ORTHWORM !
+		black
+		"It is gone. There is a hole, and from the hole comes warm wind."
+		light
+		choose "The floor trembles. Where does it come up?" Here, At the lanterns, At the trucks
+			Here: "You stand quite still. The earth under your feet begins to bulge. You were right, and you jump."
+			At the lanterns: "You run there. Behind your back something laughs, like a goods train. You run back again."
+			At the trucks: "You run there. The trucks tremble. It comes up exactly where you were before."
+			leave: "You would rather go. The floor has something against it."
+		shake
+		battle wild ORTHWORM, boss, no catching
+			gone: "It rattles from head to tail, rams its head into the wall, and stays stuck. And there, in the crack, something salt-white is glowing."
+			ran: "It pulls in its rings. It can wait. It is made of iron." ; end for now
+		shake
+		"It has eaten the whole bunch before it has even got its head out again. Every ring of it swells."
+		ARVEN walks to @orthworm+1,1
+		ARVEN "Number THREE! Do not use earth on it, it EATS earth! Here, warm soup, one sip for each of you!"
+		heal "It is the best soup in PALDEA. He made it in a helmet."
+		ARVEN "TOEDSCOOL, hold on to its tail! ...It HAS a tail?"
+		battle wild ORTHWORM, boss, no catching
+			gone: "It shakes, drops a ring, and another one, and out of the heap crawls a worm as long as your arm. It looks at the two of you. It dives off, without a hole this time."
+			ran: "You crouch behind a truck. The truck drives off." ; ARVEN goes home ; end for now
+		black
+		ORTHWORM vanishes
+		light
+		ARVEN "The SALTY one. It gives back... it says: it gives back the voice. Wait. Do not say anything. I want to show you something."
+		ARVEN "I told you that it was my own business. It is. But you have carried half of it."
+		you walk to @orthworm+0,1
+		MABOSSTIFF appears at @orthworm
+		MABOSSTIFF faces right
+		ARVEN "This is MABOSSTIFF. He was there before everything else. When I was small and there was nobody in the house, HE was in the house."
+		ARVEN "Something hurt him. Down there, in AREA ZERO, where we had no business to be. That was two years ago. No doctor knows what to do. He sleeps, mostly."
+		"ARVEN unpacks a small parcel. Three bites: one bitter, one sweet, one salty. He holds them out on his flat hand."
+		wait 1
+		MABOSSTIFF ...
+		"The old dog opens one eye. And then the other one."
+		cry MABOSSTIFF
+		"It is not much of a bark. It is more like a door, a long way off. ARVEN puts both his hands over his face."
+		ARVEN "He BARKED. You heard it. You did hear it? He has not done that for... I have something in my eye. It is coal."
+		MIRAIDON appears at @orthworm+-1,1
+		"MIRAIDON has come out by itself. It lies down on the other side of the dog and puts its long neck round him. ARVEN looks at it for a good while. He does not send it away."
+		ARVEN "...There is a piece left over. YOU have it."
+		"MIRAIDON eats, stretches, and then jumps on to a ledge as high as a house, just like that, and down again."
+		set orthworm chased
+		set orthworm bested
+		set herb three eaten
+		set mabosstiff seen
+		ARVEN "Two are still missing. The next one runs round the desert, and the desert is shut. I shall ring you. ...Thank you. I do not say that often. I have to practise it."
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		MIRAIDON vanishes
+		light
+	item TM Thunderbolt @9,9
+	item TM Venoshock @36,25
+	item Iron Ball @20,11
+	hidden Nugget @29,43

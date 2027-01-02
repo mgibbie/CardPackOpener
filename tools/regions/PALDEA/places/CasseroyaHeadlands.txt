@@ -1,0 +1,35 @@
+place Casseroya Headlands   kind route, ground LAYOUT_PALDEA_CASSEROYA_HEADLANDS, title Casseroya Lake, music sinnoh_MUS_DPP_ROUTE225
+	east -> Casseroya Islands, offset 0
+	north -> Socarrat, offset 0
+	west -> West Sea Strait, offset 14
+	shut @choke-dondozo-strait, back right, until dondozo bested "Between the two heads the lake runs out into the sea, and the sea runs in, and in the middle they have words about it."
+	person OLD_WOMAN#p1 @26,13, faces up
+		"This ruin was a chapel for people who wanted to come back from the sea. There are a great many names on the one wall. On the other one there are the names of those who waited. It is longer."
+	trainer NICOLASA student-f2 @17,16, faces right, sees 3
+		ALTARIA, FROSMOTH
+		meet "I read only books that have SAND in them! Chapter one: a FIGHT!"
+		beaten "Chapter two: defeat."
+		talk "The wind turns the pages for me. It reads faster than I do."
+	trainer JACOBO CAMPER @23,63, faces right, sees 3
+		AGGRON, LEAFEON
+		meet "One says that one goes camping to be ALONE! And then one is so GLAD when somebody comes!"
+		beaten "Stay a little longer. I have lost on purpose. Nearly."
+		talk "Two heads. One has the ruin on it, and one has me. I call mine HEAD OFFICE."
+	person SAILOR#p4 @10,62, faces left
+		before dondozo bested: "My ship came into this lake through the strait, and now she cannot get out again. I am a deep-sea captain. I am giving pedal-boat tours."
+		then: "Full ahead! Out! The pedal boats are FREE! Take them ALL!"
+	person STAKE stake-green @30,12, faces down, until green three
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if green one and green two and green four: "Beside the ruin, a post with green rings. All the other stones have moss on them. That one has none. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set green three ; set green open
+		then: "Beside the ruin, a post with green rings. All the other stones have moss on them. That one has none. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set green three
+	sign @trail-sign "NORTH: THE SOCARRAT TRAIL."
+	sign @strait-sign "THE STRAIT. RIGHT OF WAY: WHATEVER IS BIGGER."
+	item Life Orb @28,52
+	item TM Rock Blast @33,15
+	item TM Charm @12,24
+	item TM Bullet Seed @9,66
+	item TM Psyshock @35,68
+	hidden Rare Candy @26,7
+	wild grass: SLIGGOO 24, SKUNTANK 18, DRAKLOAK 14, DRATINI 12, FLAMIGO 10, DRAGONAIR 8, HOUNDSTONE 6, COPPERAJAH 5, DREDNAW 4, VAPOREON 4, LUMINAY 4
+	wild water: MAGIKARP 24, PSYDUCK 18, AQUALISK 4, SNAELSTROM 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, AQUALISK 4, SNAELSTROM 4

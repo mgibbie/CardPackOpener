@@ -1,0 +1,14 @@
+place West Sea Strait   kind route, ground LAYOUT_PALDEA_WEST_SEA_STRAIT, title West Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	east -> Casseroya Headlands, offset -14
+	south -> West Sea Bay, offset 10
+	trainer JAUME POKE_MANIAC_FRLG @20,35, faces right, sees 3
+		DRAGONAIR, GYARADOS
+		meet "Between these rocks passes everything that is LONG! I collect LONG things!"
+		beaten "Short work."
+		talk "Do you see the two rocks? They are called BEFORE and AFTER."
+	read @isle "Among the pines, a hearth of stones. It is still warm. There is nobody here but you, and the thing that is warm."
+	item TM Heat Wave @21,28
+	item HP Up @44,45
+	hidden Nugget @36,13
+	wild water: GYARADOS 24, PELIPPER 18, CLOYSTER 14, LUMINEON 12, BARRASKEWDA 10, SHARFIN 8
+	wild rods: GYARADOS 24, PELIPPER 18, CLOYSTER 14, LUMINEON 12, BARRASKEWDA 10

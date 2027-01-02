@@ -1,0 +1,104 @@
+place Porto Marinada   kind town, ground LAYOUT_PALDEA_PORTO_MARINADA, music sinnoh_MUS_DPP_CANALAVE
+	east -> Round Bay, offset -10
+	south -> Asado West, offset -25
+	west -> West Sea Port, offset 0
+	door @auction-door -> room Auction
+	door @deli-door -> room Deli
+	door @supply-door -> room Supply
+	door @quay-flat-door -> room Quay Flat
+	door @fishers-house-door -> room Fishers House
+	shut @choke-larry-port, back up, until geeta spoke "The south gate. A warden has sat down in front of it, on a folding chair, and is reading a book called SAND."
+	shut @choke-dondozo-harbour, back right, until dondozo bested "Off the harbour the sea is rushing past. All the boats are straining at their ropes, and all of them in the same direction."
+	person FAT_MAN#p1 @17,19, faces down
+		before seaweed won: "In there they are bidding for a SEAWEED. Six hundred POKéDOLLARS! For something that other people step on!"
+		then: "He ATE it. The seaweed. Half of it, on the way out of the door. Raw."
+	person SAILOR#p2 @10,14, faces left
+		before dondozo bested: "Every morning I say: today we sail. Every morning she says: no. SHE is the sea."
+		then: "We SAILED! As far as the lighthouse! And back! I was so happy that I forgot the nets!"
+	person WOMAN_3#p3 @21,23, faces up
+		"My lamps come from AREA ZERO! ...They come from ZAPAPICO. But the man who sold them to me was very serious about it."
+	person OLD_WOMAN#p4 @28,23, faces up
+		"I buy a fish here every day and throw it back in again at the quay. It is always the same one. We are not in any hurry."
+	person FISHER#p5 @26,28, faces down
+		"This morning a BALL bit at my line. There was a MAGIKARP in it. It had caught ITSELF."
+	person SAILOR#p6 @13,28, faces down
+		"Cranes up, cranes down. With no ships coming we lift each other up. I have been up twice."
+	person BOY#p7 @33,21, faces left
+		"I want to go to sea! Mother says, first your vegetables. There are vegetables IN the sea! It is called SEAWEED!"
+	person SINNOH_POKEFAN_M#p8 @24,20, faces right
+		"I came to buy a table. I have bought a boat. My wife does not know yet. It is behind me. Do not look."
+	person LITTLE_GIRL#p9 @26,35, faces up
+		"The lighthouse winks. I wink back."
+	person KOFU kofu @kofu, faces down, until wallet given
+		"SEAWEED! Fifty! Eighty! I mean... wait... where is my... I had it just NOW..."
+	scene A man without a wallet   once, talk to KOFU, if wallet carried and not wallet given
+		KOFU faces you
+		KOFU "My pockets! Empty! In there is the seaweed of my DREAMS! Two metres! It glistens! And I have got a ladle and a raffle ticket!"
+		"You hold up his wallet."
+		KOFU jumps
+		KOFU "MY WALLET! You have carried it over the whole MOOR? Without opening it? It has only got a hundred in it. And a photograph of a prawn."
+		KOFU "Listen: if I bid, they all go UP, because they know my face! YOU bid! With the crate money, as much as you like! Only GET it! I shall stand here and be INCONSPICUOUS!"
+		set wallet given
+		black
+		KOFU vanishes
+		light
+		"He goes and stands behind a lamp post. He is three times as wide as the lamp post."
+	sign @road-sign "EAST: THE ROUND BAY."
+	sign @sand-sign "SOUTH: THE ASADO DESERT. CLOSED BY ORDER OF THE WIND."
+	sign @hall-sign "THE AUCTION HALL OF PORTO MARINADA." "WHOEVER SCRATCHES HIS NOSE HAS BOUGHT IT."
+	sign @light-sign "THE LIGHTHOUSE. IT IS SHY. IT LOOKS AWAY EVERY NINE SECONDS."
+	item Assault Vest @36,35
+	item Moon Stone @11,7
+	item TM Hyper Beam @35,4
+	hidden Heart Scale @6,28
+	fly @fly-landing
+	room Auction   ground LAYOUT_PALDEA_PORTO_MARINADA_AUCTION
+		person gentleman#p1 @11,4, faces down
+			before wallet given: "Next! A box of hooks! Who will give me twenty? The gentleman there is already asleep. Sold to the gentleman!"
+			before seaweed won: "Lot number forty! The SEAWEED! We have a new face in the hall!"
+			then: "Sold, sold, sold! I say it in my sleep. My wife wakes up in the night and owns things."
+		scene Lot number forty   once, step on @8,13..@14,13, if wallet given and not seaweed won
+			"AUCTIONEER: And now: number forty! The one and only! Two metres of finest SEAWEED! Who will begin?"
+			choose "The whole hall looks at the seaweed. Nobody looks at you. Begin with..." Fifty, Five hundred
+				Fifty: "AUCTIONEER: Fifty from the new cap! Who was that laughing?"
+				Five hundred: "Everybody turns round. Somebody in a top hat starts to smell something. SIX hundred, he says. You have lost it. They bring out the next lot, and then the seaweed again, because he has only got forty on him." ; you walk down 1 ; end for now
+				leave: "You go out backwards. Somebody takes that for a bid. You quickly say that it was none." ; you walk down 1 ; end for now
+			"AUCTIONEER: Sixty from the lady! Seventy, the captain! Ninety, the gentleman in the top hat!"
+			choose "The lady has shut her bag. The captain is counting his coins. The gentleman is stroking his hat." A little more, Much more
+				A little more: "AUCTIONEER: A hundred! The captain shakes his head. The lady yawns. The gentleman goes on stroking."
+				Much more: "A murmur. If THAT one wants it so badly, it must be worth something. The price jumps over the roof, and out of your reach." ; you walk down 1 ; end for now
+				leave: "You let it go. Outside a lamp post is sobbing. You had better try again." ; you walk down 1 ; end for now
+			"AUCTIONEER: A hundred and ten, the gentleman! A hundred and ten for the first time..."
+			choose "The gentleman takes his hand off his hat. He looks at his watch." Wait, Bid at once
+				Wait: "You wait. ...for the second time... The gentleman puts his purse away. NOW. You raise your hand, by a finger."
+				Bid at once: "He has been waiting for that. Two hundred, he says, before you have finished. The hall claps. You have lost it, by a hair." ; you walk down 1 ; end for now
+				leave: "You let it go. Outside a lamp post is sobbing. You had better try again." ; you walk down 1 ; end for now
+			"AUCTIONEER: A hundred and eleven! And SOLD! To the cap!"
+			KOFU enters from south to @11,12
+			KOFU "MINE! I mean: YOURS! I mean: COME TO MY ARMS! No, not you. The SEAWEED!"
+			KOFU "Back to CASCARRAFA! I shall run on ahead! Take the crate for MEDALI with... no, I shall take it! No! First: the BATTLE! That is how it is done! On an EMPTY stomach!"
+			set seaweed won
+			black
+			KOFU vanishes
+			light
+		person fat_man#p2 @9,9, faces right
+			"I bid for everything. It keeps the blood moving. I own eleven anchors."
+		person BEAUTY#p3 @14,9, faces left
+			"The gentleman in the top hat always buys at the end, they say. He has never in his life said a number first."
+		person OLD_WOMAN#p4 @8,8, faces left
+			"I only sit here. It is warm, and somebody shouts. It is like being at home."
+		person SAILOR#p5 @16,12, faces right
+			"If you see me raise my arm: I have a stiff shoulder. I have bought two pianos that way."
+		read @board "TODAY: HOOKS. HATS. ONE ANCHOR, AGAIN. ONE SEAWEED, TWO METRES. ONE TALKING PARROT, ASLEEP."
+	room Deli   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Fish on bread, fish without bread, bread that has been near a fish." ; sells Fresh Water, Lemonade, Moomoo Milk
+	room Supply   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN_2#p1 @2,3, faces down
+			"Everything for the traveller! Except a way out. The desert is shut and the sea has gone mad." ; sells Ultra Ball, Dive Ball, Hyper Potion, Full Heal, Revive, Max Repel, Leftovers 20000, Shell Bell 8000
+	room Quay Flat   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_1#p1 @2,4, faces right
+			"I have lived over the quay for thirty years. The ropes creak all night. When I am away on holiday I have to take a door along."
+	room Fishers House   ground LAYOUT_PALDEA_HOME
+		person LASS_FRLG#p1 @3,6, faces down
+			"He has been home for dinner every evening since the spring. I love him dearly. I hope that the sea will be calm again SOON."

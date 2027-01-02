@@ -1,0 +1,76 @@
+place Blueberry Corridor   kind building, ground LAYOUT_PALDEA_BLUEBERRY_CORRIDOR, title Blueberry Academy, music sinnoh_MUS_DPP_SUNYSHORE
+	door @cafeteria-door -> Blueberry Cafeteria@mat
+	door @store-door -> Blueberry Store@mat
+	door @class-one-door -> room Class One
+	door @class-three-door -> room Class Three
+	door @your-room-door -> room Your Room
+	door @carmines-room-door -> room Carmines Room
+	door @kierans-room-door -> room Kierans Room
+	door @mat -> Blueberry Hall@terminal-door
+	trainer OSCAR blue-m @10,9, faces right, sees 3
+		LANTURN, GYARADOS
+		meet "One does not RUN in the corridor! One BATTLES in the corridor!"
+		beaten "And now one goes quietly back to class."
+		talk "There is a fish at that window that looks exactly like my uncle. I have sent him a photo. Of the fish."
+	person blue-f#n19-9 @19,9, faces left
+		before kieran champion bested: "KIERAN's room is the last one on the right. The light is always on in there. ALWAYS. I get up at night sometimes, and it is on."
+		then: "The light in the last room went out at ten yesterday. The whole corridor stood there and listened. He SNORES."
+	read @14,4 "TIMETABLE. MONDAY: DOUBLES. TUESDAY: WAILORD. WEDNESDAY: DOUBLES."
+	room Class One   ground LAYOUT_PALDEA_SEACLASS, title Blueberry Academy Class One
+		person BRIAR briar#class @5,3, faces down, here if lacey bested once and not class two seen
+			"Everybody has got a seat? You are sitting on my notes. Stay there, I know them by heart."
+		scene What lies right at the bottom   once, talk to BRIAR#class, if lacey bested once and not class two seen
+			BRIAR faces you
+			BRIAR "Good morning! Today: the light! In PALDEA crystals grow that make a POKéMON shine and change its type. They all come from AREA ZERO. But why THERE? What makes it?"
+			BRIAR "My great-great-grandfather HEATH went down there, with the first expedition. He wrote that right at the bottom, UNDER the crystal, something was asleep. A little creature like a jewel box. He drew it. It looks like a tortoise that has eaten a chandelier."
+			BRIAR "Nobody believed him. They wrote FANCY in the margin. In red! In my copy it still stands there!"
+			BRIAR "I want to go down there. I am not allowed to. To get down there one needs a special permit, a special key, and a special... I think that they mean somebody who comes back up AGAIN."
+			"She looks at you. The whole class looks at you. A large fish at the window looks at you."
+			BRIAR "Well! Homework! Go into the TERARIUM and look at the big lamp in the roof. That is one of these crystals. The pass is on your desk. Dismissed! Oh. It is still twenty minutes. Dismissed all the same!"
+			set class two seen
+			black
+			BRIAR vanishes
+			light
+		person GEETA geeta#disk @5,3, faces down, here if class two seen and kieran champion bested and not disk given
+			"Good day, {player}. This is a fine school. They have a fish."
+		person BRIAR briar#disk @8,3, faces left, here if kieran champion bested and not disk given
+			"She has brought it with her! It is in her POCKET! I can see the corner of it! I am quite calm!"
+		scene A flat thing for a slot   once, talk to GEETA#disk, if kieran champion bested and not disk given
+			GEETA faces you
+			GEETA "I have read Miss BRIAR's letter. I have read all thirty-one of Miss BRIAR's letters. She wants to go to the bottom of AREA ZERO, and for years I have said no."
+			GEETA "You know why. I have always looked down into it and never asked anybody. I was afraid of the answer. Then you went down there with three friends, and all four of you came back, and you brought an answer with you."
+			GEETA "So now I say yes. On one condition. That she goes with YOU."
+			BRIAR jumps
+			BRIAR "YES! I mean: thank you for your confidence. YES!"
+			GEETA "This is the INDIGO DISK. It belongs in the lift of the ZERO LAB, and with it the lift goes on down, where no lift ought to go. Nobody has used it since HEATH."
+			BRIAR "And I have got another two volunteers! CARMINE, because she asked. And KIERAN, because... he did not ask. He stood at the door, and I said: you too. And then he nodded."
+			"At the back, at the last desk by the window, somebody is sitting whom you had not noticed. He looks at the fish, and the fish looks at him."
+			set disk given
+			GEETA "We shall wait for you down at the machine. Or rather, they will. I shall stand at the top, this time as well. But this time I shall ask you."
+			black
+			GEETA vanishes
+			BRIAR vanishes
+			light
+		read @10,2 "HEATH's old book, under glass. Beside the drawing of the tortoise there stands in red: FANCY. Under that, in pencil, quite new: WE SHALL SEE."
+	room Class Three   ground LAYOUT_PALDEA_SEACLASS, title Blueberry Academy Class Three
+		person MENTOR league-m#class @5,3, faces down
+			"Doubles! Two against two! One of them looks left, one of them looks right! And what do we say to our partner? ...Nothing! We have PRACTISED it!"
+		person blue-f#n11-10 @11,10, faces left
+			before amarys bested: "AMARYS comes in here at 8:59 and 30 seconds. At 9:00 she is sitting. I have tried to overtake her. She was already sitting there."
+			then: "AMARYS was LATE today. By four seconds. She said that she had been looking at a cloud. The whole class clapped."
+	room Your Room   ground LAYOUT_PALDEA_SEABED, title Blueberry Academy Your Room
+		read @1,4
+			ask "Your bed, under the sea. Lie down?"
+				yes: black ; wait 1 ; heal ; light ; "You dreamed of a fish, and it dreamed of you. You both slept very well."
+				no: "Something big swims past at the window, and dims the light politely."
+	room Carmines Room   ground LAYOUT_PALDEA_SEABED, title Blueberry Academy Carmine's Room
+		read @1,4 "Forty-one lipsticks, one baseball bat, and a postcard from MOSSUI: EAT SOMETHING. GRANDMA."
+		read @7,4 "A list. THINGS THAT I WILL SAY TO KIERAN. Number one has been crossed out and written in again eleven times. It is only one word."
+	room Kierans Room   ground LAYOUT_PALDEA_SEABED, title Blueberry Academy Kieran's Room
+		read @1,4
+			before kieran champion bested: "The bed has not been slept in. On the pillow lies a stack of notebooks. Battles. Hundreds of them. On every page, in the corner, there stands your name."
+			before terapagos calm: "The bed has been slept in. The notebooks are on the floor."
+			then: "On the pillow lies an ogre made of straw. Somebody has sewn on a new button as an eye."
+		read @7,4
+			before kieran champion bested: "On the wall hangs a plan for the day. 4:00 TRAINING. 24:00 TRAINING. Between them there is a small gap, and it says: (TRAINING)."
+			then: "The plan for the day is hanging on the wall. Somebody has written CRISPS into it. Three times. In two different hands."

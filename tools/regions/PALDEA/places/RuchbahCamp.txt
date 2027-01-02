@@ -1,0 +1,69 @@
+place Ruchbah Camp   kind route, ground LAYOUT_PALDEA_RUCHBAH_CAMP, title Ruchbah Squad Base, music sinnoh_MUS_DPP_GALACTIC_HQ
+	east -> Bloom Bay, offset 0
+	shut @36,20..@36,22, back right, until ruchbah gate won "A pink gate with a golden handle. Next to it hangs a silver bell, and a list: VISITORS ARE ASKED TO WIPE THEIR FEET. THEN THEIR HANDS. THEN TO GO AWAY."
+	person CLIVE clive @42,27, faces up, from grusha bested, until ruchbah left
+		before ruchbah gate won: "Yo. CLIVE, still. They have shown me how one builds a car. The little one in the pink coat can do things that I could not do at forty. At FOURTEEN, I mean. I am fourteen."
+		then: "Tea? He has given me cups. With a gold rim." ; heal "One feels quite different. Yo."
+	person HARRINGTON star-ruchbah#gate @gate, faces right, until ruchbah gate won
+		"Whom may I announce?"
+	scene The silver bell   once, talk to HARRINGTON, if grusha bested and not ruchbah gate won
+		HARRINGTON "Whom may I announce? ...I have been his butler since he was four. When he ran away from home, I packed the sandwiches."
+		HARRINGTON "He said: HARRINGTON, you must not come with me. So I came after him. One must be able to obey at the right moment. En garde, if I may."
+		battle HARRINGTON (MORGREM, HATTREM)
+			beaten "Most satisfactory. I shall announce you."
+		"He rings the silver bell. HE IS RINGING THE BELL, somebody shouts inside. And then: HAIR STRAIGHT! EVERYBODY!"
+		"CASSIOPEIA: ORTEGA built the cars. All five of them. He sent me a drawing of a sixth one, and asked what colour I would like. ...I never answered. CASSIOPEIA out."
+		set ruchbah gate won
+		black
+		HARRINGTON vanishes
+		light
+	trainer CHARO star-ruchbah @35,19, faces down, sees 3
+		GRANBULL, HATTREM
+		meet "For RUCHBAH! For beauty! Mind the CARPET!"
+		beaten "You have made a stain on it. It looks like a heart."
+		talk "I was always TOO MUCH, they said. Too loud, too pink. ORTEGA said: is there a TOO?"
+	trainer MILO star-ruchbah @35,23, faces down, sees 3
+		RIBOMBEE, GRIMMSNARL
+		meet "You cannot afford me!"
+		beaten "It was free of charge."
+		talk "The toll was never for the money. He just wanted to see who would still come."
+	trainer KARIN star-ruchbah @15,17, faces left, sees 3
+		TINKATUFF, MAWILE
+		meet "I built that tower! Out of BOXES! It has a LIFT!"
+		beaten "The lift has stopped."
+		talk "With a hammer and him next to you, one learns that one can do it. Before that I had been told that I could not hold a pen."
+	trainer ZITA star-ruchbah @28,21, faces left, sees 2
+		SYLVEON, KIRLIA
+		meet "There are two of us and we are FOUR of a kind!"
+		beaten "Three of a kind."
+		talk "He braids our hair before every battle. He is so QUICK at it. He learnt it on his sister."
+	person student-f2#p5 @43,24, faces up
+		before ruchbah left: "I come by here every day on purpose. I do not go in. They always wave. One day I shall go in."
+		then: "Today I had wanted to go in, and now they are all gone. ...Do you think that they will be at school?"
+	person ORTEGA ortega @ortega, faces down, until ruchbah left
+		"You have not been ANNOUNCED yet."
+	scene ORTEGA of the RUCHBAH SQUAD   once, talk to ORTEGA, if CHARO beaten and MILO beaten and KARIN beaten and ZITA beaten
+		ORTEGA faces you
+		ORTEGA "So it is YOU. You have been through three of my cars. THREE. Do you know how long it takes to polish one of them?"
+		ORTEGA "I know who sent you. I am not STUPID. Somebody whom I like wants all of this to stop. That makes me so ANGRY that I could stamp my foot. I am going to. NOW."
+		shake
+		battle ORTEGA (AZUMARILL, WIGGLYTUFF, DACHSBUN, REVAVROOM)
+			beaten "It is NOT FAIR! ...All right. It is fair."
+		"He takes out a handkerchief with his initials on it, and then he does not use it."
+		ORTEGA "At home I had everything. I had a whole room only for shoes. And at school I sat by myself, because I was HIM with the shoes."
+		ORTEGA "And then somebody rang me up and said: I have heard that you can build things. She did not say: that you can BUY things. BUILD. I had grease up to here, that day. It was my best day."
+		give TM Dazzling Gleam
+		set ruchbah raided
+		set ortega bested
+		"CASSIOPEIA: Violet. ...I would have liked a violet one. Never mind. I am calling off the toll. All three of them. CASSIOPEIA out."
+		ORTEGA "Was that HER? Was that... you tell her that she could have SAID so!"
+		set ruchbah left
+		black
+		ORTEGA vanishes
+		light
+	person PENNY penny @gate+3,3, faces up, here if ruchbah left and not eri bested
+		once: "For you. From the... you know from whom. The last but one. I have put in my own biscuits as well. They are broken." ; give Max Revive ; give Nugget
+		then: "A car. For ME. I mean: for HER. What a silly idea. ...Did it have a roof, on the drawing?"
+	sign @camp-sign "RUCHBAH SQUAD. STAR FORTRESS FOUR." "RING ONCE. WE ARE NOT DEAF, WE ARE ELEGANT."
+	item TM Dazzling Gleam @34,32
+	item Silver Powder @46,31

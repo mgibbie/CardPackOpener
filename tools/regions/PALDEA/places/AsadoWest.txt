@@ -1,0 +1,117 @@
+place Asado West   kind route, ground LAYOUT_PALDEA_ASADO_WEST, title Asado Desert, music sinnoh_MUS_DPP_ROUTE228
+	east -> Asado East, offset 0
+	north -> Porto Marinada, offset 25
+	trainer RAMIRA student-f @35,19, faces right, sees 3
+		DURANT, FALINKS
+		meet "The ground is shaking! That is not me! It is never me!"
+		beaten "That time it was me."
+		talk "You can set your watch by it. Once round the rock in eleven minutes. It never stops for lunch."
+	trainer BASILIO BLACKBELT @20,43, faces left, sees 3
+		PASSIMIAN, MACHAMP
+		meet "I have put myself in its way! It went round me! I felt INSULTED!"
+		beaten "You did not go round me."
+		talk "It is not angry, you know. It is looking for the way home. I know that look. My grandfather had it, in every town that was not his."
+	person SINNOH_POKEFAN_M#p3 @47,46, faces up
+		before quaking bested: "I have set up my stall here. Cold drinks. One customer in four months, and he was running." ; sells Fresh Water, Soda Pop, Lemonade
+		then: "Now they come, and want to see the TRACKS. I ought to have put up a sign long ago." ; sells Fresh Water, Soda Pop, Lemonade
+	trainer CRISPULO BLACK_BELT_FRLG @13,29, faces right, sees 3
+		HITMONTOP, GARGANACL
+		meet "Sand between the toes! Sand in the teeth! Sand in the SOUL!"
+		beaten "I am going home and into the bath."
+		talk "The rock in the middle hums when you put your ear to it. Do not do it while the thing is coming round."
+	trainer NOELIA student-m2 @54,32, faces left, sees 3
+		GLIGAR, WHIRLIPEDE
+		meet "I am writing my essay about the plain! It is called: NOTHING!"
+		beaten "I have to add a page."
+		talk "There was a bone as big as a boat. Then it got up. Now the essay is longer."
+	read @33,42 "Prints in the sand, as wide as a cart. They go past the rock, all of them to the left. You put your ear to the ground."
+	person ARVEN arven @38,46, faces left, here if geeta spoke and not quaking bested
+		"There you are. I have the stove, the herbs, and a hole in my hat. It took the other half. Put your ear to the ground first. There, by the rock."
+	person GREATTUSK GREATTUSK @titan, faces down, here if scarlet chosen and geeta spoke and not quaking bested
+		"It stands quite still, for the first time. Its flanks are going up and down."
+	person IRONTREADS IRONTREADS @titan, faces down, here if violet chosen and geeta spoke and not quaking bested
+		"It stands quite still, for the first time. Its flanks are going up and down."
+	scene The Quaking Earth Titan scarlet   once, talk to GREATTUSK, if geeta spoke and not quaking bested and scarlet chosen
+		"It looks like something that you know. But it is twice as big, and a great deal older or a great deal newer. It does not belong here. It knows that."
+		cry GREATTUSK
+		shake
+		battle wild GREATTUSK, boss, no catching
+			gone: "It rears up, wheels round, and rams the great rock. The rock splits from top to bottom. Inside something glitters, sour and green."
+			ran: "It sets off again. Once round the rock. In eleven minutes it will be back." ; end for now
+		shake
+		"It eats, and the sand jumps. Every grain."
+		ARVEN walks to @titan+1,1
+		ARVEN "That thing is in the BOOK! In your one! On page nine! Nobody ever believed it! Here, it is hot, blow on it!"
+		heal "It burns like fire, and then everybody is wide awake."
+		ARVEN "SCOVILLAIN! Turn up the HEAT!"
+		battle wild GREATTUSK, boss, no catching
+			gone: "It goes down on its knees. For a moment it listens, as if somebody far away had called it. Then it trots off, to the east, towards the red wall. It is going home."
+			ran: "You throw yourselves flat. It goes over the two of you like a train." ; ARVEN goes home ; end for now
+		black
+		GREATTUSK vanishes
+		light
+		set tracks followed
+		ARVEN "The SOUR one. Four. We have got FOUR."
+		MABOSSTIFF appears at @titan
+		"This time nobody has carried him. He has come on foot, from the gate. It took him the whole morning. He sits down, a little crooked, and then he gets up again, to show that he can."
+		MABOSSTIFF heart
+		ARVEN "He STOOD UP. Yesterday, by himself, because there was a noise at the door. It was the postman. He growled at the POSTMAN!"
+		KORAIDON appears at @titan+-1,1
+		"KORAIDON gets its sandwich first, this time. ARVEN has cut off the crusts."
+		"It eats, opens two great flaps of skin that you had taken for a collar, jumps off the rock, and comes down a long way off, without a sound."
+		set quaking bested
+		set herb four eaten
+		ARVEN "It can GLIDE. When it lived with us, it used to do that off the lighthouse. I had forgotten that. ...I had forgotten that it made me laugh."
+		ARVEN "There is one left. In the lake, they say, far up north. I shall ring. The way south is open, by the by: the mountain by the beach has stopped shaking."
+		black
+		ARVEN goes home
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		KORAIDON vanishes
+		light
+	scene The Quaking Earth Titan violet   once, talk to IRONTREADS, if geeta spoke and not quaking bested and violet chosen
+		"It looks like something that you know. But it is twice as big, and a great deal older or a great deal newer. It does not belong here. It knows that."
+		cry IRONTREADS
+		shake
+		battle wild IRONTREADS, boss, no catching
+			gone: "It rears up, wheels round, and rams the great rock. The rock splits from top to bottom. Inside something glitters, sour and green."
+			ran: "It sets off again. Once round the rock. In eleven minutes it will be back." ; end for now
+		shake
+		"It eats, and the sand jumps. Every grain."
+		ARVEN walks to @titan+1,1
+		ARVEN "That thing is in the BOOK! In your one! On page nine! Nobody ever believed it! Here, it is hot, blow on it!"
+		heal "It burns like fire, and then everybody is wide awake."
+		ARVEN "SCOVILLAIN! Turn up the HEAT!"
+		battle wild IRONTREADS, boss, no catching
+			gone: "It goes down on its knees. For a moment it listens, as if somebody far away had called it. Then it trots off, to the east, towards the red wall. It is going home."
+			ran: "You throw yourselves flat. It goes over the two of you like a train." ; ARVEN goes home ; end for now
+		black
+		IRONTREADS vanishes
+		light
+		set tracks followed
+		ARVEN "The SOUR one. Four. We have got FOUR."
+		MABOSSTIFF appears at @titan
+		"This time nobody has carried him. He has come on foot, from the gate. It took him the whole morning. He sits down, a little crooked, and then he gets up again, to show that he can."
+		MABOSSTIFF heart
+		ARVEN "He STOOD UP. Yesterday, by himself, because there was a noise at the door. It was the postman. He growled at the POSTMAN!"
+		MIRAIDON appears at @titan+-1,1
+		"MIRAIDON gets its sandwich first, this time. ARVEN has cut off the crusts."
+		"It eats, opens two great flaps of skin that you had taken for a collar, jumps off the rock, and comes down a long way off, without a sound."
+		set quaking bested
+		set herb four eaten
+		ARVEN "It can GLIDE. When it lived with us, it used to do that off the lighthouse. I had forgotten that. ...I had forgotten that it made me laugh."
+		ARVEN "There is one left. In the lake, they say, far up north. I shall ring. The way south is open, by the by: the mountain by the beach has stopped shaking."
+		black
+		ARVEN goes home
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		MIRAIDON vanishes
+		light
+	sign @port-sign "NORTH: PORTO MARINADA."
+	sign @gate-sign "EAST: THE RUIN, CASCARRAFA."
+	item TM Fire Spin @12,46
+	item TM Spikes @9,22
+	item TM Body Slam @4,54
+	item TM Heat Wave @54,55
+	item TM Earthquake @30,39
+	hidden Nugget @24,39

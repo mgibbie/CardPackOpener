@@ -1,0 +1,34 @@
+place Terraces   kind route, ground LAYOUT_PALDEA_TERRACES, title West Province Area Three, music sinnoh_MUS_DPP_ROUTE210
+	east -> Dalizapa West, offset -20
+	west -> Moor South, offset 0
+	door @lift-door -> Zero Gate Lift@mat
+	shut @choke-penny, back down, until professor called "A steel door, without a handle. In front of it the grass has not been walked on for years. On a small glass plate at the side there stands: NOT YET."
+	trainer ISAAC SCIENTIST @30,22, faces left, sees 3
+		MAGNETON, MAGNEZONE
+		meet "My instruments have gone off! They point to YOU!"
+		beaten "No. They still point to the tower."
+		talk "That thing there hums. Exactly once a night, at two. My whole house hums with it."
+	trainer CORAL student-f2 @34,13, faces up, sees 3
+		DEDENNE, VIGOROTH
+		meet "From MEDALI home to the moor! It is downhill all the way! That is where I am STRONGEST!"
+		beaten "I ought to have been going uphill."
+		talk "They tell us in school: that tower is not on the map. But it IS. I have drawn it in."
+	trainer TOMAS-LUIS BLACK_BELT_FRLG @42,34, faces left, sees 3
+		SWALOT, PERRSERKER
+		meet "Three steps! I jump down them every day! And then I WALK back up, like an idiot!"
+		beaten "My knees are laughing."
+		talk "One day a lady in a white coat went in there. I was a boy. I have been waiting to see her come out."
+	trainer EMILIO CAMPER @10,29, faces down, sees 3
+		TAUROS_PALDEA_COMBAT, ROCKRUFF
+		meet "This is my favourite spot! Nobody ever comes here! ...Oh."
+		beaten "Now I need a new favourite spot."
+		talk "At night the star above the tower is not a star. It switches itself OFF in the mornings."
+	sign @lift-sign "ZERO GATE. NO ADMITTANCE." "THIS IS NOT A SIGN. YOU HAVE NOT SEEN A SIGN."
+	sign @moor-sign "WEST: THE GREY MOOR."
+	sign @pass-sign "EAST: DALIZAPA PASSAGE."
+	item TM Thunder Fang @6,21
+	item TM Body Slam @43,20
+	item TM Chilling Water @47,44
+	item TM Agility @4,46
+	hidden Moon Stone @24,21
+	wild grass: KOMALA 24, DEDENNE 18, ESPEON 14, FOONGUS 12, CYCLIZAR 10, ZORUA 8, MEOWTH 6, MABOSSTIFF 5, MONOHM 4, DIALITH 4

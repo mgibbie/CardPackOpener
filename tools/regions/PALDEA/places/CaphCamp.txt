@@ -1,0 +1,81 @@
+place Caph Camp   kind route, ground LAYOUT_PALDEA_CAPH_CAMP, title Caph Squad Base, music sinnoh_MUS_DPP_GALACTIC_HQ
+	west -> Bamboo Grove, offset 10
+	shut @13,22..@13,24, back left, until caph gate won "A gate of planks, blue and yellow, and a big brass bell, like at the ringside. Behind it a hundred voices are counting to ten and beginning again."
+	person CLIVE clive @7,20, faces down, from ortega bested, until caph left
+		before caph gate won: "Yo. This is the last one. I shall be sorry. I mean: cool. I have learnt more in these five tents than in... than in the WHOLE of my time at school. As a pupil."
+		then: "The last of the tea. I have saved it. Whatever happens in there, be good to her." ; heal "...Yo."
+	person CARMEN star-caph#gate @gate, faces left, until caph gate won
+		"ROUND ONE!"
+	scene The ringside bell   once, talk to CARMEN, if ortega bested and not caph gate won
+		CARMEN "ROUND ONE! In THIS corner: ME! In THAT corner: I know perfectly well who you are. You have sent four of our bosses home."
+		CARMEN "We shall not make it easy for you. We have promised. And a promise here is not just a WORD."
+		battle CARMEN (CROAGUNK, PRIMEAPE)
+			beaten "Eight... nine... ten. That counts."
+		"She strikes the bell. DING. The hundred voices fall silent, all at once. It is a good deal worse than the noise."
+		"CASSIOPEIA: This is ERI. She is the strongest of us. Of THEM. I rang her up yesterday. I asked her to lose. I said PLEASE. She said no. She has never said no to me before. ...CASSIOPEIA out."
+		set caph gate won
+		black
+		CARMEN vanishes
+		light
+	trainer BRUNO-LUIS star-caph @14,21, faces down, sees 3
+		MACHOKE, LUCARIO
+		meet "First corner! I weigh ninety kilos, and of that eighty is HEART!"
+		beaten "Towel!"
+		talk "She carried me on her back to the nurse once. I was bigger than she was even then."
+	trainer ADELA star-caph @14,25, faces down, sees 3
+		HAWLUCHA, MEDICHAM
+		meet "Second corner! No hitting below the BELT! No crying above it!"
+		beaten "I am not crying. That is sweat. In my eyes."
+		talk "I came to this fort with a broken glasses frame. Nobody here asked who had done it. They asked: shall we MEND it?"
+	trainer TIAGO star-caph @24,22, faces right, sees 3
+		FALINKS, HERACROSS
+		meet "Third corner! Six against one! No, they are ONE! It is complicated!"
+		beaten "One against none."
+		talk "We swore that we would stay until SHE lets us go. She has not let us go. So."
+	trainer NOOR star-caph @28,22, faces left, sees 3
+		PASSIMIAN, ANNIHILAPE
+		meet "Last corner! Behind me there is only ERI! And in front of me there is only YOU!"
+		beaten "Go to her. She is waiting. And listen to her. To the end."
+		talk "If all this stops now, then we shall still have the coats."
+	person student-m2#p5 @8,27, faces up
+		before caph left: "I walk the bamboo round every evening. I know all their songs by now. They only have one. It is about a star and somebody who is late."
+		then: "They sang it again, at the end, and then they all put out their own lamp. One after another. I had to look at the bamboo for a bit."
+	person ERI eri @eri, faces down, until caph left
+		"All four first. That is only right."
+	scene ERI of the CAPH SQUAD   once, talk to ERI, if BRUNO-LUIS beaten and ADELA beaten and TIAGO beaten and NOOR beaten
+		ERI faces you
+		ERI "You have come a long way. Have you had something to eat? Good. Then there are no excuses. Not for either of us."
+		ERI "She rang me up. She wants me to lie down. I would do anything for her. Anything. But not THAT. I swore to her face that I would hold this star until the end. I do not even know her face."
+		ERI "So I shall fight, with everything that I have. And if it ends, then it ends standing up."
+		shake
+		battle ERI (TOXICROAK, PASSIMIAN, LUCARIO, ANNIHILAPE, REVAVROOM)
+			beaten "Ten. ...I heard it. It is all right. It is ALL RIGHT, everybody. Lamps out."
+		"She sits down on the edge of the stage. She is smaller sitting down. She pats the boards next to her."
+		GIACOMO appears at @eri+-2,1
+		MELA appears at @eri+-1,2
+		ATTICUS appears at @eri+1,2
+		ORTEGA appears at @eri+2,1
+		ERI "Oh, you FOOLS. You were supposed to be at school."
+		GIACOMO "We were. It was geography. We told them that we were going to do a field study."
+		MELA "We did not want you to be ALONE, you great... you great big..."
+		ERI "I shall tell it, then. So that somebody has heard it who was not there. They used to push us about, all over the school. One of us each day. And one day all five of us went into the yard together. Nobody hit anybody. We only stood there. In coats. And did not go away."
+		ATTICUS "And lo, they looked upon us, and were afraid. We had not meant it SO."
+		ORTEGA "The next day their desks were empty. All of them. They had gone to other schools. And then the teachers were gone too, and nobody ever wrote down why. They only wrote down that WE were missing."
+		ERI "We waited for the sixth of us, that day. In the yard. She did not come. We have never known why. I am not cross. I would only like to know whether she is WELL."
+		"Nobody says anything. In your pocket the telephone is switched on. It has been on the whole time."
+		give TM Close Combat
+		set caph raided
+		set eri bested
+		"CASSIOPEIA: ...She is well. Tell them that she is well. ...Operation STARFALL is over. There is one boss left. I shall ring you about that. Not today."
+		ERI "So that is what she sounds like, when she cries."
+		set caph left
+		black
+		GIACOMO vanishes
+		MELA vanishes
+		ATTICUS vanishes
+		ORTEGA vanishes
+		ERI vanishes
+		light
+	sign @camp-sign "CAPH SQUAD. STAR FORTRESS FIVE." "RING THE BELL. THEN PUT YOUR GUARD UP."
+	item TM Close Combat @42,27
+	item Black Belt @5,35

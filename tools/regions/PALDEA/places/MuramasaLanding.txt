@@ -1,0 +1,23 @@
+place Muramasa Landing   kind route, ground LAYOUT_PALDEA_MURAMASA_LANDING, title Kitakami Hall, music sinnoh_MUS_DPP_ROUTE216
+	door @steps -> Kitakami Hall@ring-gate, open ground
+	person MURAMASA muramasa#eight @master, faces down
+		before cut eight: "You are here."
+		then: "You have eight cuts. Turn the plaque round, and hold it against the light."
+	scene The last cut   once, talk to MURAMASA#eight, if cut seven and not blueberry asked
+		MURAMASA faces you
+		MURAMASA "You are here. MASAMUNE said that I do not exist. She ties very good bows."
+		MURAMASA "RAIKIRI replaces his batteries too late. KUNITSUNA is lonely. KANEMITSU sets fire to his garden when he is sad. KOTETSU is afraid of the dark. MUNECHIKA is not asleep. HASEBE sings because it is so quiet otherwise. MASAMUNE cannot tie her own shoes."
+		MURAMASA "I know all of them. Somebody has to. They all told you something about the next one, and all of it was wrong. They do not visit each other. I have told them for forty years: go and VISIT each other."
+		MURAMASA "You have visited them all. That was the test. The battle is only because it is the custom."
+		battle MURAMASA#eight (GENGAR, CRAWDAUNT, TREVENANT, DUSCLOPS, KINGAMBIT)
+			beaten "Good. That is what I had thought."
+		"The eighth notch. He does not use a knife. He only lays his finger on the wood."
+		"You hold the plaque up against the lantern. Light falls through the eight cuts, and on the ground there lies a face, no bigger than a hand. It has a mask on. It is laughing."
+		give Ability Capsule "From me. And from her. She once sat on my shoulders, at the festival. I was five, and she weighed nothing."
+		set cut eight
+		"Your telephone rings. It sounds very loud here."
+		"CLAVELL: {player}! At last! I have been on this line with a man for an HOUR! He is the Director of the BLUEBERRY ACADEMY, he is called CYRANO, and he laughs at everything I say! I was not JOKING!"
+		"CLAVELL: They would like an exchange pupil. Miss BRIAR has put your name forward. It is a school UNDER THE SEA. I have asked three times. Under. The. Sea."
+		"CLAVELL: The mate at CABO POCO knows about it. He has sewn a second flag. Please take a towel with you."
+		MURAMASA "The boy with the frog on his lantern is there as well. He did not say goodbye to me either. Go and VISIT him."
+		set blueberry asked

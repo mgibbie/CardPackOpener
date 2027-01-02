@@ -1,0 +1,15 @@
+place North Sea East   kind route, ground LAYOUT_PALDEA_NORTH_SEA_EAST, title North Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	south -> North Ledge, offset 40
+	west -> North Sea Floes, offset -20
+	trainer HAMLET BLACKBELT @56,16, faces down, sees 2
+		CETITAN, HARIYAMA
+		meet "The LAST rock before NOTHING! Here I train against the NORTH WIND! It is LEADING!"
+		beaten "Now you are leading, too."
+		talk "Behind me there is nothing more. I look sometimes. It is quite beautiful, for a nothing."
+	read @isle "The very last stone. Somebody has painted a door on it, blue, with a handle."
+	item TM Trick @25,17
+	item TM Air Slash @50,11
+	item Nugget @63,12
+	hidden Star Piece @20,19
+	wild water: VELUZA 24, DRAGALGE 18, PELIPPER 14, AVALUGG 12, NARPOON 10, GLASLUG 8
+	wild rods: VELUZA 24, DRAGALGE 18, PELIPPER 14, AVALUGG 12, NARPOON 10

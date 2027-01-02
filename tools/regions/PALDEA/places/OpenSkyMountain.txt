@@ -1,0 +1,118 @@
+place Open Sky Mountain   kind route, ground LAYOUT_PALDEA_OPEN_SKY_MOUNTAIN, title Open Sky Mountain, music sinnoh_MUS_DPP_ROUTE206
+	east -> West Mills, offset 10
+	trainer MATEO HIKER @24,42, faces up, sees 3
+		EEVEE, FOONGUS
+		meet "Look out! ...It is nothing. I have been saying that all day. So as to be ready."
+		beaten "I was not ready."
+		talk "It likes to drop them where somebody is standing still. So I walk on the spot."
+	trainer JON BLACK_BELT_FRLG @43,44, faces left, sees 3
+		MEDITITE, MAKUHITA, MANKEY
+		meet "I catch boulders! That is to say, I want to begin with a small one!"
+		beaten "You were not a small one."
+		talk "First the knees, then the back, then the boulder. My teacher said so. He lies in bed at the moment."
+	trainer KEVIN CAMPER @21,29, faces right, sees 3
+		GIRAFARIG, NACLI
+		meet "The second shelf! Halfway! This is where most people find out that they left the stove on!"
+		beaten "I have left the stove on."
+		talk "There is a pupil up there with a stove in his rucksack. He was cooking SOUP. In the WIND."
+	trainer ASIER PICNICKER @55,40, faces down, sees 3
+		FOONGUS, MUDBRAY
+		meet "That way up! This way is only for falling down!"
+		beaten "I have fallen down."
+		talk "The herbs on the top shine at night. I thought that it was the moon. The moon was on the other side."
+	scene From above   once, step on @51,39..@55,39, if not bombirdier bested
+		"A shadow goes over you. It takes a while."
+		shake
+		"A boulder hits the path in front of you, looks round for a moment, as it were, and rolls on downhill."
+	person BOMBIRDIER BOMBIRDIER @titan, faces down, here if arven asked and not bombirdier bested
+		"A bird as big as a house. It is sorting stones."
+	scene The Open Sky Titan scarlet   once, talk to BOMBIRDIER, if arven asked and not bombirdier bested and scarlet chosen
+		"It picks up a boulder in its apron of feathers, looks at you, and puts it down again. It takes a bigger one."
+		BOMBIRDIER !
+		cry BOMBIRDIER
+		battle wild BOMBIRDIER, boss, no catching
+			gone: "It staggers, drops all of its stones, and flaps over the ledge. Something in the rock there glows."
+			ran: "It sits down on its stones again. It has time." ; end for now
+		shake
+		"It breaks the rock with its beak and swallows a whole bunch of glowing stalks. And then it GROWS."
+		ARVEN enters from @33,22 to @titan+1,1
+		ARVEN "That is IT! The herb! It is eating the HERB! Stop it! No, wait, you are out of breath. Here. Open your mouth."
+		heal "Bread, cheese, and something hot. Your whole team has had a bite."
+		ARVEN "NACLI, salt it! And you, hit it! NOW!"
+		battle wild BOMBIRDIER, boss, no catching
+			gone: "It falls out of the sky, quite slowly, like a bed sheet. When it lands it is no bigger than other birds are. It takes one small stone, for its dignity, and leaves."
+			ran: "You duck behind a rock. ARVEN ducks behind you, and then he is gone for more bread." ; ARVEN vanishes ; end for now
+		BOMBIRDIER vanishes
+		ARVEN "We DID it. I mean, you did. I salted. Come round here, behind the rock. There is a whole cave full of it."
+		black
+		wait 1
+		light
+		ARVEN "This is it. The BITTER herb. It is in all the old books. One bite, and you are twice as strong the next day. Nobody ever believed the Professor either."
+		KORAIDON appears at @titan
+		KORAIDON jumps
+		ARVEN "No! Not YOU! That is not... Oh, for... That was HALF of it!"
+		KORAIDON heart
+		"KORAIDON licks the plate, and then the stove, and then ARVEN's hand. ARVEN takes his hand away. Not very fast."
+		"Then it stretches, runs down to the lake, and jumps in. It swims. It swims like something that has just remembered that it can."
+		ARVEN "So that is coming back, then. With every herb a bit more. ...Good for it."
+		"ARVEN wraps one last bite in paper, very carefully, and puts it into his inside pocket."
+		ARVEN "That is for later. It is not for me. Do not ask."
+		set bombirdier fled
+		set bombirdier bested
+		set herb one eaten
+		ARVEN "The stones on the bridge will stop now. The next one is supposed to sit in the red cliffs, in the east. I have to go. Somebody is waiting for me."
+		black
+		ARVEN vanishes
+		KORAIDON vanishes
+		light
+	scene The Open Sky Titan violet   once, talk to BOMBIRDIER, if arven asked and not bombirdier bested and violet chosen
+		"It picks up a boulder in its apron of feathers, looks at you, and puts it down again. It takes a bigger one."
+		BOMBIRDIER !
+		cry BOMBIRDIER
+		battle wild BOMBIRDIER, boss, no catching
+			gone: "It staggers, drops all of its stones, and flaps over the ledge. Something in the rock there glows."
+			ran: "It sits down on its stones again. It has time." ; end for now
+		shake
+		"It breaks the rock with its beak and swallows a whole bunch of glowing stalks. And then it GROWS."
+		ARVEN enters from @33,22 to @titan+1,1
+		ARVEN "That is IT! The herb! It is eating the HERB! Stop it! No, wait, you are out of breath. Here. Open your mouth."
+		heal "Bread, cheese, and something hot. Your whole team has had a bite."
+		ARVEN "NACLI, salt it! And you, hit it! NOW!"
+		battle wild BOMBIRDIER, boss, no catching
+			gone: "It falls out of the sky, quite slowly, like a bed sheet. When it lands it is no bigger than other birds are. It takes one small stone, for its dignity, and leaves."
+			ran: "You duck behind a rock. ARVEN ducks behind you, and then he is gone for more bread." ; ARVEN vanishes ; end for now
+		BOMBIRDIER vanishes
+		ARVEN "We DID it. I mean, you did. I salted. Come round here, behind the rock. There is a whole cave full of it."
+		black
+		wait 1
+		light
+		ARVEN "This is it. The BITTER herb. It is in all the old books. One bite, and you are twice as strong the next day. Nobody ever believed the Professor either."
+		MIRAIDON appears at @titan
+		MIRAIDON jumps
+		ARVEN "No! Not YOU! That is not... Oh, for... That was HALF of it!"
+		MIRAIDON heart
+		"MIRAIDON licks the plate, and then the stove, and then ARVEN's hand. ARVEN takes his hand away. Not very fast."
+		"Then it stretches, runs down to the lake, and jumps in. It swims. It swims like something that has just remembered that it can."
+		ARVEN "So that is coming back, then. With every herb a bit more. ...Good for it."
+		"ARVEN wraps one last bite in paper, very carefully, and puts it into his inside pocket."
+		ARVEN "That is for later. It is not for me. Do not ask."
+		set bombirdier fled
+		set bombirdier bested
+		set herb one eaten
+		ARVEN "The stones on the bridge will stop now. The next one is supposed to sit in the red cliffs, in the east. I have to go. Somebody is waiting for me."
+		black
+		ARVEN vanishes
+		MIRAIDON vanishes
+		light
+	person STAKE stake-yellow @20,26, faces down, until yellow two
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if yellow one and yellow three and yellow four: "Behind the lake stands a post with yellow rings, and nobody has ever hung anything on it. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set yellow two ; set yellow open
+		then: "Behind the lake stands a post with yellow rings, and nobody has ever hung anything on it. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set yellow two
+	sign @mountain-sign "OPEN SKY MOUNTAIN." "THE SKY IS OPEN. IT IS NOT EMPTY."
+	sign @boulder-sign "STAND CLEAR OF THE BOULDERS. THE BOULDERS HAVE BEEN TOLD THE SAME."
+	item TM Bullet Seed @27,18
+	item TM Dragon Dance @11,7
+	item TM Psychic Fangs @44,29
+	item Hyper Potion @13,12
+	item TM Bulldoze @4,50
+	hidden Star Piece @48,7
