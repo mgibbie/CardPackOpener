@@ -300,14 +300,32 @@ const idle = () => !aiTimer && !coinBusy && (!S || S.over || MODE !== 'normal' |
 
 // ------------------------------------------------------------------ the stage
 let portrait = false;
+/** A phone: a window whose short side is at most this. The table there is the same stage, drawn at under half size, which is
+ *  too small to read a menu at: so on a phone the menus have a layer of their own, over the whole screen, at MENU size. */
+const PHONE = 500, MENU = 0.72;
+/** The site's corner buttons (the gear, and the bell of somebody signed in), which no menu or title may lie under. */
+function corner() { const b = document.getElementById('mp-topbar'), r = b && b.getBoundingClientRect(); return r && r.width ? { left: r.left, bottom: r.bottom } : { left: innerWidth - 48, bottom: 48 }; }
+function phoneMenus(phone, { vw, vh, scale, left, top }) {
+	const m = el.modals, set = (k, v) => stage.style.setProperty(k, Math.ceil(v) + 'px'); if (!m) return;
+	const c = phone ? corner() : null, st = m.style;
+	if (!phone) { for (const k of ['left', 'top', 'right', 'bottom', 'width', 'height', 'transform', 'transformOrigin', 'padding']) st[k] = ''; stage.style.removeProperty('--corner'); return; }
+	// (how much of the table's top right corner they cover, in the table's own units)
+	set('--corner', c.bottom > top ? (left + (portrait ? 820 : 1600) * scale - c.left + 6) / scale : 12);
+	Object.assign(st, { left: -left / scale + 'px', top: -top / scale + 'px', right: 'auto', bottom: 'auto', width: vw / MENU + 'px', height: vh / MENU + 'px', transformOrigin: '0 0', transform: `scale(${MENU / scale})` });
+	// upright a menu starts under them; sideways, where height is short, it ends beside them
+	set('--menu-top', portrait ? (c.bottom + 6) / MENU : 8); set('--menu-right', portrait ? 8 : (vw - c.left + 6) / MENU);
+}
 function resize() {
 	const vw = innerWidth, vh = innerHeight;
 	portrait = vw < vh * 0.9;
 	const W = portrait ? 820 : 1600, H = portrait ? 1500 : 900, scale = Math.min(vw / W, vh / H);
-	stage.className = 'pe ' + (portrait ? 'portrait' : 'landscape') + a11yClass(); applyLook();   // (after: the class list is new)
-	stage.style.left = Math.round((vw - W * scale) / 2) + 'px';
-	stage.style.top = Math.round((vh - H * scale) / 2) + 'px';
+	const phone = Math.min(vw, vh) <= PHONE;
+	stage.className = 'pe ' + (portrait ? 'portrait' : 'landscape') + (phone ? ' phone' : '') + a11yClass(); applyLook();   // (after: the class list is new)
+	const left = Math.round((vw - W * scale) / 2), top = Math.round((vh - H * scale) / 2);
+	stage.style.left = left + 'px';
+	stage.style.top = top + 'px';
 	stage.style.transform = `scale(${scale})`;
+	phoneMenus(phone, { vw, vh, scale, left, top });
 	if (V && el.table && stage.dataset.shape !== String(portrait)) { stage.dataset.shape = String(portrait); render(); }   // (card sizes follow the shape)
 	stage.dataset.shape = String(portrait);
 	if (pad) pad.refresh();
@@ -1640,7 +1658,7 @@ function openOne(b, redraw) {
 	const ring = h('div', 'pe-ring'), pack = h('button', 'pe-pack pe-sealed', `<span class="set">${esc(b.set)}</span><img src="/overworld/data/pokemon/s${b.dex * 32}.png" alt="" draggable="false"><span class="nm">${b.name}</span><span class="n5">${COLL.packSize(b.id) === 1 ? '1 card' : COLL.packSize(b.id) + ' cards'}</span>`);
 	pack.type = 'button'; pack.dataset.k = 'sealed'; pack.style.setProperty('--c', `var(--t-${b.type})`); pack.setAttribute('aria-label', `A sealed ${b.name} pack: drag it onto the ring, or press Open the pack`);
 	let phase = 'idle', r = null, row = null, all = null, again = null, wrap = null, dragP = null;
-	const scale = () => stage.getBoundingClientRect().width / stage.offsetWidth || 1;
+	const scale = () => el.modals.getBoundingClientRect().width / el.modals.offsetWidth || 1;   // (a phone's menus are larger than its table)
 	const centre = e2 => { const q = e2.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; };
 	const overRing = () => { const [px, py] = centre(pack), [rx, ry] = centre(ring); return Math.hypot(px - rx, py - ry) < ring.getBoundingClientRect().width * 0.55; };
 	const put = (x, y, anim) => { pack.classList.toggle('back', !!anim); pack.style.transform = x || y ? `translate(${x}px, ${y}px)` : ''; };
@@ -3217,6 +3235,8 @@ async function boot() {
 	try { await loadFont(); } catch (e) { /* the fallback font will do */ }
 	build(); resize();
 	addEventListener('resize', resize);
+	// (the site's corner buttons come after the game, and grow a bell for somebody signed in: a phone's menus keep clear of them)
+	(function watchCorner(n) { const b = document.getElementById('mp-topbar'); if (b && window.ResizeObserver) new ResizeObserver(resize).observe(b); else if (n) setTimeout(watchCorner, 250, n - 1); })(80);
 	if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 	requestAnimationFrame(frame);
 	pad = makePad();
