@@ -25,7 +25,7 @@
   {"what": "great jar", "x": 50, "y": 24},
   {"what": "clay jar", "x": 51, "y": 25},
   {"what": "clay jar", "x": 34, "y": 41},
-  {"what": "great jar", "x": 56, "y": 23},
+  {"what": "great jar", "x": 56, "y": 22},
   {"what": "crate", "x": 57, "y": 24},
   {"what": "fallen pillar", "x": 60, "y": 32},
   {"what": "stump of a pillar", "x": 65, "y": 20},

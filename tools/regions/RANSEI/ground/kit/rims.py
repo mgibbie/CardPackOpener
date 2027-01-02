@@ -4,7 +4,7 @@
 
 A thing's own tile for a rim (feet_on.py) still cannot show both the rim and the thing in the quarter where they meet: the game has one upper layer, and the thing
 takes it. feet_on.py and slips.py do not see that. Here each tile is compared with what it ought to look like: the ground as it was laid, the thing over it.
---mend moves such a thing to the nearest place where nothing is lost: a stone or a bush six tiles away at most, all else two.
+--mend moves such a thing to the nearest place where nothing is lost: a stone or a bush six tiles away at most, all else three.
 The castles, the gardens in the air, the floating rocks and the tower keep everything where it is, for their puzzles are laid out by it; and so does what belongs to its
 place (STAYS), and what stands at a map's edge. No move is kept that opens or shuts a way, or comes
 near a mark, a door, an exit, an item or a neck. --all counts the crowns of trees and the roofs of houses as well, which are never moved.
@@ -127,9 +127,9 @@ def mend(path):
         own = {(s['x'] + a, s['y'] + b) for a in range(s['w']) for b in range(s['h'])}
         if own & stay or any(w in s['what'] for w in STAYS) or any(a in (0, made.w - 1) or b in (0, made.h - 1) for a, b in own):
             continue
-        for dx, dy in NEAR:
-            if abs(dx) + abs(dy) > (6 if s['what'] in LOOSE else 2):
-                break
+        for clean, dx, dy in [(c, *q) for c in (True, False) for q in NEAR]:     # first where nothing of it is lost, then where less is
+            if abs(dx) + abs(dy) > (6 if s['what'] in LOOSE else 2 + clean):
+                continue
             to = {(a + dx, b + dy) for a, b in own}
             if any(not (0 < a < made.w - 1 and 0 < b < made.h - 1) or (a, b) in stay or ((a, b) in made.fixed and (a, b) not in own)
                    or made.sheet.letters.get(made.letters[b][a], {}).get('solid') and (a, b) not in own or made.sheet.letters.get(made.letters[b][a], {}).get('level') == 1 or made.letters[b][a] in 'S'
@@ -142,7 +142,7 @@ def mend(path):
             text.write(text.raw)
             try:
                 then, worse = read(path)
-                fine = len(worse) < len(bad) and same_ways(ways, walked(path))
+                fine = len(worse) < len(bad) and not (clean and to & set(worse)) and same_ways(ways, walked(path))
             except Exception:                                        # the kit does not take such a plan
                 fine = False
             if fine:

@@ -6,7 +6,7 @@
  "sheet": ["hoenn", "RanseiFogbankRoad"],
  "stamps": [
   {"what": "bell on a post", "x": 24, "y": 8},
-  {"what": "bell on a post", "x": 13, "y": 19},
+  {"what": "bell on a post", "x": 12, "y": 19},
   {"what": "bell on a post", "x": 30, "y": 30},
   {"what": "bell on a post", "x": 13, "y": 41},
   {"what": "bell on a post", "x": 27, "y": 52},

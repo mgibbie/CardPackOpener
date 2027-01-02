@@ -33,7 +33,7 @@
   {"what": "sign", "x": 36, "y": 48},
   {"what": "bush", "x": 40, "y": 54},
   {"what": "bush", "x": 12, "y": 36},
-  {"what": "boulder", "x": 18, "y": 31},
+  {"what": "boulder", "x": 19, "y": 31},
   {"what": "small boulder", "x": 33, "y": 54},
   {"what": "pebbles", "x": 37, "y": 54},
   {"what": "crate", "x": 39, "y": 51}

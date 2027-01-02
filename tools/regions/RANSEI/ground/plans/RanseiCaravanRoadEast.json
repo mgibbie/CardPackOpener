@@ -12,12 +12,12 @@
   [[48, 4], [48, 12], [60, 12], [60, 10], [75, 10], [75, 4]]
  ],
  "stamps": [
-  {"what": "broken pillar", "x": 7, "y": 21},
+  {"what": "broken pillar", "x": 5, "y": 21},
   {"what": "whole pillar", "x": 14, "y": 20},
   {"what": "stump of a pillar", "x": 20, "y": 22},
   {"what": "broken pillar", "x": 26, "y": 22},
   {"what": "whole pillar", "x": 32, "y": 20},
-  {"what": "stump of a pillar", "x": 37, "y": 22},
+  {"what": "stump of a pillar", "x": 37, "y": 23},
   {"what": "whole pillar", "x": 46, "y": 20},
   {"what": "whole pillar", "x": 8, "y": 32},
   {"what": "stump of a pillar", "x": 14, "y": 34},
