@@ -1145,7 +1145,7 @@ function inspect(c, k, loc, acts = [], print = null) {
 	const orig = (t, note) => (ui.showOriginal && t ? `<div class="orig">Original: ${tx(t)}${note ? `<br><span class="lbl">Why it differs: ${esc(note)}</span>` : ''}</div>` : '');
 	let html = look ? `<div class="row"><span class="lbl">Printing</span> ${rarMark(COLL.printInfo(print).rarity)} ${LOOK_NAME[look]} <span class="lbl">(${esc(print)})</span></div>` : '';
 	if (c.kind === 'pokemon') {
-		html += `<div class="row">${stageOf(c)}${c.evolvesFrom ? ' · evolves from ' + esc(c.evolvesFrom) : ''} · ${k ? Math.max(0, k.hp - k.dmg) + ' / ' : ''}${c.hp} HP${c.ex ? ' · Pokémon ex: ${c.points} points' : ''}</div>`;
+		html += `<div class="row">${stageOf(c)}${c.evolvesFrom ? ' · evolves from ' + esc(c.evolvesFrom) : ''} · ${k ? Math.max(0, k.hp - k.dmg) + ' / ' : ''}${c.hp} HP${c.ex ? ` · Pokémon ex: ${c.points} points` : ''}</div>`;
 		html += `<div class="row"><span class="lbl">Card Type${c.cardType2 ? 's' : ''}</span> ${ty(c.cardType)}${c.cardType2 ? ' ' + ty(c.cardType2) + ' <span class="lbl">(it counts as both)</span>' : ''} <span class="lbl">(Energy and card effects)</span></div>`;
 		html += `<div class="row"><span class="lbl">Combat Type${c.combatTypes.length > 1 ? 's' : ''}</span> ${c.combatTypes.map(ty).join(' ')} <span class="lbl">(what attacks are strong or weak against)</span></div>`;
 		html += `<div class="row"><span class="lbl">Retreat</span> ${c.retreat}${c.weakness ? ` · <span class="lbl">printed Weakness ${esc(c.weakness)} (not used here)</span>` : ''}</div>`;

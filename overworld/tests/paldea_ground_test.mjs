@@ -66,6 +66,10 @@ none(ruled, 'no edge of a map is shut by a ruled row of small boulders');
 const nobody = [];
 for (const f of planFiles) { const p = json(`plans/${f}`); for (const s of [...p.people || [], ...p.trainers || []]) if (['GUITARIST', 'SCHOOL_KID_F', 'PSYCHIC_F', 'PARASOL_LADY', 'POKEMANIAC'].includes(s.who)) nobody.push(`${f.slice(0, -5)} ${s.x},${s.y} ${s.who}`); }
 none(nobody, 'everybody who stands about has a picture (the game has no GUITARIST, but a SINNOH_GUITARIST)');
+// A ball on the ground gives what its plan says: what the bag does not know cannot be used or sold (qolsweep_test asks it of every served map, but not of the hidden finds).
+const bag = new Set([...text(ROOT, 'overworld/bag.js').matchAll(/^\t([a-z0-9_]+):\s*\{/gm)].map(m => m[1])), noItem = [];
+for (const f of planFiles) { const p = json(`plans/${f}`); for (const s of [...p.items || [], ...p.hidden || []]) { const id = (s.item || '').toLowerCase().replace(/[^a-z0-9]/g, ''); if (!/^(tm|hm)\d+$/.test(id) && !bag.has(id)) noItem.push(`${f.slice(0, -5)} ${s.x},${s.y} ${s.item}`); } }
+none(noItem, 'every find, hidden ones too, is an item of the game');
 // A stone half on the sand, a lantern at the kerb: without a tile of its own it brings a square of lawn (kit/feet_on.py finds them, tools/paldea_tiles draws them).
 const sheetDir = path.join(ROOT, 'tools/mapkit/sheets'), sheets = Object.fromEntries(fs.readdirSync(sheetDir).filter(f => f.startsWith('paldea_')).map(f => read(sheetDir, f)).flat().map(t => [t.set, t])), square = [], feet = read(ROOT, 'tools/paldea_tiles/feet_on.json');
 for (const [set, pairs] of Object.entries(feet)) for (const [tile, rim] of pairs) if (!sheets[set].fits.some(g => g.tiles.includes(tile) && g.on[rim])) square.push(`${set}: tile ${tile} on ${rim}`);

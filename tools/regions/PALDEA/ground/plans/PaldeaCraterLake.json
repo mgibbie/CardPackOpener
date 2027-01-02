@@ -48,12 +48,12 @@
   {"x": 43, "y": 5, "item": "TM162"},
   {"x": 46, "y": 56, "item": "TM152"},
   {"x": 4, "y": 48, "item": "TM107"},
-  {"x": 46, "y": 33, "item": "BIG_NUGGET"},
+  {"x": 46, "y": 33, "item": "NUGGET"},
   {"x": 26, "y": 32, "item": "TM163"},
   {"x": 18, "y": 3, "item": "TM148"}
  ],
  "hidden": [
-  {"x": 38, "y": 36, "item": "COMET_SHARD"}
+  {"x": 38, "y": 36, "item": "STAR_PIECE"}
  ],
  "signs": [
   {"x": 4, "y": 11, "name": "grove-sign"},

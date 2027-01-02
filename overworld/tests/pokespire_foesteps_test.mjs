@@ -189,9 +189,12 @@ try {
 		}
 		// ================================================= THE CARD THAT ENDS THE FIGHT IS SHOWN TOO
 		await fight(page);
+		// A move like Dig lands at the start of a later turn, before that enemy plays its card, so a fight it ends has no last card: it
+		// failed this check by chance (2027-01-02). So one always waits here, and the setup below must take it away.
+		await page.evaluate(() => { const U = window.__pokespire.run().combat.units, you = U.filter((u) => u.side === 'you' && !u.fainted).map((u) => u.uid); for (const u of U) if (u.side === 'foe' && !u.fainted) u.delayed = [{ due: (u.turns || 0) + 1, id: 'dig', fx: [{ op: 'dmg', n: 99 }], tgt: you }]; });
 		let fl = null;
 		for (let g = 0; g < 30; g++) {
-			await page.evaluate(() => { const P = window.__pokespire; for (const u of P.run().combat.units) { if (u.fainted) continue; if (u.side === 'you') { u.hp = 1; u.block = 0; u.c = {}; } else { u.hp = u.maxHp; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; } } const F = P.run().combat.field; F.weather = null; P.refresh(); });   // (only an enemy's card may end it: nothing the Pokemon carries, no weather)
+			await page.evaluate(() => { const P = window.__pokespire; for (const u of P.run().combat.units) { if (u.fainted) continue; if (u.side === 'you') { u.hp = 1; u.block = 0; u.c = {}; } else { u.hp = u.maxHp; u.delayed = []; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; } } const F = P.run().combat.field; F.weather = null; P.refresh(); });   // (only an enemy's card may end it: nothing the Pokemon carries, no weather, no move still to land)
 			fl = await foresee(page);
 			if (fl.phase !== 'player') break;
 			await page.evaluate(() => window.__pokespire.act({ t: 'fight', a: { t: 'end' } }));

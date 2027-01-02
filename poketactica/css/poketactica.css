@@ -15,7 +15,7 @@ html body.bal-page { background: var(--bal-bg); touch-action: none; user-select:
 }
 .pt-gauge { margin-left: auto; display: flex; align-items: center; gap: 6px; min-width: 160px; pointer-events: auto; }
 .pt-gauge .bal-bar { flex: 1; min-width: 90px; }
-.pt-gauge-label { font-family: var(--bal-font, m6x11, monospace); color: var(--bal-gold, #f5c542); }
+.pt-gauge-label { font-family: var(--bal-font, m6x11, monospace); color: var(--bal-gold, #f5c542); background: rgba(20, 34, 40, 0.78); border-radius: 6px; padding: 1px 7px 2px; }   /* (its own dark plate: the country behind it may be snow) */
 /* what to do next ("Tap a blue tile to move"): one line under the top bar */
 .pt-hint {
 	position: fixed; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 80px); max-width: calc(100vw - 24px);

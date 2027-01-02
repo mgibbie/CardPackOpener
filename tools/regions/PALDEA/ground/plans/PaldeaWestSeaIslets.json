@@ -131,7 +131,7 @@
  "items": [
   {"x": 28, "y": 20, "item": "TM107"},
   {"x": 14, "y": 22, "item": "ZINC"},
-  {"x": 46, "y": 36, "item": "BOTTLE_CAP"}
+  {"x": 46, "y": 36, "item": "NUGGET"}
  ],
  "hidden": [
   {"x": 36, "y": 26, "item": "CALCIUM"}
