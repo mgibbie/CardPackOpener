@@ -711,7 +711,7 @@ try {
 		const bad = res.filter(x => !x.card || !x.shown || x.key !== 'p:' + x.d || x.h !== ALL[x.d] || !/Ability/.test(x.text) || /[¡¿ñ]|Habilidad|Rareza/.test(x.text));
 		A(bad.length === 0 && res.length === 59, 'the Lexicon entry of each of the 17 + 24 + 18 opens, titled with its English name, in English', JSON.stringify(bad.slice(0, 4).map(x => [x.d, x.card, x.shown, x.key, x.h])));
 		const cnt = await E(() => { const L = G.LexiconUI, g0 = L.gen; let n = 0; for (let g = 1; g <= 10; g++) { L.gen = g; n += L.entries('p').length; } L.gen = g0; return n; });
-		A(cnt === 1025 + 58 + 39, `the Lexicon lists all ${cnt} Pokémon (U3: the 1,025 species + the 58 regional formes + the 39 fakemon)`);
+		A(cnt === 1025 + 58 + 153, `the Lexicon lists all ${cnt} Pokémon (U3: the 1,025 species + the 58 regional formes + the 153 fakemon)`);
 	}
 
 	const missing = notFound.filter(u => !(u.startsWith('/micasurvivor/assets/') && !ASSETS));

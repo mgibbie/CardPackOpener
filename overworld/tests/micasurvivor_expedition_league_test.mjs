@@ -290,8 +290,8 @@ try {
 	});
 	// (DLC D13: the whole League, one generation a page: Bulbasaur's, Gen 1. D19: 553 members, a generation in pages of 42; the 27 starter
 	//  trios free, + the family of the guest's base Pokémon)
-	A(lg.gen1 === 68 && lg.n === 42 && JSON.stringify(lg.free) === '[1,4,7]' && lg.count === 'League: 28 / 571 available' && !lg.main && lg.gens.length === 10 && lg.gens[0] === 'Gen 1 3/68',
-		'the League screen: one generation a page (Gen 1: 68 members, its first page of 42, its 3 starters playable), "League: 28 / 571 available", the 9 generation chips and the Fakemon one', JSON.stringify({ n: lg.n, free: lg.free, count: lg.count, gens: lg.gens }));
+	A(lg.gen1 === 68 && lg.n === 42 && JSON.stringify(lg.free) === '[1,4,7]' && lg.count === 'League: 28 / 651 available' && !lg.main && lg.gens.length === 10 && lg.gens[0] === 'Gen 1 3/68',
+		'the League screen: one generation a page (Gen 1: 68 members, its first page of 42, its 3 starters playable), "League: 28 / 651 available", the 9 generation chips and the Fakemon one', JSON.stringify({ n: lg.n, free: lg.free, count: lg.count, gens: lg.gens }));
 	A(/Bulbasaur/.test(lg.detail) && /Starter/.test(lg.detail) && /Healer/.test(lg.detail) && /Lv\.? 1\s*Vine Whip/.test(lg.detail) && /Lv\.? 2\s*Razor Leaf/.test(lg.detail) && /Lv\.? 4/.test(lg.detail) && /Lv\.? 7/.test(lg.detail)
 		&& /Bulbasaur → Ivysaur \(Lv\.? 16\)/.test(lg.detail) && /Ivysaur → Venusaur \(Lv\.? 32\)/.test(lg.detail) && /Free/.test(lg.detail) && /Ability/.test(lg.detail),
 		'a member\'s card: rank, role, ability, the kit with its unlock levels (1 / 2 / 4 / 7), the evolution line with real levels, "Free"', lg.detail);
