@@ -72,7 +72,7 @@ const night = () => setHour(23), day = () => setHour(13);
 {
 	const all = Object.values(LEGENDARY_ENCOUNTERS).flat(), rows = Object.values(POSTGAME_LEGENDS).flat();
 	A(!all.some(e => ALL.includes(e.species)), 'none of the eighteen stands in a ring any more', all.filter(e => ALL.includes(e.species)).map(e => e.species));
-	A(rows.length === 31 && rows.every(e => e.ring), 'the other 31 rings stay', rows.length);
+	A(rows.length === 4 && rows.every(e => e.ring), 'the other 4 rings stay', rows.length);
 	A(Home.ALOLA_HOME.map(e => e.species).sort().join() === [...ALL].sort().join() && Home.ALOLA_HOME.every(e => e.flag === CAUGHT(e.species) && battle.data.species[e.species]?.num === e.dex), "each keeps its ring's own flag");
 	const roster = Postgame.legendRoster(); A(ALL.every(s => roster.filter(r => r === s).length === 1), 'the roster has each of them once');
 	alola(); const n = legendsCaught(); for (const s of ALL) Story.setFlag(CAUGHT(s)); A(legendsCaught() === n + 18, 'and they still count on the ladder', [n, legendsCaught()]);
@@ -142,7 +142,7 @@ for (const result of ['caught', 'victory', 'escaped']) {
 {
 	const line = () => Postgame.postgameObjective(), log = () => Postgame.postgameLog().map(r => r.label);
 	alola([], { sailed: false }); await enter('NewBarkTown', 5, 5); await go();
-	A(/in KALOS, in ALOLA, in GALAR and in HISUI \(/.test(line()) && !log().some(l => /LEGENDS OF ALOLA/.test(l)), 'not yet in ALOLA: the NEXT line says that some hide there', line());
+	A(/in KALOS, in ALOLA, in GALAR, in HISUI and in PALDEA \(/.test(line()) && !log().some(l => /LEGENDS OF ALOLA/.test(l)), 'not yet in ALOLA: the NEXT line says that some hide there', line());
 	alola(); A(!Home.alolaHints().length && log().includes('LEGENDS OF ALOLA — 0/18'), 'just begun: a row, and no hint', Home.alolaHints());
 	alola([EV('GLADION_WAVED')]); A(Home.alolaHints().join().includes('MOUNT LANAKILA'), 'before the crater: a hint of it', Home.alolaHints());
 	alola([CH, EV('KOKO_MET'), EV('ACEROLA_TRIAL'), EV('CRATER_FREE'), EV('ANABEL_TRIED')]); Badges.crown('ALOLA'); await enter('AlolaRoute1', 5, 5); await go();

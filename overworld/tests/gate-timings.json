@@ -311,6 +311,7 @@
  "padboard_test.mjs": 26,
  "padnav_test.mjs": 24,
  "paldea_legends_test.mjs": 20,
+ "paldea_ground_test.mjs": 300,
  "paldea_story_test.mjs": 700,
  "paldea_walk_10_test.mjs": 74,
  "paldea_walk_11_test.mjs": 53,

@@ -1,11 +1,11 @@
-// legendaries_postgame.js — HOOPA's rings: the 31 legendaries that belong to no region in the game yet.
+// legendaries_postgame.js — HOOPA's rings: the 4 legendaries that belong to no region in the game.
 //
 // The full game ends with SINNOH's League (owner, 2026-12-28). A legendary with a home in one of our regions is met
-// there; every other one waits until you are SINNOH's CHAMPION, when HOOPA's rings open at the bottom of 31
+// there; every other one waits until you are SINNOH's CHAMPION, when HOOPA's rings open at the bottom of 4
 // dungeons and let them through. When a region is built its own legendaries move home: their rows leave this table.
 // (The 12 of Sinnoh that stood in other regions' caves before Sinnoh was playable have gone, and so have UNOVA's 13,
-// KALOS's 5, ALOLA's 18, 7 of GALAR's and HISUI's 1, who live there now, ow_unova_legends.js, ow_kalos_legends.js, ow_alola_legends.js,
-// ow_galar_legends.js, ow_hisui_legends.js: RETIRED below.)
+// KALOS's 5, ALOLA's 18, 7 of GALAR's, HISUI's 1 and PALDEA's 27, who live there now, ow_unova_legends.js, ow_kalos_legends.js, ow_alola_legends.js,
+// ow_galar_legends.js, ow_hisui_legends.js, ow_paldea_legends.js: RETIRED below.)
 //
 // Every square is the DEEPEST REACHABLE one of its dungeon, one legendary to a dungeon, found once by flood-filling from
 // that map's own warps with the engine's `isPassable` (tools/survey_dungeons.mjs); legendary_placement_test walks to
@@ -26,16 +26,16 @@ const RETIRED = ['uxie', 'mesprit', 'azelf', 'dialga', 'palkia', 'heatran', 'reg
 	'xerneas', 'yveltal', 'zygarde', 'diancie', 'volcanion',
 	'tapukoko', 'tapulele', 'tapubulu', 'tapufini', 'nihilego', 'buzzwole', 'pheromosa', 'xurkitree', 'celesteela', 'kartana', 'guzzlord', 'necrozma', 'magearna', 'marshadow', 'stakataka', 'blacephalon', 'zeraora', 'melmetal',
 	'zacian', 'eternatus', 'zarude', 'regieleki', 'regidrago', 'glastrier', 'spectrier',
-	'enamorus'];
+	'enamorus',
+	'greattusk', 'screamtail', 'brutebonnet', 'fluttermane', 'slitherwing', 'sandyshocks', 'irontreads', 'ironbundle', 'ironhands', 'ironjugulis', 'ironmoth', 'ironthorns', 'wochien', 'chienpao', 'tinglu', 'chiyu', 'roaringmoon', 'ironvaliant', 'koraidon', 'miraidon', 'walkingwake', 'ironleaves', 'gougingfire', 'ragingbolt', 'ironboulder', 'ironcrown', 'pecharunt'];
 
 // how many of the placed legendaries a save has already caught
 export function legendsCaught() {
 	return [...Object.values(POSTGAME_LEGENDS).map(v => v.flag), ...RETIRED.map(s => 'legend_caught_' + s)].filter(f => Story.getFlag(f)).length;
 }
 
-const NAMES = { ragingbolt: 'RAGING BOLT', sandyshocks: 'SANDY SHOCKS', ironthorns: 'IRON THORNS', fluttermane: 'FLUTTER MANE', ironhands: 'IRON HANDS', ironleaves: 'IRON LEAVES', roaringmoon: 'ROARING MOON', brutebonnet: 'BRUTE BONNET', ironboulder: 'IRON BOULDER', tapubulu: 'TAPU BULU', walkingwake: 'WALKING WAKE', greattusk: 'GREAT TUSK', ironjugulis: 'IRON JUGULIS', gougingfire: 'GOUGING FIRE', ironmoth: 'IRON MOTH', ironvaliant: 'IRON VALIANT', chienpao: 'CHIEN-PAO', tinglu: 'TING-LU', chiyu: 'CHI-YU', wochien: 'WO-CHIEN', ironcrown: 'IRON CROWN', tapukoko: 'TAPU KOKO', tapulele: 'TAPU LELE', irontreads: 'IRON TREADS', screamtail: 'SCREAM TAIL', ironbundle: 'IRON BUNDLE', tapufini: 'TAPU FINI', slitherwing: 'SLITHER WING' };
 function ring(species, dex, x, y, mighty = false) {
-	const name = NAMES[species] || species.toUpperCase();
+	const name = species.toUpperCase();
 	return { species, dex, x, y, ring: true, over: mighty ? 2 : 1, flag: 'legend_caught_' + species,
 		requires: mighty ? () => ringsOpen() && legendsCaught() >= CHAIN_NEED : ringsOpen,
 		intro: mighty ? `The golden ring shudders. ${name} fills it from edge to edge, and comes through.`
@@ -50,32 +50,4 @@ export const POSTGAME_LEGENDS = {
 	MAP_SEVEN_ISLAND_SEVAULT_CANYON: ring('hoopa', 720, 0, 8),
 	// Galar (1): there ZAMAZENTA goes with HOP, and nobody can get one; its other seven are at home there
 	MAP_SILVER_CAVE_ROOM_2: ring('zamazenta', 889, 0, 26),
-	// Paldea (27)
-	MAP_POKEMON_MANSION_3F: ring('greattusk', 984, 36, 9),
-	MAP_UNION_CAVE_1F: ring('screamtail', 985, 0, 4),
-	MAP_MT_EMBER_SUMMIT_PATH_2F: ring('brutebonnet', 986, 18, 16),
-	MAP_KANTO_SAFARI_ZONE_NORTH: ring('fluttermane', 987, 15, 5),
-	MAP_WHIRL_ISLAND_NE: ring('slitherwing', 988, 14, 0),
-	MAP_GRANITE_CAVE_B2F: ring('sandyshocks', 989, 2, 18),
-	MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL: ring('irontreads', 990, 1, 31),
-	MAP_UNION_CAVE_B1F: ring('ironbundle', 991, 19, 4),
-	MAP_KANTO_VICTORY_ROAD_2F: ring('ironhands', 992, 40, 1),
-	MAP_ROCKET_HIDEOUT_B1F: ring('ironjugulis', 993, 4, 18),
-	MAP_SAFARI_ZONE_WEST: ring('ironmoth', 994, 27, 30),
-	MAP_ICE_PATH_B1F: ring('ironthorns', 995, 5, 35),
-	MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER: ring('wochien', 1001, 16, 8),
-	MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER: ring('chienpao', 1002, 15, 2),
-	MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER: ring('tinglu', 1003, 17, 2),
-	MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER: ring('chiyu', 1004, 17, 2),
-	MAP_MOUNT_MORTAR_B1F: ring('roaringmoon', 1005, 39, 6),
-	MAP_SEAFLOOR_CAVERN_ROOM7: ring('ironvaliant', 1006, 7, 23),
-	MAP_ALTERING_CAVE: ring('koraidon', 1007, 4, 6),
-	MAP_SIX_ISLAND_ALTERING_CAVE: ring('miraidon', 1008, 4, 6),
-	MAP_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA: ring('walkingwake', 1009, 5, 10),
-	MAP_MAGMA_HIDEOUT_4F: ring('ironleaves', 1010, 24, 9),
-	MAP_SAFARI_ZONE_SOUTHWEST: ring('gougingfire', 1020, 16, 12),
-	MAP_AQUA_HIDEOUT_1F: ring('ragingbolt', 1021, 10, 26),
-	MAP_MT_PYRE_EXTERIOR: ring('ironboulder', 1022, 21, 40),
-	MAP_SIX_ISLAND_PATTERN_BUSH: ring('ironcrown', 1023, 30, 4),
-	MAP_POKEMON_MANSION_B1F: ring('pecharunt', 1025, 1, 31),
 };

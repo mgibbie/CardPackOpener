@@ -1961,3 +1961,5 @@ The list, with our default for each, is at the top of this file.
 **Seen only as extracts in search results** (these sites refused, or were not opened)
 - Bulbapedia: Paldea, its towns and areas, Ten Sights of Paldea, Zero Gate, Area Zero, Zero Lab, Ruin Shrines, Titan POKeMON, Herba Mystica, Team Star, Naranja and Uva Academies, Iron Boulder, Kitakami, Kitakami Road, Oni's Maw, Six Wonders of Kitakami, Kitakami Ogre Clan, Terarium, the four Biomes, Chargestone Cavern, Torchlit Labyrinth, Snacksworth
 - Siliconera, Fanlore, Game8, Holdtoreset, Game Rant, Gamepur, Gameranx, Prima Games, Pro Game Guides, Marriland, Gamer Guides, Gamers Heroes, GameSpot, GamesRadar, Nintendo Wire, Charlie Intel, Dbltap, Samurai Gamers, Dot Esports, PowerPyx, Twinfinite, Ludo, Wikipedia
+
+**Paldea is open (2 January 2027; Mike: "Yes, upload, merge and open Paldea").** The captain sails to CABO POCO once SINNOH's League is won, the fly map has its page of 43 places, and the dex has a page for 906 to 1025. Its 32 legendaries are met at home; 27 of them left HOOPA's rings, and whoever caught one there keeps it. Twelve walks play the whole story (`paldea_walk_1` to `12`).

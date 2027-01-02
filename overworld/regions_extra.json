@@ -304,7 +304,7 @@
 		]
 	},
 	{
-		"region": "PALDEA", "stem": "Paldea", "after": "SINNOH", "open": false, "league": "on the roof of the POKeMON LEAGUE",
+		"region": "PALDEA", "stem": "Paldea", "after": "SINNOH", "open": true, "league": "on the roof of the POKeMON LEAGUE",
 		"needs": {"file": "scripts/PaldeaCaboPoco.json", "key": "PaldeaCaboPoco_OnTransition"},
 		"gates": {"fly": {"flag": "FLAG_PALDEA_EV_HUNT_BEGUN", "name": "the treasure hunt of the ACADEMY"}, "cut": {"flag": "FLAG_PALDEA_EV_KATY_BESTED", "name": "KATY of CORTONDO"}, "surf": {"flag": "FLAG_PALDEA_EV_BOMBIRDIER_BESTED", "name": "the OPEN SKY TITAN"}, "rocksmash": {"flag": "FLAG_PALDEA_EV_KLAWF_BESTED", "name": "the STONY CLIFF TITAN"}, "strength": {"flag": "FLAG_PALDEA_EV_BRASSIUS_BESTED", "name": "BRASSIUS of ARTAZON"}, "flash": {"flag": "FLAG_PALDEA_EV_IONO_BESTED", "name": "IONO of LEVINCIA"}, "dive": {"flag": "FLAG_PALDEA_EV_KOFU_BESTED", "name": "KOFU of CASCARRAFA"}, "rockclimb": {"flag": "FLAG_PALDEA_EV_DONDOZO_BESTED", "name": "the FALSE DRAGON of CASSEROYA LAKE"}, "waterfall": {"flag": "FLAG_PALDEA_EV_DONDOZO_BESTED", "name": "the FALSE DRAGON of CASSEROYA LAKE"}},
 		"arrive": {"map": "MAP_PALDEA_CABO_POCO", "file": "PaldeaCaboPoco", "x": 26, "y": 30, "captain": [35, 30], "label": "Cabo Poco (Paldea)"},
