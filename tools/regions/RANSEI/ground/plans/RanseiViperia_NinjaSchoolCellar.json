@@ -1,0 +1,67 @@
+{
+ "name": "RanseiViperia_NinjaSchoolCellar",
+ "about": "the cellar of the ninja school: straw men with a great many darts in them",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInVenom",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "stair up",
+   "x": 1,
+   "y": 2,
+   "name": "ladder"
+  },
+  {
+   "what": "straw man",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "straw man",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "straw man",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "what": "straw man",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "what": "straw man",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "vat of green",
+   "x": 1,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

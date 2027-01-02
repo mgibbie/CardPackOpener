@@ -80,7 +80,7 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 <!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-268 maps, 119 under the sky and 149 inside, on 238 plans; 36 necks for 14 chokes. Sizes in tiles, a screen is 15 x 10.
+323 maps, 146 under the sky and 177 inside, on 287 plans; 42 necks for 14 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
 
@@ -334,8 +334,8 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | MirrorBendEast | 45 x 60 | a bridge that is only in the water; the two ways meet at one round pond and go up as one to the town | W MirrorBendWest, E Illusio, door MirrorBend_Glade | 8 | - |
 | DreamersRoad | 90 x 24 | stones with sleeping faces, and the last of them is awake; along a lake, over two footbridges, through three glades that look the same | W Illusio, E FourWindsCross | 9 | - |
 | MirageShoreWest | 72 x 40 | a far city that hangs over the bay and is not there; a beach way and a dune way side by side, a sandbar out to a stack | S Illusio, E MirageShoreEast, door MirageShore_StackCave | 9 | 15 `valora` to hollow-strait |
-| MirageShoreEast | 72 x 40 | an easel in the sand, and every painting of the same city; the two ways cross once among teal cones and climb to a green rise in the E | W MirageShoreWest, door MirageShoreEast_PaintersHut | 9 | - |
-| FourWindsCross | 44 x 90 | four wind towers that hum four notes; a round place with a signpost, four roads that curl into it like spokes | W DreamersRoad, S GreatSandEast, E DeepwoodRoadWest, door FourWindsCross_Inn | 9 | - |
+| MirageShoreEast | 72 x 40 | an easel in the sand, and every painting of the same city; the two ways cross once among teal cones and climb to a green rise in the E | W MirageShoreWest, E CloudfootRoadSouth, door MirageShoreEast_PaintersHut | 9 | - |
+| FourWindsCross | 44 x 90 | four wind towers that hum four notes; a round place with a signpost, four roads that curl into it like spokes | W DreamersRoad, S GreatSandEast, E DeepwoodRoadWest, N CloudfootRoadSouth, door FourWindsCross_Inn | 9 | - |
 | StackSoundWest | 74 x 50 | a red gate on top of a rock in the sea; open shallows, seven stacks, one long bar of sand | W Chrysalia, E StackSoundEast, door StackSound_RedGate | 8 | - |
 | StackSoundEast | 74 x 50 | a row of stacks like the back of something asleep; two lanes N and S of a row of seven stacks, two bars of sand | W StackSoundWest, E MirrorBendWest | 8 | - |
 | IllusioCastle_Hall | 15 x 14 | a gate hall with the colours of ILLUSIO hung from its beams, a statue at either hand | door IllusioCastle_Court, door Illusio | 8 | - |
@@ -374,8 +374,8 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | BoulderDescentNorth | 50 x 80 | a balanced rock, and a page who holds it up with his back; two terraces with ledges to jump down, a gully beside them | N Cragspur, S BoulderDescentMiddle | 10 | - |
 | BoulderDescentMiddle | 50 x 80 | a gully down which a boulder comes every six seconds; two lower terraces between three domes, a dry river bed | N BoulderDescentNorth, S BoulderDescentSouth | 10 | - |
 | BoulderDescentSouth | 50 x 79 | one big bridge of stone over nothing but fog; a slope of scree, a gorge from W to E with one bridge, the first black trees | N BoulderDescentMiddle, S UmbralWoodsWest | 10 | - |
-| FangPassWest | 45 x 20 | two rows of pointed rocks like teeth; in and out between the teeth to the edge of a gap | W Cragspur | 10 | 12 `viperia` to basket |
-| SummitRoadSouth | 30 x 75 | a hut exactly half way, and its soup; five hairpins up bare rock, a hut on the third, a wall with no ladder at the top | S Cragspur, door SummitRoadSouth_HalfwayHut, door SummitRoadSouth_Cave | 10 | 13 `avia` to rope-ladder |
+| FangPassWest | 45 x 20 | two rows of pointed rocks like teeth; in and out between the teeth to the edge of a gap | W Cragspur, E FangPassEast | 10 | 12 `viperia` to FangPassEast |
+| SummitRoadSouth | 30 x 75 | a hut exactly half way, and its soup; five hairpins up bare rock, a hut on the third, a wall with no ladder at the top | S Cragspur, N SummitRoadNorth, door SummitRoadSouth_HalfwayHut, door SummitRoadSouth_Cave | 10 | 13 `avia` to SummitRoadNorth |
 | CragspurCastle_Hall | 15 x 14 | a gate hall with the colours of CRAGSPUR hung from its beams, a statue at either hand | door CragspurCastle_Court, door Cragspur | 9 | - |
 | CragspurCastle_Court | 30 x 24 | helmets of stone in a row, one for each child of the house; a yard cut out of the rock in two steps, a dome left standing in its middle | door CragspurCastle_Field, door CragspurCastle_Hall | 9 | - |
 | CragspurCastle_Field | 30 x 26 | a boulder that has rolled down so often that it has a road of its own; a hill of four terraces with a groove down either side, gates of boulders between them | door CragspurCastle_Lord, door CragspurCastle_Court | 9 | - |
@@ -409,7 +409,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | GloamingRoadEast | 60 x 44 | the one lantern that stays lit; the last planks, then dark grass that rises to the edge of a wood | W GloamingRoadWest, E UmbralWoodsWest | 10 | - |
 | UmbralWoodsWest | 45 x 60 | ferns that glow where nobody has trodden on them; the W half of a maze of black trees, a way in from the N and one from the W | W GloamingRoadEast, N BoulderDescentSouth, E UmbralWoodsEast | 10 | - |
 | UmbralWoodsEast | 45 x 60 | a felled tree so thick that one walks through it; the E half of the maze, the hollow trunk across its middle, the way out S | W UmbralWoodsWest, S Yaksha, E MoonlessBridge, door UmbralWoods_MaskClearing | 10 | 11 `yaksha` to MoonlessBridge |
-| MoonlessBridge | 91 x 35 | a roofed bridge as long as a village, with windows on one side only; one straight bridge over a black strait, bog and mist at its E end | W UmbralWoodsEast, door MoonlessBridge_Stores | 11 | - |
+| MoonlessBridge | 91 x 35 | a roofed bridge as long as a village, with windows on one side only; one straight bridge over a black strait, bog and mist at its E end | W UmbralWoodsEast, N BogfootRoadSouth, door MoonlessBridge_Stores | 11 | - |
 | YakshaCastle_Hall | 15 x 14 | a gate hall with the colours of YAKSHA hung from its beams, a statue at either hand | door YakshaCastle_Court, door Yaksha | 10 | - |
 | YakshaCastle_Court | 30 x 24 | lamps of which only the true ones throw a shadow; a black garden with stepping stones that branch, three dead trees | door YakshaCastle_Field, door YakshaCastle_Hall | 10 | - |
 | YakshaCastle_Field | 30 x 30 | a barred cell full of presents; dark flagstones between black pools, a cell in the NW, dead trees | door YakshaCastle_Lord, door YakshaCastle_Court | 10 | - |
@@ -428,6 +428,75 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | SouthsandMiddle_Lighthouse3F | 9 x 9 | a great lens with a cold lamp in it | door SouthsandMiddle_Lighthouse2F | 10 | - |
 | UmbralWoods_MaskClearing | 15 x 12 | a mask on every trunk, and every one looks at the same spot; one clearing, seven trunks round it | door UmbralWoodsEast | 10 | - |
 | MoonlessBridge_Stores | 30 x 10 | the names of the builders cut in the beams | door MoonlessBridge | 11 | - |
+
+### VIPERIA
+
+24 maps, 11 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Viperia | 40 x 40 | a purple flower as large as a house, which shuts at noon; a ring of palisade round a violet moat, the keep on an island in the middle with one bridge S, boards over bog outside the ring | W FangPassEast, E ViperiaPark, S BogfootRoadNorth, N FogbankRoadSouth, door ViperiaCastle_Hall, door Viperia_Lodge, door Viperia_Shop, door Viperia_Bank, door Viperia_GoldMine, door Viperia_Alchemist, door Viperia_NinjaSchool, door ViperiaCave_1F | 11 | 12 `viperia` to FogbankRoadSouth |
+| ViperiaPark | 40 x 40 | a merry-go-round that still turns; a playground that has gone wild, hedges of thorns in a loose maze round a merry-go-round | W Viperia | 11 | - |
+| BogfootRoadNorth | 54 x 66 | the smoke of VIPERIA seen from far over a yellow bog; one long S of boards over violet pools, a dry island in each bow | N Viperia, S BogfootRoadShrine | 11 | - |
+| BogfootRoadShrine | 54 x 66 | the top of a shrine gate that has sunk to its beam; a broad pool with a drowned gate in it, boards round three sides of it | N BogfootRoadNorth, S BogfootRoadHut | 11 | - |
+| BogfootRoadHut | 54 x 66 | bunches of herbs under the eaves of a crooked hut; an island with a hut and its beds of herbs, boards away from it N and S | N BogfootRoadShrine, S BogfootRoadSouth, door BogfootRoadHut_HerbWoman | 11 | - |
+| BogfootRoadSouth | 54 x 66 | dead trees in full purple flower; firm ground in tongues from both sides, boards from tongue to tongue | S MoonlessBridge, N BogfootRoadHut | 11 | - |
+| FangPassEast | 45 x 20 | a carpet of red moss that everybody calls the Tongue; the far edge of the gap, the last teeth, then a straight way to a palisade | W FangPassWest, E Viperia | 11 | - |
+| ViperiaCastle_Hall | 15 x 14 | a gate hall with the colours of VIPERIA hung from its beams, a statue at either hand | door ViperiaCastle_Court, door Viperia | 11 | - |
+| ViperiaCastle_Court | 30 x 24 | drums of brass that bubble on both sides of the way; planks over a violet basin, a row of vats along either wall | door ViperiaCastle_Field, door ViperiaCastle_Hall | 11 | - |
+| ViperiaCastle_Field | 28 x 28 | a picture on every floor of the room one falls into next; sixteen small rooms in a square, four by four, hatches instead of doors | door ViperiaCastle_Lord, door ViperiaCastle_Court | 11 | - |
+| ViperiaCastle_Lord | 15 x 12 | a long table laid for everybody, and a lady at its head who counts the plates | door ViperiaCastle_Field | 11 | - |
+| Viperia_Lodge | 15 x 10 | a wall of small drawers, each with the cure for one thing | door Viperia | 11 | - |
+| Viperia_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Viperia | 11 | - |
+| Viperia_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Viperia | 11 | - |
+| Viperia_GoldMine | 20 x 15 | rails that end before three cracked walls | door Viperia | 11 | - |
+| Viperia_Alchemist | 11 x 9 | a glass still that climbs half the wall, green at one end and purple at the other | door Viperia | 11 | - |
+| Viperia_NinjaSchool | 15 x 12 | six pupils who are all in this room and cannot be seen | door Viperia_NinjaSchoolCellar, door Viperia | 11 | - |
+| Viperia_NinjaSchoolCellar | 13 x 10 | straw men with a great many darts in them | door Viperia_NinjaSchool | 11 | - |
+| BogfootRoadHut_HerbWoman | 9 x 8 | so many herbs under the roof that one has to stoop | door BogfootRoadHut | 11 | - |
+| ViperiaCave_1F | 30 x 30 | stones that sink once one has stood on them | door ViperiaCave_B1F, door Viperia | 11 | - |
+| ViperiaCave_B1F | 30 x 30 | the barred rooms of an old store, and a lever for each | door ViperiaCave_1F | 11 | - |
+| FogbankRoadSouth | 44 x 74 | a figurehead like a LAPRAS, and nothing left of her ship; a black beach along the E, thorns in banks across it, a bell post at every gap | S Viperia, N FogbankRoadNorth | 12 | - |
+| FogbankRoadNorth | 44 x 74 | bells in the fog that answer one another; the beach bends round a lagoon, a side way up to the ridge in the NW | S FogbankRoadSouth, N CandleRoadSouth, W FeatherRoad, door FogbankRoadNorth_BellKeeper | 12 | - |
+| FogbankRoadNorth_BellKeeper | 11 x 8 | ropes through the ceiling, each with a name on it | door FogbankRoadNorth | 12 | - |
+
+### AVIA
+
+31 maps, 16 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| CandleRoadSouth | 40 x 54 | a shed where the tea of guests who left is still hot; a pale path in slow bends between black firs, ended by a wall of ice | S FogbankRoadNorth, N CandleRoadNorth, W WindmillRoadEast, door CandleRoadSouth_RestShed | 12 | 13 `avia` to CandleRoadNorth |
+| CandleRoadNorth | 40 x 53 | a hundred candles on stones, and no one who lights them; the path runs in a ring round a mound of candles and goes on N | S CandleRoadSouth | 13 | - |
+| CandleRoadSouth_RestShed | 11 x 8 | five cups on a table, and steam over every one | door CandleRoadSouth | 12 | - |
+| Avia | 40 x 40 | a needle of stone from which a rainbow starts; four islets on a sea of cloud, W, middle, N and E, rope bridges between them | W CloudStair, E SummitRoadNorth, E FeatherRoad, N WindmillRoadWest, door AviaCastle_Hall, door Avia_Lodge, door Avia_Shop, door Avia_Ponigiri, door Avia_Bank, door Avia_KiteMaker, door Avia_Windmill1F, door AviaSkyGarden, door AviaSnowyMountain | 12 | 13 `avia` to mountain-stair |
+| CloudfootRoadSouth | 50 x 60 | cloud that pours down a green wall like water; a wide terrace under a mountain wall, a stair away to the E | S FourWindsCross, W MirageShoreEast, N CloudfootRoadNorth, E CloudStair | 9 | - |
+| CloudfootRoadNorth | 50 x 60 | a bird ten paces long cut in the rock; two terraces, then a dry gorge from W to E with one iron bridge over it | S CloudfootRoadSouth | 9 | 15 `valora` to cloudfoot-gate |
+| CloudStair | 94 x 30 | a gate with wings, and the first look down on a sea of cloud; stair and landing three times over, each landing higher, cloud S of them all | W CloudfootRoadSouth, E Avia | 9 | 13 `avia` to Avia |
+| SummitRoadNorth | 30 x 75 | the place where one comes out above the clouds; four hairpins up turf and rock, cloud round all of them from half way on | S SummitRoadSouth, W Avia, door AviaSnowyMountain | 12 | 13 `avia` to side-stair |
+| FeatherRoad | 110 x 30 | a row of kites, and a page who hangs from the largest; a narrow ridge with cloud on both sides, two saddles where it is only three paces wide | W Avia, E FogbankRoadNorth | 12 | - |
+| WindmillRoadWest | 63 x 50 | six mills on one long down, and every one turns; a crossing on a green down, two mills, cloud along its N edge | S Avia, E WindmillRoadMiddle | 12 | - |
+| WindmillRoadMiddle | 62 x 50 | a mill whose wind carries one up to its roof; three low downs with a mill on each, fields of white buckwheat between them | W WindmillRoadWest, E WindmillRoadEast, door WindmillRoadMiddle_Mill1F | 12 | - |
+| WindmillRoadEast | 62 x 50 | a mill that has stopped, and grass that is darker round it; one down that falls to the E, a dead mill, the first black firs | W WindmillRoadMiddle, E CandleRoadSouth | 12 | - |
+| AviaCastle_Hall | 15 x 14 | a gate hall with the colours of AVIA hung from its beams, a statue at either hand | door AviaCastle_Court, door Avia | 12 | - |
+| AviaCastle_Court | 30 x 24 | wind socks on white pillars, and all of them point at the door; a white court with cloud on both sides, two rows of pillars | door AviaCastle_Field, door AviaCastle_Hall | 12 | - |
+| AviaCastle_Field | 30 x 34 | arrows on springboards, and a lever that turns them all; nine islets in three rows with cloud between them, the lord's door on the last | door AviaCastle_Lord, door AviaCastle_Court | 12 | - |
+| AviaCastle_Lord | 15 x 12 | a seat with nothing behind it but an open wall and the sky | door AviaCastle_Field | 12 | - |
+| Avia_Lodge | 15 x 10 | windows on every side, and cloud in all of them | door Avia | 12 | - |
+| Avia_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Avia | 12 | - |
+| Avia_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Avia | 12 | - |
+| Avia_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Avia | 12 | - |
+| Avia_KiteMaker | 11 x 9 | kites under the whole ceiling, and one with somebody's name on it | door Avia | 12 | - |
+| Avia_Windmill1F | 13 x 11 | a millstone that turns with nobody near it | door Avia_Windmill2F, door Avia | 12 | - |
+| Avia_Windmill2F | 13 x 11 | a great upright wheel with wooden teeth | door Avia_Windmill3F, door Avia_Windmill1F | 12 | - |
+| Avia_Windmill3F | 11 x 9 | sacks that go up through the floor by themselves | door Avia_Windmill4F, door Avia_Windmill2F | 12 | - |
+| Avia_Windmill4F | 11 x 9 | the axle of the sails, as thick as a tree | door Avia_Windmill3F | 12 | - |
+| WindmillRoadMiddle_Mill1F | 9 x 9 | a cat asleep on the only sack that is not full | door WindmillRoadMiddle_Mill2F, door WindmillRoadMiddle | 12 | - |
+| WindmillRoadMiddle_Mill2F | 9 x 9 | a wind from below that lifts the flour | door WindmillRoadMiddle_Mill3F, door WindmillRoadMiddle_Mill1F | 12 | - |
+| WindmillRoadMiddle_Mill3F | 9 x 9 | a hole in the roof, and the whole sky in it | door WindmillRoadMiddle_Mill2F | 12 | - |
+| AviaSkyGarden | 32 x 32 | a pond that lies on top of a cloud; nine blocks of turf on cloud round one with a pond in it | door Avia | 12 | - |
+| AviaSnowyMountain | 30 x 40 | walls of snow that somebody has built against the wind; three shelves one over the other, walls of snow on each, a stair at the E end and at the W end by turns | door AviaSnowyMountain_Summit, door Avia, door SummitRoadNorth | 13 | - |
+| AviaSnowyMountain_Summit | 20 x 20 | an eyrie with one stone in it that is shaped like an egg; a round top with a nest in its middle and a low wall of snow in the W | door AviaSnowyMountain | 13 | - |
 
 ### Choices that are the owner's
 

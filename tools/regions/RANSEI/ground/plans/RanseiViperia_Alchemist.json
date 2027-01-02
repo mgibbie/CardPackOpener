@@ -1,0 +1,71 @@
+{
+ "name": "RanseiViperia_Alchemist",
+ "about": "the alchemist of VIPERIA: a still that is green at one end and purple at the other",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInVenom",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "still of glass",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "vat of green",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "low table",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

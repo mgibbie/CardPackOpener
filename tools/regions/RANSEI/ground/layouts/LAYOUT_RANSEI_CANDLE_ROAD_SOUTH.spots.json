@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_CANDLE_ROAD_SOUTH","spots":{},"doors":{"shed-door":{"at":[[30,27]],"from":"up"}},"areas":{"choke-avia":[19,0,21,0]},"edges":{"south":{"from":14,"to":18},"north":{"from":19,"to":21},"west":{"from":10,"to":14}}}

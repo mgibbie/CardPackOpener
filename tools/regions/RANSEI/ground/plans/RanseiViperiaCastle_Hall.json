@@ -1,0 +1,122 @@
+{
+ "name": "RanseiViperiaCastle_Hall",
+ "about": "the gate hall of VIPERIA CASTLE: purple cloth, low tables, lamps",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInViperia",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 13,
+   "name": "mat"
+  },
+  {
+   "what": "door",
+   "x": 6,
+   "y": 0,
+   "name": "court-door"
+  },
+  {
+   "what": "banner on the wall",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "cushion",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "cushion",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "low table",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "cushion",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "cushion",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "what": "stone beast",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "what": "stone beast",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

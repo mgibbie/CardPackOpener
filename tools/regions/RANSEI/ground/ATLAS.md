@@ -2,18 +2,15 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-268 maps, 119 under the sky and 149 inside, on 238 plans; 95 joins, 185 doors, 36 necks for 14 chokes, 102 sets.
+323 maps, 146 under the sky and 177 inside, on 287 plans; 120 joins, 221 doors, 42 necks for 14 chokes, 118 sets.
 
 ## Ways that wait for land without maps
 
 - `shoals`: RanseiReedRoadSouth, right 9 to 11, water; after `cragspur` to R49 Rainbow Shoals. the boat stage, the one gap in the reef
-- `cloudfoot-south`: RanseiFourWindsCross, up 2 to 6, trodden earth; after `None` to R20 Cloudfoot Road. the road N under AVIA's wall
-- `cloudfoot-west`: RanseiMirageShoreEast, right 10 to 14, trodden earth; after `None` to R20 Cloudfoot Road. a green wall with cloud pouring down it
 - `hollow-strait`: RanseiMirageShoreWest, up 34 to 36, water; after `valora` to R48 Hollow Strait. the one gap in the reef
-- `basket`: RanseiFangPassWest, right 9 to 11, logs and planks; after `viperia` to R33 Fang Pass (east of the gap). the gap: a cable, and the basket on the far side
-- `rope-ladder`: RanseiSummitRoadSouth, up 14 to 16, wooden steps; after `avia` to R35 Summit Road (above the rope ladder). an overhang, and a ladder that is drawn up
 - `rainbow-landing`: RanseiSouthsandMiddle, left 22 to 26, water; after `None` to R49 Rainbow Shoals. the sea, and far out a stripe of colours on it
-- `bogfoot`: RanseiMoonlessBridge, up 70 to 74, firm mud; after `None` to R32 Bogfoot Road. yellow-green bog
+- `candle-end`: RanseiCandleRoadNorth, up 10 to 12, trodden earth; after `None` to Spectra. a purple dusk and the lights of a town
+- `cloudfoot-gate`: RanseiCloudfootRoadNorth, up 35 to 37, logs and planks; after `valora` to Valora. a rolling gate, and steel behind it
 
 ## Chokes
 
@@ -28,9 +25,9 @@ Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and p
 - 9 `illusio`: Chrysalia `choke-illusio-stage` (3 wide, border): a chain, and KENSHIN's boats on patrol behind it; ThornwallWest `choke-illusio-palisade` (3 wide, border): the palisade, half SHINGEN's and half KENSHIN's; Terrera `choke-illusio-sand` (3 wide, border): the upper east gate, shut against the black banners; Illusio `choke-illusio-north` (3 wide, border): the north gate of white paper and iron; Illusio `choke-illusio` (3 wide, border): the gate by the lake: black banners stand outside
 - 10 `cragspur`: ReedRoadSouth `choke-cragspur-stage` (3 wide, border): a chain across the boat stage, the one gap in the reef; Terrera `choke-cragspur-strand` (3 wide, border): the lower east gate, shut until UJIYASU's crest; Cragspur `choke-cragspur-quarry` (3 wide, border): a gate of boulders, W; Cragspur `choke-cragspur` (3 wide, border): a gate of boulders at the head of the descent, worked from the castle; Cragspur `choke-cragspur-fang` (3 wide, border): a gate of boulders, E; Cragspur `choke-cragspur-summit` (3 wide, border): a gate of boulders, N
 - 11 `yaksha`: UmbralWoodsEast `choke-yaksha` (3 wide, border): the west doors of the bridge, and a painted ZORUA on them that laughs; Yaksha `choke-yaksha-rock` (1 wide, door): the iron gate on the ridge
-- 12 `viperia`: FangPassWest `choke-viperia-basket` (3 wide, border): the cable basket hangs on the far side of the gap
-- 13 `avia`: SummitRoadSouth `choke-avia-ladder` (3 wide, border): the rope ladder is drawn up
-- 15 `valora`: MirageShoreWest `choke-valora-strait` (3 wide, border): a chain of patrol boats across the gap in the reef
+- 12 `viperia`: FangPassWest `choke-viperia-basket` (3 wide, border): the cable basket hangs on the far side of the gap; Viperia `choke-viperia` (3 wide, border): the N gate in the palisade, and a pupil who never saw anybody
+- 13 `avia`: SummitRoadSouth `choke-avia-ladder` (3 wide, border): the rope ladder is drawn up; CandleRoadSouth `choke-avia` (3 wide, border): a wall of ice across the road, not of this season; CloudStair `choke-avia-stair` (3 wide, border): the gate with wings, and a guard who salutes and shakes his head; Avia `choke-avia-mountain` (1 wide, door): a rope across the stair behind the castle; SummitRoadNorth `choke-avia-side` (1 wide, door): a rope across the side stair
+- 15 `valora`: MirageShoreWest `choke-valora-strait` (3 wide, border): a chain of patrol boats across the gap in the reef; CloudfootRoadNorth `choke-valora-bridge` (3 wide, border): the iron bridge over the dry gorge is drawn up
 
 ## The sets
 
@@ -50,8 +47,8 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInAurora`: the castle of AURORA inside: white plaster, pale boards, red and gold. On it: AuroraCastle_Hall, AuroraCastle_Lord.
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
 - `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
-- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank, Terrera_Shop, Terrera_Ponigiri, Terrera_Bank, Illusio_Ponigiri, Illusio_Bank, Cragspur_Shop, Cragspur_Bank, Yaksha_Shop, Yaksha_Ponigiri, Yaksha_Bank.
-- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine, Terrera_GoldMine, Illusio_GoldMine, Cragspur_GoldMine.
+- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank, Terrera_Shop, Terrera_Ponigiri, Terrera_Bank, Illusio_Ponigiri, Illusio_Bank, Cragspur_Shop, Cragspur_Bank, Yaksha_Shop, Yaksha_Ponigiri, Yaksha_Bank, Viperia_Shop, Viperia_Bank, Avia_Shop, Avia_Ponigiri, Avia_Bank.
+- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine, Terrera_GoldMine, Illusio_GoldMine, Cragspur_GoldMine, Viperia_GoldMine.
 - `RanseiIgnis`: IGNIS: the keep of black wood and gold, the stair with the red carpet, a cone that runs over, the black bridge, olives. On it: Ignis.
 - `RanseiInIgnis`: the castle of IGNIS inside. On it: IgnisCastle_Hall, IgnisCastle_Lord.
 - `RanseiIgnisField`: the battlefield of IGNIS: a cross of black rock in a lake of lava. On it: IgnisCastle_Court, IgnisCastle_Field.
@@ -76,7 +73,7 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiViolightField`: the court with two rows of lamps and the battlefield with the pillar of lightning of VIOLIGHT. On it: ViolightCastle_Court, ViolightCastle_Field.
 - `RanseiInWest`: homes and lodges of the west: game machines, switches, looms, vats, a drum, a ring. On it: Violight_Lodge, Violight_Arcade, Violight_LampKeepersFlat, Violight_NightSchool, Violight_CableHouse, LanternGrade_CandleMaker, Chrysalia_Lodge, Chrysalia_Alchemist, Chrysalia_SilkHouse, Chrysalia_TeaHouse, MulberryRoad_DryersHouse, Pugilis_Lodge, Pugilis_Arena, Pugilis_OldMansHouse, Pugilis_DrumHouse, Pugilis_Bath, PugilisFarm_SleepingHall, AshBridge_PoetsNiche.
 - `RanseiInPlant`: the power plant of VIOLIGHT: coils, dials, a floor of bars, the lever. On it: Violight_PowerPlant, Violight_CoilHall, Violight_BreakerRoom.
-- `RanseiSkyGarden`: the sky gardens: blocks of turf in a blue sky, ways of light between them, lamps. On it: ViolightSkyGarden, ChrysaliaSkyGarden.
+- `RanseiSkyGarden`: the sky gardens: blocks of turf in a blue sky, ways of light between them, lamps. On it: ViolightSkyGarden, ChrysaliaSkyGarden, AviaSkyGarden.
 - `RanseiChrysalia`: CHRYSALIA: the violet keep, white gravel raked in rings, a pond under a red bridge, the alchemist's tent, the beanstalk. On it: Chrysalia.
 - `RanseiMulberryRoad`: the road S of CHRYSALIA: mulberries in rows, curtains of silk, the dryers' house, the giant ball. On it: MulberryRoad.
 - `RanseiThornwall`: the thorn wall: walls of bramble, a palisade half red and half white. On it: ThornwallWest, ThornwallEast.
@@ -115,14 +112,14 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiIllusioField`: the court and the battlefield of ILLUSIO: a black pool, crystals that chime, platforms in the air. On it: IllusioCastle_Court, IllusioCastle_Field.
 - `RanseiInMist`: homes of ILLUSIO: a ball of crystal, clocks that disagree, roots, pictures of one city. On it: Illusio_Lodge, Illusio_DreamReader, Illusio_TwinSisters, Illusio_HeartReader, ThornwallEast_DiceHut, MirageShoreEast_PaintersHut, FourWindsCross_Inn, FourWindsCross_DiningHall.
 - `RanseiDreamRock`: the dream rock: slabs in a violet mist, pink crystals, ways of light. On it: IllusioFloatingRock.
-- `RanseiSnowSlope`: the snowy mountain of ILLUSIO: a zigzag under the peak, a frozen stream, crystals under the snow, a bell. On it: IllusioSnowyMountain, IllusioSnowyMountain_Summit.
+- `RanseiSnowSlope`: the snowy mountain of ILLUSIO: a zigzag under the peak, a frozen stream, crystals under the snow, a bell. On it: IllusioSnowyMountain, IllusioSnowyMountain_Summit, AviaSnowyMountain, AviaSnowyMountain_Summit.
 - `RanseiTideCave`: the cave in the stack: tide pools with a light in each. On it: MirageShore_StackCave.
 - `RanseiCragspur`: CRAGSPUR: dark roofs among domes of rock, a giant asleep, a signpost with six arms, a stream with bridges of stone. On it: Cragspur.
 - `RanseiCragspurPark`: the park of CRAGSPUR: a seesaw of one slab, a slide, domes, a sandpit. On it: CragspurPark.
 - `RanseiQuarryGate`: the quarry: cut blocks, sledges, cranes, a lord carved down to the belt. On it: QuarryGate.
 - `RanseiDeepwood`: the deep wood: cedars with straw ropes, the oldest with a door in it, domes of rock among the trees. On it: DeepwoodRoadWest, DeepwoodRoadEast.
 - `RanseiBoulderDescent`: the boulder descent: domes, gullies, a balanced rock, one big bridge of stone. On it: BoulderDescentNorth, BoulderDescentMiddle, BoulderDescentSouth.
-- `RanseiFangPass`: the fang pass: two rows of rocks like teeth, a carpet of red moss, a cable over the gap. On it: FangPassWest.
+- `RanseiFangPass`: the fang pass: two rows of rocks like teeth, a carpet of red moss, a cable over the gap. On it: FangPassWest, FangPassEast.
 - `RanseiSummitRoad`: the summit road: hairpins on bare rock, a hut half way, holes in the wall. On it: SummitRoadSouth.
 - `RanseiInCragspur`: the castle of CRAGSPUR inside. On it: CragspurCastle_Hall, CragspurCastle_Lord.
 - `RanseiCragspurField`: the court and the terraces of CRAGSPUR castle: helmets of stone, domes, boulders. On it: CragspurCastle_Court, CragspurCastle_Field.
@@ -138,6 +135,22 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInNight`: homes of the evening: alcoves with curtains, masks, a bell, the lighthouse, the stores under the bridge. On it: Yaksha_Lodge, Yaksha_MaskHouse, SouthsandMiddle_Lighthouse1F, SouthsandMiddle_Lighthouse2F, SouthsandMiddle_Lighthouse3F, MoonlessBridge_Stores.
 - `RanseiOreCave`: the caves of YAKSHA: dark blue rock, rails, lamps, a cart with a cushion. On it: Yaksha_UndergroundMine, YakshaCave_1F, YakshaCave_B1F.
 - `RanseiNightRock`: slabs under the stars, a dead tree on each, ways of light. On it: YakshaFloatingRock.
+- `RanseiViperia`: VIPERIA: a keep with drums of brass in a violet moat, a palisade, vats, the great purple flower. On it: Viperia.
+- `RanseiViperiaPark`: VIPERIA PARK: thorns over a playground, a merry-go-round that still turns, lanterns in the mist. On it: ViperiaPark.
+- `RanseiBogfootRoad`: the bogfoot road: boards over violet pools, dead trees in flower, a drowned shrine gate. On it: BogfootRoadNorth, BogfootRoadShrine, BogfootRoadHut, BogfootRoadSouth.
+- `RanseiInViperia`: the castle of VIPERIA inside. On it: ViperiaCastle_Hall, ViperiaCastle_Lord.
+- `RanseiViperiaField`: the court and the sixteen rooms of VIPERIA castle: hatches in the floor, vats, straw men. On it: ViperiaCastle_Court, ViperiaCastle_Field.
+- `RanseiInVenom`: homes of VIPERIA and the coast: drawers of cures, a still, herbs, straw men, ropes of bells. On it: Viperia_Lodge, Viperia_Alchemist, Viperia_NinjaSchool, Viperia_NinjaSchoolCellar, BogfootRoadHut_HerbWoman, FogbankRoadNorth_BellKeeper.
+- `RanseiPoisonCave`: the caves of VIPERIA: mauve rock, violet pools, stones that sink, an old store behind bars. On it: ViperiaCave_1F, ViperiaCave_B1F.
+- `RanseiFogbankRoad`: the fogbank road: a black beach, banks of thorns, bells on posts, the figurehead of a wreck. On it: FogbankRoadSouth, FogbankRoadNorth.
+- `RanseiCandleRoad`: the candle road: black firs, a pale path, candles on stones, a wall of ice. On it: CandleRoadSouth, CandleRoadNorth.
+- `RanseiInWind`: NOT DRAWN YET. On it: CandleRoadSouth_RestShed, Avia_Lodge, Avia_KiteMaker, Avia_Windmill1F, Avia_Windmill2F, Avia_Windmill3F, Avia_Windmill4F, WindmillRoadMiddle_Mill1F, WindmillRoadMiddle_Mill2F, WindmillRoadMiddle_Mill3F.
+- `RanseiAvia`: NOT DRAWN YET. On it: Avia.
+- `RanseiCloudfoot`: NOT DRAWN YET. On it: CloudfootRoadSouth, CloudfootRoadNorth, CloudStair.
+- `RanseiFeatherRoad`: NOT DRAWN YET. On it: SummitRoadNorth, FeatherRoad.
+- `RanseiWindmillRoad`: NOT DRAWN YET. On it: WindmillRoadWest, WindmillRoadMiddle, WindmillRoadEast.
+- `RanseiInAvia`: NOT DRAWN YET. On it: AviaCastle_Hall, AviaCastle_Lord.
+- `RanseiAviaField`: NOT DRAWN YET. On it: AviaCastle_Court, AviaCastle_Field.
 
 ## Choices that are the owner's, and what stands here
 
@@ -1036,7 +1049,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `choke-valora-strait`
   - seams: MIRROR_BEND_EAST: teal cones; MIRROR_BEND_WEST: teal cones
 - **RanseiMirageShoreEast** (field, 72 x 40, `RanseiMirageShore`, opens after step 9). Remember: an easel in the sand, and every painting of the same city. Shape: the two ways cross once among teal cones and climb to a green rise in the E.
-  - joins: left to MIRAGE_SHORE_WEST, 18 to 22, offset 0, pale sand
+  - joins: left to MIRAGE_SHORE_WEST, 18 to 22, offset 0, pale sand; right to CLOUDFOOT_ROAD_SOUTH, 10 to 14, offset -35, trodden earth
   - doors: `painters-door` to MIRAGE_SHORE_EAST_PAINTERS_HUT `mat`
   - holds: the easel, the painter's hut, the rise; WAVE INCENSE; wild: grass, water
   - seams: ILLUSIO: the rock the castle hangs on
@@ -1047,7 +1060,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### I7. the cross
 
 - **RanseiFourWindsCross** (field, 44 x 90, `RanseiFourWinds`, opens after step 9). Remember: four wind towers that hum four notes. Shape: a round place with a signpost, four roads that curl into it like spokes.
-  - joins: left to DREAMERS_ROAD, 41 to 45, offset 31, trodden earth; down to GREAT_SAND_EAST, 8 to 12, offset -12, pale sand; right to DEEPWOOD_ROAD_WEST, 74 to 78, offset 66, trodden earth
+  - joins: left to DREAMERS_ROAD, 41 to 45, offset 31, trodden earth; down to GREAT_SAND_EAST, 8 to 12, offset -12, pale sand; right to DEEPWOOD_ROAD_WEST, 74 to 78, offset 66, trodden earth; up to CLOUDFOOT_ROAD_SOUTH, 2 to 6, offset -42, trodden earth
   - doors: `inn-door` to FOUR_WINDS_CROSS_INN `mat`
   - holds: the round place, the signpost, four wind towers; the inn; FULL HEAL, RARE CANDY; hidden EVERSTONE; wild: grass in four quarters
 
@@ -1081,7 +1094,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to DEEPWOOD_ROAD_WEST, 44 to 48, offset 0, trodden earth; down to CRAGSPUR, 38 to 40, offset 29, trodden earth
   - doors: `cedar-door` to DEEPWOOD_ROAD_EAST_CEDAR_ROOM `mat`
   - holds: three sacred trees, the cedar with a door; SITRUS BERRY; hidden BIG ROOT; wild: grass
-  - seams: SUMMIT_ROAD_SOUTH: the mountain wall
+  - seams: SUMMIT_ROAD_SOUTH: the mountain wall; SUMMIT_ROAD_NORTH: the mountain wall
 
 ### J8. the caves of CRAGSPUR
 
@@ -1141,6 +1154,28 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `mat` to CRAGSPUR `gold-mine-door`
   - holds: rails, three walls
 
+### M2. under the wall
+
+- **RanseiCloudfootRoadNorth** (field, 50 x 60, `RanseiCloudfoot`, opens after step 9). Remember: a bird ten paces long cut in the rock. Shape: two terraces, then a dry gorge from W to E with one iron bridge over it.
+  - joins: down to CLOUDFOOT_ROAD_SOUTH, 20 to 24, offset 0, trodden earth
+  - holds: the stone bird, the lift basket, the iron bridge; SHARP BEAK, HYPER POTION, CALCIUM; hidden IRON BALL; wild: grass
+  - spots: `choke-valora-bridge`
+- **RanseiCloudfootRoadSouth** (field, 50 x 60, `RanseiCloudfoot`, opens after step 9). Remember: cloud that pours down a green wall like water. Shape: a wide terrace under a mountain wall, a stair away to the E.
+  - joins: down to FOUR_WINDS_CROSS, 44 to 48, offset 42, trodden earth; left to MIRAGE_SHORE_EAST, 45 to 49, offset 35, trodden earth; up to CLOUDFOOT_ROAD_NORTH, 20 to 24, offset 0, trodden earth; right to CLOUD_STAIR, 33 to 37, offset 24, trodden earth
+  - holds: the green wall with cloud pouring down; HYPER POTION; hidden SYLPH'S FEATHERS; wild: grass
+
+### M3. the stair and the ridge
+
+- **RanseiCloudStair** (field, 94 x 30, `RanseiCloudfoot`, opens after step 9). Remember: a gate with wings, and the first look down on a sea of cloud. Shape: stair and landing three times over, each landing higher, cloud S of them all.
+  - joins: left to CLOUDFOOT_ROAD_SOUTH, 9 to 13, offset -24, trodden earth; right to AVIA, 9 to 11, offset 0, trodden earth
+  - holds: three stairs, the gate with wings; hidden BRIGHTPOWDER; wild: grass
+  - spots: `choke-avia-stair`
+  - seams: WINDMILL_ROAD_WEST: the edge of the down, and cloud
+- **RanseiFeatherRoad** (field, 110 x 30, `RanseiFeatherRoad`, opens after step 12). Remember: a row of kites, and a page who hangs from the largest. Shape: a narrow ridge with cloud on both sides, two saddles where it is only three paces wide.
+  - joins: left to AVIA, 7 to 9, offset -2, trodden earth; right to FOGBANK_ROAD_NORTH, 24 to 27, offset 22, wooden steps
+  - holds: the ridge, two saddles, kites; SILK SCARF; hidden SYLPH'S FEATHERS; wild: grass
+  - seams: SUMMIT_ROAD_NORTH: cloud
+
 ### H6. the strand
 
 - **RanseiStrandRoadWest** (field, 50 x 50, `RanseiStrandRoad`, opens after step 10). Remember: palms that all lean the same way. Shape: a shore road between a low dune and the open sea, rock stacks in the S.
@@ -1159,12 +1194,12 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: cut blocks, sledges, a crane; the half-carved statue; HARD STONE; hidden RARE STONE; wild: loose stones
   - seams: BOULDER_DESCENT_NORTH: the back wall of the quarry
 - **RanseiFangPassWest** (field, 45 x 20, `RanseiFangPass`, opens after step 10). Remember: two rows of pointed rocks like teeth. Shape: in and out between the teeth to the edge of a gap.
-  - joins: left to CRAGSPUR, 3 to 5, offset -6, trodden earth
+  - joins: left to CRAGSPUR, 3 to 5, offset -6, trodden earth; right to FANG_PASS_EAST, 9 to 11, offset 0, trodden earth
   - holds: two rows of teeth, the Tongue with a bench; HYPER POTION; wild: grass
   - spots: `choke-viperia-basket`
   - seams: CRAGSPUR_PARK: the last of the teeth
 - **RanseiSummitRoadSouth** (field, 30 x 75, `RanseiSummitRoad`, opens after step 10). Remember: a hut exactly half way, and its soup. Shape: five hairpins up bare rock, a hut on the third, a wall with no ladder at the top.
-  - joins: down to CRAGSPUR, 10 to 12, offset -20, trodden earth
+  - joins: down to CRAGSPUR, 10 to 12, offset -20, trodden earth; up to SUMMIT_ROAD_NORTH, 14 to 16, offset 0, wooden steps
   - doors: `hut-door` to SUMMIT_ROAD_SOUTH_HALFWAY_HUT `mat`; `lower-hole` to SUMMIT_ROAD_SOUTH_CAVE `way-out`; `upper-hole` to SUMMIT_ROAD_SOUTH_CAVE `way-up`
   - holds: five hairpins, the hut, two holes; CARBOS; hidden NUGGET; wild: grass
   - spots: `choke-avia-ladder`
@@ -1304,9 +1339,238 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### K7. the bridge with no moon
 
 - **RanseiMoonlessBridge** (field, 91 x 35, `RanseiMoonlessBridge`, opens after step 11). Remember: a roofed bridge as long as a village, with windows on one side only. Shape: one straight bridge over a black strait, bog and mist at its E end.
-  - joins: left to UMBRAL_WOODS_EAST, 16 to 18, offset -15, trodden earth
+  - joins: left to UMBRAL_WOODS_EAST, 16 to 18, offset -15, trodden earth; up to BOGFOOT_ROAD_SOUTH, 70 to 74, offset 63, firm mud
   - doors: `west-hatch` to MOONLESS_BRIDGE_STORES `west-ladder`; `east-hatch` to MOONLESS_BRIDGE_STORES `east-ladder`
   - holds: the roofed bridge, two hatches, bog in the E; wild: mist at the E end
 - **RanseiMoonlessBridge_Stores** (hall, 30 x 10, `RanseiInNight`, opens after step 11). Remember: the names of the builders cut in the beams.
   - doors: `west-ladder` to MOONLESS_BRIDGE `west-hatch`; `east-ladder` to MOONLESS_BRIDGE `east-hatch`
   - holds: barrels, beams with names; hidden DUSK BALL x3
+
+### L1. VIPERIA
+
+- **RanseiViperia** (village, 40 x 40, `RanseiViperia`, opens after step 11). Remember: a purple flower as large as a house, which shuts at noon. Shape: a ring of palisade round a violet moat, the keep on an island in the middle with one bridge S, boards over bog outside the ring.
+  - joins: left to FANG_PASS_EAST, 25 to 27, offset 16, trodden earth; right to VIPERIA_PARK, 18 to 22, offset 0, trodden earth; down to BOGFOOT_ROAD_NORTH, 20 to 22, offset -10, trodden earth; up to FOGBANK_ROAD_SOUTH, 9 to 11, offset 0, trodden earth
+  - doors: `castle-door` to VIPERIA_CASTLE_HALL `mat`; `lodge-door` to VIPERIA_LODGE `mat`; `shop-door` to VIPERIA_SHOP `mat`; `bank-door` to VIPERIA_BANK `mat`; `gold-mine-door` to VIPERIA_GOLD_MINE `mat`; `alchemist-door` to VIPERIA_ALCHEMIST `mat`; `school-door` to VIPERIA_NINJA_SCHOOL `mat`; `cave-door` to VIPERIA_CAVE_1F `way-out`
+  - holds: the palisade with four gates, boards over bog; the keep on its island, the drawbridge S; steaming vats, the purple flower; lodge, shop, alchemist, gold mine, bank, ninja school, the cave; hidden BLACK SLUDGE, BIG MUSHROOM
+  - spots: `choke-viperia`, `fly-landing`, `lodge`
+- **RanseiViperiaCastle_Court** (roof, 30 x 24, `RanseiViperiaField`, opens after step 11). Remember: drums of brass that bubble on both sides of the way. Shape: planks over a violet basin, a row of vats along either wall.
+  - doors: `field-door` to VIPERIA_CASTLE_FIELD `way-in`; `hall-door` to VIPERIA_CASTLE_HALL `court-door`
+  - holds: vats, the violet basin
+- **RanseiViperiaCastle_Field** (roof, 28 x 28, `RanseiViperiaField`, opens after step 11). Remember: a picture on every floor of the room one falls into next. Shape: sixteen small rooms in a square, four by four, hatches instead of doors.
+  - doors: `lord-door` to VIPERIA_CASTLE_LORD `mat`; `way-in` to VIPERIA_CASTLE_COURT `field-door`
+  - holds: sixteen rooms, hatches
+- **RanseiViperiaPark** (field, 40 x 40, `RanseiViperiaPark`, opens after step 11). Remember: a merry-go-round that still turns. Shape: a playground that has gone wild, hedges of thorns in a loose maze round a merry-go-round.
+  - joins: left to VIPERIA, 18 to 22, offset 0, trodden earth
+  - holds: hedges of thorns, the merry-go-round, lanterns; three PECHA BERRY; hidden BLUE SHARD; wild: grass
+  - seams: BOGFOOT_ROAD_NORTH: thorns and dead trees; FOGBANK_ROAD_SOUTH: thorns
+
+### L2. the bog, N
+
+- **RanseiBogfootRoadNorth** (field, 54 x 66, `RanseiBogfootRoad`, opens after step 11). Remember: the smoke of VIPERIA seen from far over a yellow bog. Shape: one long S of boards over violet pools, a dry island in each bow.
+  - joins: up to VIPERIA, 30 to 32, offset 10, trodden earth; down to BOGFOOT_ROAD_SHRINE, 8 to 12, offset 0, trodden earth
+  - holds: boards over violet pools; PECHA BERRY; hidden BLACK SLUDGE; wild: bog, water
+  - seams: VIPERIA_PARK: thorns and dead trees
+
+### L3. the bog, the gate
+
+- **RanseiBogfootRoadShrine** (field, 54 x 66, `RanseiBogfootRoad`, opens after step 11). Remember: the top of a shrine gate that has sunk to its beam. Shape: a broad pool with a drowned gate in it, boards round three sides of it.
+  - joins: up to BOGFOOT_ROAD_NORTH, 8 to 12, offset 0, trodden earth; down to BOGFOOT_ROAD_HUT, 38 to 42, offset 0, trodden earth
+  - holds: the sunken gate; POISON BARB, PECHA BERRY; wild: bog, water
+
+### L4. the bog, the hut
+
+- **RanseiBogfootRoadHut** (field, 54 x 66, `RanseiBogfootRoad`, opens after step 11). Remember: bunches of herbs under the eaves of a crooked hut. Shape: an island with a hut and its beds of herbs, boards away from it N and S.
+  - joins: up to BOGFOOT_ROAD_SHRINE, 38 to 42, offset 0, trodden earth; down to BOGFOOT_ROAD_SOUTH, 20 to 24, offset 0, trodden earth
+  - doors: `hut-door` to BOGFOOT_ROAD_HUT_HERB_WOMAN `mat`
+  - holds: the herb woman's hut; PECHA BERRY; wild: bog, water
+
+### L5. the bog, S
+
+- **RanseiBogfootRoadSouth** (field, 54 x 66, `RanseiBogfootRoad`, opens after step 11). Remember: dead trees in full purple flower. Shape: firm ground in tongues from both sides, boards from tongue to tongue.
+  - joins: down to MOONLESS_BRIDGE, 7 to 11, offset -63, firm mud; up to BOGFOOT_ROAD_HUT, 20 to 24, offset 0, trodden earth
+  - holds: dead trees in flower; MAX ETHER; hidden NUGGET; wild: bog, water
+- **RanseiFangPassEast** (field, 45 x 20, `RanseiFangPass`, opens after step 11). Remember: a carpet of red moss that everybody calls the Tongue. Shape: the far edge of the gap, the last teeth, then a straight way to a palisade.
+  - joins: left to FANG_PASS_WEST, 9 to 11, offset 0, trodden earth; right to VIPERIA, 9 to 11, offset -16, trodden earth
+  - holds: the last teeth, the Tongue; hidden RARE STONE; wild: grass
+
+### L6. the caves of VIPERIA
+
+- **RanseiViperiaCave_1F** (cave, 30 x 30, `RanseiPoisonCave`, opens after step 11). Remember: stones that sink once one has stood on them.
+  - doors: `down` to VIPERIA_CAVE_B1F `up`; `way-out` to VIPERIA `cave-door`
+  - holds: violet pools, sinking stones, a bath; hidden ANTIDOTE; wild: the floor
+- **RanseiViperiaCave_B1F** (cave, 30 x 30, `RanseiPoisonCave`, opens after step 11). Remember: the barred rooms of an old store, and a lever for each.
+  - doors: `up` to VIPERIA_CAVE_1F `down`
+  - holds: barred rooms, levers, a bath; the scroll, NUGGET; hidden ANTIDOTE, SMOKE BALL; wild: the floor
+
+### L10. the rooms of VIPERIA
+
+- **RanseiViperiaCastle_Hall** (hall, 15 x 14, `RanseiInViperia`, opens after step 11). Remember: a gate hall with the colours of VIPERIA hung from its beams, a statue at either hand.
+  - doors: `court-door` to VIPERIA_CASTLE_COURT `hall-door`; `mat` to VIPERIA `castle-door`
+  - holds: guards in masks
+- **RanseiViperiaCastle_Lord** (hall, 15 x 12, `RanseiInViperia`, opens after step 11). Remember: a long table laid for everybody, and a lady at its head who counts the plates.
+  - doors: `mat` to VIPERIA_CASTLE_FIELD `lord-door`
+  - holds: the laid table
+  - spots: `lord`
+- **RanseiViperia_Lodge** (house, 15 x 10, `RanseiInVenom`, opens after step 11). Remember: a wall of small drawers, each with the cure for one thing.
+  - doors: `mat` to VIPERIA `lodge-door`
+  - holds: counter, drawers, beds, PC
+- **RanseiViperia_Alchemist** (house, 11 x 9, `RanseiInVenom`, opens after step 11). Remember: a glass still that climbs half the wall, green at one end and purple at the other.
+  - doors: `mat` to VIPERIA `alchemist-door`
+  - holds: the still, shelves
+- **RanseiViperia_NinjaSchool** (house, 15 x 12, `RanseiInVenom`, opens after step 11). Remember: six pupils who are all in this room and cannot be seen.
+  - doors: `hatch` to VIPERIA_NINJA_SCHOOL_CELLAR `ladder`; `mat` to VIPERIA `school-door`
+  - holds: screens, a hatch, POISON BARB
+- **RanseiViperia_NinjaSchoolCellar** (house, 13 x 10, `RanseiInVenom`, opens after step 11). Remember: straw men with a great many darts in them.
+  - doors: `ladder` to VIPERIA_NINJA_SCHOOL `hatch`
+  - holds: straw men
+
+### L11. rooms in bog and fog
+
+- **RanseiBogfootRoadHut_HerbWoman** (house, 9 x 8, `RanseiInVenom`, opens after step 11). Remember: so many herbs under the roof that one has to stoop.
+  - doors: `mat` to BOGFOOT_ROAD_HUT `hut-door`
+  - holds: herbs, a pot
+- **RanseiFogbankRoadNorth_BellKeeper** (house, 11 x 8, `RanseiInVenom`, opens after step 12). Remember: ropes through the ceiling, each with a name on it.
+  - doors: `mat` to FOGBANK_ROAD_NORTH `keeper-door`
+  - holds: ropes, a bell
+- **RanseiViperia_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 11). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to VIPERIA `shop-door`
+  - holds: counter
+- **RanseiViperia_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 11). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to VIPERIA `bank-door`
+  - holds: counter
+- **RanseiViperia_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 11). Remember: rails that end before three cracked walls.
+  - doors: `mat` to VIPERIA `gold-mine-door`
+  - holds: rails, three walls
+
+### L7. the fog, S
+
+- **RanseiFogbankRoadSouth** (field, 44 x 74, `RanseiFogbankRoad`, opens after step 12). Remember: a figurehead like a LAPRAS, and nothing left of her ship. Shape: a black beach along the E, thorns in banks across it, a bell post at every gap.
+  - joins: down to VIPERIA, 9 to 11, offset 0, trodden earth; up to FOGBANK_ROAD_NORTH, 24 to 28, offset 0, trodden earth
+  - holds: bell posts, the figurehead, thorns; SMOKE BALL, SUPER POTION; hidden PEARL; wild: grass, water
+  - seams: VIPERIA_PARK: thorns
+
+### L8. the fog, N
+
+- **RanseiFogbankRoadNorth** (field, 44 x 74, `RanseiFogbankRoad`, opens after step 12). Remember: bells in the fog that answer one another. Shape: the beach bends round a lagoon, a side way up to the ridge in the NW.
+  - joins: down to FOGBANK_ROAD_SOUTH, 24 to 28, offset 0, trodden earth; up to CANDLE_ROAD_SOUTH, 18 to 22, offset 4, trodden earth; left to FEATHER_ROAD, 2 to 5, offset -22, wooden steps
+  - doors: `keeper-door` to FOGBANK_ROAD_NORTH_BELL_KEEPER `mat`
+  - holds: bell posts, the lagoon, the keeper's house; SUPER POTION, REAPER CLOTH; hidden BLUE SHARD; wild: grass, water
+
+### L9. the candles
+
+- **RanseiCandleRoadSouth** (field, 40 x 54, `RanseiCandleRoad`, opens after step 12). Remember: a shed where the tea of guests who left is still hot. Shape: a pale path in slow bends between black firs, ended by a wall of ice.
+  - joins: down to FOGBANK_ROAD_NORTH, 14 to 18, offset -4, trodden earth; up to CANDLE_ROAD_NORTH, 19 to 21, offset 0, trodden earth; left to WINDMILL_ROAD_EAST, 10 to 14, offset -20, trodden earth
+  - doors: `shed-door` to CANDLE_ROAD_SOUTH_REST_SHED `mat`
+  - holds: candles on stones, the rest shed, the ice; SPELL TAG; wild: grass
+  - spots: `choke-avia`
+- **RanseiCandleRoadNorth** (field, 40 x 53, `RanseiCandleRoad`, opens after step 13). Remember: a hundred candles on stones, and no one who lights them. Shape: the path runs in a ring round a mound of candles and goes on N.
+  - joins: down to CANDLE_ROAD_SOUTH, 19 to 21, offset 0, trodden earth
+  - holds: the mound of candles; ULTRA BALL; wild: grass
+  - seams: WINDMILL_ROAD_EAST: black firs
+
+### M1. AVIA
+
+- **RanseiAvia** (village, 40 x 40, `RanseiAvia`, opens after step 12). Remember: a needle of stone from which a rainbow starts. Shape: four islets on a sea of cloud, W, middle, N and E, rope bridges between them.
+  - joins: left to CLOUD_STAIR, 9 to 11, offset 0, trodden earth; right to SUMMIT_ROAD_NORTH, 35 to 37, offset 32, trodden earth; right to FEATHER_ROAD, 9 to 11, offset 2, trodden earth; up to WINDMILL_ROAD_WEST, 19 to 21, offset -33, trodden earth
+  - doors: `castle-door` to AVIA_CASTLE_HALL `mat`; `lodge-door` to AVIA_LODGE `mat`; `shop-door` to AVIA_SHOP `mat`; `ponigiri-door` to AVIA_PONIGIRI `mat`; `bank-door` to AVIA_BANK `mat`; `kite-door` to AVIA_KITE_MAKER `mat`; `mill-door` to AVIA_WINDMILL_1F `mat`; `springboard` to AVIA_SKY_GARDEN `way-out`; `mountain-stair` to AVIA_SNOWY_MOUNTAIN `way-out`
+  - holds: four islets and rope bridges, wind socks; the castle in the N, the windmill in the W; the needle with its rainbow, white pillars; lodge, shop, rice-ball shop, bank, kite maker; SHARP BEAK; hidden SYLPH'S FEATHERS x3
+  - spots: `choke-avia-mountain`, `fly-landing`, `lodge`
+  - seams: WINDMILL_ROAD_MIDDLE: the edge of the down, and cloud
+- **RanseiAviaCastle_Court** (roof, 30 x 24, `RanseiAviaField`, opens after step 12). Remember: wind socks on white pillars, and all of them point at the door. Shape: a white court with cloud on both sides, two rows of pillars.
+  - doors: `field-door` to AVIA_CASTLE_FIELD `way-in`; `hall-door` to AVIA_CASTLE_HALL `court-door`
+  - holds: pillars, wind socks
+- **RanseiAviaCastle_Field** (roof, 30 x 34, `RanseiAviaField`, opens after step 12). Remember: arrows on springboards, and a lever that turns them all. Shape: nine islets in three rows with cloud between them, the lord's door on the last.
+  - doors: `lord-door` to AVIA_CASTLE_LORD `mat`; `way-in` to AVIA_CASTLE_COURT `field-door`
+  - holds: nine islets, springboards, a lever
+- **RanseiAviaSkyGarden** (roof, 32 x 32, `RanseiSkyGarden`, opens after step 12). Remember: a pond that lies on top of a cloud. Shape: nine blocks of turf on cloud round one with a pond in it.
+  - doors: `way-out` to AVIA `springboard`
+  - holds: nine blocks, springboards, the pond; SYLPH WINGS; hidden RARE CANDY; wild: grass, water
+
+### M4. the summit
+
+- **RanseiSummitRoadNorth** (field, 30 x 75, `RanseiFeatherRoad`, opens after step 12). Remember: the place where one comes out above the clouds. Shape: four hairpins up turf and rock, cloud round all of them from half way on.
+  - joins: down to SUMMIT_ROAD_SOUTH, 14 to 16, offset 0, wooden steps; left to AVIA, 3 to 5, offset -32, trodden earth
+  - doors: `side-stair` to AVIA_SNOWY_MOUNTAIN `side-way`
+  - holds: four hairpins, the way out above the cloud, the side stair; SHARP BEAK; hidden OVAL STONE; wild: grass
+  - spots: `choke-avia-side`
+  - seams: FEATHER_ROAD: cloud; DEEPWOOD_ROAD_EAST: the mountain wall
+- **RanseiAviaSnowyMountain** (roof, 30 x 40, `RanseiSnowSlope`, opens after step 13). Remember: walls of snow that somebody has built against the wind. Shape: three shelves one over the other, walls of snow on each, a stair at the E end and at the W end by turns.
+  - doors: `summit-stair` to AVIA_SNOWY_MOUNTAIN_SUMMIT `way-down`; `way-out` to AVIA `mountain-stair`; `side-way` to SUMMIT_ROAD_NORTH `side-stair`
+  - holds: three shelves, walls of snow; wild: snow
+- **RanseiAviaSnowyMountain_Summit** (roof, 20 x 20, `RanseiSnowSlope`, opens after step 13). Remember: an eyrie with one stone in it that is shaped like an egg. Shape: a round top with a nest in its middle and a low wall of snow in the W.
+  - doors: `way-down` to AVIA_SNOWY_MOUNTAIN `summit-stair`
+  - holds: the eyrie; OVAL STONE; hidden NUGGET; wild: snow
+
+### M5. the mills, W
+
+- **RanseiWindmillRoadWest** (field, 63 x 50, `RanseiWindmillRoad`, opens after step 12). Remember: six mills on one long down, and every one turns. Shape: a crossing on a green down, two mills, cloud along its N edge.
+  - joins: down to AVIA, 52 to 54, offset 33, trodden earth; right to WINDMILL_ROAD_MIDDLE, 20 to 24, offset 0, trodden earth
+  - holds: two mills, the crossing; LEPPA BERRY; wild: grass
+  - seams: CLOUD_STAIR: the edge of the down, and cloud
+- **RanseiWindmillRoadMiddle** (field, 62 x 50, `RanseiWindmillRoad`, opens after step 12). Remember: a mill whose wind carries one up to its roof. Shape: three low downs with a mill on each, fields of white buckwheat between them.
+  - joins: left to WINDMILL_ROAD_WEST, 20 to 24, offset 0, trodden earth; right to WINDMILL_ROAD_EAST, 12 to 16, offset 0, trodden earth
+  - doors: `mill-door` to WINDMILL_ROAD_MIDDLE_MILL_1F `mat`
+  - holds: three mills, buckwheat; LEPPA BERRY, HYPER POTION; wild: grass
+  - seams: AVIA: the edge of the down, and cloud
+
+### M6. the mills, E
+
+- **RanseiWindmillRoadEast** (field, 62 x 50, `RanseiWindmillRoad`, opens after step 12). Remember: a mill that has stopped, and grass that is darker round it. Shape: one down that falls to the E, a dead mill, the first black firs.
+  - joins: left to WINDMILL_ROAD_MIDDLE, 12 to 16, offset 0, trodden earth; right to CANDLE_ROAD_SOUTH, 30 to 34, offset 20, trodden earth
+  - holds: the dead mill, the first firs; hidden WHITE HERB; wild: grass
+  - seams: CANDLE_ROAD_NORTH: black firs
+
+### M7. the rooms of AVIA
+
+- **RanseiAviaCastle_Hall** (hall, 15 x 14, `RanseiInAvia`, opens after step 12). Remember: a gate hall with the colours of AVIA hung from its beams, a statue at either hand.
+  - doors: `court-door` to AVIA_CASTLE_COURT `hall-door`; `mat` to AVIA `castle-door`
+  - holds: guards with feathers
+- **RanseiAviaCastle_Lord** (hall, 15 x 12, `RanseiInAvia`, opens after step 12). Remember: a seat with nothing behind it but an open wall and the sky.
+  - doors: `mat` to AVIA_CASTLE_FIELD `lord-door`
+  - holds: the seat before the sky
+  - spots: `lord`
+- **RanseiAvia_Lodge** (house, 15 x 10, `RanseiInWind`, opens after step 12). Remember: windows on every side, and cloud in all of them.
+  - doors: `mat` to AVIA `lodge-door`
+  - holds: counter, windows, beds, PC
+- **RanseiAvia_KiteMaker** (house, 11 x 9, `RanseiInWind`, opens after step 12). Remember: kites under the whole ceiling, and one with somebody's name on it.
+  - doors: `mat` to AVIA `kite-door`
+  - holds: kites, a bench
+- **RanseiCandleRoadSouth_RestShed** (house, 11 x 8, `RanseiInWind`, opens after step 12). Remember: five cups on a table, and steam over every one.
+  - doors: `mat` to CANDLE_ROAD_SOUTH `shed-door`
+  - holds: five cups; hidden CLEANSE TAG
+
+### M8. inside the mills
+
+- **RanseiAvia_Windmill1F** (hall, 13 x 11, `RanseiInWind`, opens after step 12). Remember: a millstone that turns with nobody near it.
+  - doors: `up` to AVIA_WINDMILL_2F `down`; `mat` to AVIA `mill-door`
+  - holds: the millstone; wild: the floor
+- **RanseiAvia_Windmill2F** (hall, 13 x 11, `RanseiInWind`, opens after step 12). Remember: a great upright wheel with wooden teeth.
+  - doors: `up` to AVIA_WINDMILL_3F `down`; `down` to AVIA_WINDMILL_1F `up`
+  - holds: the wheel; wild: the floor
+- **RanseiAvia_Windmill3F** (hall, 11 x 9, `RanseiInWind`, opens after step 12). Remember: sacks that go up through the floor by themselves.
+  - doors: `up` to AVIA_WINDMILL_4F `down`; `down` to AVIA_WINDMILL_2F `up`
+  - holds: sacks; wild: the floor
+- **RanseiAvia_Windmill4F** (hall, 11 x 9, `RanseiInWind`, opens after step 12). Remember: the axle of the sails, as thick as a tree.
+  - doors: `down` to AVIA_WINDMILL_3F `up`
+  - holds: the axle; wild: the floor
+- **RanseiWindmillRoadMiddle_Mill1F** (hall, 9 x 9, `RanseiInWind`, opens after step 12). Remember: a cat asleep on the only sack that is not full.
+  - doors: `up` to WINDMILL_ROAD_MIDDLE_MILL_2F `down`; `mat` to WINDMILL_ROAD_MIDDLE `mill-door`
+  - holds: sacks, a cat
+- **RanseiWindmillRoadMiddle_Mill2F** (hall, 9 x 9, `RanseiInWind`, opens after step 12). Remember: a wind from below that lifts the flour.
+  - doors: `up` to WINDMILL_ROAD_MIDDLE_MILL_3F `down`; `down` to WINDMILL_ROAD_MIDDLE_MILL_1F `up`
+  - holds: the draught
+- **RanseiWindmillRoadMiddle_Mill3F** (hall, 9 x 9, `RanseiInWind`, opens after step 12). Remember: a hole in the roof, and the whole sky in it.
+  - doors: `down` to WINDMILL_ROAD_MIDDLE_MILL_2F `up`
+  - holds: the open roof, ZINC
+
+### M9. the shared rooms of AVIA
+
+- **RanseiAvia_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 12). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to AVIA `shop-door`
+  - holds: counter
+- **RanseiAvia_Ponigiri** (house, 11 x 9, `RanseiInShops`, opens after step 12). Remember: a rice ball as big as a child under a glass bell.
+  - doors: `mat` to AVIA `ponigiri-door`
+  - holds: counter
+- **RanseiAvia_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 12). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to AVIA `bank-door`
+  - holds: counter

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_BOGFOOT_ROAD_HUT","spots":{},"doors":{"hut-door":{"at":[[29,28]],"from":"up"}},"areas":{},"edges":{"north":{"from":38,"to":42},"south":{"from":20,"to":24}}}

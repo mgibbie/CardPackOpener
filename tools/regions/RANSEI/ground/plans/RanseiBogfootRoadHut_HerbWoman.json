@@ -1,0 +1,70 @@
+{
+ "name": "RanseiBogfootRoadHut_HerbWoman",
+ "about": "the herb woman's hut: bunches of herbs under the whole roof",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInVenom",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "herbs on a beam",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "herbs on a beam",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "great pan",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "blue futon",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "vat of green",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

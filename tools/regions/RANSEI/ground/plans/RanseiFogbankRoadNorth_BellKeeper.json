@@ -1,0 +1,70 @@
+{
+ "name": "RanseiFogbankRoadNorth_BellKeeper",
+ "about": "the bell keeper's house: ropes through the ceiling, each with the name of a post on it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInVenom",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "ropes of bells",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "ropes of bells",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "blue futon",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
