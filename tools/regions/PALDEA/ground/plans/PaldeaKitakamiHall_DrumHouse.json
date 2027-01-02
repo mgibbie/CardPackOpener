@@ -1,0 +1,84 @@
+{
+ "name": "PaldeaKitakamiHall_DrumHouse",
+ "about": "the drum house: three great drums on racks, a table for the game",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInKita",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  ".....mmmmm.....",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 7,
+   "y": 10,
+   "name": "mat"
+  },
+  {
+   "what": "drum",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "drum",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "drum",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "mask on the wall",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "mask on the wall",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 14,
+   "y": 3
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

@@ -1,0 +1,51 @@
+{
+ "name": "PaldeaOgreCave",
+ "about": "the cave of the ogre: a bed for two",
+ "kind": "cave",
+ "sheet": ["hoenn", "PaldeaKitacave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [10, 15], "name": "south"},
+  {"what": "bed of straw", "x": 9, "y": 6},
+  {"what": "crate", "x": 7, "y": 7},
+  {"what": "pebbles", "x": 13, "y": 9}
+ ],
+ "exits": [],
+ "marks": {"bed": [10, 9]},
+ "height": [
+  "                    ",
+  "                    ",
+  "                    ",
+  "                    ",
+  "         000        ",
+  "     0000000000     ",
+  "     00000000000    ",
+  "     000000000000   ",
+  "     000000000000   ",
+  "     000000000000   ",
+  "    00000000000000  ",
+  "     000000000000   ",
+  "         000        ",
+  "         000        ",
+  "         000        ",
+  "         000        "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCWWWCCCCCCCC",
+  "CCCCCWWWWWWWWWWCCCCC",
+  "CCCCCWWWW...WWWWCCCC",
+  "CCCCC..........WWCCC",
+  "CCCCC...........WCCC",
+  "CCCCC............CCC",
+  "CCCCW............WCC",
+  "CCCCW............WCC",
+  "CCCC..............CC",
+  "CCCCC............CCC",
+  "CCCCCCCCC...CCCCCCCC",
+  "CCCCCCCCC...CCCCCCCC",
+  "CCCCCCCCC...CCCCCCCC",
+  "CCCCCCCCC...CCCCCCCC"
+ ]
+}

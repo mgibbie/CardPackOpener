@@ -1,0 +1,36 @@
+{
+ "name": "PaldeaMasamuneBamboo",
+ "about": "the court of MASAMUNE: a clearing in the bamboo",
+ "kind": "wild place",
+ "sheet": ["hoenn", "PaldeaRevelers"],
+ "stamps": [
+  {"what": "steps out", "x": 10, "y": 19, "name": "steps"},
+  {"what": "stone lantern", "x": 7, "y": 6},
+  {"what": "stone lantern", "x": 16, "y": 6},
+  {"what": "pebbles", "x": 15, "y": 12}
+ ],
+ "exits": [],
+ "marks": {"master": [12, 8]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.BBBBBB.TTTT.BBBBBB.TT",
+  "TT.BBBBBB.TTTT.BBBBBB.TT",
+  "TTBBBB............BBBBTT",
+  "TTBBBB............BBBBTT",
+  "TT.BB..............BB.TT",
+  "TT.BB....ddddddd...BB.TT",
+  "TTBBBB.dddddddddd.BBBBTT",
+  "TTBBBB...dddddddd.BBBBTT",
+  "TT.BB....ddddddddd.BB.TT",
+  "TT.BB.....dddddd...BB.TT",
+  "TTBBBB............BBBBTT",
+  "TTBBBB............BBBBTT",
+  "TT.BBBB..........BBBB.TT",
+  "TT.BBBB..........BBBB.TT",
+  "TTTTTTTTTT....TTTTTTTTTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTT####TTTTTTTTTT"
+ ]
+}

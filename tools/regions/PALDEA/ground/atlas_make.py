@@ -317,7 +317,7 @@ def check_necks():
                 held = {frozenset(x[:2]) for x in SHUT if x[2] == s['id']} | {frozenset((d[0], d[2])) for d in DOORS for x in SHUT if x[2] == s['id'] and x[:2] in (d[:2], d[2:])}
                 if ma and mb and (not ways or not set(ways) <= held):
                     bad.append('the choke of %s (%s - %s) has no neck, and its ride does not shut every way there' % (s['id'], a, b))
-            elif (a in MAPS_OF or b in MAPS_OF) and not at and not any(x['step'] == s['id'] and x['a'] in MAPS_OF.get(a, []) + MAPS_OF.get(b, []) for x in LATER):
+            elif (a in MAPS_OF or b in MAPS_OF) and not at and not any(x['step'] == s['id'] and x['a'] in MAPS_OF.get(a, []) + MAPS_OF.get(b, []) for x in LATER) and not any(x['opens'] == s['id'] for x in LINKS):      # a ship's captain is her own gate
                 bad.append('the choke of %s (%s - %s) has no neck' % (s['id'], a, b))
     for x in SHUT:
         if not any({x[0], x[1]} == {j[0], j[2]} for j in JOINS) and not any((x[0], x[1]) in (d[:2], d[2:]) for d in DOORS) and x[1] not in WAIT:

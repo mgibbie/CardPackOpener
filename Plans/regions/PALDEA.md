@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-229 maps, 106 under the sky and 123 inside, on 164 plans; 80 necks for 34 chokes. Sizes in tiles, a screen is 15 x 10.
+275 maps, 133 under the sky and 142 inside, on 208 plans; 116 necks for 54 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -719,6 +719,66 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | AreaZeroMiddle_StationTwo | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroMiddle | 28 | - |
 | AreaZeroLow_StationThree | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroLow | 29 | - |
 | CrystalCavern_StationFour | 11 x 9 | a bed, a machine that hums, a plate of light | door CrystalCavern | 30 | - |
+
+### KITAKAMI
+
+37 maps, 27 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| KitakamiRoad | 70 x 50 | the sky upside down in the rice; two paddies E, a loop for the coach W, the road between them | N Mossui, W AppleHills, N RevelersRoad, door LowCaves | 34 | 35 `carmine1` to Mossui; 36 `kieran1` to AppleHills; 37 `kieran2` to RevelersRoad |
+| AppleHills | 60 x 50 | rows and rows of red apples; two orchards on low steps, N and S, the track between them | E KitakamiRoad, E Mossui, N LoyaltyPlaza, door RaikiriCave | 36 | 46 `carmine2` to raikiri-cave |
+| LoyaltyPlaza | 40 x 30 | three stone heroes with their backs to the mountain; a paved terrace with a ring path, red gates on every side | E Mossui, S AppleHills, W WistfulSouth, N LoyaltyYard, N OniSouth | 36 | 40 `crystal` to LoyaltyYard; 37 `kieran2` to OniSouth |
+| LoyaltyYard | 24 x 20 | a small shrine in the shadow of a wall; a small court, the shrine at its N end | S LoyaltyPlaza | 40 | - |
+| WistfulNorth | 50 x 60 | pale grass that runs like water; a slope in three long ledges, birches, the road down the middle | S WistfulSouth, N ParadiseBarrens, E InfernalPass | 36 | 39 `festival` to InfernalPass |
+| WistfulSouth | 70 x 62 | an island of steps in a sea of grass; a hill of three steps in the E, a pond W of it, the road round both | E LoyaltyPlaza, N WistfulNorth, S WisteriaPond | 36 | 41 `kieran4` to WisteriaPond |
+| WisteriaPond | 24 x 20 | violet flowers that hang to the water; a round pond in a ring of violet trees | N WistfulSouth | 41 | - |
+| ParadiseBarrens | 60 x 50 | an old quarry where nothing was ever put back; curved ridges round an empty crater, pillars of rock | S WistfulNorth, S InfernalPass, W BarrensPit, E KitakamiWilds, door KanemitsuCrater | 36 | 39 `festival` to InfernalPass; 42 `munkidori` to BarrensPit; 43 `okidogi` to KitakamiWilds; 48 `kunitsuna` to ring-gate |
+| BarrensPit | 30 x 24 | a pit with slag as blue as a bruise; a round floor between sheer walls, a ramp E | E ParadiseBarrens | 42 | - |
+| OniSouth | 50 x 60 | cedars below, bare rock above, and no straight way up; four shelves with a stair each, the path in hairpins | S Mossui, S LoyaltyPlaza, N OniNorth, E FellhornGorge, E KitakamiHall, door OnisMaw, door DreadedDen, door ChillingWaterhead, door MunechikaCliff | 37 | 39 `festival` to OniNorth; 43 `okidogi` to FellhornGorge; 38 `kieran3` to KitakamiHall; 43 `okidogi` to waterhead; 50 `kotetsu` to ring-gate |
+| OniNorth | 50 x 50 | the cold side, where moss grows on the steps; a broad shelf W, a stream under a fall E | W InfernalPass, N KitakamiWilds, S OniSouth, door KunitsunaPool | 39 | 43 `okidogi` to KitakamiWilds; 47 `raikiri` to ring-gate |
+| InfernalPass | 50 x 60 | white rock that is warm to the hand; a hook: up the W side, round the N, down to the S under red gates | W WistfulNorth, N ParadiseBarrens, N KitakamiWilds, E OniNorth, S CrystalPool | 39 | 43 `okidogi` to KitakamiWilds |
+| CrystalPool | 30 x 30 | a pool that shines from below; a round pool in a white rim, a walk round it | N InfernalPass, door UnderPool | 39 | 43 `okidogi` to hole |
+| OnisMaw | 50 x 50 | a mouth with teeth; a hall with a river down its middle, teeth of rock at the S | door DreadedDen, door OniSouth | 37 | - |
+| DreadedDen | 30 x 25 | a hearth, a bed of straw, and nobody; a green ledge with a small pool, drop on three sides | door OgreCave, door OniSouth, door OnisMaw | 37 | 44 `fezandipiti` to ogre-cave |
+| OgreCave | 20 x 16 | a bed for two; one small round room | door DreadedDen | 44 | - |
+| RevelersRoad | 80 x 50 | red gates, one after the other, and drums far off; a winding road under red gates, a canyon N, a slope E | W Mossui, S KitakamiRoad, N KitakamiHall, N MossfellRiver, door CanyonCave | 37 | 38 `kieran3` to KitakamiHall; 45 `ogerpon` to MossfellRiver |
+| KitakamiHall | 50 x 40 | paper lights, sweet smoke, a hundred masks; a yard with stalls on both sides, the shrine N, the stair S | W OniSouth, N FellhornGorge, S RevelersRoad, door ChillingWaterhead, door MuramasaLanding, door KitakamiHall_DrumHouse | 38 | 43 `okidogi` to FellhornGorge; 43 `okidogi` to waterhead; 53 `masamune` to ring-gate |
+| FellhornGorge | 50 x 70 | stone tables in a river, and a horn on the largest; a river that spreads round tall platforms, falls W | W OniSouth, S KitakamiHall, E MossfellRiver, N TimelessWoods, door ChillingWaterhead, door FezandipitiCave, door HasebePlatform | 43 | 45 `ogerpon` to MossfellRiver; 51 `munechika` to ring-gate |
+| MossfellRiver | 50 x 60 | moss that drinks every sound; one river from N to S, bamboo on its E bank | S RevelersRoad, W FellhornGorge, E MossfellWaters, door MasamuneBamboo | 45 | 52 `hasebe` to ring-gate |
+| MossfellWaters | 40 x 60 | two rivers that run side by side and do not mix; a Y of two rivers, a hut on the E bank | W MossfellRiver | 45 | - |
+| KitakamiWilds | 88 x 50 | a ring of stones that somebody thanked; wide grass, a lake with islets in the middle, standing stones W | W ParadiseBarrens, S InfernalPass, S OniNorth, E TimelessWoods | 43 | - |
+| TimelessWoods | 60 x 60 | the same tree, for the third time; a maze of trees with one way through, a dark lake W | W KitakamiWilds, S FellhornGorge, door ChillingWaterhead | 43 | - |
+| ChillingWaterhead | 60 x 50 | a fall inside the mountain; one huge hall, a stream across it, five mouths | door UnderPool, door OniSouth, door KitakamiHall, door TimelessWoods, door FellhornGorge | 43 | - |
+| UnderPool | 30 x 30 | green light from the water overhead; a shaft that winds down round a pillar | door KotetsuFloor, door ChillingWaterhead, door CrystalPool | 43 | 49 `kanemitsu` to ring |
+| LowCaves | 30 x 30 | a cellar for radishes; two low rooms and a bend | door KitakamiRoad | 34 | - |
+| CanyonCave | 30 x 30 | sand that was a river once; a long room that turns twice | door RevelersRoad | 37 | - |
+| FezandipitiCave | 24 x 24 | a feather on a stone; a round hall behind a short neck | door FellhornGorge | 43 | - |
+| RaikiriCave | 24 x 20 | a room that smells of thunder; an oval floor, a stone seat N | door AppleHills | 46 | - |
+| KotetsuFloor | 24 x 20 | a floor worn flat by feet; a square floor at the bottom of everything | door UnderPool | 49 | - |
+| KunitsunaPool | 24 x 20 | a small pool no wind ever touches; a court round a small pool | door OniNorth | 47 | - |
+| KanemitsuCrater | 24 x 20 | a pillar and a scorched floor; a round crater with one pillar | door ParadiseBarrens | 48 | - |
+| MunechikaCliff | 24 x 20 | the whole basin under one foot; a ledge with a drop E | door OniSouth | 50 | - |
+| HasebePlatform | 24 x 20 | water on every side and no rail; a stone table in the river, one causeway | door FellhornGorge | 51 | - |
+| MasamuneBamboo | 24 x 20 | light in stripes; a clearing in the bamboo | door MossfellRiver | 52 | - |
+| MuramasaLanding | 24 x 20 | the last lantern; a paved landing between lanterns | door KitakamiHall | 53 | - |
+| KitakamiHall_DrumHouse | 15 x 11 | drums as high as a man | door KitakamiHall | 38 | - |
+
+### MOSSUI TOWN
+
+9 maps, 0 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Mossui | 60 x 50 | thatch, smoke, and eyes behind every paper window; one crooked lane S to N and one W to E, a river down the E side | S KitakamiRoad, W AppleHills, W LoyaltyPlaza, E RevelersRoad, N OniSouth, door Mossui_CommunityCenter, door Mossui_Peachys, door Mossui_KieransHouse, door Mossui_RadishHouse, door Mossui_WellHouse, door Mossui_HillHouse | 35 | 36 `kieran1` to AppleHills; 36 `kieran1` to LoyaltyPlaza; 37 `kieran2` to RevelersRoad; 37 `kieran2` to OniSouth |
+| Mossui_CommunityCenter | 21 x 13 | a hall of old wood that smells of tea | door Mossui_GuestRoom, door Mossui | 35 | - |
+| Mossui_GuestRoom | 13 x 10 | six beds on straw mats | door Mossui_CommunityCenter | 35 | - |
+| Mossui_Peachys | 13 x 9 | sweets in jars, and bean curd | door Mossui | 35 | - |
+| Mossui_KieransHouse | 15 x 11 | a hearth in the floor, a mask too high on the wall | door Mossui_KieransRoom, door Mossui | 35 | 62 `terapagos` to room-door |
+| Mossui_KieransRoom | 11 x 9 | an ogre drawn by a child, again and again | door Mossui_KieransHouse | 62 | - |
+| Mossui_RadishHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
+| Mossui_WellHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
+| Mossui_HillHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
 
 ### Choices that are the owner's
 

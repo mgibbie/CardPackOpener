@@ -1,0 +1,37 @@
+{
+ "name": "PaldeaKunitsunaPool",
+ "about": "the court of KUNITSUNA: cedars round a pool no wind ever touches",
+ "kind": "wild place",
+ "sheet": ["hoenn", "PaldeaOnimount"],
+ "stamps": [
+  {"what": "steps out", "x": 10, "y": 19, "name": "steps"},
+  {"what": "stone lantern", "x": 7, "y": 5},
+  {"what": "stone lantern", "x": 16, "y": 5},
+  {"what": "small boulder", "x": 6, "y": 12},
+  {"what": "pebbles", "x": 17, "y": 11}
+ ],
+ "exits": [],
+ "marks": {"master": [12, 8]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.TTTT.TTTTTT...TTTT.TT",
+  "TT.TTTT.TTTTTT...TTTT.TT",
+  "TT....................TT",
+  "TT.TT..............TT.TT",
+  "TT.TT..............TT.TT",
+  "TT....................TT",
+  "TT....................TT",
+  "TT........pppp........TT",
+  "TT........ppppp.......TT",
+  "TT........ppppp.......TT",
+  "TT.........pppp.......TT",
+  "TT.TT..............TT.TT",
+  "TT.TT..............TT.TT",
+  "TT....................TT",
+  "TTTTTTTTTT....TTTTTTTTTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTT####TTTTTTTTTT"
+ ]
+}

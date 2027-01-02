@@ -1,0 +1,77 @@
+{
+ "name": "PaldeaMossui_Peachys",
+ "about": "PEACHY'S: sweets in jars on a counter, shelves to the roof",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInKita",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm....."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "mask on the wall",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "red cushion",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 12,
+   "y": 4
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

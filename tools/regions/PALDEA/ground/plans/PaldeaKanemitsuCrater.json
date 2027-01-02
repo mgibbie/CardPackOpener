@@ -1,0 +1,37 @@
+{
+ "name": "PaldeaKanemitsuCrater",
+ "about": "the court of KANEMITSU: a scorched floor in a crater, one pillar",
+ "kind": "wild place",
+ "sheet": ["hoenn", "PaldeaBarrens"],
+ "stamps": [
+  {"what": "steps out", "x": 10, "y": 19, "name": "steps"},
+  {"what": "pillar of rock", "x": 6, "y": 4},
+  {"what": "stone lantern", "x": 14, "y": 4},
+  {"what": "small boulder", "x": 17, "y": 11},
+  {"what": "pebbles", "x": 6, "y": 12}
+ ],
+ "exits": [],
+ "marks": {"master": [12, 8]},
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC..........CCCCCCC",
+  "CCCCC..............CCCCC",
+  "CCCC................CCCC",
+  "CCC..................CCC",
+  "CCC......ddddddd.....CCC",
+  "CC.....dddddddddd.....CC",
+  "CC.......dddddddd.....CC",
+  "CC.......ddddddddd....CC",
+  "CCC.......dddddd.....CCC",
+  "CCC..................CCC",
+  "CCCC................CCCC",
+  "CCCCC..............CCCCC",
+  "CCCCCCC..........CCCCCCC",
+  "CCCCCCCCC......CCCCCCCCC",
+  "CCCCCCCCC.dddd.CCCCCCCCC",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTT####TTTTTTTTTT"
+ ]
+}

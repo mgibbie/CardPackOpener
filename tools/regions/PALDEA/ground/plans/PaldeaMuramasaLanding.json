@@ -1,0 +1,41 @@
+{
+ "name": "PaldeaMuramasaLanding",
+ "about": "the court of MURAMASA: a paved landing between paper lanterns",
+ "kind": "wild place",
+ "sheet": ["hoenn", "PaldeaKitahall"],
+ "stamps": [
+  {"what": "steps out", "x": 10, "y": 19, "name": "steps"},
+  {"what": "paper lantern", "x": 6, "y": 4},
+  {"what": "paper lantern", "x": 6, "y": 8},
+  {"what": "paper lantern", "x": 6, "y": 12},
+  {"what": "paper lantern", "x": 17, "y": 4},
+  {"what": "paper lantern", "x": 17, "y": 8},
+  {"what": "paper lantern", "x": 17, "y": 12},
+  {"what": "bench", "x": 9, "y": 4},
+  {"what": "bench", "x": 13, "y": 4}
+ ],
+ "exits": [],
+ "marks": {"master": [12, 8]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.TT.TTTTTTTT..TT.TT.TT",
+  "TT.TT.TTTTTTTT..TT.TT.TT",
+  "TTTT..############....TT",
+  "TTTT..############....TT",
+  "TTTT..############....TT",
+  "TTTT..############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT.TT.############.TT.TT",
+  "TT.TT.############.TT.TT",
+  "TT....############..TTTT",
+  "TT....############..TTTT",
+  "TTTT..############..TTTT",
+  "TTTT..############..TTTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTT####TTTTTTTTTT"
+ ]
+}

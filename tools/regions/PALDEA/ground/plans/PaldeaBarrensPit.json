@@ -1,0 +1,48 @@
+{
+ "name": "PaldeaBarrensPit",
+ "about": "a pit of the old quarry: sheer walls, blue slag, one ramp",
+ "kind": "wild place",
+ "sheet": ["hoenn", "PaldeaBarrens"],
+ "stamps": [
+  {"what": "slag", "x": 7, "y": 9},
+  {"what": "slag", "x": 10, "y": 7},
+  {"what": "slag", "x": 5, "y": 14},
+  {"what": "small slag", "x": 9, "y": 10},
+  {"what": "small slag", "x": 18, "y": 17},
+  {"what": "small slag", "x": 7, "y": 16},
+  {"what": "slag", "x": 15, "y": 17},
+  {"what": "boulder", "x": 18, "y": 6},
+  {"what": "small boulder", "x": 20, "y": 8},
+  {"what": "pebbles", "x": 12, "y": 16}
+ ],
+ "exits": [
+  {"side": "right", "from": 10, "to": 12}
+ ],
+ "marks": {"okidogi": [12, 11]},
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCC..........CCCCCCCCCCCC",
+  "CCCCCC..............CCCCCCCCCC",
+  "CCCCCCC..............CCCCCCCCC",
+  "CCCCCC.................CCCCCCC",
+  "CCCCC..................CCCCCCC",
+  "CCCCC.................dddddddd",
+  "CCC...........dddddddddddddddd",
+  "CCC...........dddddddddddddddd",
+  "CCC......................CCCCC",
+  "CCCCC.................CCCCCCCC",
+  "CCCCC.................CCCCCCCC",
+  "CCCCCC...............CCCCCCCCC",
+  "CCCCCCC.............CCCCCCCCCC",
+  "CCCCCCCC............CCCCCCCCCC",
+  "CCCCCCCCC...........CCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}
