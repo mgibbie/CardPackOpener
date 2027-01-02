@@ -116,6 +116,9 @@ place Area Zero Middle   kind route, ground LAYOUT_PALDEA_AREA_ZERO_MIDDLE, titl
 	item TM Fly @23,26
 	item TM Steel Beam @43,42
 	item TM Psychic Terrain @34,37
+	wild grass: GIRAFARIG 24, ESPATHRA 18, BISHARP 14, GABITE 12, RAICHU 10, LYCANROC 8, MEDICHAM 6, HOUNDSTONE 5, GHOLDENGO 3, PROTAURI 4, COMETILE 4
+	wild water: BASCULIN 24, MILOTIC 18, GOLDUCK 14, SLOWBRO 12
+	wild rods: BASCULIN 24, MILOTIC 18, GOLDUCK 14, SLOWBRO 12
 	room Station Two   ground LAYOUT_PALDEA_STATION, title Area Zero Station Two
 		read @1,4
 			if not lock one open: "A computer. It asks for a password. It is very polite about it."

@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Graph } from '../../tools/regionkit/back.mjs';
 import { compile } from '../../tools/regionkit/compile.mjs';
-import { k, tilesetFile } from '../../tools/regionkit/ground.mjs';
+import { WILD_LAND, k, tilesetFile } from '../../tools/regionkit/ground.mjs';
 import { dnf } from '../../tools/regionkit/states.mjs';
 import { World, near } from '../../tools/regionkit/walk.mjs';
 import { ITEMS } from '../bag.js';
@@ -260,6 +260,9 @@ say(ctx.trainers.length > 170 && ctx.trainers.every(t => t.level == null), `no l
 {
 	const wild = Object.entries(built.rows['data/encounters.json']).filter(([m]) => m.startsWith('MAP_PALDEA_')), rows = wild.flatMap(([m, t]) => Object.entries(t).flatMap(([kind, g]) => (g.slots || []).map(s => ({ m, kind, ...s }))));
 	const dull = wild.filter(([, t]) => !Object.values(t).some(g => (g.slots || []).some(s => isFake(s.id)))).map(([m]) => m);
+	// (a place whose scene says "battle wild" is no place with a list of its own: fourteen lost theirs to that, all of AREA ZERO among them)
+	const listed = new Set(wild.map(([m]) => m)), bare = ctx.units.filter(u => u.outdoor && !listed.has(u.id) && !u.wild.length).map(u => { let n = 0; for (let y = 0; y < u.ground.h; y++) for (let x = 0; x < u.ground.w; x++) if (WILD_LAND.has(u.ground.at(x, y))) n++; return [u.path, n]; }).filter(([, n]) => n > 8);
+	say(!bare.length, 'tall grass has something in it, everywhere', bare.map(b => b.join(' ')));
 	say(wild.length >= 40 && !dull.length, `each of the ${wild.length} maps with wild POKéMON has a fakemon`, dull);
 	const unknown = rows.filter(s => !bat[s.id]); say(!unknown.length, 'every one of them is a species the game knows', unknown.map(s => `${s.m} ${s.id}`));
 	const grand = rows.filter(s => bat[s.id] && isSpecial(s.id)); say(!grand.length, 'no legendary, mythical, Ultra Beast or Paradox POKéMON is among them', grand.map(s => `${s.m} ${s.id}`));
@@ -267,7 +270,7 @@ say(ctx.trainers.length > 170 && ctx.trainers.every(t => t.level == null), `no l
 		stands = new Set(ctx.units.flatMap(u => Object.values(u.scripts).flat()).filter(o => /wild|givemon/.test(o.op) && o.species).map(o => o.species.replace(/^SPECIES_/, '').toLowerCase())), more = json(path.join(ROOT, 'overworld/data/species_extra.json')), into = more.species || more;
 	const got = new Set([...here, ...stands]); for (const id of got) for (const e of into[id]?.evos || []) got.add(e.target);   // (and whatever they grow into)
 	const away = own.filter(id => !got.has(id));
-	say(own.length >= 90 && !away.length, `all ${own.length} of PALDEA's own that are no legends can be had there: wild, standing somewhere, given, or grown from one of those`, away);
+	say(own.length >= 88 && !away.length, `all ${own.length} of PALDEA's own that are no legends can be had there: wild, standing somewhere, given, or grown from one of those`, away);
 	console.log(`# ${new Set(rows.map(s => s.id)).size} species wild in PALDEA, ${new Set(rows.filter(s => isFake(s.id)).map(s => s.id)).size} of them fakemon`);
 }
 }

@@ -94,6 +94,7 @@ place Kitakami Hall   kind route, ground LAYOUT_PALDEA_KITAKAMI_HALL, title Kita
 	item TM Helping Hand @20,7
 	item TM Fake Tears @46,30
 	fly @fly-landing
+	wild grass: BRONZOR 24, GIBLE 18, MORPEKO 14, HERACROSS 12, GLIMMET 10, HAKAMOO 8, GEODUDE 6, MIENFOO 5, SKOWL 4, MOUNTAM 4
 	room Drum House   ground LAYOUT_PALDEA_KITAKAMI_HALL_DRUM_HOUSE, title Kitakami Hall Drum House
 		person KEEPER kita-old#oust @9,4, faces down
 			before berries set: "OGRE OUSTIN'! The game of the festival! Three rounds! You burst balloons, the berries fall, and the thieves come to the tables. You have to know WHO comes. Talk to me when you are ready!"

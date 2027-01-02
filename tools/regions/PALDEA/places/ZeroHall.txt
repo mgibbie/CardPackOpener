@@ -71,3 +71,6 @@ place Zero Hall   kind cave, ground LAYOUT_PALDEA_ZERO_HALL, title Area Zero, mu
 		set waves held
 	item TM Dragon Dance @7,22
 	item TM Earth Power @43,23
+	wild floor: TALONFLAME 24, DONPHAN 18, GOLDUCK 14, ALTARIA 12, VENOMOTH 10, BRAVIARY 8, CHANSEY 6, MEDICHAM 5, PROTAURI 4, COMETILE 4
+	wild water: MILOTIC 24, GOLDUCK 18, BASCULIN 14, SLOWBRO 12
+	wild rods: MILOTIC 24, GOLDUCK 18, BASCULIN 14, SLOWBRO 12

@@ -137,3 +137,4 @@ place Stony Cliffs   kind route, ground LAYOUT_PALDEA_STONY_CLIFFS, title South 
 	item Hard Stone @34,30
 	item TM Flash Cannon @56,6
 	hidden Star Piece @18,31
+	wild grass: LITLEO 24, GULPIN 18, TINKATINK 14, YUNGOOS 12, NACLI 10, DROWZEE 8, BRONZOR 6, DEERLING 5, MURKROW 4, DUNSPARCE 4, BAREWL 4, CRAGOAT 4

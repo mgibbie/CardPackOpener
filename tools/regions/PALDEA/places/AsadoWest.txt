@@ -115,3 +115,4 @@ place Asado West   kind route, ground LAYOUT_PALDEA_ASADO_WEST, title Asado Dese
 	item TM Heat Wave @54,55
 	item TM Earthquake @30,39
 	hidden Nugget @24,39
+	wild grass: FLITTLE 24, NACLI 18, RUFFLET 14, SANDILE 12, CAPSAKID 10, DONPHAN 8, HIPPOPOTAS 6, BRAMBLIN 5, SAHARASCAL 4, SHEEBIT 4, DORSOIL 4

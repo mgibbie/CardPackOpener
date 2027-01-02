@@ -157,3 +157,6 @@ place Underdepths   kind cave, ground LAYOUT_PALDEA_UNDERDEPTHS, title Underdept
 	item Protein @43,12
 	item Full Restore @29,53
 	item Max Elixir @6,38
+	wild floor: VENOMOTH 24, GABITE 18, RAICHU 14, GOLDUCK 12, UMBREON 10, CHANSEY 8, HYPNO 6, COPPERAJAH 5, PROTAURI 4, COMETILE 4
+	wild water: GOLDUCK 24, SLOWBRO 18, MILOTIC 14, BASCULIN 12
+	wild rods: GOLDUCK 24, SLOWBRO 18, MILOTIC 14, BASCULIN 12

@@ -86,6 +86,9 @@ place Area Zero Top   kind route, ground LAYOUT_PALDEA_AREA_ZERO_TOP, title Area
 	item TM Aerial Ace @38,20
 	item TM Tera Blast @36,44
 	item TM Shadow Ball @5,16
+	wild grass: ZWEILOUS 24, DONPHAN 18, COPPERAJAH 14, HYPNO 12, LYCANROC 10, GLIMMORA 8, DUNSPARCE 6, CORVIKNIGHT 5, DUDUNSPARCE 4, BRAMBLEGHAST 4, PROTAURI 4, COMETILE 4
+	wild water: SLOWBRO 24, GOLDUCK 18, MILOTIC 14, BASCULIN 12
+	wild rods: SLOWBRO 24, GOLDUCK 18, MILOTIC 14, BASCULIN 12
 	room Station One   ground LAYOUT_PALDEA_STATION, title Area Zero Station One
 		read @1,4 "A computer, older than you are. LOG: DAY 1. THE GRASS IS GREENER THAN I DREW IT. I MUST TELL HIM THAT HE WAS RIGHT."
 		read @9,5

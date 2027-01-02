@@ -83,3 +83,6 @@ place Crystal Pool   kind route, ground LAYOUT_PALDEA_CRYSTAL_POOL, title Crysta
 		light
 	item TM Power Gem @3,25
 	item TM Skill Swap @26,13
+	wild grass: YANMA 24, HATENNA 18, TIMBURR 14, HOUNDOOM 12, GRAVELER 10, GLIMMORA 8, DUSKULL 6, NOIBAT 5, COMETEOR 4, LUXI 4
+	wild water: FEEBAS 24, BARBOACH 18, ARROKUDA 14
+	wild rods: FEEBAS 24, BARBOACH 18, ARROKUDA 14

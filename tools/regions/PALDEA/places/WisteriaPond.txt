@@ -36,3 +36,5 @@ place Wisteria Pond   kind route, ground LAYOUT_PALDEA_WISTERIA_POND, title Wist
 	read @14,6
 		before wonder pond: "ONE OF THE SIX WONDERS. WISTERIA POND. THE BLOSSOMS HAVE NEVER FALLEN. Ten of them fall on your shoe while you are reading." ; set wonder pond
 		then: "WISTERIA POND. ONE OF THE SIX WONDERS."
+	wild water: GOLDEEN 24, LOMBRE 18, SWANNA 14, LOTAD 12, POLIWHIRL 10, WOOPER 8, AQUALISK 4
+	wild rods: GOLDEEN 24, LOMBRE 18, SWANNA 14, LOTAD 12, POLIWHIRL 10

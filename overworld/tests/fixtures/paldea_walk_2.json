@@ -10,8 +10,8 @@
 	"magepunk_region": "kanto",
 	"magepunk_settings": "{\"textSpeed\":\"instant\",\"battleAnim\":\"off\"}",
 	"magepunk_healpoint_v1": "{\"map\":\"PaldeaCaboPoco\",\"x\":26,\"y\":30,\"name\":\"PaldeaCaboPoco\"}",
-	"magepunk_roamers_v1": "{\"raikou\":{\"map\":\"Route30\",\"hp\":null,\"seen\":false},\"entei\":{\"map\":\"Route44\",\"hp\":null,\"seen\":false},\"latios\":{\"map\":\"Route111\",\"hp\":null,\"seen\":false},\"latias\":{\"map\":\"Route114\",\"hp\":null,\"seen\":false}}",
+	"magepunk_roamers_v1": "{\"raikou\":{\"map\":\"Route37\",\"hp\":null,\"seen\":false},\"entei\":{\"map\":\"Route31\",\"hp\":null,\"seen\":false},\"latios\":{\"map\":\"Route117\",\"hp\":null,\"seen\":false},\"latias\":{\"map\":\"Route113\",\"hp\":null,\"seen\":false}}",
 	"magepunk_phone_v1": "{\"has\":true,\"contacts\":[],\"ready\":{},\"gift\":{},\"tier\":{},\"steps\":0,\"lastCallAt\":0}",
-	"magepunk_ow_rev": "44",
+	"magepunk_ow_rev": "57",
 	"magepunk_local_owner_v1": "{\"user\":\"walker\",\"at\":\"2027-01-02T02:15:13.213Z\",\"why\":\"signed-in page load claimed untagged data\"}"
 }

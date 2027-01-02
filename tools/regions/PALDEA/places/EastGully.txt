@@ -68,3 +68,4 @@ place East Gully   kind route, ground LAYOUT_PALDEA_EAST_GULLY, title East Provi
 	item TM Flame Charge @32,29
 	item Ether @8,29
 	item Fire Stone @46,8
+	wild grass: KOMALA 24, LITLEO 18, SQUAWKABILLY 14, FLETCHINDER 12, SHROODLE 10, TEDDIURSA 8, PINECO 6, ROOKIDEE 5, AGNITE 4, SCURLEY 4

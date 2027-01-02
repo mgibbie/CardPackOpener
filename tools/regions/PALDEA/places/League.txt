@@ -34,6 +34,7 @@ place League   kind town, ground LAYOUT_PALDEA_LEAGUE, title Pokemon League, mus
 		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
 		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
 	fly @fly-landing
+	wild grass: BAGON 24, TOEDSCOOL 18, FLETCHINDER 14, NACLI 12, ROOKIDEE 10, LITLEO 8, LECHONK 6, SHINX 5, MURKROW 4, MISDREAVUS 4, BAREWL 4, CRAGOAT 4
 	room Hall   ground LAYOUT_PALDEA_LEAGUE_HALL, title Pokemon League Hall
 		door @interview-door -> room Interview Room   closed until badges counted "The door of the interview room. Somebody behind it is moving a chair, by a hand's breadth, and then moving it back."
 		door @battle-door -> room Battle Room   closed until interview passed "A lilac door with a gold BALL on it. INTERVIEW FIRST, says a small card."

@@ -63,3 +63,6 @@ place Inlet Grotto   kind cave, ground LAYOUT_PALDEA_INLET_GROTTO, music sinnoh_
 	item Dusk Ball @4,27
 	item Ultra Ball @31,14
 	item Revive @9,21
+	wild floor: PAWNIARD 24, DIGLETT 18, PSYDUCK 14, YUNGOOS 12, GUMSHOOS 10, HOUNDOUR 8, REBBLE 4
+	wild water: MAGIKARP 24, PSYDUCK 18, PRIVATYKE 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, PRIVATYKE 4
