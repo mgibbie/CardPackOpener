@@ -52,7 +52,7 @@
   {"x": 45, "y": 11, "who": "SCIENTIST_1", "faces": "up"},
   {"x": 14, "y": 26, "who": "BLACK_BELT", "faces": "up"},
   {"x": 38, "y": 45, "who": "MAN_4", "faces": "left"},
-  {"x": 24, "y": 39, "who": "SCHOOL_KID_F", "faces": "left"}
+  {"x": 24, "y": 39, "who": "SINNOH_SCHOOL_KID_F", "faces": "left"}
  ],
  "items": [
   {"x": 6, "y": 33, "item": "TM052"},

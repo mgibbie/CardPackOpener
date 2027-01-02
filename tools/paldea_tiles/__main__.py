@@ -53,10 +53,13 @@ def main():
     import gamedata
     import hisui
     general = gamedata.read('tilesets/emerald_general_pal.json')['pals'][:6]
+    with open(os.path.join(HERE, 'feet_on.json'), encoding='utf8') as f:        # written by kit/feet_on.py from the plans
+        feet_on = json.load(f)
     stems, bad = [], False
     for name in a.sets or SETS:
         s, notes = load(name).make(general)
         own = len(s.meta)
+        s.feet_on = feet_on.get(s.name, ())
         hisui.finish(s)
         print('%-10s %4d pieces, %3d metatiles (%d of its own, the rest shows props on other grounds), %d palettes; %s' % (name, len(s.pieces) - len(s.free), len(s.meta), own, len(s.banks), ', '.join('%s %s' % kv for kv in s.used.items())))
         if a.proof:

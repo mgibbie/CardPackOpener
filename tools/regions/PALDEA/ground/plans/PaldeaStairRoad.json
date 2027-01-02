@@ -55,7 +55,7 @@
  "people": [
   {"x": 25, "y": 8, "who": "LASS", "faces": "down"},
   {"x": 30, "y": 28, "who": "BLACK_BELT", "faces": "left"},
-  {"x": 19, "y": 16, "who": "SCHOOL_KID_F", "faces": "right"},
+  {"x": 19, "y": 16, "who": "SINNOH_SCHOOL_KID_F", "faces": "right"},
   {"x": 34, "y": 35, "who": "PICNICKER", "faces": "left"}
  ],
  "items": [

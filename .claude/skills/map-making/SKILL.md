@@ -167,6 +167,11 @@ Smaller ones, all made more than once:
 - **Small boulders in a ruled row** along an edge. Mix large ones in, and leave the line in places.
 - **A person on the one tile a later scene needs**, such as before a captain or in a neck one tile wide. Walk the map with the people as walls.
 - **A plain boulder on bare rock** brings its square of lawn. Take the one `on rock`, or the letter `o`.
+- **A small thing on the worn rim of sand or paving** brings a square of lawn, if its tile was never drawn over that rim. Run
+  `tools/regions/PALDEA/ground/kit/feet_on.py --check`: it lists them, and its list makes the tile builder draw them (731 in Paldea).
+- **Lawn against the shallow sea**, or a strip of sand one tile wide between them: both give a ruled line. Two tiles of sand everywhere.
+- **Light from above over water or rock, or right beside water**, cuts a straight edge. Keep one tile of plain floor round it.
+- **A person the game has no picture of.** GUITARIST, SCHOOL_KID_F, PSYCHIC_F and PARASOL_LADY exist only as SINNOH_..; an invisible person still blocks the way.
 - **A pond's step under a tree.** Keep one tile of plain lawn between the corner of a pond and trees or flowers.
 
 ## Mending a map that came from somewhere else

@@ -58,7 +58,7 @@
   {"x": 7, "y": 11, "who": "BOY_1", "faces": "up"},
   {"x": 21, "y": 18, "who": "MAN_3", "faces": "left"},
   {"x": 10, "y": 19, "who": "EXPERT_F", "faces": "down"},
-  {"x": 19, "y": 9, "who": "SCHOOL_KID_F", "faces": "down"},
+  {"x": 19, "y": 9, "who": "SINNOH_SCHOOL_KID_F", "faces": "down"},
   {"x": 24, "y": 26, "who": "MANIAC", "faces": "up"}
  ],
  "items": [

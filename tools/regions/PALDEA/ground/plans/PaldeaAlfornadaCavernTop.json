@@ -32,7 +32,7 @@
  "exits": [],
  "people": [
   {"x": 18, "y": 22, "who": "BLACK_BELT", "faces": "down"},
-  {"x": 8, "y": 17, "who": "SCHOOL_KID_F", "faces": "right"}
+  {"x": 8, "y": 17, "who": "SINNOH_SCHOOL_KID_F", "faces": "right"}
  ],
  "items": [
   {"x": 12, "y": 8, "item": "TM158"},

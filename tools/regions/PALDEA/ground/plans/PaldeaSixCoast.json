@@ -59,7 +59,7 @@
   {"x": 34, "y": 17, "who": "CAMPER", "faces": "down"},
   {"x": 12, "y": 19, "who": "WOMAN_5", "faces": "left"},
   {"x": 25, "y": 27, "who": "TUBER_M", "faces": "down"},
-  {"x": 22, "y": 18, "who": "PSYCHIC_F", "faces": "up"},
+  {"x": 22, "y": 18, "who": "SINNOH_PSYCHIC_F", "faces": "up"},
   {"x": 43, "y": 20, "who": "GENTLEMAN", "faces": "up"}
  ],
  "items": [

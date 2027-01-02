@@ -62,6 +62,22 @@ for (const f of planFiles) {
 	for (const x of [0, 1, w - 2, w - 1]) line(h, y => [x, y]);
 }
 none(ruled, 'no edge of a map is shut by a ruled row of small boulders');
+// Of these people the game has only SINNOH's pictures: under the bare name nobody is drawn, and the player walks into an invisible person.
+const nobody = [];
+for (const f of planFiles) { const p = json(`plans/${f}`); for (const s of [...p.people || [], ...p.trainers || []]) if (['GUITARIST', 'SCHOOL_KID_F', 'PSYCHIC_F', 'PARASOL_LADY', 'POKEMANIAC'].includes(s.who)) nobody.push(`${f.slice(0, -5)} ${s.x},${s.y} ${s.who}`); }
+none(nobody, 'everybody who stands about has a picture (the game has no GUITARIST, but a SINNOH_GUITARIST)');
+// A stone half on the sand, a lantern at the kerb: without a tile of its own it brings a square of lawn (kit/feet_on.py finds them, tools/paldea_tiles draws them).
+const sheetDir = path.join(ROOT, 'tools/mapkit/sheets'), sheets = Object.fromEntries(fs.readdirSync(sheetDir).filter(f => f.startsWith('paldea_')).map(f => read(sheetDir, f)).flat().map(t => [t.set, t])), square = [], feet = read(ROOT, 'tools/paldea_tiles/feet_on.json');
+for (const [set, pairs] of Object.entries(feet)) for (const [tile, rim] of pairs) if (!sheets[set].fits.some(g => g.tiles.includes(tile) && g.on[rim])) square.push(`${set}: tile ${tile} on ${rim}`);
+none(square, `small things stand on the rims of the grounds without a square of lawn (${Object.values(feet).flat().length} tiles)`);
+// Lawn has no bank of its own towards the shallow sea: a ruled line in the game. There is sand between them, or a cliff.
+const numbers = (v, out = new Set()) => { if (Number.isInteger(v)) out.add(v); else if (v && typeof v === 'object') for (const [k, w] of Object.entries(v)) if (!['crown', 'solid', 'level', 'on', 'stands', 'joins', 'name'].includes(k)) numbers(w, out); return out; }, ruledShore = [];
+for (const l of drawings(laid)) {
+	const L = json(`layouts/${l}.json`), letters = sheets[L.secondary_tileset]?.letters; if (letters?.['~']?.name !== 'shallow sea') continue;
+	const lawn = numbers(['.', ',', 'f'].map(c => letters[c])), sea = numbers(letters['~']), at = (x, y) => (L.map[y]?.[x] ?? 0) & 1023;
+	L.map.forEach((r, y) => r.forEach((v, x) => { if (lawn.has(v & 1023) && [-1, 0, 1].some(a => [-1, 0, 1].some(b => sea.has(at(x + a, y + b))))) ruledShore.push(`${l} ${x},${y}`); }));
+}
+none(ruledShore, 'no lawn meets the shallow sea without a bank');
 const later = places.filter(m => !laid.includes(m)), by = {};
 for (const m of later) (by[m.place] ??= []).push(m);
 console.log(whole ? '      every map of the region is laid' : `      not laid yet: ${later.length} places on ${drawings(later).size} maps (${Object.entries(by).map(([p, l]) => `${p} ${l.length}`).join(', ')}). They are checked as they come`);

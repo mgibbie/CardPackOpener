@@ -47,7 +47,7 @@
  "people": [
   {"x": 18, "y": 14, "who": "FISHERMAN", "faces": "down"},
   {"x": 24, "y": 13, "who": "TUBER_F", "faces": "left"},
-  {"x": 39, "y": 12, "who": "PARASOL_LADY", "faces": "down"}
+  {"x": 39, "y": 12, "who": "SINNOH_PARASOL_LADY", "faces": "down"}
  ],
  "items": [
   {"x": 17, "y": 21, "item": "TM061"},

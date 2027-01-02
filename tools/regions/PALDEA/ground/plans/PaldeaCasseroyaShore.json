@@ -40,7 +40,7 @@
   {"side": "up", "from": 62, "to": 67}
  ],
  "people": [
-  {"x": 22, "y": 28, "who": "SCHOOL_KID_F", "faces": "up"},
+  {"x": 22, "y": 28, "who": "SINNOH_SCHOOL_KID_F", "faces": "up"},
   {"x": 50, "y": 26, "who": "HIKER", "faces": "up"},
   {"x": 35, "y": 15, "who": "FISHERMAN", "faces": "left"},
   {"x": 41, "y": 35, "who": "MAN_4", "faces": "left"},
@@ -86,9 +86,9 @@
   "wwww~~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,,,,,.........dddd....TT",
   "wwww~~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,,,,,,......dddd....TTTT",
   "~~~~~~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,,,,,,,,...dddddd.....TTTT",
-  "~~~~~~....bbbbbbbbbbbbbbbbbbbbbbbbbbbbb....,,,,,,,,..dddddd.........TT",
-  "TT.............bbbbbbbbbbbbbbbbbbbbb........,,,,,,ddddddd...........TT",
-  "TT..............ffffffff.........b.............ddddd..............TTTT",
+  "~~~~~~bb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbb....,,,,,,,,..dddddd.........TT",
+  "TTbbbbbb.......bbbbbbbbbbbbbbbbbbbbb........,,,,,,ddddddd...........TT",
+  "TTbbbbbb........ffffffff.........b.............ddddd..............TTTT",
   "TT................fffff.....................dddddd.TT.....,,,,,,..TTTT",
   "TT..................dddddddddddd..........dddddd...TT....,,,,,,,,,..TT",
   "TT........dddddddddddddddddddddddddddddddddddd........,,,,,,,,,,,,..TT",

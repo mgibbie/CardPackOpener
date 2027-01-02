@@ -35,7 +35,7 @@
   {"side": "down", "from": 16, "to": 23}
  ],
  "people": [
-  {"x": 13, "y": 20, "who": "SCHOOL_KID_F", "faces": "down"},
+  {"x": 13, "y": 20, "who": "SINNOH_SCHOOL_KID_F", "faces": "down"},
   {"x": 27, "y": 20, "who": "SCHOOL_KID_M", "faces": "left"},
   {"x": 18, "y": 25, "who": "GIRL_2", "faces": "right"},
   {"x": 32, "y": 24, "who": "GENTLEMAN", "faces": "up"},

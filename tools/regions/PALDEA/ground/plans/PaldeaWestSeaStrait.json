@@ -110,7 +110,7 @@
   {"side": "down", "from": 14, "to": 53}
  ],
  "people": [
-  {"x": 20, "y": 35, "who": "POKEMANIAC", "faces": "right"}
+  {"x": 20, "y": 35, "who": "MANIAC", "faces": "right"}
  ],
  "items": [
   {"x": 21, "y": 28, "item": "TM118"},
@@ -144,19 +144,19 @@
   "wwwwwwwwwwwwwww~~~~~~~~~~~~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwww~~~~~~~~~~~~~~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwww~~~~~~bbbbbbbbbb~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwwwwww~~~~~bbbbb...bbbbbbb~~wwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwwwwww~~~bbbb....TT.....bb~~~wwwwwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwwww~~~~bbb......TT.....bbb~~~wwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwww~~~~~bbbbbb..bbbbbbb~~wwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwww~~~bbbbb...TT...bbbb~~~wwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwww~~~~bbbb.....TT.....bbb~~~wwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwww~~~~~bb...............bb~~~~wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwww~~bbbbb...............bbbb~~wwwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwww~~bb...................bbb~~wwwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwww~~bb............,,,,,...bb~~~wwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwww~~~~..TT.......,,,,,,,.bbbb~~wwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwww~~bbbb.................bbb~~wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwww~~bbbb..........,,,,,...bb~~~wwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwww~~~~bbTT.......,,,,,,,.bbbb~~wwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwww~~~~bbTT.......,,,,,,...bbb~~wwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwww~~bbb........,,,,,,...bbb~~wwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwww~~bbb........,,,,,,...bbb~~wwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwww~~bbbb.....,,,,,,,,bbbbbb~~wwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwwwww~~bbbb..............bbb~~~~wwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwww~~bbbbb.............bbb~~~~wwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwww~~~~bbbbbbbbbbbbbbbbbb~~~~wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwww~~~~~bbbbbbbbbbbbbbb~~~~~wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwww~~~~~~bbbbbbbbbb~~~~~~wwwwww~~~~~wwwwwwwwwwwwwww",

@@ -57,7 +57,7 @@
   {"x": 45, "y": 34, "who": "FISHERMAN", "faces": "down"},
   {"x": 33, "y": 18, "who": "HIKER", "faces": "down"},
   {"x": 12, "y": 45, "who": "WOMAN_3", "faces": "left"},
-  {"x": 54, "y": 20, "who": "SCHOOL_KID_F", "faces": "left"}
+  {"x": 54, "y": 20, "who": "SINNOH_SCHOOL_KID_F", "faces": "left"}
  ],
  "items": [
   {"x": 35, "y": 10, "item": "TM080"},

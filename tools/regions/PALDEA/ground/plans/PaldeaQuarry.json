@@ -67,7 +67,7 @@
   {"x": 30, "y": 23, "who": "HIKER", "faces": "left"},
   {"x": 25, "y": 27, "who": "MAN_4", "faces": "up"},
   {"x": 14, "y": 41, "who": "BLACK_BELT", "faces": "right"},
-  {"x": 45, "y": 38, "who": "SCHOOL_KID_F", "faces": "left"},
+  {"x": 45, "y": 38, "who": "SINNOH_SCHOOL_KID_F", "faces": "left"},
   {"x": 24, "y": 48, "who": "FISHERMAN", "faces": "down"},
   {"x": 26, "y": 12, "who": "HIKER", "faces": "up"},
   {"x": 8, "y": 22, "who": "CAMPER", "faces": "left"}

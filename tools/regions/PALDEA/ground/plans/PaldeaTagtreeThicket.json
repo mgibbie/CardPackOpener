@@ -89,7 +89,7 @@
   {"x": 12, "y": 33, "who": "HEX_MANIAC", "faces": "up"},
   {"x": 55, "y": 37, "who": "BEAUTY", "faces": "left"},
   {"x": 66, "y": 56, "who": "CAMPER", "faces": "up"},
-  {"x": 11, "y": 50, "who": "GUITARIST", "faces": "right"},
+  {"x": 11, "y": 50, "who": "SINNOH_GUITARIST", "faces": "right"},
   {"x": 50, "y": 17, "who": "FISHERMAN", "faces": "up"}
  ],
  "items": [

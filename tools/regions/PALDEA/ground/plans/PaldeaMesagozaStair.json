@@ -81,7 +81,7 @@
   {"x": 26, "y": 29, "who": "WOMAN_5", "faces": "left"},
   {"x": 25, "y": 30, "who": "GIRL_2", "faces": "up"},
   {"x": 8, "y": 37, "who": "OLD_MAN", "faces": "down"},
-  {"x": 41, "y": 20, "who": "SCHOOL_KID_F", "faces": "left"},
+  {"x": 41, "y": 20, "who": "SINNOH_SCHOOL_KID_F", "faces": "left"},
   {"x": 12, "y": 12, "who": "GENTLEMAN", "faces": "up"},
   {"x": 20, "y": 45, "who": "POKEFAN_F", "faces": "up"},
   {"x": 42, "y": 29, "who": "EXPERT_F", "faces": "left"},

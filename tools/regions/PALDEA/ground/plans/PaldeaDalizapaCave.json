@@ -8,7 +8,7 @@
  "stamps": [
   {"what": "way out", "door": [8, 39], "name": "west"},
   {"what": "way out", "door": [33, 39], "name": "east"},
-  {"what": "round light from above", "x": 10, "y": 20},
+  {"what": "round light from above", "x": 6, "y": 20},
   {"what": "broad column of the cave", "x": 27, "y": 16},
   {"what": "lump of ore, blue", "x": 12, "y": 27},
   {"what": "lump of ore, blue", "x": 35, "y": 30},
