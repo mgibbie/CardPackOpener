@@ -805,3 +805,39 @@
 .pe .pe-dstt td { padding: 4px 8px; border-top: 1px solid rgba(255,255,255,.08); }
 .pe .pe-bar { display: inline-block; width: 160px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.12); overflow: hidden; vertical-align: middle; }
 .pe .pe-bar > i { display: block; height: 100%; background: var(--green, #6fd38a); }
+
+/* ---------------------------------------------------------------- a phone (main.js phoneMenus)
+   The menus are a layer over the whole screen at a size that reads (0.72: a design's 20px is 14px, a 56px button 40px),
+   and each scrolls as one sheet between its title and Back, clear of the site's corner buttons. */
+.pe.phone .modal { padding: var(--menu-top, 76px) var(--menu-right, 8px) 8px 8px; }
+.pe.phone .modal-box { width: 100%; max-width: 100%; max-height: 100%; min-width: 0; padding: 14px 12px 18px; gap: 10px; overflow: hidden; }
+.pe.phone .modal-box > * { flex: none; max-width: 100%; }
+.pe.phone .modal-box > :not(.modal-title, .b-back) { flex: 0 1 auto; min-width: 0; min-height: 0; width: auto; max-height: none; overflow: hidden auto; padding-bottom: 6px; }
+.pe.phone .modal-title { font-size: 32px; margin-bottom: 0; }
+.pe.phone .modal-box .btn { min-height: 56px; }
+.pe.phone .pe-opt { min-height: 56px; }
+/* (sideways there is no height to spare: Back goes beside the title) */
+.pe.phone.landscape .modal-box { position: relative; } .pe.phone.landscape .modal-title ~ .b-back { position: absolute; left: 14px; top: 10px; width: auto; min-width: 130px; min-height: 52px; margin: 0; z-index: 5; } .pe.phone.landscape .modal-title { line-height: 52px; padding: 0 150px; }
+.pe.phone .modal-box > * :is(.pe-list, .pe-grid, .pe-col, .pe-tpick, .pe-binder, .pe-logfull) { max-height: none; overflow: visible; width: auto; min-width: 0; }
+.pe.phone .pe-note { font-size: 19px; }
+.pe.phone .pe-newtag { font-size: 16px; }
+.pe.phone .pe-opt .why, .pe.phone .pe-advice { font-size: 18px; }
+.pe.phone .modal-box .btn .muted, .pe.phone .modal-box .pe-opt .muted { color: #e8f0f1; }
+.pe.phone .pe-db { width: 100%; height: auto; flex-direction: column; }
+.pe.phone .pe-db .pool { flex: none; height: 440px; }
+.pe.phone .pe-db .mine { width: auto; height: auto; } .pe.phone .pe-db .mine .rows { overflow: visible; }
+.pe.phone .pe-db .rowb { min-height: 50px; font-size: 20px; }
+.pe.phone .pe-open { width: 100%; min-width: 0; }
+.pe.phone.landscape .pe-db { flex-direction: row; } .pe.phone.landscape .pe-db .pool { flex: 1; height: 360px; position: sticky; top: 0; } .pe.phone.landscape .pe-db .mine { width: 380px; }
+.pe.phone .pe-opps .pe-side:last-child .pe-head { margin-right: var(--corner, 56px); }
+.pe.phone.landscape .pe-log { padding-right: var(--corner, 64px); }
+/* (a match: the words and buttons a thumb needs, larger; the small buttons of a title line take a press from around them) */
+.pe.phone .pe-cmd h3 { display: none; }
+.pe.phone .pe-cmd .q { font-size: 24px; padding: 3px 10px; min-height: 38px; }
+.pe.phone .pe-cmd .bar { gap: 12px; } .pe.phone .pe-cmd .btn, .pe.phone .pe-cmd .btn.exec { min-height: 96px; } .pe.phone .pe-cmd .btn { font-size: 32px; min-width: 96px; } .pe.phone .pe-cmd .btn.exec { font-size: 40px; }
+.pe.phone.portrait .pe-cmd { display: flex; flex-wrap: wrap; align-content: center; gap: 6px 8px; } .pe.phone.portrait .pe-cmd .q { flex: 1 1 40%; margin: 0; } .pe.phone.portrait .pe-cmd .bar { flex: 1 0 100%; margin: 0; } .pe.phone.portrait .pe-cmd .hint { display: none; }
+.pe.phone.landscape .pe-cmd .hint { font-size: 20px; line-height: 1.15; min-height: 0; max-height: 46px; margin-top: 10px; overflow: hidden; }
+.pe.phone .pe-log { font-size: 24px; } .pe.phone .modal-box .pe-log { font-size: 20px; }
+.pe.phone .pe-head { font-size: 23px; } .pe.phone .pe-head .cnt { font-size: 20px; }
+.pe.phone .pe-prompt { font-size: 26px; } .pe.phone .pe-prompt .btn { font-size: 26px; min-height: 84px; padding: 4px 20px; } .pe.phone .pe-banner { font-size: 28px; }
+.pe.phone .pe-head { overflow: visible; } .pe.phone .pe-head .pe-disc { position: relative; } .pe.phone .pe-head .pe-disc::after { content: ''; position: absolute; inset: -26px -12px; }
