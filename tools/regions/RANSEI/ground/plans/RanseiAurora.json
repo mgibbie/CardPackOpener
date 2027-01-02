@@ -106,7 +106,7 @@
   ".dd.........dddddddddd.HHHHbbbbbbbHHHHdd",
   ".dd.RRRR.......ddddddddddddddddddddddddd",
   ".dd.RRRR.RRR.....ddddddddddddddddddddddd",
-  ".dddRRRR.RRR.....ddddddddddddddddddd....",
+  ".dddRRRR.RRR.....ddddddd....ddd....d....",
   "..ddRRRR.RRR........dd........dd...ppppp",
   "TTddRRRR.RRR........dd.f......dd...ppppp",
   "TTdd.....RRR........dddf.....ddd...ppppp",
@@ -118,7 +118,7 @@
   "bbbbbbbbbbbbb........RRR.RRR.ddd......TT",
   "pppbbbbbbbbbbb.......RRR.RRR.ddd......TT",
   "pppppppbbbbbbb.......RRR.RRR.ddd......TT",
-  "pppppppbbbbbbbb...........dddddd......TT",
+  "pppppppbbbbbbb............dddddd......TT",
   "pppppppppbbbbdddddddddddddddddddddddd.TT",
   "pppppppppppppbb.TTTTTTTTTTTT.dddTTTTTTTT",
   "ppppppppppppppb.TTTTTTTTTTTT.dddTTTTTTTT"

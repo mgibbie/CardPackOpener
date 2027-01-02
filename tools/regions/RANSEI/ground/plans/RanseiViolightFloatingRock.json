@@ -32,7 +32,7 @@
   {"x": 26, "y": 10, "item": "HYPER POTION"}
  ],
  "hidden": [
-  {"x": 14, "y": 4, "item": "LIGHT BALL"}
+  {"x": 14, "y": 4, "item": "MAGNET"}
  ],
  "marks": {"crystal": [15, 15], "choke-tower-ideals": [3, 10]},
  "plan": [

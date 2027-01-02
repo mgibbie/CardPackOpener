@@ -117,6 +117,7 @@ for k, memo in enumerate(('a cat asleep on the only sack that is not full', 'a w
     door('WindmillRoadMiddle', 'mill-door', 'WindmillRoadMiddle_Mill1F') if not k else door('WindmillRoadMiddle_Mill%dF' % k, 'up', 'WindmillRoadMiddle_Mill%dF' % (k + 1), 'down')
 out('AviaSkyGarden', A, 'roof', 32, 32, 'AviaGarden', 'a pond that lies on top of a cloud', places=['Avia Sky Garden'], shape='nine blocks of turf on cloud round one with a pond in it')
 door('Avia', 'springboard', 'AviaSkyGarden', 'way-out')
+link('springboard', 'AviaSkyGarden', 'board-north', 'AviaSkyGarden', 'board-middle', None, 'the boards throw one over the gap to the ninth block and back')
 out('AviaSnowyMountain', A, 'roof', 30, 40, 'SnowSlope', 'walls of snow that somebody has built against the wind', places=['Avia Snowy Mountain'], shape='three shelves one over the other, walls of snow on each, a stair at the E end and at the W end by turns')
 out('AviaSnowyMountain_Summit', A, 'roof', 20, 20, 'SnowSlope', 'an eyrie with one stone in it that is shaped like an egg', places=['Avia Snowy Mountain'], shape='a round top with a nest in its middle and a low wall of snow in the W')
 door('Avia', 'mountain-stair', 'AviaSnowyMountain', 'way-out')

@@ -71,7 +71,8 @@
   {"what": "bush", "x": 41, "y": 19}
  ],
  "exits": [
-  {"side": "left", "from": 3, "to": 5}
+  {"side": "left", "from": 3, "to": 5},
+  {"side": "right", "from": 9, "to": 11}
  ],
  "items": [
   {"x": 25, "y": 5, "item": "HYPER POTION"}

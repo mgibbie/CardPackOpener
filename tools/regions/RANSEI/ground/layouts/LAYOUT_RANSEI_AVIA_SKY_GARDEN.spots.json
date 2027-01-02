@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_AVIA_SKY_GARDEN","spots":{},"doors":{"way-out":{"at":[[14,28]],"from":"up"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_RANSEI_AVIA_SKY_GARDEN","spots":{"board-north":[14,7],"board-middle":[14,19]},"doors":{"way-out":{"at":[[14,28]],"from":"up"}},"areas":{},"edges":{}}

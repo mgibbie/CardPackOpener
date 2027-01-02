@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_CLOUDFOOT_ROAD_NORTH","spots":{},"doors":{},"areas":{"choke-valora-bridge":[35,11,37,11]},"edges":{"south":{"from":20,"to":24}}}
+{"layout":"LAYOUT_RANSEI_CLOUDFOOT_ROAD_NORTH","spots":{},"doors":{},"areas":{"choke-valora-bridge":[35,11,37,11]},"edges":{"south":{"from":20,"to":24},"north":{"from":35,"to":37}}}

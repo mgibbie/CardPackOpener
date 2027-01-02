@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_SOUTHSAND_MIDDLE","spots":{"ferry":[13,24]},"doors":{"lighthouse-door":{"at":[[32,25]],"from":"up"}},"areas":{},"edges":{"north":{"from":30,"to":34},"south":{"from":20,"to":24}}}
+{"layout":"LAYOUT_RANSEI_SOUTHSAND_MIDDLE","spots":{"ferry":[13,24]},"doors":{"lighthouse-door":{"at":[[32,25]],"from":"up"}},"areas":{},"edges":{"north":{"from":30,"to":34},"south":{"from":20,"to":24},"west":{"from":22,"to":26}}}

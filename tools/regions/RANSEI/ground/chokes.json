@@ -29,6 +29,7 @@
   {"kind": "ship", "from": "Aurora captain", "to": "KANTO", "open": 0, "note": "the captain on the bench by the upturned boat; to and from VERMILION HARBOR in KANTO"},
   {"kind": "cart", "from": "Terrera cart", "to": "Chrysalia cart", "open": 8, "note": "SHINGEN's cart stands in the caravan yard and goes there and back"},
   {"kind": "boat", "from": "Fontaine ferry", "to": "SouthsandMiddle ferry", "open": 10, "note": "the boatbuilder's ferry to the southern sands and back"},
+  {"kind": "springboard", "from": "AviaSkyGarden board-north", "to": "AviaSkyGarden board-middle", "open": 0, "note": "the boards throw one over the gap to the ninth block and back"},
   {"kind": "canal", "from": "RainbowShoalsMiddle sluice", "to": "TerreraFarm canal-foot", "open": 10, "note": "the sluice in the wall, opened from the sea side: the farm's dry canal is a short cut from then on"}
  ],
  "shut": [],

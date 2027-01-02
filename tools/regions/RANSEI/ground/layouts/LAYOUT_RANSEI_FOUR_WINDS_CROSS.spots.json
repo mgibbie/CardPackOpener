@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_FOUR_WINDS_CROSS","spots":{},"doors":{"inn-door":{"at":[[35,38]],"from":"up"}},"areas":{},"edges":{"west":{"from":41,"to":45},"south":{"from":8,"to":12}}}
+{"layout":"LAYOUT_RANSEI_FOUR_WINDS_CROSS","spots":{},"doors":{"inn-door":{"at":[[35,38]],"from":"up"}},"areas":{},"edges":{"west":{"from":41,"to":45},"south":{"from":8,"to":12},"east":{"from":74,"to":78},"north":{"from":2,"to":6}}}

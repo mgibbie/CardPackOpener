@@ -89,7 +89,7 @@ HOLDS = {
     'InfiniteTower_1F': ['seventeen banners'], 'InfiniteTower_2F': ['the stage, slabs that move'], 'InfiniteTower_3F': ['seven slabs, lights'], 'InfiniteTower_4F': ['five roofs, springboards'], 'InfiniteTower_5F': ['the spring, the box machine'],
     'InfiniteTower_6F': ['the bridge of ice'], 'InfiniteTower_7F': ['a street, rice, a house, nobody'], 'InfiniteTower_8F': ['seventeen doors'], 'InfiniteTower_9F': ['the round place, the altar'], 'InfiniteTower_Roof': ['broken pillars, room for a battle'],
     'MysteriousRuins_Hall': ['pillars half sunk', 'RARE CANDY'], 'MysteriousRuins_Ring': ['seventeen signs in a ring, the altar', 'hidden MAX REVIVE'],
-    'ShrineOfTruth_Stair': ['white fires on both sides', 'HEAT ROCK'], 'ShrineOfTruth': ['five pairs of doors', 'FLAME ORB'],
+    'ShrineOfTruth_Stair': ['white fires on both sides', 'HEAT ROCK'], 'ShrineOfTruth': ['five pairs of doors', 'CHARCOAL'],
     'ExpanseOfIdeals': ['rods for the lightning, cracks full of light', 'LIGHT CLAY; hidden THUNDERSTONE'],
     'MysteryRock': ['three slabs, the hollow rock', 'hidden STAR PIECE'], 'MysteryRock_Inside': ['machines, tanks, cables', 'TWISTEDSPOON'],
     'AncientCave_1F': ['the skull, ribs, lava', 'RED SHARD; hidden HARD STONE'], 'AncientCave_B1F': ['three pits, three boulders (STRENGTH)', 'RED SHARD'], 'AncientCave_B2F': ['the island in the lava', 'SOFT SAND'],

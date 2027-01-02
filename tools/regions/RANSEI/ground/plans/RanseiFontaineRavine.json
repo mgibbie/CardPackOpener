@@ -16,8 +16,8 @@
   [[-3, -4], [-3, 29], [7, 29], [7, 28], [18, 28], [18, 30], [28, 30], [28, 29], [35, 29], [35, 31], [42, 31], [42, -4]]
  ],
  "stamps": [
-  {"what": "broad waterfall", "x": 21, "y": 9},
-  {"what": "broad waterfall", "x": 16, "y": 19},
+  {"what": "broad waterfall", "x": 21, "y": 10},
+  {"what": "broad waterfall", "x": 17, "y": 19},
   {"what": "broad waterfall", "x": 21, "y": 30},
   {"what": "cave mouth", "x": 14, "y": 31, "name": "sea-cave"},
   {"what": "stepping stones", "x": 21, "y": 27},

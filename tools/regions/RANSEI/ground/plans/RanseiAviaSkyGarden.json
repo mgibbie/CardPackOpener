@@ -29,8 +29,9 @@
  "hidden": [
   {"x": 29, "y": 24, "item": "RARE CANDY"}
  ],
+ "marks": {"board-north": [14, 7], "board-middle": [14, 19]},
  "reasons": [
-  {"what": "item cannot be reached", "why": "the block in the middle is meant to be reached by a springboard"}
+  {"what": "item cannot be reached", "why": "the block in the middle is reached by the springboard"}
  ],
  "plan": [
   "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",

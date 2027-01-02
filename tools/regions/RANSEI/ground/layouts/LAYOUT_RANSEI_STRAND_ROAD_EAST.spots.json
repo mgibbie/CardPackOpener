@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_STRAND_ROAD_EAST","spots":{},"doors":{"tent-door":{"at":[[23,14]],"from":"up"}},"areas":{},"edges":{"west":{"from":10,"to":14}}}
+{"layout":"LAYOUT_RANSEI_STRAND_ROAD_EAST","spots":{},"doors":{"tent-door":{"at":[[23,14]],"from":"up"}},"areas":{},"edges":{"west":{"from":10,"to":14},"east":{"from":6,"to":10},"south":{"from":41,"to":45}}}

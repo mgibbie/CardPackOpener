@@ -52,7 +52,7 @@
  "items": [
   {"x": 3, "y": 48, "item": "POTION"},
   {"x": 15, "y": 39, "item": "POTION"},
-  {"x": 17, "y": 20, "item": "POKé BALL"}
+  {"x": 17, "y": 20, "item": "POKE BALL"}
  ],
  "hidden": [
   {"x": 15, "y": 50, "item": "ORAN BERRY"},

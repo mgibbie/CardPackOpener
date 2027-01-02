@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_LANTERNFIRE_ROAD_WEST","spots":{},"doors":{"keeper-door":{"at":[[10,41]],"from":"up"}},"areas":{"choke-dragnor-east":[6,19,6,21]},"edges":{"east":{"from":24,"to":28},"west":{"from":19,"to":21}}}
+{"layout":"LAYOUT_RANSEI_LANTERNFIRE_ROAD_WEST","spots":{},"doors":{"keeper-door":{"at":[[10,41]],"from":"up"}},"areas":{},"edges":{"east":{"from":24,"to":28},"west":{"from":19,"to":21}}}

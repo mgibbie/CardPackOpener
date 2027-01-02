@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_THORNWALL_WEST","spots":{},"doors":{},"areas":{"choke-illusio-palisade":[73,14,73,16]},"edges":{"west":{"from":7,"to":9},"south":{"from":50,"to":54}}}
+{"layout":"LAYOUT_RANSEI_THORNWALL_WEST","spots":{},"doors":{},"areas":{"choke-illusio-palisade":[73,14,73,16]},"edges":{"west":{"from":7,"to":9},"south":{"from":50,"to":54},"east":{"from":14,"to":16}}}

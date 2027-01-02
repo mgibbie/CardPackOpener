@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_BANNER_ROAD_WEST","spots":{},"doors":{},"areas":{"choke-pugilis-gate":[56,18,56,20]},"edges":{"west":{"from":28,"to":30},"south":{"from":24,"to":28}}}
+{"layout":"LAYOUT_RANSEI_BANNER_ROAD_WEST","spots":{},"doors":{},"areas":{"choke-pugilis-gate":[56,18,56,20]},"edges":{"west":{"from":28,"to":30},"south":{"from":24,"to":28},"east":{"from":18,"to":20}}}

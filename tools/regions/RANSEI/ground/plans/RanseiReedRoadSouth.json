@@ -132,7 +132,8 @@
  "exits": [
   {"side": "down", "from": 10, "to": 15},
   {"side": "up", "from": 18, "to": 20},
-  {"side": "left", "from": 19, "to": 21}
+  {"side": "left", "from": 19, "to": 21},
+  {"side": "right", "from": 9, "to": 11}
  ],
  "items": [
   {"x": 36, "y": 60, "item": "HYPER POTION"}
@@ -151,9 +152,9 @@
   "pppppppppppppppppp===ppppppppppppppppppp",
   "pppppppppppppppppp===ppppppppppppppppppp",
   "pppppppppppppppppp===ppppppppppppppppppp",
-  "pppppppppppppppppp======================",
-  "pppppppppppppppppp======================",
-  "pppppppppppppppppp======================",
+  "pppppppppppppppppp====================pp",
+  "pppppppppppppppppp====================pp",
+  "pppppppppppppppppp====================pp",
   "TT......pppppppppp===ppppppppppppppppppp",
   "TT........pppppppp===ppppppppppppppppppp",
   "TT.........ppppppp===ppppppppppppppppppp",
@@ -182,11 +183,11 @@
   "pppppppppppppppppp===ppppppppppppppppppp",
   "pppppppppppppppppp===ppppppppppppppppppp",
   "ppppppppppppppp...ddd...pppppppppppppppp",
-  "ppppppppppppp.,,,,ddd.....pppppppppppppp",
-  "ppppppppppppp,,,,,ddd......ppppppppppppp",
-  "ppppppppppppp..,,,ddd....ff.pppppppppppp",
-  "pppppppppp.....,,,ddd....f.....ppppppppp",
-  "pppppppppp......,,ddd....fff...ppppppppp",
+  "ppppppppppppp.,,,,dd......pppppppppppppp",
+  "ppppppppppppp,,,,,dd.......ppppppppppppp",
+  "ppppppppppppp..,,,dd.....ff.pppppppppppp",
+  "pppppppppp.....,,,dd.....f.....ppppppppp",
+  "pppppppppp......,,dd.....fff...ppppppppp",
   ".......ppp........ddd..........ppppppppp",
   "TT.....pppp.......ddddddd.....pppppppppp",
   "TT.......pp.......dddddddddd..pppppppppp",

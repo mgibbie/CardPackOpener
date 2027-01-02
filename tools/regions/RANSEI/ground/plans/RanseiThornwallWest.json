@@ -25,11 +25,12 @@
   {"what": "pebbles", "x": 28, "y": 23},
   {"what": "pebbles", "x": 47, "y": 6},
   {"what": "bush", "x": 0, "y": 6},
-  {"what": "bush", "x": 73, "y": 17}
+  {"what": "bush", "x": 73, "y": 25}
  ],
  "exits": [
   {"side": "left", "from": 7, "to": 9},
-  {"side": "down", "from": 50, "to": 54}
+  {"side": "down", "from": 50, "to": 54},
+  {"side": "right", "from": 14, "to": 16}
  ],
  "items": [
   {"x": 17, "y": 15, "item": "POISON BARB"},
@@ -57,15 +58,15 @@
   "TTTT....#..ddd.#,,,.#...dd,,,#,,,..#...ddd..#ffff....#....dddddddddddddddd",
   "TTTT....#..ddd.#,,,,#..ddd,,,#,,,,.#...ddd..##########....dddddddddddddddd",
   "TTTT,,..#..ddd.#.,,,#..ddd,,,#.,,,.#...ddd................dd....dddddddddd",
-  "TTTT,,,.#..ddd.######..ddd,,,#.,,,.#...ddd............dddddd..........H...",
+  "TTTT,,,.#..ddd.######..ddd,,,#.,,,.#...ddd............dddddd..........H.TT",
   "TTTT,,,.#..ddd.........ddd..,#,,,,,#,..ddd..dddddddddddddddd..........H.TT",
   "TTTT,,,,#..ddd.........ddd...#,,,,,#...ddddddddddddddddddddd..#,,,f...H.TT",
   "TT.,,,,,#..ddddddddddddddd...#,,,,,#...dddddddddddddd.........#,,,,...H.TT",
   "TT..,,,,#..ddddddddddddddd...#.....#...dddd.......ddd.........#,,ff...H.TT",
-  "TT...,,,#..ddddddddddddddd.........#..............ddd.........#,,.....HTTT",
-  "TT......#..........................#..............dddd........#.......HTTT",
-  "TT......#######....................##########.....dddd.....,,,########HTTT",
-  "TT............###############.....................dddd.....,,,,,......HTTT",
+  "TT...,,,#..ddddddddddddddd.........#..............ddd.........#,,.....H.TT",
+  "TT......#..........................#..............dddd........#.......H.TT",
+  "TT......#######....................##########.....dddd.....,,,########H.TT",
+  "TT............###############.....................dddd.....,,,,,......H...",
   "TT....TT..TTTT....TTTTTT,,,...TT..TTTT..,,,,,,....dddd...TTTTTTTT....TTTTT",
   "TT....TT..TTTT....TTTTTT,,,,..TT..TTTT.,,,,,,.....ddddd..TTTTTTTT....TTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTdddddTTTTTTTTTTTTTTTTTTT",

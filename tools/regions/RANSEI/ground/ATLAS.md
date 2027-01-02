@@ -313,7 +313,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `bronze-door`, `choke-tower-truth`
 - **RanseiIgnisFloatingRock** (roof, 30 x 30, `RanseiSkyRock`, opens after step 2). Remember: a pink crystal that hangs in a red sky. Shape: five slabs in the air, joined by nothing but light.
   - doors: `way-out` to IGNIS `chain-lift`
-  - holds: five slabs, seven pairs of plates, the crystal on one, FLAME ORB on the last; wild: the slabs
+  - holds: five slabs, seven pairs of plates, the crystal on one, CHARCOAL on the last; wild: the slabs
 
 ### B3. the rooms of IGNIS
 
@@ -609,7 +609,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: blocks of turf, lamps; GENERATOR; hidden YELLOW SHARD; wild: turf
 - **RanseiViolightFloatingRock** (roof, 30 x 30, `RanseiSkyRock`, opens after step 5). Remember: a crystal that flashes, and all ways change. Shape: six slabs in a ring round a seventh with the crystal.
   - doors: `last-plate` to EXPANSE_OF_IDEALS `way-out`; `way-out` to VIOLIGHT `cable-car`
-  - holds: six slabs round the crystal; HYPER POTION; hidden LIGHT BALL; wild: the slabs
+  - holds: six slabs round the crystal; HYPER POTION; hidden MAGNET; wild: the slabs
   - spots: `choke-tower-ideals`, `crystal`
 
 ### E3. the rooms of VIOLIGHT
@@ -1558,6 +1558,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiAviaSkyGarden** (roof, 32 x 32, `RanseiAviaGarden`, opens after step 12). Remember: a pond that lies on top of a cloud. Shape: nine blocks of turf on cloud round one with a pond in it.
   - doors: `way-out` to AVIA `springboard`
   - holds: nine blocks, springboards, the pond; SYLPH WINGS; hidden RARE CANDY; wild: grass, water
+  - spots: `board-middle`, `board-north`
 
 ### M4. the summit
 
@@ -2111,7 +2112,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: white fires on both sides; HEAT ROCK
 - **RanseiShrineOfTruth** (cave, 20 x 20, `RanseiWhiteShrine`, opens after step 19). Remember: five doors with a ring and five with a bar.
   - doors: `way-out` to SHRINE_OF_TRUTH_STAIR `up`
-  - holds: five pairs of doors; FLAME ORB
+  - holds: five pairs of doors; CHARCOAL
   - spots: `legend`
 
 ### P2. the black glass and the mystery rock

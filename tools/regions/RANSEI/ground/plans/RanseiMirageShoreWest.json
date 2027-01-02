@@ -35,12 +35,12 @@
   {"what": "bush", "x": 0, "y": 16},
   {"what": "bush", "x": 0, "y": 17},
   {"what": "bush", "x": 71, "y": 2},
-  {"what": "bush", "x": 71, "y": 35},
-  {"what": "bush", "x": 37, "y": 0}
+  {"what": "bush", "x": 71, "y": 35}
  ],
  "exits": [
   {"side": "down", "from": 62, "to": 64},
-  {"side": "right", "from": 18, "to": 22}
+  {"side": "right", "from": 18, "to": 22},
+  {"side": "up", "from": 34, "to": 36}
  ],
  "items": [
   {"x": 64, "y": 20, "item": "BIG PEARL"},
@@ -51,8 +51,8 @@
  ],
  "areas": {"choke-valora-strait": [34, 0, 36, 0]},
  "plan": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTppp.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTppp.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTpppTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTpppTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "..................................ppp...................................",
   "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
   "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
@@ -75,20 +75,20 @@
   "TT.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "TT......dd..............bbbbbbbbbbbbbb...................bbbbbbb..bbbbbb",
   "TT......dd...............bbbbbbbbbbbb.........dddff...................TT",
-  "TTTT....dd....................TT......,,,,,,..dddfff............TT,,,.TT",
-  "TTTT....dd....................TT.....,,,,,,,,,.dddf.............TT,,TTTT",
-  "TT......dddddddddddd..................,,,,,,...dddd...TT,,,..,,,,,,,TTTT",
-  "TT......ddddddddddddddddddddddddddddddd.........ddd...TT,,,,,.,,,,,,TTTT",
+  "TT......dd....................TT......,,,,,,..dddfff............TT,,,.TT",
+  "TT......dd....................TT.....,,,,,,,,,.dddf.............TT,,,,TT",
+  "TTTT....dddddddddddd..................,,,,,,...dddd...TT,,,..,,,,,,,,,TT",
+  "TTTT....ddddddddddddddddddddddddddddddd.........ddd...TT,,,,,.,,,,,,TTTT",
   "TT.TT.........,,,dddddddddddddddddddddddddddddddddd.....,,,,,....,,,TTTT",
   "TT.TT,,,,....,,,,,,,,,....ffff..,,,,,dddddddddddd.ddd...,,,,,.........TT",
   "TT..,,,,......,,,,,,,,,,.fffff...,,,,,,,,..........dddd...............TT",
-  "TT..,,,,,,,..............fffff...,,,,,,,,.....TT.....ddddffff.....TTTTTT",
-  "TTTTTT,,,,,TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTT.TT......dddddfff....TTTTTT",
-  "TTTTTT.....TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTT...........dddff.......TTTT",
-  "TT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......,,,,,..ddd.......TTTT",
-  "TT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...,,,,,,,,,..dddd.........",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....,,,,TT,,TTTT.ddd.....TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....,,,,TT,,TTTT.ddd.....TTT",
+  "TT..,,,,,,,..............fffff...,,,,,,,,.....TT.....ddddffff.....TT..TT",
+  "TT,,TT,,,,,TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTT.TT......dddddfff....TT..TT",
+  "TT..TT.....TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTT...........dddff.......TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......,,,,,..ddd.......TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....,,,,,,,,,..dddd.....TT..",
+  "TT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....,,,,,,TT,.TT.ddd....TT.T",
+  "TT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....,,,,,,TT..TT.ddd.......T",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTT"
  ]

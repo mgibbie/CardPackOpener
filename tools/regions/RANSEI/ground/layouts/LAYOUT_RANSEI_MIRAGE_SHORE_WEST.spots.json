@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_MIRAGE_SHORE_WEST","spots":{},"doors":{"stack-cave":{"at":[[20,8]],"from":"up"}},"areas":{"choke-valora-strait":[34,0,36,0]},"edges":{"south":{"from":62,"to":64},"east":{"from":18,"to":22}}}
+{"layout":"LAYOUT_RANSEI_MIRAGE_SHORE_WEST","spots":{},"doors":{"stack-cave":{"at":[[20,8]],"from":"up"}},"areas":{"choke-valora-strait":[34,0,36,0]},"edges":{"south":{"from":62,"to":64},"east":{"from":18,"to":22},"north":{"from":34,"to":36}}}

@@ -23,7 +23,7 @@
  ],
  "exits": [],
  "items": [
-  {"x": 4, "y": 17, "item": "FLAME ORB"}
+  {"x": 4, "y": 17, "item": "CHARCOAL"}
  ],
  "marks": {"crystal": [20, 8]},
  "plan": [

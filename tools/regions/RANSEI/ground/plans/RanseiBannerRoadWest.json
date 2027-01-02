@@ -52,11 +52,12 @@
   {"what": "bush", "x": 0, "y": 37},
   {"what": "bush", "x": 56, "y": 2},
   {"what": "bush", "x": 56, "y": 3},
-  {"what": "bush", "x": 56, "y": 21}
+  {"what": "bush", "x": 56, "y": 35}
  ],
  "exits": [
   {"side": "left", "from": 28, "to": 30},
-  {"side": "down", "from": 24, "to": 28}
+  {"side": "down", "from": 24, "to": 28},
+  {"side": "right", "from": 18, "to": 20}
  ],
  "areas": {"choke-pugilis-gate": [56, 18, 56, 20]},
  "plan": [
@@ -81,21 +82,21 @@
   "TTTT,,,,,,.....,,,,,.......ddddddd...........dddddddddddd",
   "TTTT,,,,,,.....,.,,.......ddddddddddd....dddddddddddddddd",
   "TTTT,,,,,,,.............dd....ddddddddddddddddddddddddddd",
-  "TTTT.,,,,,,.f..........dd.......dddddddddddd.............",
+  "TTTT.,,,,,,.f..........dd.......dddddddddddd...........TT",
   "TTTT.....ff.ff........dd...........ddddd...............TT",
-  "TTTT......fff........ddd...................,,,...fff...TT",
-  "TT..............ddddddd....................,,,,..fff...TT",
+  "TTTT......fff........ddd...................,,,...fff.TTTT",
+  "TT..............ddddddd....................,,,,..fff.TTTT",
   "TT.........ddddddddddddd..................,,,,,..fff...TT",
   "TT....dddddddddddddddddd...............................TT",
   "TT.ddddddddddddd.....dddd..,,,,........................TT",
-  "dddddddd.............dddd.,,,,,,,....................TTTT",
-  "ddddd.................ddd,,,,,,,,....................TTTT",
+  "dddddddd.............dddd.,,,,,,,......................TT",
+  "ddddd.................ddd,,,,,,,,......................TT",
   "dd..................ffdddd,,,,,........................TT",
   "TTTT...............fffdddd.,,,................SS.......TT",
   "TTTT...,,,,........fffdddd....................SS.......TT",
   "TTTT...,,,,,,.........ddddd...................SS.......TT",
   "TTTT....,,,,,..........dddd............................TT",
-  "TTTT....,,,,,..........ddddd...........................TT",
+  "TTTT....,,,,,..........ddddd.............................",
   "TTTT....TT,,TT,........ddddd...TTTT....TTTTTT......TT..TT",
   "........TT..TT.........dddddd..TTTT....TTTTTT......TT..TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTdddddTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

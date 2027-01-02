@@ -113,7 +113,6 @@
  "items": [
   {"x": 22, "y": 62, "item": "FIRE STONE"}
  ],
- "areas": {"choke-dragnor-east": [6, 19, 6, 21]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTT.TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTT.TTTTTTTTTTTTTTT",

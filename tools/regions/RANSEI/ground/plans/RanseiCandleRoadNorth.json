@@ -34,7 +34,8 @@
   {"what": "bush", "x": 18, "y": 52}
  ],
  "exits": [
-  {"side": "down", "from": 19, "to": 21}
+  {"side": "down", "from": 19, "to": 21},
+  {"side": "up", "from": 10, "to": 12}
  ],
  "items": [
   {"x": 31, "y": 25, "item": "ULTRA BALL"}

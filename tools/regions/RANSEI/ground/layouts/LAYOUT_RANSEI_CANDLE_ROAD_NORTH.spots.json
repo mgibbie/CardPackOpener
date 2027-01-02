@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_CANDLE_ROAD_NORTH","spots":{},"doors":{},"areas":{},"edges":{"south":{"from":19,"to":21}}}
+{"layout":"LAYOUT_RANSEI_CANDLE_ROAD_NORTH","spots":{},"doors":{},"areas":{},"edges":{"south":{"from":19,"to":21},"north":{"from":10,"to":12}}}

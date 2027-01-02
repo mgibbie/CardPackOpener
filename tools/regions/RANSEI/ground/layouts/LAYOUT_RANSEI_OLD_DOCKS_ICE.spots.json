@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_OLD_DOCKS_ICE","spots":{},"doors":{},"areas":{},"edges":{"east":{"from":20,"to":24},"west":{"from":40,"to":44}}}
+{"layout":"LAYOUT_RANSEI_OLD_DOCKS_ICE","spots":{},"doors":{},"areas":{},"edges":{"east":{"from":20,"to":24},"west":{"from":40,"to":44},"north":{"from":15,"to":17}}}

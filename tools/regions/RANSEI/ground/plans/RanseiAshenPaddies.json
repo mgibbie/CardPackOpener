@@ -22,19 +22,9 @@
   {"what": "small boulder", "x": 0, "y": 52},
   {"what": "bush", "x": 0, "y": 53},
   {"what": "small boulder", "x": 19, "y": 2},
-  {"what": "small boulder", "x": 19, "y": 3},
-  {"what": "small boulder", "x": 19, "y": 4},
-  {"what": "small boulder", "x": 19, "y": 5},
-  {"what": "small boulder", "x": 19, "y": 6},
-  {"what": "small boulder", "x": 19, "y": 7},
-  {"what": "small boulder", "x": 4, "y": 59},
-  {"what": "small boulder", "x": 5, "y": 59},
-  {"what": "small boulder", "x": 6, "y": 59},
-  {"what": "small boulder", "x": 7, "y": 59},
-  {"what": "small boulder", "x": 8, "y": 59},
-  {"what": "small boulder", "x": 9, "y": 59},
-  {"what": "small boulder", "x": 10, "y": 59},
-  {"what": "small boulder", "x": 11, "y": 59}
+  {"what": "bush", "x": 19, "y": 3},
+  {"what": "bush", "x": 19, "y": 4},
+  {"what": "bush", "x": 19, "y": 5}
  ],
  "exits": [
   {"side": "up", "from": 4, "to": 6},
@@ -51,11 +41,11 @@
   "uuuuddduuuuuuuuuuuuu",
   "uuuuddduuuuuuuuuuuuu",
   "uuaadddaauuaaaaaaaaa",
-  "uuaadddaauuauuaaaaaa",
-  "uuaadddaaaaauuaaaaaa",
-  "uuaadddaaaaaaaaaaaaa",
-  "uuaadddaaaaaaaaaaaaa",
-  "uuaadddaaaaaaaaaaaaa",
+  "uuaadddaauuauuaaaaa.",
+  "uuaadddaaaaauuaaaaa.",
+  "uuaadddaaaaaaaaaaaa.",
+  "uuaadddaaaaaaaaaa.TT",
+  "uuaadddaaaaaaaaaa.TT",
   "uuaadddaaaaaaaaaa.TT",
   "uuaadddddaaaaaaa..TT",
   "uuaaddddddaaaaaa..TT",
@@ -106,7 +96,7 @@
   "TT...........dddd.TT",
   "TTTTaaaaaaaaddddd.TT",
   "TTTTaaaaaaaaddddd.TT",
-  "TTTTaaaaaaaadddddTTT",
-  "TTTTaaaaaaaadddddTTT"
+  "TTTTTTTTTTTTdddddTTT",
+  "TTTTTTTTTTTTdddddTTT"
  ]
 }

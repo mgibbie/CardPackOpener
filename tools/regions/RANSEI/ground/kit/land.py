@@ -278,6 +278,9 @@ def sizes(sheet):
             return {k: (len(v['ids'][0]), len(v['ids']), v.get('door') or (1, len(v['ids']) - 1)) for k, v in json.load(open(f, encoding='utf8'))['things'].items() if 'ids' in v}
     return {}
 FLAT = ('damp hollow', 'fog', 'lotus', 'lily', 'reeds', 'pebbles', 'shadow', 'light', 'puddle', 'waterfall', 'floe', 'steam')
+YARD = ('house', 'small house', 'shop', 'farm', 'hut', 'chain lift')
+
+
 def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), marks=None, areas=None, signs=(), kind='wild place', reasons=(), clear='qg,fcr;', plug='small boulder', moves=(), walls=None, extra=None, base='.', keep=(), grow='T', crowns='T', loose=()):
     """sizes, sheet and exits from the atlas; stamps take the grass away under them; the edge is shut outside the ways; says what the atlas asks for and is not here.
     loose: [(side, from, to)] stretches of the edge that nobody can reach, on a cliff for one: no boulders there"""
@@ -291,6 +294,18 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
             if c: return max(sorted(set(c)), key=c.count)
         return base
     for x, y in [(x, y) for y in range(M.h) for x in range(M.w) if M.g[y][x] == ';' and any(M.cells(u, v) and M.g[v][u] in '~wo' for v in (y - 1, y, y + 1) for u in (x - 1, x, x + 1))]: M.g[y][x] = 'b'
+    for q in s:               # a house brings its own lawn: on rock, sand or slabs it gets a yard, one tile all round, so the ground ends in its rim and not in a ruled line
+        if q['what'] in YARD and 'x' in q:
+            w, h, _ = big.get(q['what'], (1, 1, (0, 0)))
+            if base != '.': continue
+            x0, y0, x1, y1 = q['x'], q['y'], q['x'] + w, q['y'] + h
+            for v in range(y0 - 1, y1):
+                for u in range(x0 - 1, x1 + 1):
+                    if M.cells(u, v) and M.g[v][u] in 'mbka': M.g[v][u] = '.'
+            for side, dx, dy in (([(x0 - 1, v) for v in range(y0, y1)], -1, 0), ([(x1, v) for v in range(y0, y1)], 1, 0), ([(u, y0 - 1) for u in range(x0, x1)], 0, -1)):
+                road = [(u, v) for u, v in side if M.cells(u, v) and M.g[v][u] == 'd']          # a road beside it gives way along the whole side or not at all, and stays two wide
+                if len(road) == len(side) and all(M.cells(u + dx * k, v + dy * k) and M.g[v + dy * k][u + dx * k] == 'd' for u, v in road for k in (1, 2)):
+                    for u, v in road: M.g[v][u] = '.'
     cover, flat = set(), set()
     for q in list(s):         # what stands in the open sea stands in nothing else: not in shallows, not in the deep
         if 'reef in the surf' in q['what'] or 'needle of rock in the sea' in q['what']:
