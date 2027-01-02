@@ -1,0 +1,63 @@
+{
+ "name": "RanseiChrysaliaRavine_Hollow",
+ "about": "the hollow behind the fall: mushrooms that light the rock green and blue",
+ "kind": "cave",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiGlowCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [10, 15], "name": "way-out"},
+  {"what": "tall glowing mushroom", "x": 5, "y": 6},
+  {"what": "glowing mushrooms", "x": 14, "y": 8},
+  {"what": "small glowing mushrooms", "x": 8, "y": 11},
+  {"what": "small glowing mushrooms", "x": 4, "y": 10},
+  {"what": "small glowing mushrooms", "x": 13, "y": 5},
+  {"what": "small glowing mushrooms", "x": 16, "y": 7},
+  {"what": "tall glowing mushroom", "x": 13, "y": 10},
+  {"what": "pebbles", "x": 7, "y": 9}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 6, "y": 10, "item": "TINYMUSHROOM"},
+  {"x": 14, "y": 7, "item": "TINYMUSHROOM"}
+ ],
+ "hidden": [
+  {"x": 9, "y": 4, "item": "BIG MUSHROOM"}
+ ],
+ "height": [
+  "                    ",
+  "                    ",
+  "        00000       ",
+  "       0000000      ",
+  "      0000000000    ",
+  "    0000000000000   ",
+  "   000000000000000  ",
+  "  00000000000000000 ",
+  "  00000000000000000 ",
+  "  00000000000000000 ",
+  "   000000000000000  ",
+  "    0000000000000   ",
+  "     00000000000    ",
+  "      00000000      ",
+  "        00000       ",
+  "         000        "
+ ],
+ "plan": [
+  "CCCCCCCCWWWWWCCCCCCC",
+  "CCCCCCCWWWWWWWCCCCCC",
+  "CCCCCCWW.....WWWCCCC",
+  "CCCCWWW.......WWWCCC",
+  "CCCWWW..........WWCC",
+  "CCWW......ppp....WWC",
+  "CCW.....ppppp.....WC",
+  "CC......ppppp......C",
+  "CC.......pppp......C",
+  "CC.................C",
+  "CCC...............CC",
+  "CCCC.............CCC",
+  "CCCCC...........CCCC",
+  "CCCCCC........CCCCCC",
+  "CCCCCCCC.....CCCCCCC",
+  "CCCCCCCCC...CCCCCCCC"
+ ]
+}

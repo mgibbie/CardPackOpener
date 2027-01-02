@@ -1,0 +1,92 @@
+{
+ "name": "RanseiChrysalia_SilkHouse",
+ "about": "the silk house: a loom, baskets, cloth on poles",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 5,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "loom",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "what": "loom",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "what": "silk on a pole",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "basket of silk",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "basket of silk",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "basket of silk",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "what": "basket of silk",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 12,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -29,7 +29,8 @@ T = {
                       sand='f0fff8 a0f0f0 7c84a8 282840 a89888 786860 504458 e0a8e0 6c9c90 406c70 c4bcd8 a8a0c4 8880a8 64608c 747498', kit='201c30 a8806c 7c5c5c 4c3c4c ecf0f8 c0c4dc 9094b8 606488 54c8f0 3074b8 e04870 f8dc50 fff8b0 8c2854 509c80'),
     # a green meadow, mulberries, white gravel, violet stone
     'Chrysalia': theme('c8f08c a0dc6c 70b050 488048', 'c0e868 78bc4c 40884c 205848', 'ecdcec c8b4d0 a08cb0 786890 544c70 3c3454', 'ecdcb4 d0b884 a48c60 746048', '8c7860 6c5c50 504440 34303c', 'ecec94 ccc860 9c9c48 707044', 'f0ecec c8c0cc 9088a0',
-                       'fcfffc 94e0f0 5cb4e4 3c7cc0 b4f0f4 8cd8f0', stone='ffffff ecf0ec ccd0d8 9c9cb0 686484', flowers='ffffff f8dc58 c880e8', moss='a0c860 688c48', line='34304c', bark='d4b090 9c7860 684c50 3c2c40'),
+                       'fcfffc 94e0f0 5cb4e4 3c7cc0 b4f0f4 8cd8f0', stone='ffffff ecf0ec ccd0d8 9c9cb0 686484', flowers='ffffff f8dc58 c880e8', moss='a0c860 688c48', line='34304c', bark='d4b090 9c7860 684c50 3c2c40',
+                       sand='ffffff d4f4f8 c0b8cc 4c4458 d0a880 a07854 70503c f8b8a0 a0c868 688c48 ffffff f0ecf4 dcd4e4 b4a8c4 a49cb4'),
     # grey-brown peaks, a blue river, blue-green pines
     'Pugilis': theme('c4dc90 9cbc70 6c9058 486c4c', 'a0d088 5c9c6c 2c6c60 184450', 'ecdccc c8b4a4 a08c84 786468 544854 383040', 'ecdcc4 ccb89c a08c78 6c5c58', '8c7c70 6c6060 4c4448 343038', 'e8dc98 c8b46c 9c8850 705c40', 'ece8e4 c0b8b8 888088',
                      'f4ffff 7cccec 4c98dc 3068b0 a8e0f0 78c4e8', stone='fcfcf8 e4e0e0 bcb8c0 8c8898 5c5868', flowers='ffffff f8d858 d84848', moss='98b068 607c48', line='342c38'),

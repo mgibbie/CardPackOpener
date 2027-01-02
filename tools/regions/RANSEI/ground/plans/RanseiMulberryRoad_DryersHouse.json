@@ -1,0 +1,86 @@
+{
+ "name": "RanseiMulberryRoad_DryersHouse",
+ "about": "the dryers' long house: vats of dye, silk on poles",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "vat of red",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "vat of blue",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "vat of green",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "vat of red",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "what": "silk on a pole",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "silk on a pole",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "silk on a pole",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "silk on a pole",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "basket of silk",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "basket of silk",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -68,14 +68,14 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInWest`: homes and lodges of the west: game machines, switches, looms, vats, a drum, a ring. On it: Violight_Lodge, Violight_Arcade, Violight_LampKeepersFlat, Violight_NightSchool, Violight_CableHouse, LanternGrade_CandleMaker, Chrysalia_Lodge, Chrysalia_Alchemist, Chrysalia_SilkHouse, Chrysalia_TeaHouse, MulberryRoad_DryersHouse, Pugilis_Lodge, Pugilis_Arena, Pugilis_OldMansHouse, Pugilis_DrumHouse, Pugilis_Bath, PugilisFarm_SleepingHall, AshBridge_PoetsNiche.
 - `RanseiInPlant`: the power plant of VIOLIGHT: coils, dials, a floor of bars, the lever. On it: Violight_PowerPlant, Violight_CoilHall, Violight_BreakerRoom.
 - `RanseiSkyGarden`: the sky gardens: blocks of turf in a blue sky, ways of light between them, lamps. On it: ViolightSkyGarden, ChrysaliaSkyGarden.
-- `RanseiChrysalia`: NOT DRAWN YET. On it: Chrysalia.
-- `RanseiMulberryRoad`: NOT DRAWN YET. On it: MulberryRoad.
-- `RanseiThornwall`: NOT DRAWN YET. On it: ThornwallWest.
-- `RanseiCocoonPass`: NOT DRAWN YET. On it: CocoonPass.
-- `RanseiChrysaliaRavine`: NOT DRAWN YET. On it: ChrysaliaRavine.
+- `RanseiChrysalia`: CHRYSALIA: the violet keep, white gravel raked in rings, a pond under a red bridge, the alchemist's tent, the beanstalk. On it: Chrysalia.
+- `RanseiMulberryRoad`: the road S of CHRYSALIA: mulberries in rows, curtains of silk, the dryers' house, the giant ball. On it: MulberryRoad.
+- `RanseiThornwall`: the thorn wall: walls of bramble, a palisade half red and half white. On it: ThornwallWest.
+- `RanseiCocoonPass`: the cocoon pass: a green notch, webs across it, a cocoon as big as a man. On it: CocoonPass.
+- `RanseiChrysaliaRavine`: the ravine of CHRYSALIA: a stream with fords in a wood of webs and cocoons. On it: ChrysaliaRavine.
 - `RanseiInChrysalia`: the castle of CHRYSALIA inside. On it: ChrysaliaCastle_Hall, ChrysaliaCastle_Lord.
-- `RanseiChrysaliaField`: NOT DRAWN YET. On it: ChrysaliaCastle_Court, ChrysaliaCastle_Field.
-- `RanseiGlowCave`: NOT DRAWN YET. On it: ChrysaliaRavine_Hollow.
+- `RanseiChrysaliaField`: the court of raked gravel and the ball court of CHRYSALIA: lanes, paper screens, a bamboo pipe. On it: ChrysaliaCastle_Court, ChrysaliaCastle_Field.
+- `RanseiGlowCave`: hollows where mushrooms light the rock green and blue. On it: ChrysaliaRavine_Hollow.
 - `RanseiPugilis`: NOT DRAWN YET. On it: Pugilis.
 - `RanseiWrestlersMeadow`: NOT DRAWN YET. On it: WrestlersMeadow.
 - `RanseiAshBridge`: NOT DRAWN YET. On it: AshBridge.

@@ -1,0 +1,71 @@
+{
+ "name": "RanseiChrysalia_Alchemist",
+ "about": "the alchemist's tent: two pots that bubble in turn",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "vat of red",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "vat of blue",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "basket of silk",
+   "x": 5,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,0 +1,97 @@
+{
+ "name": "RanseiChrysalia_Lodge",
+ "about": "the LODGE of CHRYSALIA: butterflies cut in the paper of every wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "......mmm......",
+  "......mmm......",
+  "......mmm......",
+  "......mmm......",
+  "......mmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "healer's desk",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "paper butterflies",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "paper butterflies",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "paper butterflies",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "paper butterflies",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "red futon",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "blue futon",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "low table",
+   "x": 3,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

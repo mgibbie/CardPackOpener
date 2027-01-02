@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_MULBERRY_ROAD","spots":{},"doors":{"dryers-door":{"at":[[32,27]],"from":"up"}},"areas":{"choke-chrysalia":[100,17,100,19]},"edges":{"south":{"from":4,"to":8},"north":{"from":59,"to":61},"east":{"from":17,"to":19}}}
