@@ -10,7 +10,7 @@
  ],
  "stamps": [
   {"what": "windmill that stands still", "x": 22, "y": 22},
-  {"what": "wind sock", "x": 17, "y": 8},
+  {"what": "wind sock", "x": 16, "y": 8},
   {"what": "sign", "x": 3, "y": 10},
   {"what": "sign", "x": 43, "y": 37},
   {"what": "sign", "x": 57, "y": 28},
@@ -28,7 +28,7 @@
   {"what": "boulder", "x": 46, "y": 18},
   {"what": "boulder", "x": 5, "y": 31},
   {"what": "boulder", "x": 50, "y": 36},
-  {"what": "pebbles", "x": 38, "y": 24},
+  {"what": "pebbles", "x": 37, "y": 24},
   {"what": "pebbles", "x": 22, "y": 40},
   {"what": "pebbles", "x": 8, "y": 18},
   {"what": "bush", "x": 0, "y": 45},

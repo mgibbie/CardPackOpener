@@ -20,9 +20,9 @@
  "stamps": [
   {"what": "web", "x": 10, "y": 20},
   {"what": "web", "x": 20, "y": 34},
-  {"what": "web", "x": 12, "y": 56},
+  {"what": "web", "x": 12, "y": 55},
   {"what": "great cocoon", "x": 20, "y": 55},
-  {"what": "hanging cocoon", "x": 11, "y": 10},
+  {"what": "hanging cocoon", "x": 10, "y": 10},
   {"what": "hanging cocoon", "x": 22, "y": 17},
   {"what": "hanging cocoon", "x": 24, "y": 33},
   {"what": "hanging cocoon", "x": 10, "y": 46},
@@ -35,7 +35,7 @@
   {"what": "boulder", "x": 21, "y": 8},
   {"what": "boulder", "x": 11, "y": 32},
   {"what": "boulder", "x": 21, "y": 62},
-  {"what": "small boulder", "x": 16, "y": 16},
+  {"what": "small boulder", "x": 15, "y": 16},
   {"what": "small boulder", "x": 12, "y": 47},
   {"what": "small boulder", "x": 11, "y": 69},
   {"what": "small boulder", "x": 24, "y": 80},
@@ -44,7 +44,7 @@
   {"what": "bush", "x": 12, "y": 83},
   {"what": "pebbles", "x": 20, "y": 21},
   {"what": "pebbles", "x": 15, "y": 52},
-  {"what": "pebbles", "x": 17, "y": 75}
+  {"what": "pebbles", "x": 16, "y": 75}
  ],
  "exits": [
   {"side": "up", "from": 12, "to": 16},

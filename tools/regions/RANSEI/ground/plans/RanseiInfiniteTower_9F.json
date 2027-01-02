@@ -1,7 +1,7 @@
 {
  "name": "RanseiInfiniteTower_9F",
  "about": "the INFINITE TOWER, the ninth floor: a great round of white and gold, ten pillars and white fire about an emblem, an altar at its head",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiTowerLight"],
  "stamps": [
   {"what": "plate that leads away", "x": 14, "y": 26, "name": "down"},

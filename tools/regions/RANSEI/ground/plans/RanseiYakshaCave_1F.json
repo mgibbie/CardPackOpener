@@ -1,7 +1,7 @@
 {
  "name": "RanseiYakshaCave_1F",
  "about": "YAKSHA CAVE: three halls in a ring, a lamp in each that stays lit once it is lit",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiOreCave"],
  "walls": false,
  "stamps": [
@@ -9,12 +9,12 @@
   {"what": "cave mouth", "x": 23, "y": 9, "name": "down"},
   {"what": "lit lantern", "x": 5, "y": 15},
   {"what": "lit lantern", "x": 18, "y": 16},
-  {"what": "lit lantern", "x": 10, "y": 6},
+  {"what": "lit lantern", "x": 9, "y": 6},
   {"what": "rails", "x": 11, "y": 8},
   {"what": "rails", "x": 15, "y": 8},
   {"what": "truck of ore", "x": 16, "y": 7},
   {"what": "stone fox", "x": 12, "y": 5},
-  {"what": "spoil heap", "x": 21, "y": 18},
+  {"what": "spoil heap", "x": 20, "y": 18},
   {"what": "boulder", "x": 4, "y": 18},
   {"what": "small boulder", "x": 24, "y": 17},
   {"what": "pebbles", "x": 9, "y": 15},

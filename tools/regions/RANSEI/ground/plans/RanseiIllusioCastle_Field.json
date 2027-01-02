@@ -1,7 +1,7 @@
 {
  "name": "RanseiIllusioCastle_Field",
  "about": "the battlefield of ILLUSIO CASTLE: three great platforms and five small ones in the air, plates in three colours",
- "kind": "town",
+ "kind": "town", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiIllusioField"],
  "stamps": [
   {"what": "inner hall", "x": 12, "y": 1, "name": "lord-door"},

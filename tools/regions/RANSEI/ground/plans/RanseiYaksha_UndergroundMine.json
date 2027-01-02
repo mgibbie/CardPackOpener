@@ -1,7 +1,7 @@
 {
  "name": "RanseiYaksha_UndergroundMine",
  "about": "the mine of YAKSHA: rails under a ridge and a cart with a cushion to ride in",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiOreCave"],
  "walls": false,
  "stamps": [
@@ -14,7 +14,7 @@
   {"what": "cart with a cushion", "x": 6, "y": 7},
   {"what": "truck of ore", "x": 14, "y": 7},
   {"what": "pit props", "x": 9, "y": 4},
-  {"what": "spoil heap", "x": 4, "y": 10},
+  {"what": "spoil heap", "x": 3, "y": 10},
   {"what": "lit lantern", "x": 15, "y": 10},
   {"what": "lit lantern", "x": 9, "y": 10},
   {"what": "stone fox", "x": 16, "y": 5},

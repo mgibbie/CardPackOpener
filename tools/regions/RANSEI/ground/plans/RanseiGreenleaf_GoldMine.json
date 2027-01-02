@@ -1,7 +1,7 @@
 {
  "name": "RanseiGreenleaf_GoldMine",
  "about": "the gold mine of GREENLEAF: rails, a truck, three cracked walls",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiMine"],
  "walls": false,
  "stamps": [

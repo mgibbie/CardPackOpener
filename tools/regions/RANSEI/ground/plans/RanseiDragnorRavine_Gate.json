@@ -1,7 +1,7 @@
 {
  "name": "RanseiDragnorRavine_Gate",
  "about": "the chamber behind the fall: a gate with a dragon drawn on it in one line",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiBackboneCave"],
  "walls": false,
  "stamps": [

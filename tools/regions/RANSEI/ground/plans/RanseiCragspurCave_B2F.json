@@ -1,7 +1,7 @@
 {
  "name": "RanseiCragspurCave_B2F",
  "about": "CRAGSPUR CAVE, the lowest: a round hall with the print of four hooves in its floor",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiStoneCave"],
  "walls": false,
  "stamps": [

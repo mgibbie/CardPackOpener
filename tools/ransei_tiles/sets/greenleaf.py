@@ -26,6 +26,7 @@ OAK = (plants.oak, 'broad trees')
 
 def palms(s, c='P', grounds='b,.', floor='sand'):
     plants.species(s, c, paldea_plants.palm, 'leaf', grounds, floor)
+    s.letters['T']['mist'][c]['stands'] = 'b'                     # the sand goes on under them
 
 
 def make_greenleaf(general):

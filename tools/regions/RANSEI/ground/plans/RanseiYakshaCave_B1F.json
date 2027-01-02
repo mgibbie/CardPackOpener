@@ -1,13 +1,13 @@
 {
  "name": "RanseiYakshaCave_B1F",
  "about": "YAKSHA CAVE below: a den behind a ring of boulders, a passage that bends twice",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiOreCave"],
  "walls": false,
  "stamps": [
   {"what": "cave mouth", "x": 23, "y": 4, "name": "up"},
   {"what": "boulder", "x": 5, "y": 13},
-  {"what": "boulder", "x": 10, "y": 12},
+  {"what": "boulder", "x": 9, "y": 12},
   {"what": "boulder", "x": 4, "y": 17},
   {"what": "small boulder", "x": 7, "y": 12},
   {"what": "small boulder", "x": 11, "y": 18},

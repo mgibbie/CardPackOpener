@@ -1,7 +1,7 @@
 {
  "name": "RanseiViperiaCave_B1F",
  "about": "VIPERIA CAVE below: an old store of ninja, three side rooms behind palisades, straw men in a row",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiPoisonCave"],
  "walls": false,

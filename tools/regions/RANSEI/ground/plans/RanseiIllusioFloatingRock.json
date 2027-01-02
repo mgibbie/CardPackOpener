@@ -1,7 +1,7 @@
 {
  "name": "RanseiIllusioFloatingRock",
  "about": "ILLUSIO FLOATING ROCK: seven slabs in a ring round an eighth with a tall statue, in a violet mist",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiDreamRock"],
  "stamps": [
   {"what": "plate that leads away", "x": 5, "y": 15, "name": "edge-plate"},

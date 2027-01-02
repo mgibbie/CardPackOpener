@@ -1,7 +1,7 @@
 {
  "name": "RanseiMysteryRock_Inside",
  "about": "inside the MYSTERY ROCK: a wall of tanks, one of them lit, a screen that still changes, cables",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiMachineRock"],
  "walls": false,
  "stamps": [

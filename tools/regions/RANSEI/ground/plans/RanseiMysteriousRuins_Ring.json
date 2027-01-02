@@ -1,7 +1,7 @@
 {
  "name": "RanseiMysteriousRuins_Ring",
  "about": "the MYSTERIOUS RUINS: a round room, seventeen worn signs about an altar with a ring of gold",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiSunkenRuins"],
  "walls": false,
  "stamps": [

@@ -1,7 +1,7 @@
 {
  "name": "RanseiSpectraCave_B1F",
  "about": "SPECTRA CAVE below: one passage that winds, a flame at each bend, the oldest tomb at its end",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiGraveCave"],
  "walls": false,
  "stamps": [
@@ -10,7 +10,7 @@
   {"what": "floating flame", "x": 5, "y": 19},
   {"what": "floating flame", "x": 5, "y": 13},
   {"what": "floating flame", "x": 7, "y": 9},
-  {"what": "pink floating flame", "x": 15, "y": 9},
+  {"what": "pink floating flame", "x": 14, "y": 9},
   {"what": "pink floating flame", "x": 14, "y": 13},
   {"what": "floating flame", "x": 19, "y": 15},
   {"what": "floating flame", "x": 24, "y": 18},

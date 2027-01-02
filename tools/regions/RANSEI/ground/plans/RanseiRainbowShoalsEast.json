@@ -14,7 +14,7 @@
   {"what": "small boulder", "x": 12, "y": 22},
   {"what": "pebbles", "x": 51, "y": 40},
   {"what": "pebbles", "x": 60, "y": 26},
-  {"what": "crate", "x": 44, "y": 41},
+  {"what": "crate", "x": 43, "y": 41},
   {"what": "bush", "x": 43, "y": 38}
  ],
  "exits": [

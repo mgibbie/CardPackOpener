@@ -1,7 +1,7 @@
 {
  "name": "RanseiExpanseOfIdeals",
  "about": "the EXPANSE OF IDEALS: a plain of black glass with light running in its cracks, rods for the lightning on the way to a great pillar",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiBlackGlass"],
  "walls": false,
  "stamps": [

@@ -1,7 +1,7 @@
 {
  "name": "RanseiYakshaFloatingRock",
  "about": "YAKSHA FLOATING ROCK: six slabs under the stars, a dead tree on each, ways of light between them",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiNightRock"],
  "stamps": [
   {"what": "plate that leads away", "x": 14, "y": 26, "name": "way-out"},

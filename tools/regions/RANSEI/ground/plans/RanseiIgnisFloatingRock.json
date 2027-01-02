@@ -1,7 +1,7 @@
 {
  "name": "RanseiIgnisFloatingRock",
  "about": "IGNIS FLOATING ROCK: five slabs in a red sky, plates of light between them, a pink crystal",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiSkyRock"],
  "stamps": [
   {"what": "plate that leads away", "x": 15, "y": 26, "name": "way-out"},

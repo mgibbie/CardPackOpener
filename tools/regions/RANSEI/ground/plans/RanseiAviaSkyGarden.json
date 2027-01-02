@@ -1,7 +1,7 @@
 {
  "name": "RanseiAviaSkyGarden",
  "about": "AVIA SKY GARDEN: eight blocks of turf on the cloud round a ninth with a pond in it; only a springboard goes there",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiAviaGarden"],
  "stamps": [

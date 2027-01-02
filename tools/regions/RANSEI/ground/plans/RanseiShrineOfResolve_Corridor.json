@@ -1,7 +1,7 @@
 {
  "name": "RanseiShrineOfResolve_Corridor",
  "about": "the SHRINE OF RESOLVE: a long corridor of steel, one line of cold light in its floor, a door with seven dots",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiSevenLights"],
  "walls": false,
  "stamps": [

@@ -1,7 +1,7 @@
 {
  "name": "RanseiFontaineRavine_SeaCave",
  "about": "the sea cave of FONTAINE: a stone door, a tide mark on the wall",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiMine"],
  "walls": false,

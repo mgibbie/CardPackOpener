@@ -1,7 +1,7 @@
 {
  "name": "RanseiAviaCastle_Field",
  "about": "the nine islets of AVIA CASTLE: three rows on cloud, springboards with arrows, one lever that turns them all",
- "kind": "town",
+ "kind": "town", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiAviaField"],
  "stamps": [
   {"what": "inner hall", "x": 11, "y": 0, "name": "lord-door"},

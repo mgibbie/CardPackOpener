@@ -1,7 +1,7 @@
 {
  "name": "RanseiOldCoast_WreckHold",
  "about": "the hold of the wreck: a lantern still lit",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiMine"],
  "walls": false,
  "stamps": [

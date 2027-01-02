@@ -1,7 +1,7 @@
 {
  "name": "RanseiCragspurCave_B1F",
  "about": "CRAGSPUR CAVE below: a walk round a hole with no bottom",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiStoneCave"],
  "walls": false,

@@ -10,11 +10,11 @@
   {"what": "slide", "x": 31, "y": 25},
   {"what": "coloured blocks", "x": 12, "y": 23},
   {"what": "great ball", "x": 17, "y": 24},
-  {"what": "great ball", "x": 6, "y": 25},
+  {"what": "great ball", "x": 6, "y": 24},
   {"what": "great ball", "x": 35, "y": 18},
   {"what": "coloured blocks", "x": 28, "y": 8},
-  {"what": "heap of straw", "x": 10, "y": 30},
-  {"what": "heap of straw", "x": 24, "y": 31},
+  {"what": "heap of straw", "x": 9, "y": 30},
+  {"what": "heap of straw", "x": 23, "y": 31},
   {"what": "bench", "x": 18, "y": 11},
   {"what": "bench", "x": 24, "y": 11},
   {"what": "sign", "x": 33, "y": 36},
@@ -24,8 +24,8 @@
   {"what": "bush", "x": 7, "y": 34},
   {"what": "boulder", "x": 4, "y": 5},
   {"what": "small boulder", "x": 33, "y": 32},
-  {"what": "small boulder", "x": 18, "y": 35},
-  {"what": "pebbles", "x": 26, "y": 27}
+  {"what": "small boulder", "x": 18, "y": 36},
+  {"what": "pebbles", "x": 25, "y": 27}
  ],
  "exits": [
   {"side": "down", "from": 30, "to": 32}

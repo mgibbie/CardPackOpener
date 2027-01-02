@@ -1,7 +1,7 @@
 {
  "name": "RanseiMysteriousRuins_Hall",
  "about": "the MYSTERIOUS RUINS: a hall of old pale stone, two rows of pillars, each pair sunk deeper than the last",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiSunkenRuins"],
  "walls": false,

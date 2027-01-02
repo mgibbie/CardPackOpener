@@ -1,7 +1,7 @@
 {
  "name": "RanseiAuroraRavine_FallCave",
  "about": "the hollow behind the fall: wet stone, an old door",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiMine"],
  "walls": false,

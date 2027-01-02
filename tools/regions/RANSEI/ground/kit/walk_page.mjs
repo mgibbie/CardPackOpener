@@ -13,6 +13,7 @@
 //   joins    over each border and through each door between two laid maps, both ways, with key presses; a border's two pictures
 //            (the last square before it, the first behind it) are laid over each other: `jump` is the share of the picture that differs
 //   ways     on each outdoor map from the fly landing or the first mark to each other mark and opening that the finished story can reach
+//   rooms    the same as ways, in every house, hall and cave
 //   steps    over each ledge and by each stair (ground of height 0 between two heights) of the outdoor maps, one press at a time
 //   swim     along the route in --route ([[map, x, y] or [map, mark], ...], a fourth "put" sets the player down there; "none" for no
 //            route), by SURF and WATERFALL; then the ROCK CLIMB faces of chokes.json (they need `climb` in the map's JSON)
@@ -47,7 +48,7 @@ const near = (M, x, y, water = false) => { let best = null; for (let b = 0; b < 
 
 const mv = id => ({ id, name: id.toUpperCase(), pp: 20, maxPp: 20 }), species = read('overworld/data/species_battle.json');
 const mon = (speciesId, moves) => { const s = (species.species || species)[speciesId]; return { speciesId, name: speciesId.toUpperCase(), level: 100, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 400, atk: 300, def: 300, spa: 300, spd: 300, spe: 300 }, maxHP: 400, curHP: 400, exp: 0, moves: moves.map(mv), sprite: s.sprite, num: s.num }; };
-const LIVE = ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH'], first = maps.find(m => m.name === 'RanseiCaboPoco') || maps[0], start = near(loadMap(first.id), 30, 20);
+const LIVE = ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH'], first = maps.find(m => m.name === 'RanseiAurora') || maps[0], start = near(loadMap(first.id), 30, 20);
 const climbs = S.links.filter(l => l.kind === 'climb').map(l => ({ map: l.from.split(' ')[0], foot: l.from.split(' ')[1], top: l.to.split(' ')[1] }));
 const serve = u => {
 	if (u === '/overworld/regions_extra.json') return JSON.stringify([...read('overworld/regions_extra.json').filter(r => r.region !== 'RANSEI'), { region: 'RANSEI', stem: 'Ransei', after: 'SINNOH', open: true, gates: {}, badges: [], fly: [], first: [], last: [], arrive: { map: first.id, file: first.name, x: start[0], y: start[1], captain: [start[0], start[1]], label: 'RANSEI' } }]);
@@ -137,9 +138,10 @@ const DO = {
 		}
 		return log;
 	},
-	async ways() {
+	async rooms() { return this.ways(m => !outdoors(m)); },
+	async ways(which = outdoors) {
 		const log = [];
-		for (const m of maps.filter(outdoors)) {
+		for (const m of maps.filter(which)) {
 			const M = loadMap(m.id), L = marks(m), s = Object.entries(L.spots), f = near(M, ...(L.spots['fly-landing'] || s.find(([, [x, y]]) => near(M, x, y)?.[2] < 2)?.[1] || [M.layout.width >> 1, M.layout.height >> 1]));
 			await put(m.id, f[0], f[1]); const limit = k => k === m.id; let n = 0;
 			const goals = s.map(([k, [x, y]]) => [k, { map: m.id, x, y, next: !openAt(M, x, y) || person(M, x, y) }]);

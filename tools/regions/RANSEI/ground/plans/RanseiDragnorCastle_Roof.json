@@ -1,7 +1,7 @@
 {
  "name": "RanseiDragnorCastle_Roof",
  "about": "the roof of DRAGNOR CASTLE: one bare round of stone with a rim of gold, a mast, and nothing above it but sky",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiDragnorGarden"],
  "stamps": [
   {"what": "mast", "x": 6, "y": 3},

@@ -1,7 +1,7 @@
 {
  "name": "RanseiCragspurCave_1F",
  "about": "CRAGSPUR CAVE: a great hall under the giant, two lesser halls, a cart track that ends in the air",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiStoneCave"],
  "walls": false,

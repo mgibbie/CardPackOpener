@@ -1,7 +1,7 @@
 {
  "name": "RanseiAviaCastle_Court",
  "about": "the court of AVIA CASTLE: white pillars in rows with cloud on both sides, wind socks that point at the door",
- "kind": "town",
+ "kind": "town", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiAviaField"],
  "stamps": [
   {"what": "castle", "x": 10, "y": 0, "name": "field-door"},

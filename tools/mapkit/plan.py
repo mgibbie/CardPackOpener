@@ -485,6 +485,10 @@ class Built:
     def _layout(self):
         p = self.plan
         border = p.d.get('map', {}).get('border') or p.sheet.border or [[1, 1], [1, 1]]
+        if isinstance(border, str):                                   # a letter: what lies past the edge is that ground (sky round a garden in the air, rock round a cave)
+            r = p.sheet.letters[border]
+            i = r['blob'][4] if 'blob' in r else r['fill'][0]
+            border = [[i, i], [i, i]]
         return {'id': p.layout_id, 'name': p.name + '_Layout', 'width': p.w, 'height': p.h, 'border_width': len(border[0]), 'border_height': len(border),
                 'primary_tileset': p.sheet.dress, 'secondary_tileset': p.secondary, 'border': border, 'game': p.game,
                 'map': [[gamedata.word(max(0, self.ids[y][x]), self.solid[y][x], self.elevations[y][x]) for x in range(p.w)] for y in range(p.h)]}

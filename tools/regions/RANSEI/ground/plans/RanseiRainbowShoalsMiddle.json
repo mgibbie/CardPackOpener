@@ -21,7 +21,7 @@
   {"what": "crate", "x": 30, "y": 2},
   {"what": "crate", "x": 31, "y": 2},
   {"what": "boulder", "x": 42, "y": 3},
-  {"what": "small boulder", "x": 28, "y": 7},
+  {"what": "small boulder", "x": 29, "y": 7},
   {"what": "small boulder", "x": 37, "y": 34},
   {"what": "pebbles", "x": 30, "y": 34},
   {"what": "bush", "x": 43, "y": 6},

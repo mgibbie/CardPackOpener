@@ -1,7 +1,7 @@
 {
  "name": "RanseiSpectraFloatingRock",
  "about": "SPECTRA FLOATING ROCK: seven slabs in a spiral, graves on the outer ones, a crystal with faces in the middle",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiSpiritRock"],
  "stamps": [
   {"what": "plate that leads away", "x": 15, "y": 27, "name": "way-out"},

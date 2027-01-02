@@ -1,7 +1,7 @@
 {
  "name": "RanseiDragnorSkyGarden",
  "about": "DRAGNOR SKY GARDEN: twelve blocks edged with gold round a middle one like the hours on a dial, a clock that has stopped",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiDragnorGarden"],
  "stamps": [
   {"what": "clock that has stopped", "x": 14, "y": 13},

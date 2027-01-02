@@ -1,7 +1,7 @@
 {
  "name": "RanseiSummitRoadSouth_Cave",
  "about": "the cave behind the wall of Summit Road: in at the foot of one terrace, out at the head of the next",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiStoneCave"],
  "walls": false,
  "stamps": [

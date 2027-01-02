@@ -6,7 +6,7 @@
  "sheet": ["hoenn", "RanseiMirrorBend"],
  "stamps": [
   {"what": "bridge in the water", "x": 13, "y": 22, "name": "reflected-bridge"},
-  {"what": "pink crystals", "x": 30, "y": 16},
+  {"what": "pink crystals", "x": 29, "y": 16},
   {"what": "pink crystal", "x": 6, "y": 23},
   {"what": "pink crystals", "x": 12, "y": 47},
   {"what": "pink crystal", "x": 39, "y": 43},
@@ -17,7 +17,7 @@
   {"what": "reeds", "x": 34, "y": 47},
   {"what": "reeds", "x": 11, "y": 10},
   {"what": "reeds", "x": 33, "y": 6},
-  {"what": "bench", "x": 21, "y": 34},
+  {"what": "bench", "x": 22, "y": 34},
   {"what": "low standing stone", "x": 30, "y": 27},
   {"what": "sign", "x": 4, "y": 24},
   {"what": "sign", "x": 41, "y": 16},

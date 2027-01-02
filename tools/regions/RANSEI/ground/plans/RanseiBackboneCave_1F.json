@@ -1,7 +1,7 @@
 {
  "name": "RanseiBackboneCave_1F",
  "about": "the BACKBONE CAVE: white ribs as thick as towers, a broad sheet of ice under them, two arms to the N",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiBackboneCave"],
  "walls": false,
  "stamps": [

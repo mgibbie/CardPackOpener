@@ -7,7 +7,7 @@
  "stamps": [
   {"what": "violet lantern", "x": 24, "y": 8},
   {"what": "violet lantern", "x": 20, "y": 22},
-  {"what": "violet lantern", "x": 38, "y": 21},
+  {"what": "violet lantern", "x": 38, "y": 22},
   {"what": "violet lantern", "x": 34, "y": 35},
   {"what": "violet lantern", "x": 16, "y": 53},
   {"what": "sign", "x": 25, "y": 3},
@@ -20,7 +20,7 @@
   {"what": "small boulder", "x": 42, "y": 22},
   {"what": "small boulder", "x": 20, "y": 39},
   {"what": "small boulder", "x": 30, "y": 61},
-  {"what": "pebbles", "x": 30, "y": 23},
+  {"what": "pebbles", "x": 30, "y": 22},
   {"what": "pebbles", "x": 18, "y": 57},
   {"what": "boulder", "x": 6, "y": 22},
   {"what": "boulder", "x": 46, "y": 52},

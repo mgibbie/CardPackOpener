@@ -1,7 +1,7 @@
 {
  "name": "RanseiMysteryRock",
  "about": "the MYSTERY ROCK: three broad slabs in the violet mist, a hollow rock of crystal on the last",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "O"},
  "sheet": ["hoenn", "RanseiDreamRock"],
  "stamps": [
   {"what": "plate that leads away", "x": 7, "y": 27, "name": "way-out"},

@@ -1,7 +1,7 @@
 {
  "name": "RanseiAncientCave_B1F",
  "about": "the ANCIENT CAVE below: three pits in a row, three boulders that fit them, fire on both sides",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiBoneCave"],
  "walls": false,
  "stamps": [

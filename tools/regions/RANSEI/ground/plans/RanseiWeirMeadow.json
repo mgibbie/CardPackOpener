@@ -7,7 +7,7 @@
  "stamps": [
   {"what": "otter of stone", "x": 12, "y": 8},
   {"what": "stone lantern", "x": 13, "y": 31},
-  {"what": "stone lantern", "x": 7, "y": 15},
+  {"what": "stone lantern", "x": 6, "y": 15},
   {"what": "stone lantern", "x": 12, "y": 46},
   {"what": "reeds", "x": 15, "y": 16},
   {"what": "reeds", "x": 4, "y": 27},
@@ -17,7 +17,7 @@
   {"what": "boulder", "x": 14, "y": 24},
   {"what": "small boulder", "x": 5, "y": 35},
   {"what": "small boulder", "x": 12, "y": 58},
-  {"what": "bush", "x": 7, "y": 7},
+  {"what": "bush", "x": 7, "y": 6},
   {"what": "bush", "x": 12, "y": 29},
   {"what": "bush", "x": 7, "y": 37},
   {"what": "pebbles", "x": 12, "y": 52},

@@ -52,6 +52,12 @@ for (const f of planFiles) {
 }
 none(strange, `every plan is the plan of a laid map (${planFiles.length})`);
 none([...drawings(laid)].filter(l => !planned.has(l)), 'and every laid map has its plan');
+// A map that joins no other is seen past its edge: rock round a cave, sky round a garden in the air, and no wood there.
+const wood = new Map(), woods = set => { if (!wood.has(set)) { const f = path.join(ROOT, 'tools/mapkit/sheets', set.replace('gTileset_', '').replace(/(?<!^)(?=[A-Z])/g, '_').toLowerCase() + '.json'), t = fs.existsSync(f) ? read(f).letters?.T : null; wood.set(set, new Set([t?.trees, ...Object.values(t?.mist || {})].filter(Boolean).flatMap(x => x.body.flat()))); } return wood.get(set); };
+none(places.filter(m => !m.joins.length && planned.has(m.layout)).map(m => [m, json(`plans/${planned.get(m.layout)}`).plan, json(`layouts/${m.layout}.json`)]).filter(([m, p, l]) => {
+	const edge = p[0] + p.at(-1) + p.map(r => r[0] + r.at(-1)).join(''), tree = i => woods(l.secondary_tileset).has(i) || [468, 469, 476, 477].includes(i);
+	return (m.kind === 'cave' || edge.includes('O')) && l.border.flat().some(w => tree(w & 1023));
+}).map(([m]) => short(m.name)), 'past the edge of a cave lies rock, and round a place in the sky more sky, no trees');
 // Small boulders one after another along an edge are a dotted line in the game.
 // An edge is shut by trees, deep water, a cliff or a group of stones of mixed size (Plans/regions/HISUI.md, "How an edge is shut"). Four in a row may stand.
 const ruled = [];

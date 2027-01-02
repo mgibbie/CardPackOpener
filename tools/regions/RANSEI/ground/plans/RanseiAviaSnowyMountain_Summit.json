@@ -6,7 +6,7 @@
  "stamps": [
   {"what": "steps out", "x": 8, "y": 19, "name": "way-down"},
   {"what": "eyrie", "x": 8, "y": 7},
-  {"what": "low standing stone", "x": 14, "y": 9},
+  {"what": "low standing stone", "x": 12, "y": 9},
   {"what": "small boulder", "x": 6, "y": 17},
   {"what": "small boulder", "x": 13, "y": 4},
   {"what": "boulder", "x": 6, "y": 3},

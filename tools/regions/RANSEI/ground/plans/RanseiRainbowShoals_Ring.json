@@ -1,17 +1,17 @@
 {
  "name": "RanseiRainbowShoals_Ring",
  "about": "inside the ring of pillars: a round floor of sand, five old offerings in a bow",
- "kind": "wild place",
+ "kind": "wild place", "map": {"border": "p"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiRainbowShoals"],
  "stamps": [
   {"what": "steps out", "x": 4, "y": 11, "name": "way-out"},
   {"what": "offering of shells", "x": 4, "y": 3},
-  {"what": "offering of shells", "x": 5, "y": 2},
-  {"what": "offering of shells", "x": 7, "y": 2},
+  {"what": "offering of shells", "x": 6, "y": 2},
+  {"what": "offering of shells", "x": 6, "y": 1},
   {"what": "offering of shells", "x": 3, "y": 5},
   {"what": "offering of shells", "x": 9, "y": 5},
-  {"what": "small boulder", "x": 3, "y": 7},
+  {"what": "small boulder", "x": 3, "y": 6},
   {"what": "pebbles", "x": 8, "y": 7}
  ],
  "exits": [],

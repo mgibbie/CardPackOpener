@@ -1,7 +1,7 @@
 {
  "name": "RanseiBackboneCave_2F",
  "about": "the BACKBONE CAVE, the floor above: a fall that froze in the middle of falling, open water below it, the way up W of it",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiBackboneCave"],
  "walls": false,
  "stamps": [
@@ -11,7 +11,7 @@
   {"what": "white rib from the W", "x": 4, "y": 15},
   {"what": "white rib from the E", "x": 23, "y": 11},
   {"what": "needle of ice", "x": 9, "y": 16},
-  {"what": "needle of ice", "x": 18, "y": 10},
+  {"what": "needle of ice", "x": 19, "y": 10},
   {"what": "low white rib", "x": 8, "y": 20},
   {"what": "small boulder", "x": 9, "y": 11},
   {"what": "small boulder", "x": 21, "y": 14},

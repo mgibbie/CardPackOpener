@@ -1,7 +1,7 @@
 {
  "name": "RanseiSpectraCave_1F",
  "about": "SPECTRA CAVE: a square walk round a block of rock, the tombs of five lords, two rows of cold flames",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiGraveCave"],
  "walls": false,
  "stamps": [
@@ -18,7 +18,7 @@
   {"what": "pink floating flame", "x": 11, "y": 9},
   {"what": "pink floating flame", "x": 18, "y": 9},
   {"what": "floating flame", "x": 13, "y": 24},
-  {"what": "floating flame", "x": 17, "y": 24},
+  {"what": "floating flame", "x": 16, "y": 24},
   {"what": "grave", "x": 6, "y": 20},
   {"what": "round grave", "x": 23, "y": 20},
   {"what": "grave", "x": 24, "y": 17},

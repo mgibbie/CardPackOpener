@@ -1,7 +1,7 @@
 {
  "name": "RanseiAncientCave_1F",
  "about": "the ANCIENT CAVE: red rock between two lakes of fire, ribs as long as boats, a horned skull with steps down in its mouth",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiBoneCave"],
  "walls": false,
  "stamps": [
@@ -17,7 +17,7 @@
   {"what": "pebbles", "x": 20, "y": 20},
   {"what": "pebbles", "x": 12, "y": 13},
   {"what": "pebbles", "x": 29, "y": 23},
-  {"what": "glowing cracks (~)", "x": 22, "y": 16},
+  {"what": "glowing cracks (~)", "x": 21, "y": 16},
   {"what": "short glowing crack (~)", "x": 15, "y": 23},
   {"what": "short glowing crack (~)", "x": 33, "y": 13}
  ],

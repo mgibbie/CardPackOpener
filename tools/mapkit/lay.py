@@ -205,7 +205,10 @@ def _joined(board, c, rule):
         on = lambda x, y: board.under.get((min(board.w - 1, max(0, x)), min(board.h - 1, max(0, y))), board.at(x, y)) in joins
         ends = rule.get('edges')       # and it ends at the map's edge, where ground outdoors goes on. "ns": only above and below
         return (lambda x, y: (ends == 'ns' or 0 <= x < board.w) and 0 <= y < board.h and on(x, y)) if ends else on
-    return lambda x, y: board.at(x, y) in joins + '?B'
+    trees = board.sheet.letters.get('T', {}).get('mist', {})         # palms stand on their own sand ("stands"): it goes on under them without a rim
+    if not any('stands' in t for t in trees.values()):
+        return lambda x, y: board.at(x, y) in joins + '?B'
+    return lambda x, y: board.at(x, y) in joins + '?B' or c in trees.get(board.mist.get((x, y)), {}).get('stands', '')
 
 
 def rocks_in_sea(sheet):

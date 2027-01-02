@@ -1,7 +1,7 @@
 {
  "name": "RanseiMirageShore_StackCave",
  "about": "the cave in the stack: tide pools with a light in each",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiTideCave"],
  "walls": false,

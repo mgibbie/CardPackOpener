@@ -1,7 +1,7 @@
 {
  "name": "RanseiShrineOfTruth_Stair",
  "about": "the SHRINE OF TRUTH: a long white passage, white fires on both sides that go on as one climbs",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiWhiteShrine"],
  "walls": false,
  "stamps": [

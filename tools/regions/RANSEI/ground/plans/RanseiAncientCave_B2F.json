@@ -1,7 +1,7 @@
 {
  "name": "RanseiAncientCave_B2F",
  "about": "the bottom of the ANCIENT CAVE: a lake of fire, an island in it with one way across",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "sheet": ["hoenn", "RanseiBoneCave"],
  "walls": false,
  "stamps": [

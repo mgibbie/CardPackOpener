@@ -5,9 +5,9 @@
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiRainbowShoals"],
  "stamps": [
-  {"what": "boulder", "x": 39, "y": 29},
+  {"what": "boulder", "x": 38, "y": 29},
   {"what": "small boulder", "x": 56, "y": 29},
-  {"what": "small boulder", "x": 33, "y": 30},
+  {"what": "small boulder", "x": 33, "y": 29},
   {"what": "pebbles", "x": 12, "y": 29},
   {"what": "bush", "x": 36, "y": 30},
   {"what": "pillar in the sea", "x": 26, "y": 24},

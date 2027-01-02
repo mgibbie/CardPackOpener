@@ -1,7 +1,7 @@
 {
  "name": "RanseiIgnisCave_B1F",
  "about": "IGNIS CAVE below: two hot springs in the dark and a door of bronze",
- "kind": "cave",
+ "kind": "cave", "map": {"border": "C"},
  "moves": ["surf"],
  "sheet": ["hoenn", "RanseiIgnisCave"],
  "walls": false,

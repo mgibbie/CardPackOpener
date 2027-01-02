@@ -21,7 +21,7 @@
   {"what": "stone lantern", "x": 30, "y": 20},
   {"what": "stone lantern", "x": 36, "y": 20},
   {"what": "sign", "x": 5, "y": 46},
-  {"what": "boulder", "x": 21, "y": 36},
+  {"what": "boulder", "x": 20, "y": 36},
   {"what": "small boulder", "x": 19, "y": 17},
   {"what": "small boulder", "x": 22, "y": 52},
   {"what": "bush", "x": 17, "y": 24},
