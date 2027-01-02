@@ -47,7 +47,7 @@
   {"x": 35, "y": 4, "item": "TM074"},
   {"x": 28, "y": 38, "item": "TM053"}
  ],
- "marks": {"core": [19, 31]},
+ "marks": {"core": [19, 31], "fly-landing": [19, 33]},
  "areas": {"choke-amarys-ramp": [0, 12, 0, 14], "choke-carmine3": [0, 44, 0, 46]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

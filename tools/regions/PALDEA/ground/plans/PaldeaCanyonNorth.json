@@ -46,7 +46,7 @@
   {"x": 75, "y": 11, "item": "TM220"},
   {"x": 74, "y": 26, "item": "TM216"}
  ],
- "marks": {"rest": [45, 9]},
+ "marks": {"rest": [45, 9], "fly-landing": [45, 9]},
  "areas": {"choke-amarys-seam": [50, 0, 52, 0]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTTTT",

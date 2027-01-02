@@ -287,6 +287,8 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
         if 'reef in the surf' in q['what'] or 'needle of rock in the sea' in q['what']:
             w, h, _ = big.get(q['what'], (1, 1, (0, 0)))
             if any(not M.cells(u, v) or M.g[v][u] != 'w' for v in range(q['y'], q['y'] + h) for u in range(q['x'], q['x'] + w)): s.remove(q)
+    if a.get('flyAt'):
+        marks = {**(marks or {}), 'fly-landing': list(marks[a['flyAt']]) if isinstance(a['flyAt'], str) else a['flyAt']}
     need = {(p[0] + i, p[1]) for g in (people, items, hidden, signs) for p in g for i in (0,)} | {tuple(v[:2]) for v in (marks or {}).values()}
     for e in ex: need |= {{'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[e['side']] for i in range(e['from'], e['to'] + 1)}
     for q in s:

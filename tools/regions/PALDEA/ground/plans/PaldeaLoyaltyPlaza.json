@@ -38,7 +38,7 @@
  "signs": [
   {"x": 24, "y": 16, "name": "old-tale-1"}
  ],
- "marks": {"statues": [20, 17]},
+ "marks": {"statues": [20, 17], "fly-landing": [20, 18]},
  "areas": {"choke-crystal": [10, 0, 12, 0], "choke-kieran2-plaza": [34, 0, 36, 0]},
  "plan": [
   "TTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTT.dddTTT",

@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_SAVANNA_SOUTH","spots":{"plaza":[30,17],"rest":[64,24]},"doors":{"school-gate":{"at":[[86,24]],"from":"up"}},"areas":{"choke-carmine3-west":[0,16,0,18]},"edges":{"north":{"from":50,"to":55},"west":{"from":16,"to":18}}}
+{"layout":"LAYOUT_PALDEA_SAVANNA_SOUTH","spots":{"plaza":[30,17],"rest":[64,24],"fly-landing":[64,24]},"doors":{"school-gate":{"at":[[86,24]],"from":"up"}},"areas":{"choke-carmine3-west":[0,16,0,18]},"edges":{"north":{"from":50,"to":55},"west":{"from":16,"to":18}}}

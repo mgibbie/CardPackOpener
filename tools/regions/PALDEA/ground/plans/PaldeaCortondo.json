@@ -84,7 +84,7 @@
   {"x": 28, "y": 10, "name": "gym-sign"},
   {"x": 27, "y": 31, "name": "town-sign"}
  ],
- "marks": {"center": [31, 26], "katy": [37, 13]},
+ "marks": {"center": [31, 26], "katy": [37, 13], "fly-landing": [31, 26]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

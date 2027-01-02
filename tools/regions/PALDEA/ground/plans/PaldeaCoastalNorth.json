@@ -38,7 +38,7 @@
   {"x": 80, "y": 7, "item": "TM215"},
   {"x": 53, "y": 24, "item": "TM075"}
  ],
- "marks": {"plaza": [40, 20], "rest": [86, 23]},
+ "marks": {"plaza": [40, 20], "rest": [86, 23], "fly-landing": [86, 23]},
  "areas": {"choke-amarys-coast": [0, 12, 0, 14]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

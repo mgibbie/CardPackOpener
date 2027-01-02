@@ -91,7 +91,7 @@
   {"x": 25, "y": 18, "name": "village-sign"},
   {"x": 40, "y": 26, "name": "gym-sign"}
  ],
- "marks": {"center": [22, 13], "stage": [18, 24], "graves": [38, 9]},
+ "marks": {"center": [22, 13], "stage": [18, 24], "graves": [38, 9], "fly-landing": [22, 13]},
  "areas": {"choke-ryme": [49, 28, 49, 30], "choke-ryme-peak": [49, 8, 49, 10]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

@@ -131,7 +131,7 @@
   {"x": 72, "y": 28, "name": "east-sign"},
   {"x": 52, "y": 35, "name": "court-sign"}
  ],
- "marks": {"west-center": [25, 35], "east-center": [66, 22], "fountain": [39, 26]},
+ "marks": {"west-center": [25, 35], "east-center": [66, 22], "fountain": [39, 26], "fly-landing": [25, 35]},
  "areas": {"choke-treasure-west": [1, 24, 1, 26], "choke-giacomo-east": [77, 24, 77, 26], "choke-league": [58, 35, 58, 35]},
  "plan": [
   "ppppp.TTTTTTTTTTTTTTTTTTTTTTTTTTTT..########..TTTTTTTTTTTTTTTTTTTTTTTTTTTT.ppppp",

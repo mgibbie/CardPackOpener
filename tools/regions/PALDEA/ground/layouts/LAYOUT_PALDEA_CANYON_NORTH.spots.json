@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_CANYON_NORTH","spots":{"rest":[45,9]},"doors":{"cavern":{"at":[[65,9]],"from":"up"}},"areas":{"choke-amarys-seam":[50,0,52,0]},"edges":{"east":{"from":14,"to":16},"north":{"from":50,"to":52},"south":{"from":30,"to":35}}}
+{"layout":"LAYOUT_PALDEA_CANYON_NORTH","spots":{"rest":[45,9],"fly-landing":[45,9]},"doors":{"cavern":{"at":[[65,9]],"from":"up"}},"areas":{"choke-amarys-seam":[50,0,52,0]},"edges":{"east":{"from":14,"to":16},"north":{"from":50,"to":52},"south":{"from":30,"to":35}}}

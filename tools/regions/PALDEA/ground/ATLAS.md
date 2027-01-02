@@ -179,7 +179,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: up to POCO_PATH, 33 to 35, offset 12, trodden earth; up to INLET_BEACH, 4 to 6, offset -20, pale sand; left to SOUTH_SEA_PALMS, 35 to 37, offset 0, water
   - doors: `your-house-1f-door` to CABO_POCO_YOUR_HOUSE_1F `mat`; `fishers-house-door` to CABO_POCO_FISHERS_HOUSE `mat`; `nemonas-house-door` to CABO_POCO_NEMONAS_HOUSE `mat`
   - holds: the lane of cobbles from the landlady's house in the SW past a small square to NEMONA's gate in the NE, two or three wide; SW: your lodging, a house with an upper floor (TM049 on its roof), a garden with a white fence; a second house; the square with a well of flowers, benches, lamps; NE: the villa (10 x 7) with a hedged garden, a pool, parasols, and on the beach side the battle court (10 x 6), whose S edge looks over the sea; the staff of the house at the gate; the beach along the S and up the W side: palms, parasols, boulders; a stair from the ledge; the captain; the S.S. ANNE is said to lie out of sight; GREAT BALL, POTION, ANTIDOTE; a rare thing on an islet with one palm, by SURF
-  - spots: `captain`, `choke-dondozo-sea`, `choke-grotto-canyon`, `choke-nemona1`, `clavell`, `court`, `gate-staff`, `islet`, `landlady`, `nemona`, `roof-tm`, `wake`
+  - spots: `captain`, `choke-dondozo-sea`, `choke-grotto-canyon`, `choke-nemona1`, `clavell`, `court`, `fly-landing`, `gate-staff`, `islet`, `landlady`, `nemona`, `roof-tm`, `wake`
 - **PaldeaInletBeach** (field, 32 x 30, `PaldeaHeadland`, opens after step 1). Remember: a black mouth in the cliff with the sea running into it. Shape: a cove between two heads, its beach drawn up to the cave like a tongue.
   - joins: down to CABO_POCO, 24 to 26, offset 20, pale sand; right to POCO_PATH, 18 to 22, offset 0, ledges one jumps down
   - doors: `grotto-mouth` to INLET_GROTTO `way-out`
@@ -239,7 +239,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to VALLEY, 12 to 15, offset -20, trodden earth; up to STAIR_ROAD, 17 to 20, offset -15, trodden earth
   - doors: `grandmothers-house-door` to LOS_PLATOS_GRANDMOTHERS_HOUSE `mat`; `bakers-house-door` to LOS_PLATOS_BAKERS_HOUSE `mat`; `potters-house-door` to LOS_PLATOS_POTTERS_HOUSE `mat`; `farmers-house-door` to LOS_PLATOS_FARMERS_HOUSE `mat`; `cafe-door` to LOS_PLATOS_CAFE `mat`; `study-house-door` to LOS_PLATOS_STUDY_HOUSE `mat`
   - holds: the street bent like a bow, 3 to 4 wide, from the S road to the N road; a square in the bend; the CENTER at the E end of the square, two free tiles before it; duck pond in the NW with benches, lily pads, a white fence; six cream houses, no two beside each other alike; the cafe with three parasols; orange trees, plane trees, pots, crates; the lookout wall in the N, towards the Academy; TM085
-  - spots: `center`, `lookout`, `nemona`
+  - spots: `center`, `fly-landing`, `lookout`, `nemona`
 
 ### S5. the lakes, the ruins, the stair road
 
@@ -293,7 +293,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to STAIR_ROAD, 39 to 41, offset 15, white stone stairs; up to MESAGOZA_STAIR, 37 to 42, offset 15, worn stone slabs; left to AREA_TWO, 24 to 26, offset 4, white stone stairs; right to AREA_THREE, 24 to 26, offset 0, white stone stairs
   - doors: `bakery-door` to MESAGOZA_BAKERY `mat`; `deli-door` to MESAGOZA_DELI `mat`; `delibird-presents-door` to MESAGOZA_DELIBIRD_PRESENTS `mat`; `chansey-supply-door` to MESAGOZA_CHANSEY_SUPPLY `mat`; `boutique-door` to MESAGOZA_BOUTIQUE `mat`; `hair-salon-door` to MESAGOZA_HAIR_SALON `mat`; `west-flat-door` to MESAGOZA_WEST_FLAT `mat`; `east-flat-door` to MESAGOZA_EAST_FLAT `mat`; `sandwich-bar-door` to MESAGOZA_SANDWICH_BAR `mat`; `court-door` to MESAGOZA_COURT `mat`
   - holds: a moat on three sides, a quay of white stone inside it; the south bridge, the west bridge, the east bridge; the avenue, six wide, from the south bridge over the fountain square to the foot of the stair; the long street from bridge to bridge; two CENTERs, one in the west quarter, one in the east; SE: the arcade that leads to the battle court, a star in the paving before it; market stalls in the SW, a park with a pond in the W; nine doors of shops and flats under awnings and balconies; TM128, TM019, NUGGET
-  - spots: `choke-giacomo-east`, `choke-league`, `choke-treasure-west`, `east-center`, `fountain`, `west-center`
+  - spots: `choke-giacomo-east`, `choke-league`, `choke-treasure-west`, `east-center`, `fly-landing`, `fountain`, `west-center`
   - seams: AREA_TWO_SOUTH: the moat of the city, a weir across it; STONY_CLIFFS: the moat of the city and the back of the cliffs
   - water over the border: left 6 to 23, water that runs on, beside an open road
 - **PaldeaMesagoza_Court** (roof, 24 x 20, `PaldeaMesagoza`, opens after step 24). Remember: a court for battles under the open sky, ringed by white balustrades and orange trees. Shape: a square with a balustrade in it, one gate in the S.
@@ -359,7 +359,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to AREA_TWO, 8 to 12, offset -15, trodden earth
   - doors: `league-door` to LEAGUE_HALL `mat`; `cave-mouth` to LEAGUE_CAVE `top`
   - holds: the avenue from the cave's mouth in the S to the vault in the N, hedges and cypresses on both sides, a ring in its middle; a CENTER in the SE; the red wall along the N; TM132 behind the hall's corner
-  - spots: `center`, `official`
+  - spots: `center`, `fly-landing`, `official`
 - **PaldeaLeague_Roof** (roof, 20 x 18, `PaldeaAcademy`, opens after step 23). Remember: a battle court under nothing but the sky. Shape: a square of white stone with a balustrade round it.
   - doors: `mat` to LEAGUE_BATTLE_ROOM `stairs-up`
   - holds: one floor, a balustrade, the steps down in the S
@@ -456,7 +456,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to AREA_TWO, 26 to 30, offset -10, grass; down to AREA_TWO_ORCHARD, 22 to 25, offset 5, trodden earth
   - doors: `gym-door` to CORTONDO_GYM `mat`; `bakery-door` to CORTONDO_BAKERY `mat`; `deli-door` to CORTONDO_DELI `mat`; `patisserie-door` to CORTONDO_PATISSERIE `mat`; `millers-house-door` to CORTONDO_MILLERS_HOUSE `mat`; `pickers-house-door` to CORTONDO_PICKERS_HOUSE `mat`; `coopers-house-door` to CORTONDO_COOPERS_HOUSE `mat`
   - holds: the GYM, the court, the mill and the cake shop above, the market and the CENTER below; yellow parasols, barrels, crates; BIG ROOT, TM037
-  - spots: `center`, `katy`
+  - spots: `center`, `fly-landing`, `katy`
   - seams: WEST_MILLS: trees on the corner of the village's hill; SEGIN_CAMP: the back of the village's hill, trees
 
 ### T2. the olives
@@ -581,7 +581,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to AREA_THREE, 22 to 24, offset 0, white stone stairs; up to EAST_SLOPES, 50 to 52, offset 20, white stone stairs
   - doors: `gym-door` to ARTAZON_GYM `mat`; `bakery-door` to ARTAZON_BAKERY `mat`; `deli-door` to ARTAZON_DELI `mat`; `mart-door` to ARTAZON_MART `mat`; `painters-house-door` to ARTAZON_PAINTERS_HOUSE `mat`; `gardeners-house-door` to ARTAZON_GARDENERS_HOUSE `mat`
   - holds: the round plaza with the great shell; the hedge maze N, TM026 in its heart; the GYM and the court S, the CENTER W of the plaza; a pool SW, sunflowers SE, statues; the north gate, 3 wide
-  - spots: `brassius`, `center`, `choke-brassius`
+  - spots: `brassius`, `center`, `choke-brassius`, `fly-landing`
   - seams: STONY_CLIFFS: the back of the cliffs, trees of the town; STONY_PLATEAU: the drop from the plateau, trees of the town under it; EAST_GULLY: the back of the gully, trees of the town
 
 ### V2. the STONY CLIFFS
@@ -680,7 +680,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to EAST_SHELF, 44 to 46, offset 20, trodden earth; up to SKYLINE_COAST, 20 to 22, offset 0, trodden earth; right to EAST_SEA_PIER, 30 to 32, offset 0, water
   - doors: `gym-door` to LEVINCIA_GYM `mat`; `supermarket-door` to LEVINCIA_SUPERMARKET `mat`; `deli-door` to LEVINCIA_DELI `mat`; `boutique-door` to LEVINCIA_BOUTIQUE `mat`; `north-tower-door` to LEVINCIA_NORTH_TOWER `mat`; `stream-tower-door` to LEVINCIA_STREAM_TOWER `mat`; `bolt-tower-door` to LEVINCIA_BOLT_TOWER `mat`; `south-tower-door` to LEVINCIA_SOUTH_TOWER `mat`
   - holds: the N quarter: a CENTER, two towers, shops, the gate to the cape; a canal with a bridge and an island in its middle; the S quarter: the GYM and its court, a CENTER, towers; the pier with five blue halls, the gap in the sea wall
-  - spots: `center-north`, `center-south`, `choke-dondozo-sea`, `choke-iono`, `iono`, `island`, `pier`
+  - spots: `center-north`, `center-south`, `choke-dondozo-sea`, `choke-iono`, `fly-landing`, `iono`, `island`, `pier`
   - seams: EAST_BEACH: the sea wall of the city; QUARRY: the wood behind the city; EAST_SEA_CAPE: the sea wall; EAST_SEA_BEACH: the sea wall
 - **PaldeaLevincia_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 11). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
   - doors: `field-door` to LEVINCIA_STUDIO `mat`; `mat` to LEVINCIA `gym-door`
@@ -740,7 +740,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to QUARRY, 19 to 24, offset -20, grass; left to DALIZAPA_EAST, 14 to 16, offset 0, trodden earth
   - doors: `mart-door` to ZAPAPICO_MART `mat`; `miners-house-door` to ZAPAPICO_MINERS_HOUSE `mat`; `collectors-house-door` to ZAPAPICO_COLLECTORS_HOUSE `mat`
   - holds: the pit wheel NW; a CENTER, a MART, two houses; coal heaps, trucks on rails; the fence across the road W, 3 wide
-  - spots: `center`, `choke-atticus`, `wheel`
+  - spots: `center`, `choke-atticus`, `fly-landing`, `wheel`
   - seams: TAGTREE_THICKET: the thicket, no way through
 - **PaldeaZapapico_Mart** (shop, 13 x 10, `PaldeaInShop`, opens after step 12). Remember: boxes to the ceiling, and in the window the thing everybody wants.
   - doors: `mat` to ZAPAPICO `mart-door`
@@ -799,7 +799,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to WEST_CANYON, 15 to 17, offset -15, trodden earth; up to MOOR_SOUTH, 53 to 58, offset 45, grass; left to ASADO_EAST, 21 to 23, offset 0, trodden earth
   - doors: `gym-door` to CASCARRAFA_GYM `mat`; `mart-door` to CASCARRAFA_MART `mat`; `deli-door` to CASCARRAFA_DELI `mat`; `boutique-door` to CASCARRAFA_BOUTIQUE `mat`; `tilers-house-door` to CASCARRAFA_TILERS_HOUSE `mat`; `ribbon-house-door` to CASCARRAFA_RIBBON_HOUSE `mat`
   - holds: a fountain on the top terrace, two falls, a round pool; a CENTER N, a CENTER SW; the GYM SE and its court; a MART, a deli, a boutique, two houses; three gates: S, W (a warden) and N
-  - spots: `center-north`, `center-south`, `choke-larry-west`, `fountain`, `kofu`
+  - spots: `center-north`, `center-south`, `choke-larry-west`, `fly-landing`, `fountain`, `kofu`
   - seams: CLIFFS: the city wall, trees along it
 - **PaldeaCascarrafa_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 14). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
   - doors: `field-door` to CASCARRAFA_BASIN `mat`; `mat` to CASCARRAFA `gym-door`
@@ -850,7 +850,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to DALIZAPA_WEST, 31 to 33, offset 20, trodden earth; left to RIVER_MOOR, 20 to 22, offset -10, trodden earth; up to GLASEADO_WEST, 46 to 48, offset 0, trodden earth
   - doors: `gym-door` to MEDALI_GYM `mat`; `eatery-door` to MEDALI_EATERY `mat`; `mart-door` to MEDALI_MART `mat`; `deli-door` to MEDALI_DELI `mat`; `north-flat-door` to MEDALI_NORTH_FLAT `mat`; `south-flat-door` to MEDALI_SOUTH_FLAT `mat`; `cooks-house-door` to MEDALI_COOKS_HOUSE `mat`
   - holds: the TREASURE EATERY in the middle; a CENTER E, the GYM W, a court, a park; a MART, a deli, three houses; three gates: W, E and N, a neck at each
-  - spots: `center`, `choke-tulip`, `court`, `eatery`
+  - spots: `center`, `choke-tulip`, `court`, `eatery`, `fly-landing`
   - seams: TERRACES: the edge of the plateau, trees on it; MOOR_SOUTH: the edge of the plateau, trees on it; SNOW_STAIR: the edge of the plateau
 - **PaldeaMedali_Yard** (roof, 24 x 20, `PaldeaMedali`, opens after step 15). Remember: the yard behind the eatery and the GYM, where the tables are pushed aside and a court comes out. Shape: a paved yard in a hedge, tables along both sides, the way in S.
   - doors: `mat` to MEDALI_GYM `field-door`
@@ -891,7 +891,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to ROUND_BAY, 17 to 22, offset -10, grass; down to ASADO_WEST, 18 to 20, offset -25, trodden earth; left to WEST_SEA_PORT, 22 to 24, offset 0, water
   - doors: `auction-door` to PORTO_MARINADA_AUCTION `mat`; `deli-door` to PORTO_MARINADA_DELI `mat`; `supply-door` to PORTO_MARINADA_SUPPLY `mat`; `quay-flat-door` to PORTO_MARINADA_QUAY_FLAT `mat`; `fishers-house-door` to PORTO_MARINADA_FISHERS_HOUSE `mat`
   - holds: the auction hall; the lighthouse N; a quay with boats and cranes; a deli, a shop, two houses; two gates: E, and S with a warden, 3 wide
-  - spots: `choke-dondozo-harbour`, `choke-larry-port`, `kofu`, `quay`
+  - spots: `choke-dondozo-harbour`, `choke-larry-port`, `fly-landing`, `kofu`, `quay`
   - seams: ASADO_EAST: the red cliff behind the port; WEST_SEA_BAY: the mole of the port and a reef
 - **PaldeaPortoMarinada_Auction** (roof, 24 x 20, `PaldeaMarinada`, opens after step 14). Remember: a stone floor wet from ice, a desk, a hammer, and hands in the air. Shape: a stone floor with stalls on both sides and the block N, the way in S.
   - doors: `mat` to PORTO_MARINADA `auction-door`
@@ -950,7 +950,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to SIX_TOWER, 26 to 31, offset 0, grass; left to SIX_COAST, 26 to 31, offset 10, grass
   - doors: `gym-door` to ALFORNADA_GYM `mat`; `mart-door` to ALFORNADA_MART `mat`; `bakery-door` to ALFORNADA_BAKERY `mat`; `potters-house-door` to ALFORNADA_POTTERS_HOUSE `mat`; `glazers-house-door` to ALFORNADA_GLAZERS_HOUSE `mat`; `shepherds-house-door` to ALFORNADA_SHEPHERDS_HOUSE `mat`
   - holds: three shelves of white rock, steps between them; the CENTER at the W end, the GYM in the NE, the court and a pillar at the top; a kiln with its jars, a pool, a children's corner E; the way W to the coast, the way E to the heath
-  - spots: `center`, `kiln`, `tulip`
+  - spots: `center`, `fly-landing`, `kiln`, `tulip`
   - seams: WEST_ROAD: the cliff over the town, trees at its foot
 
 ### X2. the coast of the heath
@@ -1021,7 +1021,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to GLASEADO_WEST, 20 to 25, offset -10, trodden snow; right to GLASEADO_SOUTH, 28 to 30, offset 20, trodden earth; right to GLASEADO_PEAK, 8 to 10, offset -40, trodden earth
   - doors: `gym-door` to MONTENEVERA_GYM `mat`; `deli-door` to MONTENEVERA_DELI `mat`; `supply-door` to MONTENEVERA_SUPPLY `mat`; `singers-house-door` to MONTENEVERA_SINGERS_HOUSE `mat`; `lantern-house-door` to MONTENEVERA_LANTERN_HOUSE `mat`
   - holds: the stage; the GYM SE, a CENTER N; a hill of graves; a deli, a shop, two houses; COVERT CLOAK, DUSK STONE, TM095
-  - spots: `center`, `choke-ryme`, `choke-ryme-peak`, `graves`, `stage`
+  - spots: `center`, `choke-ryme`, `choke-ryme-peak`, `fly-landing`, `graves`, `stage`
   - seams: GLASEADO_ICE_LAKE: firs on the ridge; BLOOM_BAY: the ridge behind the village, trees
 - **PaldeaMontenevera_Graves** (roof, 24 x 20, `PaldeaMontenevera`, opens after step 18). Remember: a court between old graves, lit by paper. Shape: a paved court, graves in rows on both sides, the way in S.
   - doors: `mat` to MONTENEVERA_GYM `field-door`
@@ -1356,7 +1356,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaLoyaltyPlaza** (field, 40 x 30, `PaldeaRicefield`, opens after step 36). Remember: three stone heroes with their backs to the mountain. Shape: a paved terrace with a ring path, red gates on every side.
   - joins: right to MOSSUI, 14 to 16, offset 0, trodden earth; down to APPLE_HILLS, 16 to 21, offset -20, trodden earth; left to WISTFUL_SOUTH, 3 to 8, offset -50, trodden earth; up to LOYALTY_YARD, 10 to 12, offset 0, trodden earth; up to ONI_SOUTH, 34 to 36, offset 30, trodden earth
   - holds: the three statues; the first signboard; TM175
-  - spots: `choke-crystal`, `choke-kieran2-plaza`, `statues`
+  - spots: `choke-crystal`, `choke-kieran2-plaza`, `fly-landing`, `statues`
 - **PaldeaLoyaltyYard** (field, 24 x 20, `PaldeaRicefield`, opens after step 40). Remember: a small shrine in the shadow of a wall. Shape: a small court, the shrine at its N end.
   - joins: down to LOYALTY_PLAZA, 10 to 12, offset 0, trodden earth
   - holds: the small shrine
@@ -1372,7 +1372,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to KITAKAMI_ROAD, 30 to 32, offset 0, trodden earth; left to APPLE_HILLS, 38 to 40, offset 30, trodden earth; left to LOYALTY_PLAZA, 14 to 16, offset 0, trodden earth; right to REVELERS_ROAD, 26 to 28, offset 0, trodden earth; up to ONI_SOUTH, 22 to 24, offset -10, trodden earth
   - doors: `center-door` to MOSSUI_COMMUNITY_CENTER `mat`; `peachys-door` to MOSSUI_PEACHYS `mat`; `kieran-door` to MOSSUI_KIERANS_HOUSE `mat`; `radish-house-door` to MOSSUI_RADISH_HOUSE `mat`; `well-house-door` to MOSSUI_WELL_HOUSE `mat`; `hill-house-door` to MOSSUI_HILL_HOUSE `mat`
   - holds: a CENTER; the COMMUNITY CENTER, PEACHY'S, the farm of KIERAN and CARMINE; three farms; TM173, TM128, TM036, TM177
-  - spots: `center`, `choke-kieran1`, `choke-kieran1-hill`, `choke-kieran2`, `choke-kieran2-mountain`
+  - spots: `center`, `choke-kieran1`, `choke-kieran1-hill`, `choke-kieran2`, `choke-kieran2-mountain`, `fly-landing`
   - seams: KITAKAMI_HALL: the hill behind the town, cedars
 - **PaldeaMossui_CommunityCenter** (hall, 21 x 13, `PaldeaInKita`, opens after step 35). Remember: a hall of old wood that smells of tea.
   - doors: `guest-door` to MOSSUI_GUEST_ROOM `mat`; `mat` to MOSSUI `center-door`
@@ -1478,7 +1478,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to ONI_SOUTH, 14 to 16, offset -20, trodden earth; up to FELLHORN_GORGE, 34 to 36, offset 0, trodden earth; down to REVELERS_ROAD, 30 to 32, offset 20, trodden earth
   - doors: `waterhead` to CHILLING_WATERHEAD `east`; `ring-gate` to MURAMASA_LANDING `steps`; `drum-door` to KITAKAMI_HALL_DRUM_HOUSE `mat`
   - holds: the shrine of the TEAL MASK; stalls; the drum house; TM130, TM003; wild: behind the shrine HOOTHOOT, MORPEKO, VOLBEAT, ILLUMISE; rare SKOWL
-  - spots: `choke-masamune`, `choke-okidogi-shrine`, `choke-okidogi-steps`, `shrine`
+  - spots: `choke-masamune`, `choke-okidogi-shrine`, `choke-okidogi-steps`, `fly-landing`, `shrine`
   - seams: MOSSUI: the hill behind the town, cedars; MOSSFELL_RIVER: bamboo on a wall of rock
 - **PaldeaKitakamiHall_DrumHouse** (hall, 15 x 11, `PaldeaInKita`, opens after step 38). Remember: drums as high as a man.
   - doors: `mat` to KITAKAMI_HALL `drum-door`
@@ -1592,7 +1592,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaBlueberryDeck** (field, 30 x 22, `PaldeaBluedeck`, opens after step 54). Remember: steel, gulls, and sea on every side. Shape: a round steel deck in the sea, a lift house in its middle, a pier S.
   - doors: `lift-door` to BLUEBERRY_HALL `mat`
   - holds: the lift; the pier with the captain
-  - spots: `captain`
+  - spots: `captain`, `fly-landing`
 - **PaldeaBlueberryHall** (hall, 31 x 19, `PaldeaInBlueberry`, opens after step 54). Remember: a round floor, blue and white, and fish behind the glass.
   - doors: `gates` to SAVANNA_SOUTH `school-gate`; `terminal-door` to BLUEBERRY_CORRIDOR `mat`; `club-door` to BLUEBERRY_CLUB_ROOM `mat`; `mat` to BLUEBERRY_DECK `lift-door`
   - holds: a desk; the TERARIUM gates; the club room's door
@@ -1624,7 +1624,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: up to SAVANNA_NORTH, 50 to 55, offset 20, trodden earth; left to CANYON_SOUTH, 16 to 18, offset 0, trodden earth
   - doors: `school-gate` to BLUEBERRY_HALL `gates`
   - holds: the plaza of CRISPIN; the gate of the school; a rest stop; TM067, TM069, TM074, TM229; wild: CHANSEY, ELECTABUZZ, MAGMAR, SMEARGLE, DEERLING, LITLEO, VULLABY, RUFFLET, RELLOR, DEWPIDER; rare RAITORA
-  - spots: `choke-carmine3-west`, `plaza`, `rest`
+  - spots: `choke-carmine3-west`, `fly-landing`, `plaza`, `rest`
   - seams: TERARIUM_PLAZA: glass and steel
 - **PaldeaBlueberryCorridor_YourRoom** (house, 9 x 8, `PaldeaInBlueberry`, opens after step 54). Remember: a bed under a round window.
   - doors: `mat` to BLUEBERRY_CORRIDOR `your-room-door`
@@ -1649,7 +1649,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaTerariumPlaza** (field, 40 x 60, `PaldeaTeraplaza`, opens after step 57). Remember: a crystal as big as a house hangs over everything. Shape: a round court on white steps, a ramp to each corner.
   - joins: left to POLAR_SOUTH, 12 to 14, offset 0, trodden earth; right to COASTAL_SOUTH, 12 to 14, offset 0, trodden earth; left to CANYON_NORTH, 44 to 46, offset 30, trodden earth; right to SAVANNA_NORTH, 44 to 46, offset 30, trodden earth
   - holds: the great crystal; SYNCLAIRE's corner; TM171, TM074, TM053
-  - spots: `choke-amarys-ramp`, `choke-carmine3`, `core`
+  - spots: `choke-amarys-ramp`, `choke-carmine3`, `core`, `fly-landing`
   - seams: POLAR_NORTH: glass and steel; COASTAL_NORTH: glass and steel; CANYON_SOUTH: glass and steel; SAVANNA_SOUTH: glass and steel
 - **PaldeaChargestoneUpper** (cave, 50 x 40, `PaldeaChargestone`, opens after step 58). Remember: stones as big as houses that hum. Shape: one great stone in the middle, a way round it on both sides.
   - doors: `stair` to CHARGESTONE_LOWER `stair`; `cold-end` to POLAR_SOUTH `cavern`; `south` to CANYON_NORTH `cavern`
@@ -1668,7 +1668,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaPolarNorth** (field, 100 x 40, `PaldeaTerrapolar`, opens after step 59). Remember: a cold sea under a painted sky. Shape: a sea with ice islands in the middle, a shore round it.
   - joins: right to COASTAL_NORTH, 12 to 14, offset 0, trodden earth; down to POLAR_SOUTH, 60 to 65, offset 0, trodden earth
   - holds: the plaza of DRAYTON; ice islands; TM222, TM209, TM212, TM087; wild: SEEL, LAPRAS, QWILFISH, SNOVER, CUBCHOO, SNUBBULL, HORSEA, CRABOMINABLE, SOLOSIS, DURALUDON; rare PUFLUFF
-  - spots: `plaza`
+  - spots: `fly-landing`, `plaza`
   - seams: TERARIUM_PLAZA: glass and steel
 - **PaldeaPolarSouth** (field, 80 x 30, `PaldeaTerrapolar`, opens after step 59). Remember: a round mountain of snow. Shape: a mountain in three rings W, a valley E.
   - joins: up to POLAR_NORTH, 60 to 65, offset 0, trodden earth; right to TERARIUM_PLAZA, 12 to 14, offset 0, trodden earth; down to CANYON_NORTH, 50 to 52, offset 0, trodden earth
@@ -1685,7 +1685,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to POLAR_NORTH, 12 to 14, offset 0, trodden earth; down to COASTAL_SOUTH, 50 to 55, offset 20, pale sand
   - doors: `labyrinth` to TORCHLIT_LOWER `south`
   - holds: the plaza of LACEY; a rest stop on the E land; a bar of sand; TM206, TM214, TM215, TM075; wild: TENTACOOL, SLOWPOKE, HORSEA, FINNEON, LUVDISC, EXEGGUTOR, CRABRAWLER, BRUXISH, ALOMOMOLA, PIKIPEK; rare CORSOREEF
-  - spots: `choke-amarys-coast`, `plaza`, `rest`
+  - spots: `choke-amarys-coast`, `fly-landing`, `plaza`, `rest`
   - seams: TERARIUM_PLAZA: glass and steel
 - **PaldeaCoastalSouth** (field, 80 x 30, `PaldeaTerracoast`, opens after step 56). Remember: a lake as clear as the glass over it. Shape: a lake in a bowl of cliffs, palms, a way round it.
   - joins: up to COASTAL_NORTH, 30 to 35, offset -20, pale sand; left to TERARIUM_PLAZA, 12 to 14, offset 0, trodden earth; down to SAVANNA_NORTH, 50 to 52, offset 0, trodden earth
@@ -1699,7 +1699,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to TERARIUM_PLAZA, 14 to 16, offset -30, trodden earth; up to POLAR_SOUTH, 50 to 52, offset 0, trodden earth; down to CANYON_SOUTH, 30 to 35, offset 0, trodden earth
   - doors: `cavern` to CHARGESTONE_UPPER `south`
   - holds: a bridge of rock; a rest stop; a mouth of the cavern; TM219, TM210, TM220, TM216; wild: MAGNEMITE, HITMONLEE, HITMONCHAN, SKARMORY, BELDUM, AXEW, GOLETT, DRILBUR, KLEAVOR, MINIOR; rare JUNGORE
-  - spots: `choke-amarys-seam`, `rest`
+  - spots: `choke-amarys-seam`, `fly-landing`, `rest`
 - **PaldeaCanyonSouth** (field, 100 x 40, `PaldeaTerracanyon`, opens after step 58). Remember: a round green hill between red walls. Shape: water W with the plaza on an island, a raised round lawn in the middle, mesas E.
   - joins: up to CANYON_NORTH, 30 to 35, offset 0, trodden earth; right to SAVANNA_SOUTH, 16 to 18, offset 0, trodden earth
   - doors: `cavern` to CHARGESTONE_LOWER `south`

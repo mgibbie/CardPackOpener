@@ -104,7 +104,7 @@
   {"x": 47, "y": 60, "name": "pier-sign"},
   {"x": 22, "y": 53, "name": "gym-sign"}
  ],
- "marks": {"center-north": [8, 10], "center-south": [7, 64], "iono": [36, 57], "island": [21, 32], "pier": [53, 50]},
+ "marks": {"center-north": [8, 10], "center-south": [7, 64], "iono": [36, 57], "island": [21, 32], "pier": [53, 50], "fly-landing": [7, 64]},
  "areas": {"choke-iono": [20, 0, 22, 0], "choke-dondozo-sea": [59, 30, 59, 32]},
  "plan": [
   "TT.TTTTTTTTTTTTTTTT#ddd#TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

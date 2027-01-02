@@ -55,7 +55,7 @@
   {"x": 56, "y": 4, "item": "TM074"},
   {"x": 12, "y": 9, "item": "TM229"}
  ],
- "marks": {"plaza": [30, 17], "rest": [64, 24]},
+ "marks": {"plaza": [30, 17], "rest": [64, 24], "fly-landing": [64, 24]},
  "areas": {"choke-carmine3-west": [0, 16, 0, 18]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

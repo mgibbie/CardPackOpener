@@ -89,7 +89,7 @@
  "signs": [
   {"x": 37, "y": 3, "name": "gate-sign"}
  ],
- "marks": {"wake": [26, 30], "captain": [35, 30], "clavell": [20, 21], "nemona": [34, 4], "court": [33, 18], "gate-staff": [36, 3], "landlady": [15, 20], "roof-tm": [13, 15], "islet": [31, 35]},
+ "marks": {"wake": [26, 30], "captain": [35, 30], "clavell": [20, 21], "nemona": [34, 4], "court": [33, 18], "gate-staff": [36, 3], "landlady": [15, 20], "roof-tm": [13, 15], "islet": [31, 35], "fly-landing": [17, 21]},
  "areas": {"choke-nemona1": [33, 2, 35, 2], "choke-grotto-canyon": [4, 4, 4, 4], "choke-dondozo-sea": [0, 35, 0, 37]},
  "plan": [
   "TTTTbbbb.TTTTTTTTTTTTTTTTTTTTTT..###..TT.~~w",

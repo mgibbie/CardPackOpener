@@ -15,7 +15,7 @@
   {"what": "sign", "x": 12, "y": 13}
  ],
  "exits": [],
- "marks": {"captain": [14, 18]},
+ "marks": {"captain": [14, 18], "fly-landing": [15, 12]},
  "plan": [
   "pppppppppppppppppppppppppppppp",
   "pppppppppppppppppppppppppppppp",

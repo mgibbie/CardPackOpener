@@ -92,7 +92,7 @@
   {"x": 12, "y": 18, "name": "hall-sign"},
   {"x": 17, "y": 10, "name": "light-sign"}
  ],
- "marks": {"kofu": [19, 19], "quay": [7, 18]},
+ "marks": {"kofu": [19, 19], "quay": [7, 18], "fly-landing": [19, 24]},
  "areas": {"choke-larry-port": [18, 39, 20, 39], "choke-dondozo-harbour": [0, 22, 0, 24]},
  "plan": [
   "pppppppppp#......TTTTTTTTTTTTTTTTTTTT.TT",

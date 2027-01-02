@@ -87,7 +87,7 @@
   {"x": 3, "y": 20, "name": "town-sign"},
   {"x": 33, "y": 17, "name": "maze-sign"}
  ],
- "marks": {"center": [13, 22], "brassius": [33, 23]},
+ "marks": {"center": [13, 22], "brassius": [33, 23], "fly-landing": [13, 22]},
  "areas": {"choke-brassius": [50, 0, 52, 0]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT###TTTTTTT",

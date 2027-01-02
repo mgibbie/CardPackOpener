@@ -432,12 +432,21 @@ CHECKS = (check_maps, check_grid, check_joins, check_doors, check_places, check_
 
 # ------------------------------------------------------------ what is written
 
+# where FLY sets one down (PALDEA.md, "Fly map: three pages"): a mark of the map, or a tile of its own where the mark belongs to a person
+FLY = {'CaboPoco': [17, 21], 'LosPlatos': 'center', 'Mesagoza': 'west-center', 'Cortondo': 'center', 'Artazon': 'center', 'Levincia': 'center-south', 'Cascarrafa': 'center-south', 'PortoMarinada': [19, 24],
+       'Medali': 'center', 'Montenevera': 'center', 'Alfornada': 'center', 'Zapapico': 'center', 'League': 'center',
+       'Mossui': 'center', 'LoyaltyPlaza': [20, 18], 'KitakamiHall': [25, 14],
+       'BlueberryDeck': [15, 12], 'TerariumPlaza': [19, 33], 'SavannaSouth': 'rest', 'CoastalNorth': 'rest', 'CanyonNorth': 'rest', 'PolarNorth': [10, 19]}
+
+
 def spots(n):
     s = {k['spot'] for k in NECKS if k['map'] == n} | set(SPOTS.get(short(n), []))
     s |= {x[p] for x in LINKS for e, p in (('a', 'spotA'), ('b', 'spotB')) if x[e] == n and x[p]}
     s |= {c[k] for c in CLIMBS if c['map'] == n for k in ('foot', 'top')}
     s |= {'choke-%s-river' % r['step'] for r in RIVERS if r['a'] == n and r['step']}
     s |= {'choke-%s-river' % x['step'] for x in WAIT.values() if x['a'] == n and x['water'] and not x['by']}
+    if short(n) in FLY:
+        s.add('fly-landing')
     return sorted(s)
 
 
@@ -459,6 +468,7 @@ def finish():
         d['holds'], d['spots'] = holds, spots(n)
         if 'fly-landing' in d['spots']:
             d['fly'] = True
+            d['flyAt'] = FLY[short(n)]
         seams = [dict(map=ident(b if a == n else a), what=w) for (a, b), w in SEAMS.items() if n in (a, b)]
         if seams:
             d['seams'] = seams

@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_BLUEBERRY_DECK","spots":{"captain":[14,18]},"doors":{"lift-door":{"at":[[14,8]],"from":"up"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_PALDEA_BLUEBERRY_DECK","spots":{"captain":[14,18],"fly-landing":[15,12]},"doors":{"lift-door":{"at":[[14,8]],"from":"up"}},"areas":{},"edges":{}}
