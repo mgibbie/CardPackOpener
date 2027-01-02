@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_ASADO_EAST","spots":{"center":[44,20],"ruin":[33,9],"gate-sign":[55,24],"cliff-sign":[50,5],"canyon-sign":[48,44],"plain-sign":[3,24]},"doors":{},"areas":{},"edges":{"east":{"from":21,"to":23},"south":{"from":50,"to":52},"west":{"from":24,"to":29},"north":{"from":52,"to":54}}}

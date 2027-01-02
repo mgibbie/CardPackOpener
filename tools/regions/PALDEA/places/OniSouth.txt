@@ -1,0 +1,38 @@
+place Oni South   kind route, ground LAYOUT_PALDEA_ONI_SOUTH, title Oni Mountain, music sinnoh_MUS_DPP_ROUTE210
+	south -> Mossui, offset 10
+	south-2 -> Loyalty Plaza, offset -30
+	north -> Oni North, offset 0
+	east -> Fellhorn Gorge, offset -50
+	east-2 -> Kitakami Hall, offset 20
+	door @maw -> Onis Maw@south
+	door @den-path -> Dreaded Den@path
+	door @waterhead -> Chilling Waterhead@south
+	door @ring-gate -> Munechika Cliff@steps, open ground
+	shut @choke-festival-high, back down, until tale told "A red gate over the path to the top, with a bar. ONLY WITH A REASON, it says. You have got a great many reasons. None of them is the right one yet."
+	shut @choke-okidogi-planks, back left, until cornerstone held "The plank way along the rock face has been washed out. Three planks are left. They are not next to each other."
+	shut @choke-kieran3-gate, back left, until kieran bested twice "The west gate of the shrine. Barred from the inside. WE ARE HANGING UP LANTERNS, somebody calls. DO NOT LOOK, IT IS A SURPRISE."
+	shut @choke-okidogi-boards, back down, until cornerstone held "Boards over the mouth of the cave, and behind them the roar of water. Somebody has nailed them up from the OUTSIDE."
+	shut @choke-kotetsu, back down, until cut four "A red gate, a straw rope, a mask with a mouth like a cat. Behind it somebody yawns so heartily that you have to yawn as well."
+	trainer MIYU HIKER @20,39, faces left, sees 3
+		SANDSLASH, NINETALES
+		meet "The mountain is my living room! And you have got your SHOES on!"
+		beaten "All right. Keep them on."
+		talk "I have been round it a hundred times. On the hundred and first I saw that it has a back."
+	trainer MIKIYA UNOVA_ROUGHNECK @27,36, faces left, sees 3
+		WEEZING, MAGCARGO
+		meet "I came up here to be BAD! It is so LONELY! Fight me!"
+		beaten "That did me good."
+		talk "Nobody is afraid of you up here. There is nobody here. I had not thought it through."
+	trainer KOHARU kita-f @33,30, faces left, sees 3
+		STANTLER, GLISCOR
+		meet "The path to the den is over there! Nobody goes there! I am only telling you so that you do NOT go there!"
+		beaten "You are going there, are you not?"
+		talk "I was there once. There were flowers in a cup. Ogres do not put flowers in cups."
+	person kita-old#n29-7 @29,7, faces left
+		"Left, the mountain. Right, nothing. In between, me."
+	read @35,53 "ONI MOUNTAIN. THE MAW: STRAIGHT ON. THE DEN: STRAIGHT ON AND THEN YOUR OWN FAULT."
+	item TM Stealth Rock @45,41
+	item TM Hydro Pump @4,40
+	item TM Uproar @46,20
+	item TM Solar Blade @4,11
+	wild grass: HOUNDOUR 24, GRAVELER 18, SHINX 14, HERACROSS 12, ORTHWORM 10, CLEFFA 8, MIGHTYENA 6, MUNCHLAX 5, SKOWL 4, MOUNTAM 4

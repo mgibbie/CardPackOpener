@@ -1,0 +1,56 @@
+{
+ "name": "PaldeaSeabed",
+ "about": "a room in the dormitory: a bed, a desk, a round window",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInBlueberry",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  "...mmm...",
+  "...mmm...",
+  "...mmm...",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "round window to the sea",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "bed",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "desk with papers",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "bookcase with things",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

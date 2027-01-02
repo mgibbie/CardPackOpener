@@ -1,0 +1,37 @@
+{
+ "name": "PaldeaMunechikaCliff",
+ "about": "the court of MUNECHIKA: a ledge high over the basin",
+ "kind": "wild place",
+ "sheet": ["hoenn", "PaldeaOnimount"],
+ "stamps": [
+  {"what": "steps out", "x": 10, "y": 19, "name": "steps"},
+  {"what": "stone lantern", "x": 6, "y": 5},
+  {"what": "stone lantern", "x": 15, "y": 5},
+  {"what": "small boulder", "x": 16, "y": 13},
+  {"what": "boulder", "x": 5, "y": 12}
+ ],
+ "exits": [],
+ "marks": {"master": [12, 8]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTCCCCCC",
+  "TTTTTTTTTTTTTTTTTTCCCCCC",
+  "TTTT..TTTTTTTT..TTCCCCCC",
+  "TTTT..TTTTTTTT..TTCCCCCC",
+  "TTTT..............CCCCCC",
+  "TTTT..............CCCCCC",
+  "TTTT..............CCCCCC",
+  "TTTT....ddddddd...CCCCCC",
+  "TT....dddddddddd..CCCCCC",
+  "TT......dddddddd..CCCCCC",
+  "TT......ddddddddd.CCCCCC",
+  "TT.......dddddd...CCCCCC",
+  "TT................CCCCCC",
+  "TT................CCCCCC",
+  "TTTT..............CCCCCC",
+  "TTTT..............CCCCCC",
+  "TTTTTTTTTT....TTTTCCCCCC",
+  "TTTTTTTTTTddddTTTT......",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTT####TTTTTTTTTT"
+ ]
+}

@@ -25,7 +25,7 @@ import { freshSeed } from '/site/plat/rng.js';
 import * as Stars from '/site/stars.js';
 import * as SP from './starpay.js';   // stars are earned on the account: the server pays a run
 import * as E from './engine.js';
-import { makeRenderer } from './draw.js';
+import { makeRenderer, held } from './draw.js';
 import { makeControls } from './controls.js';
 import { promptFor } from './prompt.js';
 import { loadCamp } from './camp.js';
@@ -44,7 +44,11 @@ export async function start(params) {
 	const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 	const relay = (local && (params.get('relay') || lsGet('magepunk_descent_relay'))) || RELAY_LIVE;   // (a local page may name a local relay: server/relay/dev.mjs)
 	const canvas = $('ds-canvas'), R = makeRenderer(canvas), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-	const fit = () => { const upright = innerHeight > innerWidth && document.body.classList.contains('ds-touch-on'); R.resize(innerWidth, upright ? Math.floor(innerHeight * 0.5) : innerHeight, devicePixelRatio || 1); };
+	const fit = () => {
+		const how = held(document.body.classList.contains('ds-touch-on'));
+		document.body.classList.toggle('ds-up', how === 'up'); document.body.classList.toggle('ds-side', how === 'side');
+		R.resize(innerWidth, how === 'up' ? Math.floor((innerHeight - 56) * 0.6) : innerHeight, devicePixelRatio || 1, how);
+	};
 	addEventListener('resize', fit);
 	loadFont();
 

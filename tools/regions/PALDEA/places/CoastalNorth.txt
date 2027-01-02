@@ -1,0 +1,76 @@
+place Coastal North   kind route, ground LAYOUT_PALDEA_COASTAL_NORTH, title Coastal Biome, music sinnoh_MUS_DPP_ROUTE213
+	west -> Polar North, offset 0
+	south -> Coastal South, offset 20
+	door @labyrinth -> Torchlit Lower@south
+	shut @choke-amarys-coast, back right, until amarys bested "A shutter, with ice on it. Cold comes under it and makes a small fog on the sand. THREE SEALS, says the lamp."
+	person LACEY lacey#quiz @plaza, faces down
+		before crispin bested: "You should not be here at all yet. That is not right."
+		before quiz passed: "Five questions. Whoever wants to be strong also has to know what is RIGHT. I have written the questions on pink cards."
+		before lacey bested twice: "Everything right! Now everything else!"
+		then: "I have thought about it. He made rules, and everybody kept to them, and it still was not right. I had always thought that that could not happen."
+	scene Five pink cards   once, talk to LACEY, if crispin bested and not quiz passed
+		LACEY faces you
+		LACEY "Card one! I ask, you answer. No guessing! Guessing is not right!"
+		choose "LACEY: Where does a PIKACHU keep its electricity?" In its cheeks, In its tail, In its ears
+			In its cheeks: LACEY "RIGHT! And that is why one does not pinch them! Never!"
+			In its tail: LACEY "Not right! The tail is only the exclamation mark! From the beginning!" ; end for now
+			In its ears: LACEY "Not right! From the beginning!" ; end for now
+			leave: LACEY "Thinking it over is right. Come back." ; end for now
+		choose "LACEY: VENONAT sees in the dark. With what?" Its eyes, Its feelers, It guesses
+			Its eyes: LACEY "RIGHT! They are like a radar! Little ones and big ones!"
+			Its feelers: LACEY "Not right! That is what everybody says! From the beginning!" ; end for now
+			It guesses: LACEY "NOBODY guesses here! From the beginning!" ; end for now
+			leave: LACEY "Thinking it over is right. Come back." ; end for now
+		choose "LACEY: How do you know a REAL old SINISTEA?" A mark below, It costs more, It is polite
+			A mark below: LACEY "RIGHT! Lift it up, look underneath, put it down again, and say sorry!"
+			It costs more: LACEY "That is what the SELLER says! Not right! From the beginning!" ; end for now
+			It is polite: LACEY "...I WISH it were right. It is not. From the beginning." ; end for now
+			leave: LACEY "Thinking it over is right. Come back." ; end for now
+		"Three MINIOR fly up, all three pink. They circle, they cross, they circle again. The one that started on the left goes to the right, then to the middle, then once round LACEY."
+		choose "LACEY: Where is the one that started on the LEFT?" Left, In the middle, Behind you
+			Left: LACEY "Not right! You BLINKED! From the beginning!" ; end for now
+			In the middle: LACEY "Not right! It was there, and then it was not! From the beginning!" ; end for now
+			Behind you: LACEY "RIGHT! It is sitting on my ribbon! It always does that! You really LOOKED!"
+			leave: LACEY "Thinking it over is right. Come back." ; end for now
+		choose "LACEY: Last card! What does a GRANBULL sleep on?" Its belly, Its back, A pillow
+			Its belly: LACEY "RIGHT! On its belly, and its feet go like THIS!"
+			Its back: LACEY "Not right! Its teeth would fall into its nose! From the beginning!" ; end for now
+			A pillow: LACEY "MINE has got a pillow. That is an exception. From the beginning." ; end for now
+			leave: LACEY "Thinking it over is right. Come back." ; end for now
+		set quiz passed
+		LACEY "All FIVE! Everything right! That has never... wait. I have got to put the cards away in the right order. Then we battle. Talk to me again!"
+	scene LACEY and what is right   once, talk to LACEY, if quiz passed and not lacey bested twice
+		LACEY "My father says that one digs until one hits something hard, and then one digs on. I do that with questions. I have got one that I cannot get any further with."
+		LACEY "KIERAN keeps every rule. He trains the most. He has never cheated. Why does it all feel so NOT RIGHT? ...Battle with me. Perhaps I shall find it."
+		battle LACEY (WHIMSICOTT, GRANBULL, SLOWBRO_GALAR, PRIMARINA, EXCADRILL)
+			beaten "That was right from beginning to end!"
+		LACEY "I have got it. You were enjoying yourself. The whole time. So was I. HE never does. That is it. That is what is missing. There is no rule for that!"
+		LACEY "The COASTAL SEAL! It is pink. It was not pink before. The ramp to the middle is open now. Please do not run on it."
+		give TM Alluring Voice "I only use it on Sundays."
+		set lacey bested twice
+	trainer ANNIE blue-f @32,25, faces left, sees 3
+		TALONFLAME, TOUCANNON
+		meet "My birds want to fly OUT! There is only ONE little roof in the way!"
+		beaten "They are sitting down. At last."
+		talk "Once a real gull flew in with the lift. It stayed for a week. It got a mark in geography."
+	trainer PIETRO blue-m @66,22, faces right, sees 3
+		SEVIPER, BRUXISH
+		meet "This beach has got two sides! The biting one and the OTHER biting one!"
+		beaten "Bitten."
+		talk "If you lie quite still they think that you are a stone. Then they lie down on you. That is how I get my homework done."
+	trainer MANA blue-f @88,9, faces left, sees 3
+		MALAMAR, MEOWSTIC, WHIMSICOTT
+		meet "You do not WANT to fight! You are very TIRED! ...Why does that never work?"
+		beaten "Now I am tired."
+		talk "I have hypnotised a whole class. But that was in history, so perhaps it was not me."
+	person blue-m#n8-23 @8,23, faces right
+		"Twigs. They are washed up here, and I weave something out of them. This is a hat. That is also a hat. So far everything has turned into a hat."
+	read @45,23 "COASTAL PLAZA. SOUTH: THE SAVANNA. WEST: PLEASE PUT ON A COAT."
+	item TM Petal Blizzard @92,30
+	item TM Sludge Wave @6,21
+	item TM Scorching Sands @80,7
+	item TM Light Screen @53,24
+	fly @fly-landing
+	wild grass: FLETCHLING 24, PIKIPEK 18, GLOOM 14, SLAKOTH 12, COTTONEE 10, MILCERY 8, GOTHORITA 6, DUGTRIO 5, BULBASAUR 3
+	wild water: CORIBALIS 4, ALOMOMOLA 18, HORSEA 14, LUMINEON 12, LUVDISC 10, SLOWPOKE 8, CORSOREEF 4
+	wild rods: CORIBALIS 24, ALOMOMOLA 18, HORSEA 14, LUMINEON 12, LUVDISC 10

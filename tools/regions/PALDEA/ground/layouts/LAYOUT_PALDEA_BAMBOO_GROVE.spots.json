@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_BAMBOO_GROVE","spots":{"center":[46,21],"falls":[36,41],"lakes-sign":[25,4],"hill-sign":[5,23],"cross-sign":[48,27],"cape-sign":[55,11],"falls-sign":[37,42]},"doors":{"firescourge-shrine-door":{"at":[[34,39]],"from":"up"}},"areas":{},"edges":{"west":{"from":24,"to":29},"north":{"from":19,"to":24},"east":{"from":12,"to":17},"east-2":{"from":36,"to":41}}}

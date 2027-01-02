@@ -1,0 +1,15 @@
+place Dalizapa Cave   kind cave, ground LAYOUT_PALDEA_DALIZAPA_CAVE, title Dalizapa Cave, music sinnoh_MUS_DPP_MT_CORONET
+	door @east -> Dalizapa East@cave-east
+	door @west -> Dalizapa West@cave-west
+	trainer HELENA HIKER @24,15, faces left, sees 3
+		GASTRODON, CLAYDOL
+		meet "The wall is WARM! Feel it! No, feel it with a battle!"
+		beaten "You are warmer."
+		talk "Behind this pool it goes on, but one would have to be a fish. Or a WHISCASH. Or my brother."
+	person OLD_MAN_1#p2 @10,28, faces up
+		"I meditate here. It was quiet until five minutes ago. I do not want to say what happened five minutes ago."
+	item Ice Stone @36,33
+	item TM Power Gem @16,16
+	wild floor: GABITE 24, CUBCHOO 18, TORKOAL 14, LARVITAR 12, CETODDLE 10, WEAVILE 8, MEDICHAM 6, SCOVILLAIN 5, COMETEOR 4, SCRATCHET 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

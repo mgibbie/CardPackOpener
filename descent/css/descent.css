@@ -44,13 +44,12 @@ body.ds-touch-on #ds-touch { display: block; position: fixed; inset: 0; z-index:
 .ds-tb-bomb { right: 110px; bottom: 80px; width: 48px; height: 48px; }
 .ds-tb-rope { right: 56px; bottom: 96px; width: 48px; height: 48px; }
 .ds-tb-run { right: 2px; bottom: 96px; width: 48px; height: 48px; }
-.ds-tb-door { right: 150px; bottom: 30px; width: 44px; height: 44px; background: rgba(143, 214, 255, 0.35); }
+.ds-tb-door { right: 164px; bottom: 30px; width: 44px; height: 44px; background: rgba(143, 214, 255, 0.35); }
 /* (the site's own gear, the Games switcher, is in the corner: this sits beside it) */
 #ds-menu-btn { right: calc(max(10px, env(safe-area-inset-right)) + 52px); top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; font-size: 13px; letter-spacing: 1px; }
 
 /* upright phone: the view on top, the controls under it */
 @media (orientation: portrait) {
-	body.ds-touch-on #ds-view { align-items: flex-start; padding-top: 44px; }
 	#ds-stick { bottom: max(70px, env(safe-area-inset-bottom)); }
 	#ds-buttons { bottom: max(64px, env(safe-area-inset-bottom)); }
 }
@@ -70,3 +69,24 @@ body.ds-touch-on #ds-touch { display: block; position: fixed; inset: 0; z-index:
 
 /* ---- the training course's line */
 .ds-toast.ds-hint { top: auto; bottom: max(64px, env(safe-area-inset-bottom)); border-color: #2c7f7a; font-size: 18px; }
+
+/* ---------------------------------------------------------------- a phone (main.js fit: ds-up held upright, ds-side held sideways)
+   The corner is the site's gear, and beside it the bell of someone signed in: everything else keeps clear of both. */
+body { --corner: 48px; }
+body:has(#tb-bell) { --corner: 93px; }
+body.ds-touch-on #ds-menu-btn { right: calc(max(10px, env(safe-area-inset-right)) + var(--corner) + 4px); }
+body.ds-up #ds-view { align-items: flex-start; padding-top: max(56px, calc(env(safe-area-inset-top) + 50px)); }
+body.ds-up .ds-overlay { padding-top: max(58px, calc(env(safe-area-inset-top) + 50px)); }
+body.ds-side .ds-overlay { padding: 8px calc(max(10px, env(safe-area-inset-right)) + var(--corner)) 8px max(10px, env(safe-area-inset-left)); }
+:is(.ds-up, .ds-side) .ds-panel { box-sizing: border-box; }
+/* (the lines that come and go: under the strip; sideways the lesson sits between the thumbs) */
+body.ds-up .ds-toast, body.ds-up .ds-toast.ds-hint { top: calc(62px + 80vw); bottom: auto; }
+body.ds-side .ds-toast.ds-hint { bottom: 8px; max-width: calc(100vw - 400px); font-size: 16px; }
+@media (max-width: 380px) { body.ds-up #ds-stick { width: 116px; height: 116px; } }
+@media (max-width: 350px) { body.ds-up #ds-stick { width: 92px; height: 92px; } }
+/* (the list of controls: each name over what does it; sideways the menus in two columns) */
+.ds-up #ds-help .ds-keys :is(tbody, tr, th, td) { display: block; } .ds-up #ds-help .ds-keys th { padding: 8px 0 0; white-space: normal; } .ds-up #ds-help .ds-keys td { padding: 0; }
+.ds-side .ds-panel { width: min(600px, 100%); }
+.ds-side .ds-panel > .ds-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; }
+.ds-side .ds-panel > .ds-col > .bal-btn:first-child { grid-column: 1 / -1; }
+.ds-side .ds-panel .bal-h2 { margin-top: 0; }

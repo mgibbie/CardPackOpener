@@ -1,0 +1,92 @@
+place Loyalty Plaza   kind route, ground LAYOUT_PALDEA_LOYALTY_PLAZA, title Loyalty Plaza, music sinnoh_MUS_DPP_ROUTE209
+	east -> Mossui, offset 0
+	south -> Apple Hills, offset -20
+	west -> Wistful South, offset -50
+	north -> Loyalty Yard, offset 0
+	north-2 -> Oni South, offset 30
+	shut @choke-crystal, back down, until shard found "The inner gate, red and shut. Behind it lies the yard with the shrine. It is opened when there is something to celebrate, the caretaker says. Somebody has scratched the lock."
+	shut @choke-kieran2-plaza, back down, until sign two read "Behind the statues a path goes up the mountain. A rope hangs across it, and the bow is very neat. FIRST THE SIGNS, {player}, says the strip of paper. It says your NAME."
+	person KIERAN kieran#one @25,17, faces left, here if kieran bested once and not sign one read
+		"Here! Here it is! I have not read it yet! I have waited for you! I have read it a hundred times, but not TODAY!"
+	scene The first sign   once, talk to KIERAN#one, if kieran bested once and not sign one read
+		KIERAN "I shall read it out. Is that all right? I can do the voices."
+		KIERAN "ONCE A TERRIBLE OGRE CAME DOWN THE MOUNTAIN WITH A CLUB OF THORNS. IT WORE A MASK, AND WHEN IT CHANGED THE MASK, IT CHANGED ITS STRENGTH."
+		KIERAN "NOBODY DARED TO GO OUT. ONLY THREE WERE BRAVE: OKIDOGI, MUNKIDORI AND FEZANDIPITI. THEY STOOD BEFORE THE TOWN, AND THEY DID NOT GIVE WAY."
+		"Three stones stand there, higher than you: one like a dog, one like a monkey, one like a bird. Somebody has put rice cakes in front of them, on a clean plate."
+		KIERAN "Everybody likes the THREE. They are in all the songs. I... uh. Can I tell you something? You must not laugh."
+		KIERAN "I like the OGRE. I always have. It was all alone against a whole town, and it was not afraid. I am always afraid. I am afraid of the TOASTER."
+		"You do not laugh. He looks at you from the side, and then he looks at you from the front."
+		KIERAN "...The second one is in PARADISE BARRENS. Through the WISTFUL FIELDS, all the way to the north. It is not a paradise. It is only stones. Come ON!"
+		set sign one read
+		black
+		KIERAN vanishes
+		light
+	person CARMINE carmine#plaza @21,19, faces up, here if ogerpon won and not plaque given
+		"There you are. You have taken your time."
+	scene Bad at goodbyes   once, talk to CARMINE#plaza, if ogerpon won and not plaque given
+		CARMINE faces you
+		CARMINE "He does not come out. He says that he is TRAINING. He says that he is going back to school tomorrow, and that he is going to be somebody else there. I said, WHO? He said, somebody who WINS."
+		CARMINE "That is my fault. Do not say no. I said that you must not tell him. I only wanted... it does not matter what I wanted."
+		CARMINE "I have to go with him. Somebody has to carry his SANDWICHES. So this is goodbye, and I am TERRIBLE at it. So we are going to battle instead."
+		battle CARMINE#plaza (MIGHTYENA, MORPEKO, LEAVANNY, NINETALES, SINISTCHA)
+			beaten "Good. GOOD. That was a proper goodbye. My eyes are only like this because of the POLLEN."
+		CARMINE "Here. That was for the festival queen, and I have been the festival queen six times. Nobody else wanted to. It is the PLAQUE of the OGRE CLAN."
+		"It is a board of dark wood, as long as your hand, and quite smooth. There is room on it for eight cuts."
+		CARMINE "Eight madmen in masks. They live in holes all over the country. Every one of them cuts a notch in it, if you beat them. Nobody has ever got all eight. The first one lives in the cave by the orchard fall. You will hear it crackle."
+		CARMINE "And... thank you. For HER. And because you did not laugh at him. He told me. He told me that first of all, before he told me that you had won."
+		set carmine bested thrice
+		set plaque given
+		black
+		CARMINE vanishes
+		light
+	person SWEEPER kita-old#sweep @14,8, faces right
+		before three awake: "I sweep the plaza. Every day. The THREE would not like leaves."
+		before town told: "They have gone! All three! They got up, and the one with the feathers has looked at my broom as if it were a PRESENT!"
+		then: "I go on sweeping. The stones are still there. We have only changed the plate. Now it says: THREE WHO TOOK SOMETHING. DO NOT DO THAT."
+	person blue-m#n29-24 @29,24, faces up
+		before town told: "We are pair number three. My partner says that these statues look GREEDY. I said, that is the light."
+		then: "Pair number three was RIGHT. About the statues. We are getting an extra mark."
+	read @24,16
+		before town told: "THE FIRST SIGN. AN OGRE, A CLUB, FOUR MASKS, AND THREE WHO WERE BRAVE. The paint has been done afresh every spring."
+		then: "THE FIRST SIGN. Under the old words there is a new line, still wet: THIS IS NOT HOW IT WAS. ASK AT THE WHITE HOUSE WITH THE PERSIMMONS."
+	person NEMONA nemona#mochi @20,19, faces down, here if friends awake and not nemona freed
+		"MO-CHI! Battle! Mo-chi! BATTLE!"
+	scene Still glad of the fight   once, talk to NEMONA#mochi, if friends awake and not nemona freed
+		"She is dancing before the three empty stones. She does not hop like the others. She runs on the spot. Even now."
+		NEMONA "{player}! Mo-chi! RIVAL! Mo-chi! Mo... BATTLE!"
+		"Her eyes are somewhere else. But her hand finds the BALL in her belt by itself. It would find it anywhere."
+		battle NEMONA#mochi (LYCANROC, PAWMOT, DUDUNSPARCE, GOODRA, DRAGAPULT, KOMMOO)
+			beaten "Mo... {player}? {player}! Did we BATTLE? And I was not THERE? That is so UNFAIR! AGAIN!"
+		NEMONA "I had such a strange dream. Everything was easy. Nobody was stronger and nobody was weaker, and everybody was smiling. It was AWFUL. I could not find you in it."
+		"Something rustles behind the stones. A little pink face looks round the corner. It looks at NEMONA, and at you, and is very disappointed."
+		set nemona freed
+		black
+		NEMONA vanishes
+		light
+	person PECHARUNT PECHARUNT#last @statues, faces down, here if nemona freed and not pecharunt caught
+		"It holds out a mochi to you. It would so like you to take it."
+	person KIERAN kieran#stones @22,19, faces left, here if nemona freed and not pecharunt caught
+		"That is the PLUSH. That is the THING. It sat on my SHELF. I told it about my DAY."
+	scene Somebody small   once, talk to PECHARUNT#last, if nemona freed and not pecharunt caught
+		"It is no bigger than a teapot. It looks at the three stones, and then at you. It had friends once. It had given them everything that they wanted. And then they were gone, and nobody had told it why."
+		KIERAN "It is lonely. You can see it. It wanted that everybody LIKES it. And so it did... that, with everybody. Uh. I know somebody like that."
+		KIERAN "That is why we have to stop it. Somebody did that for me as well."
+		cry PECHARUNT
+		shake
+		battle wild PECHARUNT, boss
+			gone: "The great shell of mochi cracks, and it sits in the middle, quite small, and waits to be scolded. Nobody scolds it. KIERAN holds your empty BALL out to it, and it looks inside first, to see whether there is anybody there. Then it climbs in." ; give pokemon PECHARUNT
+			caught: "The BALL rocks, once, twice, three times, and is still. Somebody in there breathes out. Perhaps it is the first time in three hundred years that somebody has held on to it."
+			ran: "It laughs, and a hundred voices down in the town laugh with it. You need to catch your breath." ; end for now
+		"Down in MOSSUI a light goes on. Then the next. Then all of them. And then, from sixty-one throats: OW."
+		KIERAN "Their LEGS. They have been dancing since NOON. Ha! Ha ha! Grandpa did a SPLIT!"
+		"He laughs until he has to sit down, on the step, in front of the empty stones. Then he moves a little to one side, so that there is room for you."
+		KIERAN "You know what? I have thought about it. I do not want to be like you any more."
+		KIERAN "I should like to be somebody who sits NEXT to you."
+		"Over the mountain the sky is getting light. And up at the edge of the wood, where nobody was, somebody small in a coat of straw is standing, and lifts her hand."
+		set pecharunt caught
+		black
+		PECHARUNT vanishes
+		KIERAN vanishes
+		light
+	item TM Toxic @4,26
+	fly @fly-landing

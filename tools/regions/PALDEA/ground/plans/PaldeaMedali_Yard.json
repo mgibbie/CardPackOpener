@@ -1,0 +1,54 @@
+{
+ "name": "PaldeaMedali_Yard",
+ "about": "the yard of the TREASURE EATERY: tables along a hedge, and room for a court between them",
+ "kind": "town",
+ "sheet": ["hoenn", "PaldeaMedali"],
+ "stamps": [
+  {"what": "parasol", "x": 5, "y": 7},
+  {"what": "parasol", "x": 5, "y": 11},
+  {"what": "parasol", "x": 17, "y": 7},
+  {"what": "parasol", "x": 17, "y": 11},
+  {"what": "red banner", "x": 5, "y": 4},
+  {"what": "red banner", "x": 18, "y": 4},
+  {"what": "crate of fruit", "x": 8, "y": 4},
+  {"what": "crate of fruit", "x": 15, "y": 4},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"},
+  {"what": "sign", "x": 7, "y": 15},
+  {"what": "bench", "x": 15, "y": 15},
+  {"what": "lamp", "x": 4, "y": 14},
+  {"what": "lamp", "x": 19, "y": 14},
+  {"what": "flower pot", "x": 9, "y": 18},
+  {"what": "flower pot", "x": 14, "y": 18}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 11, "y": 5, "who": "GENTLEMAN", "faces": "down"},
+  {"x": 8, "y": 9, "who": "FAT_MAN", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 7, "y": 15, "name": "menu"}
+ ],
+ "marks": {"middle": [11, 9]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT....................TT",
+  "TT.hhhhh#hhhhhh#hhhhh.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.##################.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.##################.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT",
+  "TT.h################h.TT"
+ ]
+}

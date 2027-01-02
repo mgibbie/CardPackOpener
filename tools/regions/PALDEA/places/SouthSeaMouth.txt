@@ -1,0 +1,11 @@
+place South Sea Mouth   kind route, ground LAYOUT_PALDEA_SOUTH_SEA_MOUTH, title South Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	north -> Valley Ruins, offset -6
+	south -> South Sea Point, offset 0
+	person FISHER#p1 @30,46, faces down
+		"The river comes out here and does not want to. It always goes back a little way first. I know that from Mondays."
+	read @isle "From the hill you can see the city, and over it the red wall. It looks as if one could pick it up."
+	item Iron @30,39
+	item Pearl @37,19
+	hidden Big Pearl @11,58
+	wild water: SANDRAY 24, STARPHIN 18, SKRELP 14, CLAUNCHER 12, QWILFISH 10, BUIZEL 8
+	wild rods: SANDRAY 24, STARPHIN 18, SKRELP 14, CLAUNCHER 12, QWILFISH 10

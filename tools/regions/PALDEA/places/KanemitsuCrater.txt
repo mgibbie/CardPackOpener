@@ -1,0 +1,15 @@
+place Kanemitsu Crater   kind route, ground LAYOUT_PALDEA_KANEMITSU_CRATER, title Paradise Barrens, music sinnoh_MUS_DPP_ROUTE216
+	door @steps -> Paradise Barrens@ring-gate, open ground
+	person KANEMITSU ogre-b#kanemitsu @master, faces down
+		before cut three: "Who is there? I am DRESSED now!"
+		then: "KOTETSU sits at the very bottom, under the CRYSTAL POOL. A tiny little thing. Plays with beetles. Be gentle."
+	scene The third cut   once, talk to KANEMITSU, if cut two and not cut three
+		KANEMITSU faces you
+		KANEMITSU "Under WATER? ME? In a CRATER? I am KANEMITSU! Flowers AND fire! I have got a garden, and now and then it burns down, and then it comes back more beautiful!"
+		KANEMITSU "KUNITSUNA has no idea. She never goes out. Look! That is how a summer looks when it is ANGRY!"
+		battle KANEMITSU (NINETALES, SHIFTRY, CHANDELURE, LILLIGANT)
+			beaten "Burnt down. Well. Until next week."
+		"The third notch. He burns it in with a hot nail, and plants a daisy beside it. The daisy falls off."
+		give Assault Vest "Fireproof. Nearly."
+		set cut three
+		KANEMITSU "NUMBER FOUR is KOTETSU. Down through the hole at the CRYSTAL POOL, or up through the WATERHEAD. Be careful where you step. He is so SMALL."

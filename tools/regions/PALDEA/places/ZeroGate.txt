@@ -1,0 +1,89 @@
+place Zero Gate   kind route, ground LAYOUT_PALDEA_ZERO_GATE, music sinnoh_MUS_DPP_GALACTIC_HQ
+	door @gate-door -> room Hall   closed until four met "The doors of the hall. A lamp above them blinks: FOUR PERSONS."
+	door @lift-house -> room Lift@upper-door
+	person SCIENTIST#p1 @18,33, faces left
+		before dropped: "I have been up here for six years to guard a door. Nobody ever came. And now there are four of you at once! I have not got enough CUPS!"
+		before four home: "I saw you jump. I have put the kettle on. It has boiled dry twice."
+		then: "The cloud has changed. It no longer turns the wrong way round. I have written that down, and then I went outside and simply looked at it."
+	sign @gate-sign "THE ZERO GATE." "BEYOND THIS POINT THERE ARE NO MAPS. WE HAD SOME. THEY DID NOT COME BACK."
+	person ARVEN arven#gate @rim+-1,0, faces right, here if professor called and not dropped
+		before four met: "You have brought somebody? Two of them? I only have... no. I have got four."
+		then: "In with you. Before I think about it."
+	person NEMONA nemona#gate @rim+1,0, faces left, here if professor called and not dropped
+		before four met: "You RANG! I was already on my WAY! I am always already on my way!"
+		then: "I have never jumped into a hole before! WHY have I never jumped into a hole before?"
+	person PENNY penny#gate @rim+0,2, faces up, here if professor called and not dropped
+		before four met: "I said that I would come. I did not say that I would like it."
+		then: "For the record: I have looked up how deep it is. I am not going to tell you."
+	scene Four for the first time   once, talk to ARVEN#gate, if professor called and not four met
+		ARVEN "So these are the two. NEMONA I know. Everybody knows NEMONA. And who is that with the bag?"
+		PENNY "PENNY."
+		ARVEN "ARVEN."
+		"That was that. The wind blows. Somebody's stomach rumbles."
+		NEMONA "And I am NEMONA! This is going GREAT! Who is the strongest here? We could find out! One round each, that is only six battles!"
+		PENNY "Is she always like this?"
+		ARVEN "I have cooked beside her once. She timed the noodles. She SHOUTED at them."
+		NEMONA "They were done in a RECORD time!"
+		"PENNY has nearly laughed. She looks very much surprised about it."
+		ARVEN "...Sandwiches. Here. One with everything, one without anything green, one without bread crust. I did not know what you like. So I made all of them."
+		PENNY "I am the one without crust. How did you...?"
+		ARVEN "Somebody always is."
+		"They eat. Nobody says anything, but now it is another kind of nothing. Above the doors the lamp goes green. FOUR PERSONS."
+		set four met
+	room Lift   ground LAYOUT_PALDEA_ZERO_GATE_LIFT
+		door @mat -> Terraces@lift-door
+		read @5,3 "A round plate in the floor. It rises and sinks without a sound, as if it did not want to disturb anybody."
+	room Hall   ground LAYOUT_PALDEA_ZERO_GATE_HALL
+		scene The floor that opens SCARLET scarlet   once, on enter, if four met and not dropped and scarlet chosen
+			you walk to @floor+0,4
+			you face up
+			ARVEN appears at @floor+-1,3
+			NEMONA appears at @floor+1,3
+			PENNY appears at @floor+2,4
+			"A round hall of blue glass. Four plates of light in the floor, and in the middle a ring, as big as a house."
+			"PROFESSOR SADA: I see that there are four of you. Good. That is a number with which one can count."
+			PENNY "That voice has no breath in it. Have you noticed? It does not breathe IN."
+			"PROFESSOR SADA: Four locks keep my laboratory shut. You will find them at the four stations. I cannot open them from here. Please stand in the ring."
+			NEMONA "And where does one go DOWN?"
+			"PROFESSOR SADA: Through the floor."
+			shake
+			"The ring falls open like an eye. Below there is white, and nothing else, for a long time."
+			KORAIDON appears at @floor+0,2
+			"KORAIDON is trembling. It looks into the hole as one looks at a house that one once ran away from. Then it makes its back broad. For all four of you."
+			ARVEN "I am afraid of h... I am not afraid of anything."
+			PENNY "This is the worst idea that I have ever been part of, and I FOUNDED something once."
+			NEMONA "THREE! TWO! O..."
+			set dropped
+			black
+			"White. Wind. Somebody is screaming, and somebody else is screaming too, but for JOY."
+			"And then the cloud tears open, and under it everything is green."
+			warp to Area Zero Top@landing
+		scene The floor that opens VIOLET violet   once, on enter, if four met and not dropped and violet chosen
+			you walk to @floor+0,4
+			you face up
+			ARVEN appears at @floor+-1,3
+			NEMONA appears at @floor+1,3
+			PENNY appears at @floor+2,4
+			"A round hall of blue glass. Four plates of light in the floor, and in the middle a ring, as big as a house."
+			"PROFESSOR TURO: I see that there are four of you. Good. That is a number with which one can count."
+			PENNY "That voice has no breath in it. Have you noticed? It does not breathe IN."
+			"PROFESSOR TURO: Four locks keep my laboratory shut. You will find them at the four stations. I cannot open them from here. Please stand in the ring."
+			NEMONA "And where does one go DOWN?"
+			"PROFESSOR TURO: Through the floor."
+			shake
+			"The ring falls open like an eye. Below there is white, and nothing else, for a long time."
+			MIRAIDON appears at @floor+0,2
+			"MIRAIDON is trembling. It looks into the hole as one looks at a house that one once ran away from. Then it makes its back broad. For all four of you."
+			ARVEN "I am afraid of h... I am not afraid of anything."
+			PENNY "This is the worst idea that I have ever been part of, and I FOUNDED something once."
+			NEMONA "THREE! TWO! O..."
+			set dropped
+			black
+			"White. Wind. Somebody is screaming, and somebody else is screaming too, but for JOY."
+			"And then the cloud tears open, and under it everything is green."
+			warp to Area Zero Top@landing
+		scene The ring again   every time, step on @floor, if dropped
+			ask "The ring in the floor. Below, the cloud turns. Step in?"
+				yes: black ; "White. Wind. And then green." ; warp to Area Zero Top@landing
+				no: "You take one step back. The ring waits." ; you walk down 1
+		read @plate "A plate of light. It hums a deep note, and on the glass beside it four lamps are lit, one for each station."

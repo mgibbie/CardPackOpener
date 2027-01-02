@@ -1,0 +1,95 @@
+{
+ "name": "PaldeaAcademy_BiologyLab",
+ "about": "the biology room: tanks along the wall",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "tank",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "tank",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "tank",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "green board",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "school desk",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "school desk",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "computer",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "tank",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 2,
+   "y": 7,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "jacq": [
+   9,
+   3
+  ]
+ }
+}

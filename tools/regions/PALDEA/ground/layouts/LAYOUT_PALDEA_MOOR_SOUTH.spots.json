@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_MOOR_SOUTH","spots":{"center":[24,21],"cross-sign":[33,24],"north-sign":[26,5],"west-sign":[7,21],"cascarrafa-sign":[15,38],"tower-sign":[63,18]},"doors":{},"areas":{},"edges":{"south":{"from":8,"to":13},"north":{"from":26,"to":31},"east":{"from":12,"to":17},"west":{"from":21,"to":26}}}

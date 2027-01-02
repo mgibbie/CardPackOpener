@@ -1,0 +1,22 @@
+place Infernal Pass   kind route, ground LAYOUT_PALDEA_INFERNAL_PASS, title Infernal Pass, music sinnoh_MUS_DPP_ROUTE225
+	west -> Wistful North, offset 0
+	north -> Paradise Barrens, offset -50
+	north-2 -> Kitakami Wilds, offset 10
+	east -> Oni North, offset 0
+	south -> Crystal Pool, offset 20
+	shut @choke-okidogi-pass, back down, until cornerstone held "A boulder sits in the mouth of the path. It is still rocking a little, as if somebody had only just let go of it."
+	read @9,44
+		before wonder pass: "ONE OF THE SIX WONDERS. THE INFERNAL PASS. THE MOUNTAIN BREATHES HERE. It breathes in your face. It had eggs for breakfast." ; set wonder pass
+		then: "THE INFERNAL PASS. ONE OF THE SIX WONDERS."
+	person HIKER#n38-42 @38,42, faces left
+		"I boil my tea on that crack there. It takes four minutes. The egg takes three. The sock fell in. That took one."
+	person kita-old#n17-9 @17,9, faces left
+		before shard found: "Up over the red gates and always along the white rock. At the top is the pool. Do not drink from it. One sees things. I saw my aunt."
+		then: "You have been up there? And? Was it my aunt?"
+	item TM Thunder Wave @3,54
+	item TM Will-O-Wisp @45,4
+	item TM Vacuum Wave @30,41
+	item TM Gyro Ball @46,29
+	wild grass: LITWICK 24, CHINGLING 18, HOUNDOOM 14, GROWLITHE 12, VULPIX 10, VULLABY 8, GLIMMET 6, DUSKULL 5, DEVIMP 4, CHARFOAL 4, GEOMOSS 4
+	wild water: QUAGSIRE 24, NUMEL 18, MAGIKARP 14, LOTAD 12
+	wild rods: QUAGSIRE 24, NUMEL 18, MAGIKARP 14, LOTAD 12

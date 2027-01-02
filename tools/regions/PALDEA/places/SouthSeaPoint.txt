@@ -1,0 +1,11 @@
+place South Sea Point   kind route, ground LAYOUT_PALDEA_SOUTH_SEA_POINT, title South Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	north -> South Sea Mouth, offset 0
+	person SAILOR#p1 @29,24, faces right
+		before four home: "The cloud over the crater turns. I steer by it. All the sailors do. What we would do if it stopped one day, nobody knows."
+		then: "The cloud has stopped. I have sailed in a circle for three days. It was nice, really."
+	read @isle "The hook of the island holds a whole bay full of still water. In it there is a second sky."
+	item TM Swords Dance @24,21
+	item Zinc @14,33
+	hidden Nugget @42,31
+	wild water: CLAUNCHER 24, BUIZEL 18, STARPHIN 14, SANDRAY 12, LUVDISC 10, QWILFISH 8
+	wild rods: CLAUNCHER 24, BUIZEL 18, STARPHIN 14, SANDRAY 12, LUVDISC 10

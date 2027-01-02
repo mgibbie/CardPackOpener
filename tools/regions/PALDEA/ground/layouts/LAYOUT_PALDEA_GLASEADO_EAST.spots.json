@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_GLASEADO_EAST","spots":{"bridge":[32,17],"shore-sign":[8,5],"peak-sign":[4,24],"field-sign":[23,55],"ledge-sign":[45,20]},"doors":{},"areas":{"choke-ortega":[49,16,49,18]},"edges":{"south":{"from":20,"to":22},"west":{"from":26,"to":28},"north":{"from":2,"to":7},"east":{"from":16,"to":18}}}

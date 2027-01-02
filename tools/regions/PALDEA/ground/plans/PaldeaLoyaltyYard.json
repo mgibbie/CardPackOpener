@@ -1,0 +1,42 @@
+{
+ "name": "PaldeaLoyaltyYard",
+ "about": "the shrine yard over LOYALTY PLAZA: a small red shrine between lanterns, under the wall of the mountain",
+ "kind": "wild place",
+ "sheet": ["hoenn", "PaldeaRicefield"],
+ "stamps": [
+  {"what": "small shrine", "x": 10, "y": 3},
+  {"what": "stone lantern", "x": 8, "y": 7},
+  {"what": "stone lantern", "x": 14, "y": 7},
+  {"what": "stone lantern", "x": 6, "y": 13},
+  {"what": "stone lantern", "x": 17, "y": 13},
+  {"what": "red gate", "x": 9, "y": 13},
+  {"what": "bush", "x": 7, "y": 6},
+  {"what": "bush", "x": 15, "y": 6}
+ ],
+ "exits": [
+  {"side": "down", "from": 10, "to": 12}
+ ],
+ "marks": {"shrine": [11, 9]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT....TTTTTTTTTT",
+  "TTTTTTTTTT....TTTTTTTTTT",
+  "TTTT..................TT",
+  "TTTT..............TT..TT",
+  "TTTT..............TTTTTT",
+  "TTTT..############..TTTT",
+  "TTTT..############....TT",
+  "TTTT..############....TT",
+  "TT....############..TTTT",
+  "TT....############..TTTT",
+  "TT....############..TTTT",
+  "TT....############..TTTT",
+  "TTTT..############..TTTT",
+  "TTTT..############..TTTT",
+  "TTTTTTTT..dddTTTTTTTT.TT",
+  "TTTTTTTT..dddTTTTTTTT.TT",
+  "TTTTTTTTTTdddTTTTTTTTTTT",
+  "TTTTTTTTTTdddTTTTTTTTTTT"
+ ]
+}

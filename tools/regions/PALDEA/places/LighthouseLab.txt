@@ -1,0 +1,64 @@
+place Lighthouse Lab   kind building, ground LAYOUT_PALDEA_LIGHTHOUSE_LAB, music sinnoh_MUS_DPP_LAB
+	door @mat -> Lighthouse Hill@lighthouse-door
+	person ARVEN arven#lab @arven, faces up, here if nemona equal and not arven bested twice
+		"...So you have come. Shut the door. There is a draught."
+	person MABOSSTIFF MABOSSTIFF#lab @arven+2,1, faces left, here if nemona equal and not arven bested twice
+		"He has laid his head on his paws. He is at home here."
+	scene Where somebody grew up SCARLET scarlet   once, talk to ARVEN, if nemona equal and not arven bested twice and scarlet chosen
+		ARVEN "This is where I grew up. That was the kitchen, over there. That was the POKéMON. That was everything else, and it was always locked."
+		ARVEN "I was so small that I had to stand on a chair to cook. I always made two plates. I used to put the second one in front of the door and take it away again in the morning."
+		"On the dead screen sticks a child's drawing. Three people and a dog. One of the three has no face. Somebody had wanted to ask what it looked like."
+		ARVEN "My mother sent me a message, yesterday. For the first time in years. COME TO THE LAB. That was all. I did not want to be alone with it."
+		shake
+		"The screen crackles. It turns white, then blue. Behind the drawing stands somebody in a white coat."
+		"PROFESSOR SADA: Good day, ARVEN. Good day, {player}. I see that KORAIDON is well. I am glad of that."
+		ARVEN "...That is all? GOOD DAY?"
+		"PROFESSOR SADA: I need the SCARLET BOOK. The one that ARVEN has in his rucksack. Please bring it to me. I am in the laboratory at the bottom of AREA ZERO."
+		"PROFESSOR SADA: You will not be able to do it alone. Take people with you whom you trust. I shall tell you when the gate is open. Until then."
+		"The screen goes dark. The drawing has come off at one corner. ARVEN presses it back with his thumb."
+		ARVEN "Did you see that? Always the same smile. Always exactly the same. ...My mother never used to smile."
+		ARVEN "All right. I am going down there. I have got a few questions. But nobody goes down there who cannot look after himself. And nobody goes with me whom I have to look after."
+		ARVEN "So. Once more. Like up there by the rail. Only that I can do it now. MABOSSTIFF! Are you AWAKE? Then COME ON!"
+		battle ARVEN#lab (GREEDENT, CLOYSTER, SCOVILLAIN, TOEDSCRUEL, GARGANACL, MABOSSTIFF)
+			beaten "...Good. Then we are both going. Good."
+		"MABOSSTIFF has sat down exactly between the two of you and leans, now to the one side, now to the other."
+		ARVEN "We need two more. PEOPLE WHOM YOU TRUST. I have got him, and you. That is the whole list. Do you know anybody?"
+		ARVEN "Well, then. Go back to school for a bit. There is some fuss in the yard there, they say. I shall wait for the gate. I shall make sandwiches. FOUR, just in case."
+		set lab open
+		set arven bested twice
+		set book asked
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		light
+	scene Where somebody grew up VIOLET violet   once, talk to ARVEN, if nemona equal and not arven bested twice and violet chosen
+		ARVEN "This is where I grew up. That was the kitchen, over there. That was the POKéMON. That was everything else, and it was always locked."
+		ARVEN "I was so small that I had to stand on a chair to cook. I always made two plates. I used to put the second one in front of the door and take it away again in the morning."
+		"On the dead screen sticks a child's drawing. Three people and a dog. One of the three has no face. Somebody had wanted to ask what it looked like."
+		ARVEN "My father sent me a message, yesterday. For the first time in years. COME TO THE LAB. That was all. I did not want to be alone with it."
+		shake
+		"The screen crackles. It turns white, then blue. Behind the drawing stands somebody in a white coat."
+		"PROFESSOR TURO: Good day, ARVEN. Good day, {player}. I see that MIRAIDON is well. I am glad of that."
+		ARVEN "...That is all? GOOD DAY?"
+		"PROFESSOR TURO: I need the VIOLET BOOK. The one that ARVEN has in his rucksack. Please bring it to me. I am in the laboratory at the bottom of AREA ZERO."
+		"PROFESSOR TURO: You will not be able to do it alone. Take people with you whom you trust. I shall tell you when the gate is open. Until then."
+		"The screen goes dark. The drawing has come off at one corner. ARVEN presses it back with his thumb."
+		ARVEN "Did you see that? Always the same smile. Always exactly the same. ...My father never used to smile."
+		ARVEN "All right. I am going down there. I have got a few questions. But nobody goes down there who cannot look after himself. And nobody goes with me whom I have to look after."
+		ARVEN "So. Once more. Like up there by the rail. Only that I can do it now. MABOSSTIFF! Are you AWAKE? Then COME ON!"
+		battle ARVEN#lab (GREEDENT, CLOYSTER, SCOVILLAIN, TOEDSCRUEL, GARGANACL, MABOSSTIFF)
+			beaten "...Good. Then we are both going. Good."
+		"MABOSSTIFF has sat down exactly between the two of you and leans, now to the one side, now to the other."
+		ARVEN "We need two more. PEOPLE WHOM YOU TRUST. I have got him, and you. That is the whole list. Do you know anybody?"
+		ARVEN "Well, then. Go back to school for a bit. There is some fuss in the yard there, they say. I shall wait for the gate. I shall make sandwiches. FOUR, just in case."
+		set lab open
+		set arven bested twice
+		set book asked
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		light
+	read @drawing
+		before four home: "Three people and a dog. Wax crayon. One of the three has no face."
+		then: "Three people and a dog. Somebody has drawn in the face, just lately, with a proper pen. It is smiling a bit crookedly."
+	read @screen "A dead screen as wide as the wall. In it you see yourself."

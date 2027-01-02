@@ -1,0 +1,31 @@
+place Polar South   kind route, ground LAYOUT_PALDEA_POLAR_SOUTH, title Polar Biome, music sinnoh_MUS_DPP_ROUTE216
+	north -> Polar North, offset 0
+	east -> Terarium Plaza, offset 0
+	south -> Canyon North, offset 0
+	door @cavern -> Chargestone Upper@cold-end
+	trainer WINTER blue-f @54,10, faces right, sees 3
+		SANDSLASH_ALOLA, DEWGONG
+		meet "WINTER! That is my NAME, and that is the WEATHER!"
+		beaten "It is thawing."
+		talk "DRAYTON has told me about you. He said: lose properly, it is important. I did not even have to TRY."
+	trainer THEO blue-m @41,20, faces left, sees 3
+		KROOKODILE, PORYGON2, GOLURK
+		meet "It is a DRY cold! I keep on telling myself that! DRY!"
+		beaten "D-d-dry."
+		talk "My trousers are standing up on their own over there. I shall fetch them in the spring."
+	trainer FLEUR blue-f @67,4, faces left, sees 3
+		MAGNEZONE, SCIZOR
+		meet "I am making a snow BALL! It has been rolling since eight, and now it is as big as the STAFF ROOM!"
+		beaten "It has rolled over me."
+		talk "There is somebody in it. It hums. I think that it is happy in there."
+	person blue-m#n76-14 @76,14, faces left
+		"The snow here is real! They make it at night. Every flake is different. I asked. There are FOUR kinds."
+	read @57,15 "POLAR BIOME. NORTH: THE PLAZA BY THE ICE. PLEASE KEEP MOVING YOUR TOES."
+	read @67,17 "OUTDOOR CLASSROOM. The chalk has frozen to the board. It says: TODAY WE SHALL"
+	item TM Acid Spray @25,8
+	item TM Ice Beam @6,6
+	item TM Dragon Claw @76,27
+	item TM Blizzard @37,8
+	wild grass: CUBCHOO 24, BEARTIC 18, SOLOSIS 14, DURALUDON 12, SANDSHREW_ALOLA 10, VULPIX_ALOLA 8, METANG 6, SNUBBULL 5, PUFLUFF 4
+	wild water: SEEL 24, LAPRAS 18, QWILFISH 14, HORSEA 12, FINNEON 10, DEWGONG 8, TITANICE 4
+	wild rods: SEEL 24, LAPRAS 18, QWILFISH 14, HORSEA 12, FINNEON 10

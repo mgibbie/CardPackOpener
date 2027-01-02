@@ -72,7 +72,7 @@ try {
 	await sleep(1200);
 	const s0 = await page.evaluate(() => { const m = window.__m3d, s = m.stats(); return { stats: s, sheets: [...m.sheets.keys()], crowd: m.crowd.length, species: new Set(m.crowd.map(e => e.dex)).size, k: [m.K.JUMP_V, m.K.RUN, m.K.AIR_CAP], hud: document.getElementById('hud').textContent }; });
 	A(s0.crowd === 100 && s0.species >= 6, `a crowd of 100 sprites of ${s0.species} species`, JSON.stringify(s0));
-	A(s0.stats.calls > 0 && s0.stats.calls <= s0.sheets.length + 4 && s0.stats.calls < 20, `sprites are batched by sheet: ${s0.stats.calls} draw calls for ${s0.crowd} sprites + the terrain, the water, the rails and the shadows (${s0.sheets.length} sheets)`, JSON.stringify(s0.stats));
+	A(s0.stats.calls > 0 && s0.stats.calls <= s0.sheets.length + 5 && s0.stats.calls < 20, `sprites are batched by sheet: ${s0.stats.calls} draw calls for ${s0.crowd} sprites + the terrain, its grass edges, the water, the rails and the shadows (${s0.sheets.length} sheets)`, JSON.stringify(s0.stats));
 	A(s0.stats.triangles > 1500, 'the terrain mesh, the sprites and their shadows are in the frame', String(s0.stats.triangles));
 	A(/fps/.test(s0.hud) && /100 sprites/.test(s0.hud) && /idle/.test(s0.hud), 'the readout shows the frame rate, the crowd and what the lead is doing', s0.hud);
 	const c0 = await colours(page);

@@ -1,0 +1,15 @@
+place Raikiri Cave   kind cave, ground LAYOUT_PALDEA_RAIKIRI_CAVE, title Apple Hills, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Apple Hills@raikiri-cave
+	person RAIKIRI ogre-b#raikiri @master, faces down
+		before cut one: "KRRRK. I am RAIKIRI. I am the FIRST of the eight. My mask crackles. That is because of the batteries."
+		then: "NUMBER TWO sits by the pool on the back of the mountain. I hear that he is a hot one. Fire everywhere. Take WATER with you. KRRRK."
+	scene The first cut   once, talk to RAIKIRI, if plaque given and not cut one
+		RAIKIRI faces you
+		RAIKIRI "You have got the PLAQUE. Who gave you that? CARMINE? Is she well? She once threw a sandal at me. An excellent throw."
+		RAIKIRI "We are the OGRE CLAN. Eight masters, eight masks. We were the only ones who wore them because we ADMIRED her. Nobody ever asked. So! The first cut costs a battle! KRRRK!"
+		battle RAIKIRI (RAICHU, PROBOPASS, LUXRAY, VIKAVOLT)
+			beaten "KRrrrk... batteries empty."
+		"He takes your plaque and a knife as long as his thumb, and cuts a notch. He sticks his tongue out while he does it. One sees that under the mask."
+		give Focus Sash "For the belly. It tickles a bit."
+		set cut one
+		RAIKIRI "NUMBER TWO is KUNITSUNA. By the pool on the north face of the mountain. All fire, that one. Pack water. Trust me."

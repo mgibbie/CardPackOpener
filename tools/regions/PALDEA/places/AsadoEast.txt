@@ -1,0 +1,48 @@
+place Asado East   kind route, ground LAYOUT_PALDEA_ASADO_EAST, title Asado Desert, music sinnoh_MUS_DPP_ROUTE228
+	east -> Cascarrafa, offset 0
+	south -> West Canyon, offset 45
+	west -> Asado West, offset 0
+	north -> Cliffs, offset 45
+	trainer JUANJO HIKER @40,20, faces down, sees 3
+		HIPPOPOTAS, BRONZOR
+		meet "You come through the gate and straight to MY pillar! Good taste!"
+		beaten "The pillar is on your side."
+		talk "There were a hundred of them once. Now there are nine. I count them every day. I do not want to miss it."
+	trainer OTIS BLACK_BELT_FRLG @28,26, faces up, sees 3
+		TAUROS_PALDEA_COMBAT, SANDACONDA
+		meet "I run over the plain! And it runs PAST me! Twice!"
+		beaten "You too."
+		talk "It does not even look at you. It has an appointment, as it were. With nobody."
+	trainer INES-PAZ SCIENTIST @48,28, faces up, sees 3
+		SANDACONDA, RABSCA
+		meet "Tracks! Do not step on my TRACKS!"
+		beaten "Now they are your tracks."
+		talk "It is heavier than anything we know. And it stands in only ONE book, and nobody takes that book seriously."
+	person OLD_WOMAN#p4 @24,12, faces up
+		"When I was little this ruin had a floor. The sand lends, and it takes back, and it keeps no books."
+	trainer LUCHO student-m2 @33,42, faces left, sees 3
+		LARVESTA, SILICOBRA
+		meet "I have lost my shoe in the sand! Have you got it?"
+		beaten "There it is. It was on my foot."
+		talk "One is supposed to drink a litre an hour. I have been here for three hours. I have to go SO badly."
+	person YOUNGSTER#p6 @11,29, faces up
+		before quaking bested: "Mummy, it is coming round again! That is eleven times!"
+		then: "It is not coming any more. I got up to two hundred and six."
+	sign @gate-sign "EAST: CASCARRAFA. WATER."
+	sign @cliff-sign "NORTH: THE WINDY CLIFFS."
+	sign @canyon-sign "SOUTH: THE CANYON."
+	sign @plain-sign "WEST: THE GREAT PLAIN." "Somebody has written underneath: LISTEN FIRST."
+	item TM Rain Dance @15,6
+	item TM Night Shade @9,36
+	item TM Taunt @45,29
+	item TM Earth Power @4,45
+	item TM Brick Break @56,3
+	hidden Nugget @34,8
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: DIGLETT 24, BRAMBLIN 18, PHANPY 14, RELLOR 12, CHARCADET 10, SKIDDO 8, STONJOURNER 6, ESPATHRA 5, SAHARASCAL 4, SHEEBIT 4, DORSOIL 4

@@ -1,0 +1,124 @@
+{
+ "name": "PaldeaGym",
+ "about": "the hall of a GYM: a great screen, a BALL of pale gold in the floor, a desk, a door at the back",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInGym",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".......mmm.......",
+  ".......mmm.......",
+  ".......mmm.......",
+  ".......mmm......."
+ ],
+ "stamps": [
+  {
+   "what": "dead screen",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "door",
+   "x": 13,
+   "y": 0,
+   "name": "field-door"
+  },
+  {
+   "what": "window to the hills",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "gold BALL in the floor",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "pillar",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "pillar",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "what": "pillar",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "pillar",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "sofa",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "what": "sofa",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "what": "standing lamp",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "what": "standing lamp",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "what": "wide mat",
+   "x": 7,
+   "y": 12,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 11,
+   "y": 9,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "desk": [
+   6,
+   5
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "name": "PaldeaCaboPoco_YourHouse_1F",
+ "about": "the kitchen of your house: blue tiles, a long table with a place set for you, stairs up",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "window to the sea",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "stairs up",
+   "x": 10,
+   "y": 0,
+   "name": "stairs-up"
+  },
+  {
+   "what": "table laid for two on carpet",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "chair on carpet",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "chair on carpet",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "standing lamp",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "counter",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "round table",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 4,
+   "y": 2,
+   "who": "WOMAN_2",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "landlady": [
+   4,
+   2
+  ],
+  "your-place": [
+   6,
+   7
+  ]
+ }
+}

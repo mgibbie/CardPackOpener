@@ -1,0 +1,71 @@
+place Lighthouse Hill   kind route, ground LAYOUT_PALDEA_LIGHTHOUSE_HILL, music sinnoh_MUS_DPP_ROUTE201
+	south -> Poco Path, offset 2
+	north -> Valley, offset -30
+	door @lighthouse-door -> Lighthouse Lab@mat
+	door @grotto-top -> Inlet Grotto@top
+	shut @choke-arven1, back down, until ball given by ARVEN "Stop there. Where did you get THAT?"
+	shut @choke-nemona6, back down, until nemona equal "The lighthouse. The door is locked. On the frame somebody has marked how tall a child was, year by year. The marks stop very early."
+	scene Up in the light   once, on enter, if lane mended and not arven bested once
+		"The lighthouse hill. Down on the lane somebody is hammering planks over a gap, and singing."
+		"By the white rail in the north a pupil with a very large rucksack has dropped a very large spoon."
+	person ARVEN arven @arven, faces down, until ball given
+		"That thing beside you. Where did you get it?"
+	scene The one with the rucksack scarlet   once, talk to ARVEN, if lane mended and not ball given and scarlet chosen
+		ARVEN faces you
+		ARVEN "I know that one. That is KORAIDON. It lived in there, in the lighthouse, with my... with the Professor."
+		ARVEN "It ate from MY plate. When it came, nobody had any time for anything else. And then they both went away, and it is the LIZARD that comes back."
+		KORAIDON appears at @arven+1,2
+		KORAIDON ...
+		ARVEN "Do not look at me like that. And you. You can keep a beast like that in order, can you? A CHAMPION? I do not care whose Champion you are. Show me."
+		battle ARVEN#hill (SKWOVET, SHELLDER)
+			beaten "...Fine. I am a cook. I never said that I was a trainer."
+		ARVEN "It did not take its eyes off you the whole time. It never looked at me like that. I only cooked."
+		ARVEN "Here. This is its BALL. I have carried it about with me for years. Do not ask me why. I have asked myself."
+		set arven bested once
+		"The BALL is old and heavy. It opens, and it is warm inside. KORAIDON goes in, comes out again, and goes in again, as one tries a bed."
+		set ball given
+		ARVEN "It walks, at least. Ride on it, if it lets you. But it cannot fight any more. It is afraid of something. I have never seen of what."
+		ARVEN "I have to go. Something is burning somewhere. It is always something of mine."
+		black
+		ARVEN vanishes
+		KORAIDON vanishes
+		light
+		NEMONA enters from south to @arven+0,2
+		NEMONA "You came out of the GROUND! And that was ARVEN! He never battles! How was he? Was he good? Tell me EVERYTHING, on the way!"
+		NEMONA "There! Behind the hill! The red wall, and the city under it, and the BALL on the tower. That is the ACADEMY. We are going THERE!"
+		NEMONA leaves north
+	scene The one with the rucksack violet   once, talk to ARVEN, if lane mended and not ball given and violet chosen
+		ARVEN faces you
+		ARVEN "I know that one. That is MIRAIDON. It lived in there, in the lighthouse, with my... with the Professor."
+		ARVEN "It ate from MY plate. When it came, nobody had any time for anything else. And then they both went away, and it is the LIZARD that comes back."
+		MIRAIDON appears at @arven+1,2
+		MIRAIDON ...
+		ARVEN "Do not look at me like that. And you. You can keep a beast like that in order, can you? A CHAMPION? I do not care whose Champion you are. Show me."
+		battle ARVEN#hill (SKWOVET, SHELLDER)
+			beaten "...Fine. I am a cook. I never said that I was a trainer."
+		ARVEN "It did not take its eyes off you the whole time. It never looked at me like that. I only cooked."
+		ARVEN "Here. This is its BALL. I have carried it about with me for years. Do not ask me why. I have asked myself."
+		set arven bested once
+		"The BALL is old and heavy. It opens, and it is warm inside. MIRAIDON goes in, comes out again, and goes in again, as one tries a bed."
+		set ball given
+		ARVEN "It walks, at least. Ride on it, if it lets you. But it cannot fight any more. It is afraid of something. I have never seen of what."
+		ARVEN "I have to go. Something is burning somewhere. It is always something of mine."
+		black
+		ARVEN vanishes
+		MIRAIDON vanishes
+		light
+		NEMONA enters from south to @arven+0,2
+		NEMONA "You came out of the GROUND! And that was ARVEN! He never battles! How was he? Was he good? Tell me EVERYTHING, on the way!"
+		NEMONA "There! Behind the hill! The red wall, and the city under it, and the BALL on the tower. That is the ACADEMY. We are going THERE!"
+		NEMONA leaves north
+	trainer CARLOTA PICNICKER @25,23, faces left, sees 3
+		BOUNSWEET, HOPPIP
+		meet "I came up here to draw the lighthouse. Hold still, you are in it!"
+		beaten "Now it is a picture of somebody losing. It is me."
+		talk "I have drawn you in. You are quite small, next to the wall."
+	sign @valley-sign "NORTH: SOUTH PROVINCE, AREA ONE. LOS PLATOS." "SOUTH: CABO POCO. THE PLANKS ARE NEW. SIGNED, N."
+	item TM Eerie Impulse @27,6
+	item Nugget @21,5
+	item Super Potion @27,32
+	hidden Ether @2,19
+	wild grass: LECHONK 24, HOPPIP 18, PAWMI 14, FLETCHLING 12, SCATTERBUG 10, TAROUNTULA 8, CHYINMUNK 4, PUPSEA 4

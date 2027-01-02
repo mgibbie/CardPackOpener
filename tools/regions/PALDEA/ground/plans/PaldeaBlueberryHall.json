@@ -1,0 +1,174 @@
+{
+ "name": "PaldeaBlueberryHall",
+ "about": "the entrance hall of the BLUEBERRY ACADEMY: a round floor, a desk, the gates of the TERARIUM, fish behind the glass",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInBlueberry",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "...............................",
+  "...............................",
+  "...............................",
+  "...............................",
+  "...........mmmmmmmmm...........",
+  "...........mmmmmmmmm...........",
+  "...........mmmmmmmmm...........",
+  "...........mmmmmmmmm...........",
+  "...........mmmmmmmmm...........",
+  "...........mmmmmmmmm...........",
+  "...........mmmmmmmmm...........",
+  "...........mmmmmmmmm...........",
+  "...............................",
+  "...............................",
+  "...............................",
+  "...............................",
+  "..............................."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 14,
+   "y": 18,
+   "name": "mat"
+  },
+  {
+   "what": "door",
+   "x": 14,
+   "y": 0,
+   "name": "gates"
+  },
+  {
+   "what": "door",
+   "x": 4,
+   "y": 0,
+   "name": "club-door"
+  },
+  {
+   "what": "door",
+   "x": 25,
+   "y": 0,
+   "name": "terminal-door"
+  },
+  {
+   "what": "round window to the sea",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "what": "gold BALL in the floor on carpet",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "long desk",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "what": "sofa",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "sofa",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "what": "sofa",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "what": "round table",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "what": "computer",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "what": "plant",
+   "x": 30,
+   "y": 16
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "desk": [
+   23,
+   8
+  ]
+ },
+ "areas": {
+  "choke-lacey1": [
+   14,
+   2,
+   15,
+   2
+  ],
+  "choke-drayton": [
+   4,
+   2,
+   5,
+   2
+  ]
+ }
+}

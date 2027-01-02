@@ -1,0 +1,27 @@
+place Alfornada Cavern   kind cave, ground LAYOUT_PALDEA_ALFORNADA_CAVERN, music sinnoh_MUS_DPP_MT_CORONET
+	door @up -> Alfornada Cavern Pit@down
+	door @foot -> Area Four Beach@cavern-mouth
+	trainer RAFA SINNOH_CYCLIST_M @37,30, faces down, sees 3
+		VAROOM, TOXTRICITY
+		meet "I ride my bicycle in the dark! Because then nobody sees when I fall off!"
+		beaten "I have fallen off."
+		talk "Two days I have been riding round this pool. I think that it is always the same pool."
+	trainer GINES HIKER @24,19, faces right, sees 2
+		CARKOL, TOXICROAK
+		meet "These crystals are not for picking! They are for LOOKING AT! And for FIGHTING IN FRONT OF!"
+		beaten "They have seen it."
+		talk "They come from the crater. They grow under the whole country, as thin as hair, all the way from there."
+	trainer TERESA SINNOH_SCHOOL_KID_F @10,32, faces left, sees 3
+		GREAVARD, GLIMMET
+		meet "I only wanted to follow the little light! Then it BARKED!"
+		beaten "Now it is dark."
+		talk "When you hear water, go left. When you hear me, go right."
+	person OLD_WOMAN#p4 @13,21, faces down
+		"I have been through here with every one of my children. Each of them asked: are we there yet? And I said: nearly. It was never nearly."
+	item TM Giga Impact @45,20
+	item TM Protect @6,39
+	item Dusk Ball @46,36
+	hidden Red Shard @18,36
+	wild floor: TOXTRICITY 24, GIBLE 18, SHELGON 14, SABLEYE 12, GLIMMET 10, GALLADE 8, LARVITAR 6, NACLSTACK 5, TACTITE 4, SWABONE 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

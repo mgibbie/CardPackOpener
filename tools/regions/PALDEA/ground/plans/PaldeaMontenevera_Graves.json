@@ -1,0 +1,53 @@
+{
+ "name": "PaldeaMontenevera_Graves",
+ "about": "the court of the GYM of MONTENEVERA: paving between old graves, paper lanterns",
+ "kind": "town",
+ "sheet": ["hoenn", "PaldeaMontenevera"],
+ "stamps": [
+  {"what": "gravestone", "x": 3, "y": 6},
+  {"what": "square gravestone", "x": 20, "y": 6},
+  {"what": "gravestone", "x": 3, "y": 9},
+  {"what": "square gravestone", "x": 20, "y": 9},
+  {"what": "gravestone", "x": 3, "y": 12},
+  {"what": "square gravestone", "x": 20, "y": 12},
+  {"what": "gravestone", "x": 3, "y": 15},
+  {"what": "square gravestone", "x": 20, "y": 15},
+  {"what": "red lantern", "x": 5, "y": 4},
+  {"what": "blue lantern", "x": 18, "y": 4},
+  {"what": "yellow lantern", "x": 5, "y": 13},
+  {"what": "red lantern", "x": 18, "y": 13},
+  {"what": "bench", "x": 11, "y": 3},
+  {"what": "sign", "x": 8, "y": 16},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 11, "y": 5, "who": "OLD_WOMAN", "faces": "down"}
+ ],
+ "signs": [
+  {"x": 8, "y": 16, "name": "rules"}
+ ],
+ "marks": {"middle": [11, 10]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT....................TT",
+  "TT....................TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT....############....TT",
+  "TT.......######.......TT",
+  "TTTTTTTT.######.TTTTTTTT",
+  "TTTTTTTT.######.TTTTTTTT"
+ ]
+}

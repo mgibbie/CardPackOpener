@@ -207,7 +207,7 @@ export function drawHome(S, b) {
 			// a plaza: plain walls, a deep sign band along the top of the front, glass under it, a walk in front
 			const wall = ['#d9d2c0', '#c9c2b0', '#b9b5aa', '#e2dccb', '#cdb383', '#b0745a'][(t + t2) % 6], band = ['#8a2f2a', '#2e5f8a', '#3d6f4a', '#4a4d52', '#b98a3a', '#6b4a6a'][(t * 5 + t2) % 6];
 			S.paint(wall).slab(0, 0, 0, hx, h, hz); S.paint('#3b3f46').slab(0, h, 0, hx - 0.2, 0.12, hz - 0.2);
-			S.paint(GLASS).pane(0, 0.3, -hz - 0.04, hx - 0.5, 2.5); S.paint(band).slab(0, 2.9, -hz - 0.3, hx + 0.1, h - 2.4, 0.34); S.paint('#d8dce2'); const n = Math.max(2, Math.round(hx / 2.6)); for (let i = 0; i <= n; i++) S.pane(-hx + 0.3 + i * (hx * 2 - 0.6) / n, 0, -hz - 0.08, 0.08, 2.9);
+			S.paint(GLASS).pane(0, 0.3, -hz - 0.04, hx - 0.5, 2.5); S.show(-hx + 0.5, hx - 0.5, 0.3, 2.8, 0.06, { units: 2 }); S.paint(band).slab(0, 2.9, -hz - 0.3, hx + 0.1, h - 2.4, 0.34); S.paint('#d8dce2'); const n = Math.max(2, Math.round(hx / 2.6)); for (let i = 0; i <= n; i++) S.pane(-hx + 0.3 + i * (hx * 2 - 0.6) / n, 0, -hz - 0.08, 0.08, 2.9);
 			return { door: 0 };
 		}
 		case 'office': {

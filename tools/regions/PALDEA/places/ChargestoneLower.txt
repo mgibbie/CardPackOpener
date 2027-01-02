@@ -1,0 +1,12 @@
+place Chargestone Lower   kind cave, ground LAYOUT_PALDEA_CHARGESTONE_LOWER, title Chargestone Cavern, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Canyon South@cavern
+	door @stair -> Chargestone Upper@stair
+	trainer JOHN blue-m @18,27, faces left, sees 3
+		MEOWSTIC, REUNICLUS, GALVANTULA
+		meet "I came down here through a HOLE! I did not see it! I am a PSYCHIC!"
+		beaten "I did not see that either."
+		talk "If you fall down a hole, look for the stairs. That is my whole lesson for today."
+	read @41,21 "Somebody has stacked small blue pebbles into a tower. It floats. It only touches the floor when nobody is looking."
+	item TM Thunderbolt @9,29
+	item TM Supercell Slam @43,30
+	wild floor: GOLURK 24, GOLETT 18, MAGNEMITE 14, MINUN 12, ELEKID 10, GALVANTULA 8, TYNAMO 6, BELDUM 5, SLOTHOHM 4, MONOHM 4

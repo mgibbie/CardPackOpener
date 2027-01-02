@@ -1,0 +1,34 @@
+place Glaseado Peak   kind route, ground LAYOUT_PALDEA_GLASEADO_PEAK, title Glaseado Mountain, music sinnoh_MUS_DPP_ROUTE216
+	west -> Montenevera, offset 40
+	south -> Glaseado South, offset 0
+	east -> Glaseado East, offset 0
+	north -> Glaseado Shore, offset -40
+	shut @choke-grusha-far, back left, until grusha bested "The way to the east is roped off. The snow over there overhangs like a wave that has not made up its mind. GRUSHA has hung up a board: LOOK. WAIT. THEN DO NOT."
+	shut @choke-grusha-shore, back down, until grusha bested "The path to the shore is locked. A small silver padlock with a G on it. It has been oiled."
+	trainer JACINTO HIKER @22,26, faces right, sees 3
+		AGGRON, AVALUGG
+		meet "The first one up here today! No, I! No, YOU! We shall settle it!"
+		beaten "You were the first one. I shall write it in the book."
+		talk "From up here one sees a hole in the middle of the whole country, and clouds in it. I always think that they are going round. Today they are not."
+	trainer ONOFRE BLACKBELT @30,51, faces up, sees 3
+		PRIMEAPE, CETITAN
+		meet "No coat! No hat! No SENSE!"
+		beaten "I am c-c-cold."
+		talk "Inside I am quite w-warm. That is the secret. D-do not tell anybody."
+	person OLD_WOMAN#p3 @42,8, faces down
+		"I come up here because my late husband proposed to me here. He had to do it in a great hurry, because of the wind. He said: WILL YOU. Then his hat flew away."
+	person STAKE stake-blue @26,16, faces down, until blue one
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if blue two and blue three and blue four: "On the highest place in PALDEA, half under the snow, a post with blue rings. The snow on it has melted. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set blue one ; set blue open
+		then: "On the highest place in PALDEA, half under the snow, a post with blue rings. The snow on it has melted. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set blue one
+	sign @field-sign "SOUTH: THE SNOW FIELD."
+	sign @village-sign "WEST: MONTENEVERA. YOU CAN HEAR IT."
+	sign @shore-sign "NORTH: THE GREY SHORE."
+	sign @run-sign "EAST: THE BLACK STREAM."
+	sign @peak-sign "THE TOP." "THERE IS NO MORE."
+	item TM Electric Terrain @28,18
+	item TM Psychic Fangs @38,14
+	item TM Psyshock @5,55
+	item TM Tera Blast @33,15
+	hidden Star Piece @28,15
+	wild grass: ARCTIBAX 24, ZWEILOUS 18, CETODDLE 14, HOUNDSTONE 12, SNOM 10, KLEFKI 8, CETITAN 6, GLALIE 5, SPIRITOMB 4, GLACEON 4, FAFURR 4, SNOPACH 4, ALPICO 4

@@ -1,0 +1,8 @@
+place Under Pool   kind cave, ground LAYOUT_PALDEA_UNDER_POOL, title Chilling Waterhead, music sinnoh_MUS_DPP_MT_CORONET
+	door @ring -> Kotetsu Floor@south
+	door @south -> Chilling Waterhead@deep
+	door @top -> Crystal Pool@hole
+	shut @choke-kanemitsu, back down, until cut three "A straw rope, and a mask with crossed swords for eyebrows. Behind it somebody shouts HA! and something heavy falls over, and somebody says OUCH."
+	read @7,16 "The pillar carries the whole pool. On it there is a hand print, quite small, at about the height of your hip, and a big one above it."
+	item TM Flare Blitz @5,11
+	wild floor: CHINGLING 24, HOUNDOUR 18, MIENFOO 14, MIMIKYU 12, SPOINK 10, HOUNDOOM 8, BARRASKEWDA 6, VULPIX 5, LINKITE 4

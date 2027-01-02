@@ -1,0 +1,66 @@
+place Quarry   kind route, ground LAYOUT_PALDEA_QUARRY, title East Province Area Three, music sinnoh_MUS_DPP_ROUTE206
+	south -> East Shelf, offset -10
+	east -> Skyline Coast, offset -10
+	north -> Spiral Mountain 2, offset 0
+	west -> Zapapico, offset 20
+	west-2 -> Tagtree Thicket, offset -40
+	door @mine-mouth -> Quarry Mine@foot
+	door @mine-top -> Quarry Mine@top
+	shut @choke-orthworm, back right, until orthworm bested "The high road to the wood has sunk. There is a hole in it, as round as a plate and as wide as a house, and the edge is WARM."
+	trainer EFREN HIKER @30,23, faces left, sees 3
+		STONJOURNER, VAROOM
+		meet "Halt! Helmet! ...You have none? Then I shall take mine off too! Fair is fair!"
+		beaten "I ought to have kept it on."
+		talk "Since the spring something has been eating our tunnels. It leaves the iron and takes the EARTH."
+	person MAN_2#p2 @25,27, faces up
+		before orthworm bested: "We all have soup at twelve. At ten past twelve the ground shakes. We hold our plates. One gets used to it."
+		then: "Ten past twelve, and NOTHING. We all held our plates anyway."
+	trainer HERMINIO BLACK_BELT_FRLG @14,41, faces right, sees 3
+		HARIYAMA, MUDBRAY
+		meet "I pull the trucks! By hand! Because I LIKE it!"
+		beaten "The truck is easier."
+		talk "Muscles are like trucks. They are heaviest when they are empty."
+	trainer ERNESTO SINNOH_SCHOOL_KID_F @45,38, faces left, sees 3
+		OINKOLOGNE, GUMSHOOS
+		meet "I am collecting stones for class. This one is a stone. This one as well. And YOU?"
+		beaten "You are harder than all of them."
+		talk "JACQ said: bring something that is old. I have brought him everything here. He still says thank you every time."
+	trainer DARIO FISHER @24,48, faces left, sees 3
+		GYARADOS, QUAGSIRE
+		meet "I have been fishing for ten years for THAT one! Look at it!"
+		beaten "Ten years, and then THIS."
+		talk "It was a MAGIKARP for nine and a half of them. I loved it then, too."
+	trainer CELIA HIKER @26,12, faces up, sees 3
+		NACLSTACK, FLAREON
+		meet "You are standing under the edge! Nobody stands under my edge!"
+		beaten "The edge holds. I do not."
+		talk "Upper mouth, lower mouth. In the middle three halls. And in the hall in the middle there are holes that we did not make."
+	trainer LANDER CAMPER @8,22, faces left, sees 3
+		IMPIDIMP, MORGREM
+		meet "My tent is there where the shade is! You are standing in my shade!"
+		beaten "The shade has gone on."
+		talk "I had a good pot. IMPIDIMP sold it to me. It was my pot."
+	sign @tagtree-sign "WEST, BY THE HIGH ROAD: TAGTREE THICKET."
+	sign @bridge-sign "SOUTH: THE INLET BRIDGE. LEVINCIA."
+	sign @zapapico-sign "WEST, BY THE LOW ROAD: ZAPAPICO."
+	sign @cape-sign "EAST: THE GREEN CAPE."
+	person OFFICIAL league-f @center+3,2, faces down
+		before EFREN beaten and HERMINIO beaten and ERNESTO beaten and DARIO beaten and CELIA beaten and LANDER beaten: "LEAGUE, field service. Six trainers on two steps: EFREN, HERMINIO, ERNESTO, DARIO, CELIA and LANDER. Beat them, and this band is yours. It is very tight. I cannot get it off."
+		once: "All six! Help me, pull! ...There." ; give Muscle Band
+		then: "My arm feels so light. I keep on waving."
+	item TM Solar Beam @46,5
+	item TM Dark Pulse @56,13
+	item Sun Stone @54,46
+	item TM Spikes @3,22
+	item Iron Ball @44,23
+	hidden Nugget @3,45
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: VOLTORB 24, DIGLETT 18, GLIMMET 14, BRAMBLIN 12, GROWLITHE 10, LARVITAR 8, ROLYCOLY 6, TORKOAL 5, SHUPPET 4, GASTLY 4, MOBIPUP 4, TERRABBIT 4
+	wild water: MAGIKARP 24, PSYDUCK 18, PROTOWATT 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, PROTOWATT 4

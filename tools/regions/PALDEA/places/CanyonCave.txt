@@ -1,0 +1,10 @@
+place Canyon Cave   kind cave, ground LAYOUT_PALDEA_CANYON_CAVE, title Canyon Cave, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Revelers Road@canyon-cave
+	trainer FUMIKO SINNOH_RUIN_MANIAC @15,19, faces left, sees 3
+		GOLURK, CARBINK
+		meet "I have found a bone! It is mine! I mean, I found it! I do not mean that it is out of ME!"
+		beaten "Broken."
+		talk "It was a flute. Somebody sat here a very long time ago and practised. Badly, I think. There is a dent in the wall."
+	read @19,6 "Scratched into the rock: a big figure and a small one, hand in hand. Both of them have got masks on. The small one has got a much bigger smile."
+	item TM Lunge @12,9
+	wild floor: AIPOM 24, POLTCHAGEIST 18, HERACROSS 14, HATENNA 12, STARLY 10, POLIWAG 8, TIMBURR 6, CORPHISH 5, COCARAN 4, BAASHAUN 4

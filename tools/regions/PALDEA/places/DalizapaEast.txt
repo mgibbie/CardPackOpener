@@ -1,0 +1,44 @@
+place Dalizapa East   kind route, ground LAYOUT_PALDEA_DALIZAPA_EAST, title Dalizapa Passage, music sinnoh_MUS_DPP_ROUTE210
+	east -> Zapapico, offset 0
+	north -> Tagtree Thicket, offset 20
+	west -> Dalizapa West, offset 0
+	door @cave-east -> Dalizapa Cave@east
+	person OLD_MAN_1#p1 @25,24, faces down
+		"These springs are my doctor. One is for the knees, one is for the back, and one is for the temper. My wife says, do not get out of the third one."
+	trainer TEO student-m @40,18, faces up, sees 3
+		TAUROS, GLALIE
+		meet "Two days from the quarry to here! And two days back! I am using YOU to warm up!"
+		beaten "So that is what warm feels like."
+		talk "If you hear a clicking sound in the cave, that is not water. That is a CRABOMINABLE."
+	trainer NANCY HIKER @15,18, faces down, sees 3
+		SANDACONDA, CRABOMINABLE
+		meet "In there it goes straight through the mountain! Out here it goes through ME!"
+		beaten "The mountain is softer."
+		talk "I have been walking over this pass since I was five. It has got steeper. Nobody believes that."
+	trainer TANIA BEAUTY @37,29, faces left, sees 2
+		LUMINEON, FROSLASS
+		meet "I am in hot water and it is snowing on my head! It does not GET any better!"
+		beaten "Now it has got worse."
+		talk "One must never be the first to get out. So we all stay in. Since this morning."
+	trainer SAYID BLACKBELT @51,18, faces left, sees 3
+		MEDICHAM, GALLADE
+		meet "Hot, cold, hot, cold! And in between: FIGHT!"
+		beaten "Cold."
+		talk "The FROSMOTH above the third spring only dances when it snows. That is why I have stopped complaining about the snow."
+	sign @tagtree-sign "NORTH: TAGTREE THICKET."
+	sign @zapapico-sign "EAST: ZAPAPICO. SOUP."
+	sign @pass-sign "WEST: OVER THE TOP. MEDALI, THE TERRACES."
+	item TM X-Scissor @30,34
+	item TM Dragon Pulse @5,30
+	item TM Confuse Ray @54,34
+	hidden Never Melt Ice @43,30
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: CETODDLE 24, GABITE 18, ESPATHRA 14, FRAXURE 12, SNEASEL 10, GREAVARD 8, HAUNTER 6, DUGTRIO 5, COMETEOR 4, SCRATCHET 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

@@ -54,7 +54,7 @@ import { SKY, CLEAR, planSky, skyAt } from './sky.js';
 import { startCoop } from './coopmode.js';
 import { planLots } from './lots.js';
 import { planBusinesses, paintSheet, signBox, cellOf, roomFor, BIZ } from './business.js';
-import { buildTown, buildGround, plantTown, grassSheet, makeBlobs, makeSky, makeGlows, makePools, SHADE, BLOB, DUSK, GROUND } from './scenery.js';
+import { buildTown, buildGround, plantTown, grassMaterial, GRASS, makeBlobs, makeSky, makeGlows, makePools, SHADE, BLOB, DUSK, GROUND } from './scenery.js';
 import { buildFleet } from './owncar.js';
 import { roster, settle, moodOf, PEOPLE } from './people.js';
 import { makePerson, pedShapes } from './person.js';
@@ -106,9 +106,9 @@ await startDrive({
 		const colliders = buildCity(Rapier, world, R, plan);
 
 		// ---- the ground: grass, speckled (scenery.js)
-		const grassOf = (colour, across) => { const tex = new THREE.CanvasTexture(grassSheet(document)); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(across / 9, across / 9); tex.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ color: colour, map: tex }); };
-		const ground = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2 + 600, R.half[1] * 2 + 600).toNonIndexed(), grassOf('#8fa37a', R.half[0] * 2 + 600)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; scene.add(ground);
-		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2).toNonIndexed(), grassOf('#a3b192', R.half[0] * 2)); town.rotation.x = -Math.PI / 2; town.position.y = -0.04; scene.add(town);   // (a little under everything laid on it: a lawn a hair over it flickered into it from far off)
+		const grassOf = (colour, across) => grassMaterial(THREE, colour, across);
+		const ground = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2 + 600, R.half[1] * 2 + 600).toNonIndexed(), grassOf(GRASS.COUNTRY, R.half[0] * 2 + 600)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; scene.add(ground);
+		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2).toNonIndexed(), grassOf(GRASS.TOWN, R.half[0] * 2)); town.rotation.x = -Math.PI / 2; town.position.y = -0.04; scene.add(town);   // (a little under everything laid on it: a lawn a hair over it flickered into it from far off)
 
 		// ---- ribbons: a strip of a given half width along a line of points, lying flat at height y
 		const strips = { river: [], shore: [], walk: [], road: [], paint: [], hole: [], kerb: [], zebra: [], mark: [], bed: [], rail: [], path: [], lot: [], apron: [], bay: [] };
@@ -750,6 +750,7 @@ await startDrive({
 		// the town's real stores and businesses (business.js; the map says where each is and what it is called): each has
 		// its name over its door. All their boards are one picture and one thing to draw
 		const biz = planBusinesses(R, plan, [P.home.b, ...P.restaurants.map((q) => q.b), ...O.people.map((q) => q.b), ...shops.map((q) => q.b), ...artists.map((q) => q.b)], P.restaurants).slice(0, roomFor());
+		for (const k of new Set(biz.map((q) => q.b))) built.trade(plan.buildings[k], biz.filter((q) => q.b === k && q.row === 0));   // (and what is in their windows)
 		let bizMesh = null;
 		if (biz.length) {
 			const pos = [], uv = [], [CW, CH] = BIZ.CELL, T = BIZ.SHEET;

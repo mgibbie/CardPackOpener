@@ -1,0 +1,14 @@
+place Low Caves   kind cave, ground LAYOUT_PALDEA_LOW_CAVES, title Low Caves, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Kitakami Road@low-caves
+	trainer GENTA HIKER @14,7, faces left, sees 3
+		GRAVELER, ONIX, GOLEM
+		meet "Duck your head! No, not because of ME! ...Well, now it is too late."
+		beaten "You ducked better."
+		talk "They call them the low caves. My sister is as tall as a door and simply says THE CAVES."
+	read @11,7 "A paper lantern, still warm. Somebody lights it every evening for somebody who comes home late."
+	person kita-m#n24-8 @24,8, faces left
+		"I have been looking for my straw hat since last summer. That was how I discovered this cave. And two more. And a very nice badger. No hat."
+	item TM Nasty Plot @19,9
+	wild floor: YANMA 24, POLIWAG 18, APPLIN 14, SEWADDLE 12, MANKEY 10, VOLBEAT 8, SENTRET 6, SANDSLASH 5, MOUSKROW 4, TRICWE 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

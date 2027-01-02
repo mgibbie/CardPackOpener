@@ -1,0 +1,77 @@
+{
+ "name": "PaldeaStation",
+ "about": "a research station: a bed, a computer, a plate of light",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInZero",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "instruments",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "bed",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "computer",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "plate of light",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "standing lamp",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

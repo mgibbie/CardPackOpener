@@ -1,0 +1,15 @@
+place Hasebe Platform   kind route, ground LAYOUT_PALDEA_HASEBE_PLATFORM, title Fellhorn Gorge, music sinnoh_MUS_DPP_ROUTE216
+	door @steps -> Fellhorn Gorge@ring-gate, open ground
+	person HASEBE ogre-b#hasebe @master, faces down
+		before cut six: "LA LA LAAA... oh! One moment! Turn round! ...All right, now you may look!"
+		then: "MASAMUNE! Hard as iron! Cold as a cellar! Never laughs! I send him a postcard every year. He sends them BACK, with the mistakes marked."
+	scene The sixth cut   once, talk to HASEBE, if cut five and not cut six
+		HASEBE faces you
+		HASEBE "DRY? MUNECHIKA said DRY? I live in a RIVER! She was here once. She slept through the whole visit, on my towel!"
+		HASEBE "HASEBE! WATER! I bathe six times a day, and I sing seven times a day! Once without water! Come IN!"
+		battle HASEBE (POLITOED, LUDICOLO, DREDNAW, BASCULEGION)
+			beaten "Blub."
+		"The sixth notch. It fills with water at once, and a very small fish looks out of it for a moment."
+		give Mystic Water "It was in the soap dish."
+		set cut six
+		HASEBE "NUMBER SEVEN. MASAMUNE. Through the ring gate at MOSSFELL RIVER, in the bamboo. Do not SMILE there. He cannot bear that."

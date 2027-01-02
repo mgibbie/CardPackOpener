@@ -1,0 +1,11 @@
+place North Sea West   kind route, ground LAYOUT_PALDEA_NORTH_SEA_WEST, title North Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	south -> Bloom Bay, offset 0
+	east -> North Sea Floes, offset -20
+	person FISHER#p1 @25,20, faces down
+		"That block of ice has been lying there since my grandfather's time. He called it IGNACIA. She has melted a bit round the hips."
+	read @isle "Firs, and under the firs it is dry and smells of Christmas."
+	item TM Helping Hand @28,15
+	item TM Flash Cannon @44,11
+	hidden Pearl @22,18
+	wild water: CLOYSTER 24, EISCUE 18, PELIPPER 14, NARPOON 12, ALOMOMOLA 10, DRAGALGE 8
+	wild rods: CLOYSTER 24, EISCUE 18, PELIPPER 14, NARPOON 12, ALOMOMOLA 10

@@ -1,0 +1,68 @@
+place Inlet Grotto   kind cave, ground LAYOUT_PALDEA_INLET_GROTTO, music sinnoh_MUS_DPP_MT_CORONET
+	door @top -> Lighthouse Hill@grotto-top
+	door @way-out -> Inlet Beach@grotto-mouth
+	person KORAIDON KORAIDON#grotto @ride, faces down, here if scarlet chosen and ride fed and not ride woken
+		"It stands in the sunlight that falls through the roof, and listens. All the small hairs on its neck are up."
+	person MIRAIDON MIRAIDON#grotto @ride, faces down, here if violet chosen and ride fed and not ride woken
+		"It stands in the sunlight that falls through the roof, and listens. All the small hairs on its neck are up."
+	shut @choke-grotto-leap, back down, until ride woken "A cleft, as wide as a room and as deep as the night. On the far side there are steps, and daylight. No one on two legs jumps this."
+	person HIKER#p1 @17,21, faces right
+		before ride woken: "Do not go near the middle. There is a pack in here. HOUNDOUR. They can count, and they have counted me."
+		then: "The pack has moved over to the other side of the pool. They lie there very close together and do not talk about it."
+	scene The pack scarlet   once, talk to KORAIDON#grotto, if ride fed and not ride woken and scarlet chosen
+		"Somewhere behind you a claw scrapes on stone. And another one. And a great many others."
+		HOUNDOUR enters from @18,22 to @20,18
+		HOUNDOOM appears at @23,18
+		HOUNDOOM !
+		"HOUNDOUR between all the pillars, and in front of them one with horns. They have been following a tired beast for days. They had not reckoned with you."
+		battle wild HOUNDOOM, no catching
+			gone: "It is thrown back, and it gets up again. It howls, and all the others close the ring."
+			ran: HOUNDOOM vanishes ; HOUNDOUR vanishes ; "You find a gap between two of them, and they let you go. They have time."  ; end for now
+		"Then somebody steps in front of you."
+		KORAIDON jumps
+		shake
+		cry KORAIDON
+		"For one moment it is not thin, and it is not tired. It is as high as the pillars, and the light bends round it. It ROARS, and dust comes down from the roof."
+		HOUNDOOM vanishes
+		HOUNDOUR vanishes
+		"They are gone. One of them has left a tooth behind."
+		KORAIDON ...
+		"And it is thin again, and looks a little surprised at itself. It lies down flat in front of you. It takes you a while to understand what it means."
+		"It means: get on."
+		set ride woken
+		set lane mended
+		black
+		"Wind, and stone, and a leap that does not stop. And then there is a great deal of light."
+		warp to Lighthouse Hill@6,16
+	scene The pack violet   once, talk to MIRAIDON#grotto, if ride fed and not ride woken and violet chosen
+		"Somewhere behind you a claw scrapes on stone. And another one. And a great many others."
+		HOUNDOUR enters from @18,22 to @20,18
+		HOUNDOOM appears at @23,18
+		HOUNDOOM !
+		"HOUNDOUR between all the pillars, and in front of them one with horns. They have been following a tired beast for days. They had not reckoned with you."
+		battle wild HOUNDOOM, no catching
+			gone: "It is thrown back, and it gets up again. It howls, and all the others close the ring."
+			ran: HOUNDOOM vanishes ; HOUNDOUR vanishes ; "You find a gap between two of them, and they let you go. They have time."  ; end for now
+		"Then somebody steps in front of you."
+		MIRAIDON jumps
+		shake
+		cry MIRAIDON
+		"For one moment it is not thin, and it is not tired. It is as high as the pillars, and the light bends round it. It ROARS, and dust comes down from the roof."
+		HOUNDOOM vanishes
+		HOUNDOUR vanishes
+		"They are gone. One of them has left a tooth behind."
+		MIRAIDON ...
+		"And it is thin again, and looks a little surprised at itself. It lies down flat in front of you. It takes you a while to understand what it means."
+		"It means: get on."
+		set ride woken
+		set lane mended
+		black
+		"Wind, and stone, and a leap that does not stop. And then there is a great deal of light."
+		warp to Lighthouse Hill@6,16
+	item TM Phantom Force @33,9
+	item Dusk Ball @4,27
+	item Ultra Ball @31,14
+	item Revive @9,21
+	wild floor: PAWNIARD 24, DIGLETT 18, PSYDUCK 14, YUNGOOS 12, GUMSHOOS 10, HOUNDOUR 8, REBBLE 4
+	wild water: MAGIKARP 24, PSYDUCK 18, PRIVATYKE 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, PRIVATYKE 4

@@ -1,0 +1,50 @@
+{
+ "name": "PaldeaLevincia_Studio",
+ "about": "IONO's deck over the water behind the GYM: a paved floor, two neon signs, a rail",
+ "kind": "town",
+ "sheet": ["hoenn", "PaldeaLevincia"],
+ "stamps": [
+  {"what": "neon sign", "x": 6, "y": 4},
+  {"what": "blue neon sign", "x": 17, "y": 4},
+  {"what": "drinks machine", "x": 6, "y": 9},
+  {"what": "pink drinks machine", "x": 17, "y": 9},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"},
+  {"what": "sign", "x": 8, "y": 15},
+  {"what": "bench", "x": 14, "y": 15},
+  {"what": "lamp", "x": 6, "y": 15},
+  {"what": "lamp", "x": 17, "y": 15},
+  {"what": "flower pot", "x": 9, "y": 18},
+  {"what": "flower pot", "x": 14, "y": 18}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 11, "y": 5, "who": "GIRL_2", "faces": "down"},
+  {"x": 7, "y": 12, "who": "MAN_4", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 8, "y": 15, "name": "rules"}
+ ],
+ "marks": {"middle": [11, 9]},
+ "plan": [
+  "pppppppppppppppppppppppp",
+  "pppppppppppppppppppppppp",
+  "pppppppppppppppppppppppp",
+  "ppppBBBBBBBBBBBBBBBBpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "ppppB##############Bpppp",
+  "########################",
+  "########################",
+  "########################"
+ ]
+}

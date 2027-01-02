@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_WEST_MILLS","spots":{"center":[37,20],"mill":[20,38],"mills-sign":[33,19],"fort-sign":[28,3],"river-sign":[18,24],"road-sign":[11,36]},"doors":{},"areas":{"choke-bombirdier":[29,0,31,0]},"edges":{"east":{"from":20,"to":22},"west":{"from":32,"to":37},"south":{"from":13,"to":18},"north":{"from":29,"to":31}}}

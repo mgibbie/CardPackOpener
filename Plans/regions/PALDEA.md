@@ -295,6 +295,544 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 
 ---
 
+<!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
+## 1c. The maps
+
+299 maps, 143 under the sky and 156 inside, on 229 plans; 127 necks for 60 chokes. Sizes in tiles, a screen is 15 x 10.
+All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
+What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
+
+### SOUTH PROVINCE
+
+40 maps, 23 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| CaboPoco | 44 x 40 | NEMONA's villa with its pool and a court for battles above the sea, and one lane of white cobbles that leads to her gate; a green ledge on a pale cliff, one lane from its SW to its NE; a beach along the whole foot, a canyon of sand up its W side | N PocoPath, N InletBeach, W SouthSeaPalms, door CaboPoco_YourHouse_1F, door CaboPoco_FishersHouse, door CaboPoco_NemonasHouse, ship to KANTO | start | 1 `nemona1` to PocoPath; 2 `grotto` to InletBeach; 23 `dondozo` to SouthSeaPalms |
+| InletBeach | 32 x 30 | a black mouth in the cliff with the sea running into it; a cove between two heads, its beach drawn up to the cave like a tongue | S CaboPoco, E PocoPath, door InletGrotto | 1 | - |
+| PocoPath | 30 x 30 | the white rail along the edge, and the lighthouse far up the road; a lane in two lazy bends on a headland, the sea cliff to its E, a slope of broom to its W | S CaboPoco, W InletBeach, N LighthouseHill | 1 | 2 `grotto` to LighthouseHill |
+| LighthouseHill | 36 x 36 | a white lighthouse with two dishes, alone on the highest ledge; three low terraces that climb to the NE, the lane round their foot | S PocoPath, N Valley, door LighthouseLab, door InletGrotto | 2 | 25 `nemona6` to lighthouse-door; 3 `arven1` to Valley |
+| InletGrotto | 40 x 40 | a shaft of sunlight on a ring of pillars, and under it somebody who is hurt; the sea's own hall with a pool, a great chamber, and three ledges up its W wall to a hole of daylight | door LighthouseHill, door InletBeach | 1 | 2 `grotto` to top |
+| CaboPoco_YourHouse_1F | 13 x 10 | a blue-tiled kitchen and a landlady who has set a place for you | door CaboPoco_YourHouse_2F, door CaboPoco | start | - |
+| CaboPoco_YourHouse_2F | 11 x 9 | your bed under a round window, and a telephone that charges on the desk | door CaboPoco_YourHouse_1F | start | - |
+| CaboPoco_FishersHouse | 11 x 9 | a net across the whole ceiling, half mended | door CaboPoco | start | - |
+| CaboPoco_NemonasHouse | 24 x 16 | a staircase for a queen, and forty empty BALLs under glass beside it | door CaboPoco | start | - |
+| LighthouseLab | 20 x 14 | a dead screen as wide as the wall, and a child's drawing stuck to its frame | door LighthouseHill | 25 | - |
+| Valley | 60 x 60 | a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS; a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E | S LighthouseHill, N LosPlatos, E ValleyLakes, E ValleyRuins, W AreaFourLakes | 3 | 6 `katy` to AreaFourLakes |
+| LosPlatos | 30 x 30 | a bow of cobbles round a duck pond, and a red CENTER under the plane trees; one street bent like a bow, a pond in its bend | S Valley, N StairRoad, door LosPlatos_GrandmothersHouse, door LosPlatos_BakersHouse, door LosPlatos_PottersHouse, door LosPlatos_FarmersHouse, door LosPlatos_Cafe, door LosPlatos_StudyHouse | 3 | - |
+| StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos, N Mesagoza, W AreaTwoSouth | 3 | 4 `nemona2` to Mesagoza; 5 `treasure` to AreaTwoSouth |
+| ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins, N StonyCliffs, E FiveCanyon | 3 | 9 `klawf` to FiveCanyon; 8 `giacomo` to StonyCliffs |
+| ValleyRuins | 50 x 30 | a square of old columns before a shut door in the cliff; a tongue of meadow between a river mouth and a beach, the ruin on its back | W Valley, N ValleyLakes, S SouthSeaMouth, door ValleyRuins_GrasswitherShrine | 3 | 9 `klawf` to grasswither-shrine-door; 23 `dondozo` to SouthSeaMouth |
+| ValleyRuins_GrasswitherShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door ValleyRuins | 9 | - |
+| LosPlatos_GrandmothersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_BakersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_PottersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_FarmersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
+| LosPlatos_Cafe | 13 x 10 | a long counter with a coffee machine like an engine | door LosPlatos | 3 | - |
+| LosPlatos_StudyHouse | 12 x 10 | a wall of maps of the crater, and a telescope that points at it | door LosPlatos | 3 | - |
+| AreaTwo | 60 x 46 | a red CENTER at the end of the city's bridge, a fall behind it, stubble as far as one sees; a broad slope between a cliff N and a river E, the road bending S across it | E Mesagoza, N League, W Cortondo, S AreaTwoSouth | 5 | 23 dondozo to League |
+| AreaTwoSouth | 60 x 50 | a press house in the middle of olives that stand like soldiers; two low terraces of olives over a river, a causeway S | E StairRoad, N AreaTwo, W AreaTwoOrchard, S AreaFourLakes, door AreaTwoSouth_PressHouse | 5 | 6 `katy` to AreaFourLakes |
+| AreaTwoOrchard | 60 x 46 | the Grand Olive Orchard: terrace over terrace of old silver trees; three terraces that step down to a river bent round their foot | E AreaTwoSouth, N Cortondo, W WestMills | 5 | 6 `katy` to WestMills |
+| AreaTwoSouth_PressHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door AreaTwoSouth | 5 | - |
+| AreaFourLakes | 60 x 56 | lakes on three steps, and white water falling from each to the next; a high bank with two falls in its face, lakes E and W of one road that comes down a flight of steps | E Valley, N AreaTwoSouth, S AreaFourBeach | 6 | - |
+| AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes, W SixTower, S SouthSeaReef, door AlfornadaCavern | 6 | 23 `dondozo` to SouthSeaReef; 17 `quaking` to cavern-mouth; 23 dondozo to SixTower |
+| AreaThree | 60 x 40 | the red wall of the crater along the whole N side, and under it a red CENTER; a stony meadow under the crater wall, a road that climbs NE and then runs straight E | W Mesagoza, S StonyCliffs, E Artazon | 8 | 9 `klawf` to Artazon |
+| StonyCliffs | 60 x 60 | red cliffs full of holes, shaped like a C, and a ring of bare ground in its arms; three ledges in the shape of a C that opens W, a bare ring in the middle with a cave mouth over it | S ValleyLakes, N AreaThree, E StonyPlateau, S FiveCanyon | 8 | 9 `klawf` to FiveCanyon |
+| StonyPlateau | 40 x 40 | high bare ground with one ruin, and nothing S of it but air; a bare shelf, a ring of columns, a drop on every side | W StonyCliffs | 8 | - |
+| FiveCanyon | 60 x 50 | a river between two red blocks, and a lake with one green island where it gets out; two red blocks N with a river between them, a bridge, a lake SE | W ValleyLakes, N StonyCliffs, E SpiralMountain, S FiveSwamp | 9 | - |
+| FiveSwamp | 50 x 50 | plank walks over water like cold tea, and trees that gave up; five dark pools tied together with plank walks, one dry rim E | N FiveCanyon, E SecludedBeach | 9 | - |
+| SpiralMountain | 50 x 50 | a hill like a snail's house: the path goes round it three times; three shelves on one another, each flight of steps on the other side | W FiveCanyon | 9 | - |
+| SecludedBeach | 30 x 28 | white sand that no road sign admits to; a pocket of sand between two cliffs | W FiveSwamp, S EastSeaSand | 9 | 23 `dondozo` to EastSeaSand |
+| AlfornadaCavern | 50 x 50 | green pools in the dark, and crystals that shine with nobody to see it; four halls in a ring, a pool in three of them, a shelf NW | door AlfornadaCavernPit, door AreaFourBeach | 17 | - |
+| AlfornadaCavernPit | 50 x 40 | a pool as wide as a town square, and one road that goes round it; a ring of floor round a pool, shelves W and E | door AlfornadaCavernTop, door AlfornadaCavern, door WestRoad | 17 | - |
+| AlfornadaCavernTop | 40 x 30 | a gallery where the walls are lit by their own crystals; one gallery that turns three times and ends in daylight | door SixTower, door AlfornadaCavernPit | 17 | - |
+| SixTower | 50 x 50 | a white tower that leans out of a lake, water running from its windows; a high bank N with a broad fall, a lake under it, purple heath S | E AreaFourBeach, W Alfornada, door AlfornadaCavernTop | 17 | - |
+| SixCoast | 50 x 40 | purple heather to the very edge, and the sea a long way down; a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S | E Alfornada, N WestCoast, W WestSeaIslets | 17 | 23 `dondozo` to WestSeaIslets |
+
+### MESAGOZA
+
+28 maps, 5 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Mesagoza | 80 x 50 | a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate; a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE | S StairRoad, N MesagozaStair, W AreaTwo, E AreaThree, door Mesagoza_Bakery, door Mesagoza_Deli, door Mesagoza_DelibirdPresents, door Mesagoza_ChanseySupply, door Mesagoza_Boutique, door Mesagoza_HairSalon, door Mesagoza_WestFlat, door Mesagoza_EastFlat, door Mesagoza_SandwichBar, door Mesagoza_Court | 4 | 5 `treasure` to AreaTwo; 8 `giacomo` to AreaThree; 24 `league` to court-door |
+| MesagozaStair | 50 x 50 | the longest stair in the land, white, between banners and orange trees; five terraces of dressed stone, the stair up their middle, gardens to both sides | S Mesagoza, N Academy, door LeagueCave | 4 | - |
+| Mesagoza_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
+| Mesagoza_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
+| Mesagoza_DelibirdPresents | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Mesagoza | 4 | - |
+| Mesagoza_ChanseySupply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Mesagoza | 4 | - |
+| Mesagoza_Boutique | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Mesagoza | 4 | - |
+| Mesagoza_HairSalon | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Mesagoza | 4 | - |
+| Mesagoza_WestFlat | 11 x 9 | a narrow room with a balcony over the street | door Mesagoza | 4 | - |
+| Mesagoza_EastFlat | 11 x 9 | a narrow room with a balcony over the street | door Mesagoza | 4 | - |
+| Mesagoza_SandwichBar | 13 x 10 | a sandwich as long as the counter, and a cook who talks of herbs | door Mesagoza | 4 | - |
+| Mesagoza_Court | 24 x 20 | a court for battles under the open sky, ringed by white balustrades and orange trees; a square with a balustrade in it, one gate in the S | door Mesagoza | 24 | - |
+| Academy | 40 x 30 | a BALL of red and white glass as big as a house, on a tower, against a red wall that has no end; a forecourt between two gardens, the great house at its N side | S MesagozaStair, door Academy_Hall | 4 | - |
+| Academy_Hall | 30 x 24 | a library two storeys high, and in its middle two old books under glass | door Academy_Upstairs, door Academy_AceCourt, door Academy_DirectorsOffice, door Academy_Cafeteria, door Academy_Store, door Academy_Schoolyard, door Academy | 4 | 26 `arven2` to schoolyard-door; 33 `copy` to ace-court-door |
+| Academy_Upstairs | 32 x 10 | a long corridor with eight doors, every one with a picture beside it | door Academy_Classroom, door Academy_StaffRoom, door Academy_BiologyLab, door Academy_ArtRoom, door Academy_HomeEconomics, door Academy_NurseOffice, door Academy_YourRoom, door Academy_PennysRoom, door Academy_Hall | 4 | - |
+| Academy_AceCourt | 24 x 16 | the hall's middle cleared of its book tables, a green carpet, a BALL of gold in it | door Academy_Hall | 33 | - |
+| Academy_DirectorsOffice | 11 x 9 | a desk before a wall of books, and a great screen that is mostly dark | door Academy_Hall | 4 | - |
+| Academy_Cafeteria | 17 x 11 | round tables, and a board where tomorrow's lunch is already struck out | door Academy_Hall | 4 | - |
+| Academy_Store | 11 x 9 | a counter between shelves of pens and POTIONs | door Academy_Hall | 4 | - |
+| Academy_Schoolyard | 36 x 26 | a sports ground against the red wall, with a bed of beans beside it; a court between hedges under the crater's wall, one gate in the S | door Academy_Hall | 26 | - |
+| Academy_Classroom | 15 x 12 | your desk in the second row, by the window | door Academy_Upstairs | 4 | - |
+| Academy_StaffRoom | 13 x 10 | seven desks, each untidy in its own way | door Academy_Upstairs | 4 | - |
+| Academy_BiologyLab | 13 x 10 | tanks along the wall, and something in the last one that waves | door Academy_Upstairs | 4 | - |
+| Academy_ArtRoom | 13 x 10 | easels in a ring round an empty chair | door Academy_Upstairs | 4 | - |
+| Academy_HomeEconomics | 13 x 10 | two kitchens side by side, and the smell of onions | door Academy_Upstairs | 4 | - |
+| Academy_NurseOffice | 11 x 9 | two white beds and a teapot | door Academy_Upstairs | 4 | - |
+| Academy_YourRoom | 11 x 9 | a bed, a desk, a window over the whole city | door Academy_Upstairs | 4 | - |
+| Academy_PennysRoom | 11 x 9 | five screens, one chair, a blanket on the floor | door Academy_Upstairs | 4 | - |
+
+### POKeMON LEAGUE
+
+6 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| LeagueCave | 30 x 30 | a wall of red rock with light at its top, and holds that somebody has chalked; a hook: a passage W from the city's tunnel, then N to a sheer face | door League, door MesagozaStair, a cliff inside | 4 | 23 dondozo to top |
+| League | 40 x 40 | a vault of glass at the end of a white avenue, and cypresses like a guard of honour; a straight avenue on a green shelf between clipped hedges, a ring of paving round the middle | S AreaTwo, door League_Hall, door LeagueCave | 23 | - |
+| League_Hall | 17 x 12 | a BALL of gold in a lilac floor, and a very quiet desk | door League_InterviewRoom, door League_BattleRoom, door League | 23 | - |
+| League_InterviewRoom | 11 x 9 | one chair, a long desk, and no clock | door League_Hall | 23 | - |
+| League_BattleRoom | 21 x 15 | one great floor for four masters, who come in by turns | door League_Roof, door League_Hall | 23 | - |
+| League_Roof | 20 x 18 | a battle court under nothing but the sky; a square of white stone with a balustrade round it | door League_BattleRoom | 23 | - |
+
+### CORTONDO
+
+9 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Cortondo | 50 x 40 | a mill over a green GYM, and everywhere barrels of olives; a market street below, a square above it, one flight of steps between | E AreaTwo, S AreaTwoOrchard, door Cortondo_Gym, door Cortondo_Bakery, door Cortondo_Deli, door Cortondo_Patisserie, door Cortondo_MillersHouse, door Cortondo_PickersHouse, door Cortondo_CoopersHouse | 5 | - |
+| Cortondo_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Cortondo_OliveRun, door Cortondo | 5 | - |
+| Cortondo_OliveRun | 20 x 40 | a run between dry walls, and at its end a basket for a fruit as big as a cart; a long walled run that bends four times, one way in, in the S | door Cortondo_Gym | 5 | - |
+| Cortondo_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Cortondo | 5 | - |
+| Cortondo_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Cortondo | 5 | - |
+| Cortondo_Patisserie | 13 x 10 | KATY's own cakes, honey-yellow, under a bell of glass | door Cortondo | 5 | - |
+| Cortondo_MillersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
+| Cortondo_PickersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
+| Cortondo_CoopersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
+
+### ARTAZON
+
+8 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Artazon | 60 x 50 | a great white shell on a round plaza, and beds of red, yellow and violet on all sides; a round plaza with four streets; a hedge maze N, the GYM S, a pool SW, a lawn of sunflowers SE | W AreaThree, N EastSlopes, door Artazon_Gym, door Artazon_Bakery, door Artazon_Deli, door Artazon_Mart, door Artazon_PaintersHouse, door Artazon_GardenersHouse | 9 | 10 `brassius` to EastSlopes |
+| Artazon_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Artazon_Pen, door Artazon | 9 | - |
+| Artazon_Pen | 24 x 20 | a fenced lawn with a gap for every SUNFLORA that has run off; a fenced lawn between beds, one gate in the S | door Artazon_Gym | 9 | - |
+| Artazon_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Artazon | 9 | - |
+| Artazon_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Artazon | 9 | - |
+| Artazon_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Artazon | 9 | - |
+| Artazon_PaintersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Artazon | 9 | - |
+| Artazon_GardenersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Artazon | 9 | - |
+
+### ALFORNADA
+
+8 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Alfornada | 50 x 50 | coral roofs stacked up a white hill, and the smoke of one kiln; three shelves, one street that climbs them by three flights of steps; the court at the top beside a pillar | E SixTower, W SixCoast, door Alfornada_Gym, door Alfornada_Mart, door Alfornada_Bakery, door Alfornada_PottersHouse, door Alfornada_GlazersHouse, door Alfornada_ShepherdsHouse | 17 | - |
+| Alfornada_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Alfornada_Stage, door Alfornada | 17 | - |
+| Alfornada_Stage | 24 x 20 | a white floor with a jar at each corner, and a crowd that waits for your face; a square floor of cobbles in a rail, heather round it, the way in S | door Alfornada_Gym | 17 | - |
+| Alfornada_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Alfornada | 17 | - |
+| Alfornada_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Alfornada | 17 | - |
+| Alfornada_PottersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
+| Alfornada_GlazersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
+| Alfornada_ShepherdsHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
+
+### WEST PROVINCE
+
+13 maps, 11 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| WestMills | 60 x 50 | three windmills on a river, turning over red dust; a river from NW to SE, a mill at each of its bends, one road with two bridges | E AreaTwoOrchard, W OpenSkyMountain, S WestRoad, N SeginCamp | 6 | 7 `bombirdier` to SeginCamp |
+| OpenSkyMountain | 60 x 60 | a mountain with a lake on its head, and boulders that come down to meet you; three great shelves on one another, the flights of steps on the other side each time, a round lake on the top | E WestMills | 6 | - |
+| SeginCamp | 50 x 40 | a black fort in the gold grass, violet light, and music one feels in the ground; a square of spikes with one gate S; the road goes round its W side | S WestMills, N WestCanyon | 7 | - |
+| WestCanyon | 50 x 40 | a canyon bent like a horseshoe with a fall at its back; one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it | S SeginCamp, N Cascarrafa, N AsadoEast | 7 | 15 `kofu` to Cascarrafa; 16 `larry` to AsadoEast |
+| WestRoad | 60 x 22 | the end of the road: a fence, a cliff, and nothing but air beyond; a long shelf under a low cliff with one cave mouth, the road from its NW to its E end | N WestMills, W WestCoast, door AlfornadaCavernPit | 6 | 17 `quaking` to cavern-north |
+| WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, W WestSeaSand, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to WestSeaSand; 23 dondozo to SixCoast |
+| WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
+| MoorSouth | 70 x 44 | a grey moor with walls that nobody mends, and wind; a cross of roads between dry walls, a mere SW, a low hill NE | S Cascarrafa, N RiverMoor, E Terraces, W Cliffs | 14 | - |
+| RiverMoor | 60 x 50 | a broad river that turns under ruins, mist on the far bank; a river along the N, ruins W, one road S to E | S MoorSouth, E Medali, W CasseroyaShore | 14 | 15 `kofu` to Medali; 22 `eri` to CasseroyaShore |
+| Terraces | 50 x 50 | a smooth white tower with a shut steel door, all alone on the moor; three steps of rock down from the NE, the tower on a flat place S | E DalizapaWest, W MoorSouth, door ZeroGate_Lift | 14 | 27 `penny` to lift-door |
+| Cliffs | 60 x 50 | wind that never stops, and a ringed hill with a hole in it; a ringed hill E of the middle with a mouth in its S face, the road round its foot | E MoorSouth, W RoundBay, S AsadoEast, N CasseroyaShore, door ColonnadeHollow | 14 | 16 `larry` to AsadoEast; 22 `eri` to CasseroyaShore |
+| RoundBay | 40 x 50 | a bay as round as a plate, a fall at its back; a round bay in the NW with sand round it, a shelf with a fall E of it, the road S | E Cliffs, W PortoMarinada, W WestSeaBay | 14 | 23 `dondozo` to WestSeaBay |
+| ColonnadeHollow | 40 x 40 | pillars of rock that hold up nothing but the sky; a round hall with a ring of pillars, sun in the middle, a pool behind | door Cliffs | 14 | - |
+
+### EAST PROVINCE
+
+8 maps, 7 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| EastSlopes | 60 x 50 | a great green slope, a tower on its brow, and the sea behind it; a cross of roads on a slope, one broad hill NE, a small one SW, a pond SE | S Artazon, W EastGully, E EastBeach, N EastShelf | 10 | 11 `mela` to EastShelf |
+| EastBeach | 40 x 50 | a beach so long that one cannot see who stands at its other end; grass W, sand in a long bow, the sea E; a low cliff over the N end | W EastSlopes, E EastSeaBeach | 10 | 23 `dondozo` to EastSeaBeach |
+| EastGully | 50 x 40 | a red fort at the bottom of a gully, fire in every barrel; a gully under a cliff, a square of spikes in it, the road round its E side | E EastSlopes | 10 | - |
+| EastShelf | 70 x 50 | two green shelves with a river between them, and one bridge; a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S | S EastSlopes, E Levincia, N Quarry | 11 | 12 `iono` to Quarry |
+| Quarry | 60 x 60 | a bite taken out of a mountain, tan steps with scaffolds on them; a horseshoe of two rock steps open to the S, a river along the S edge | S EastShelf, E SkylineCoast, N SpiralMountain2, W Zapapico, W TagtreeThicket, door QuarryMine | 12 | 13 `orthworm` to TagtreeThicket |
+| SpiralMountain2 | 60 x 50 | a hill like a snail's shell, and a wind that wants your hat; three rock rings one on the other, each with its steps on another side, a river N | S Quarry | 12 | - |
+| SkylineCoast | 50 x 50 | the green cape, and from its edge a million lights of LEVINCIA; a green cape, high ground N, the sea along the E | S Levincia, W Quarry, N CraterLake, E EastSeaCape | 12 | 21 `ortega` to CraterLake; 23 `dondozo` to EastSeaCape |
+| QuarryMine | 50 x 50 | holes as wide as a house, and something of steel that goes from one to the next; three halls one over the other, props between them, a shelf NE | door Quarry | 12 | - |
+
+### LEVINCIA
+
+10 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Levincia | 60 x 70 | a pier bent like a bow with five blue halls on it, and lightning on a wall of glass; two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side | W EastShelf, N SkylineCoast, E EastSeaPier, door Levincia_Gym, door Levincia_Supermarket, door Levincia_Deli, door Levincia_Boutique, door Levincia_NorthTower, door Levincia_StreamTower, door Levincia_BoltTower, door Levincia_SouthTower | 11 | 12 `iono` to SkylineCoast; 23 `dondozo` to EastSeaPier |
+| Levincia_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Levincia_Studio, door Levincia | 11 | - |
+| Levincia_Studio | 24 x 20 | a white floor between two neon signs, and somewhere a camera that is running; a deck over the water in a rail, a court of paving, the way in S | door Levincia_Gym | 11 | - |
+| Levincia_Supermarket | 13 x 10 | boxes to the ceiling, and everything in them cheaper than yesterday | door Levincia | 11 | - |
+| Levincia_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Levincia | 11 | - |
+| Levincia_Boutique | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Levincia | 11 | - |
+| Levincia_NorthTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+| Levincia_StreamTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+| Levincia_BoltTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+| Levincia_SouthTower | 11 x 9 | a narrow room with a balcony over the street | door Levincia | 11 | - |
+
+### ZAPAPICO
+
+4 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Zapapico | 30 x 30 | brick and coal dust, and the great wheel turning over all of it; one yard of earth under a pit wheel, houses along its N and S | E Quarry, W DalizapaEast, door Zapapico_Mart, door Zapapico_MinersHouse, door Zapapico_CollectorsHouse | 12 | 14 `atticus` to DalizapaEast |
+| Zapapico_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Zapapico | 12 | - |
+| Zapapico_MinersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Zapapico | 12 | - |
+| Zapapico_CollectorsHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Zapapico | 12 | - |
+
+### TAGTREE THICKET
+
+2 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| TagtreeThicket | 70 x 60 | black trees, and on every trunk a paw that glows blue or pink; three clearings in dense wood strung on one path, a lake NE, a river across | E Quarry, W NaviCamp, S DalizapaEast, N GlaseadoSouth, N TowerHill | 13 | 14 `atticus` to DalizapaEast; 19 `ryme` to GlaseadoSouth; 21 `ortega` to TowerHill |
+| NaviCamp | 50 x 40 | violet tents in a wood that is painted from top to bottom; a square of spikes in a clearing, its gate E | E TagtreeThicket | 13 | - |
+
+### DALIZAPA PASSAGE
+
+4 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| DalizapaEast | 60 x 40 | hot springs smoking between patches of snow; a pass under a cliff, three springs in a row S of the road | E Zapapico, N TagtreeThicket, W DalizapaWest, door DalizapaCave | 14 | - |
+| DalizapaWest | 60 x 40 | the top of the pass: snow on both sides, and the whole west below; a pass under a cliff, a stair N at its W end, a ruin S | E DalizapaEast, W Terraces, W Medali, N SnowStair, door DalizapaCave, door MedaliCave | 14 | 19 `ryme` to SnowStair; 15 `kofu` to Medali |
+| DalizapaCave | 40 x 40 | a warm pool in a cold cave, blue light in its steam; a ring of floor round a pool, a room E, a tunnel W | door DalizapaEast, door DalizapaWest | 14 | - |
+| MedaliCave | 40 x 30 | a short way under a long hill, polished by a hundred years of boots; one S of floor from its mouth W to a fall of rock, a pool in its bend | door DalizapaWest | 14 | - |
+
+### CASCARRAFA
+
+8 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Cascarrafa | 70 x 50 | water that runs down through a white city, and blue roofs under palms; three terraces one on the other, a fountain on the top one, its water down two falls to a pool; houses round the foot | S WestCanyon, N MoorSouth, W AsadoEast, door Cascarrafa_Gym, door Cascarrafa_Mart, door Cascarrafa_Deli, door Cascarrafa_Boutique, door Cascarrafa_TilersHouse, door Cascarrafa_RibbonHouse | 14 | 16 `larry` to AsadoEast |
+| Cascarrafa_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Cascarrafa_Basin, door Cascarrafa | 14 | - |
+| Cascarrafa_Basin | 24 x 20 | a floor of white blocks with water on three sides; a square floor in a basin, a rail round it, the way in S | door Cascarrafa_Gym | 14 | - |
+| Cascarrafa_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Cascarrafa | 14 | - |
+| Cascarrafa_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Cascarrafa | 14 | - |
+| Cascarrafa_Boutique | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Cascarrafa | 14 | - |
+| Cascarrafa_TilersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cascarrafa | 14 | - |
+| Cascarrafa_RibbonHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cascarrafa | 14 | - |
+
+### MEDALI
+
+9 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Medali | 60 x 40 | the smell of a grill in every street, gold trees, red awnings; a grid of two long streets and three short ones, the eatery in the middle, a park W | E DalizapaWest, W RiverMoor, N GlaseadoWest, door Medali_Gym, door Medali_Eatery, door Medali_Mart, door Medali_Deli, door Medali_NorthFlat, door Medali_SouthFlat, door Medali_CooksHouse | 15 | 18 `tulip` to GlaseadoWest |
+| Medali_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Medali_Yard, door Medali | 15 | - |
+| Medali_Yard | 24 x 20 | the yard behind the eatery and the GYM, where the tables are pushed aside and a court comes out; a paved yard in a hedge, tables along both sides, the way in S | door Medali_Gym | 15 | - |
+| Medali_Eatery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Medali | 15 | - |
+| Medali_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Medali | 15 | - |
+| Medali_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Medali | 15 | - |
+| Medali_NorthFlat | 11 x 9 | a narrow room with a balcony over the street | door Medali | 15 | - |
+| Medali_SouthFlat | 11 x 9 | a narrow room with a balcony over the street | door Medali | 15 | - |
+| Medali_CooksHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Medali | 15 | - |
+
+### ASADO DESERT
+
+2 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| AsadoEast | 60 x 50 | sand between walls of red rock, and broken pillars in a row; three islands of red rock with lanes of sand between, a ruin N, the watch tower E | E Cascarrafa, S WestCanyon, W AsadoWest, N Cliffs | 16 | - |
+| AsadoWest | 60 x 60 | a ring of tracks as wide as a street, going round and round one rock; a round plain with one great rock in the middle, red cliffs on all sides, ribs in the sand | E AsadoEast, N PortoMarinada | 16 | - |
+
+### PORTO MARINADA
+
+6 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| PortoMarinada | 40 x 40 | gulls, ropes, and a voice from the hall that counts up and up; a hall in the middle, a quay W of it with boats, a basin S, the lighthouse N | E RoundBay, S AsadoWest, W WestSeaPort, door PortoMarinada_Auction, door PortoMarinada_Deli, door PortoMarinada_Supply, door PortoMarinada_QuayFlat, door PortoMarinada_FishersHouse | 14 | 16 `larry` to AsadoWest; 23 `dondozo` to WestSeaPort |
+| PortoMarinada_Auction | 24 x 20 | a stone floor wet from ice, a desk, a hammer, and hands in the air; a stone floor with stalls on both sides and the block N, the way in S | door PortoMarinada | 14 | - |
+| PortoMarinada_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door PortoMarinada | 14 | - |
+| PortoMarinada_Supply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door PortoMarinada | 14 | - |
+| PortoMarinada_QuayFlat | 11 x 9 | a narrow room with a balcony over the street | door PortoMarinada | 14 | - |
+| PortoMarinada_FishersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door PortoMarinada | 14 | - |
+
+### CASSEROYA LAKE
+
+4 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| CasseroyaShore | 70 x 44 | a shore road with nothing but blue on one side; the lake along the N, one road from the bridge S to the moor E, the watch tower on a spit | S Cliffs, E RiverMoor, N CasseroyaIslands, N CasseroyaFalls | 22 | - |
+| CasseroyaIslands | 60 x 50 | a rock like an egg-timer on an island of its own, and something large that shouts; a great island with a hill in the middle, six small ones round it, the egg-timer NE | S CasseroyaShore, E CasseroyaFalls, W CasseroyaHeadlands | 22 | - |
+| CasseroyaHeadlands | 40 x 74 | two green heads in the water, and the open sea behind them; two large islands N and S with a strait between them that leads to the sea | E CasseroyaIslands, N Socarrat, W WestSeaStrait | 22 | 23 `dondozo` to WestSeaStrait |
+| CasseroyaFalls | 70 x 50 | spray in the face from a wall of white water; three falls side by side from a high ledge NE, a pool that runs W into the lake, a path round it | S CasseroyaShore, W CasseroyaIslands, N Socarrat, E GlaseadoWest | 22 | 22 `eri` to GlaseadoWest |
+
+### SOCARRAT TRAIL
+
+2 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Socarrat | 120 x 36 | rocks wound like shells in a wood without a sound; a green lowland W, a bare massif in the middle with a loop path round it, snow E | S CasseroyaHeadlands, S CasseroyaFalls, E GlaseadoIceLake, door Socarrat_GroundblightShrine | 22 | 22 `eri` to GlaseadoIceLake |
+| Socarrat_GroundblightShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door Socarrat | 22 | - |
+
+### GLASEADO MOUNTAIN
+
+10 maps, 8 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| GlaseadoWest | 60 x 60 | four fingers of rock that reach out of the snow; the GRASP on a shelf W, ice sheets, a cliff N with the mouth of a cave, the road from S to N | S Medali, W CasseroyaFalls, N GlaseadoIceLake, N Montenevera, E GlaseadoSouth, door IceCave | 18 | 19 `ryme` to GlaseadoSouth |
+| GlaseadoIceLake | 60 x 40 | a lake so cold that half of it stands still; a round lake half under ice, the road along its N side | W Socarrat, S GlaseadoWest, N BloomBay | 18 | 20 `grusha` to BloomBay |
+| SnowStair | 30 x 60 | one flight of steps after the other into the white; four cliffs across the map, a stair in each, now W, now E | S DalizapaWest, N GlaseadoSouth | 19 | - |
+| GlaseadoSouth | 110 x 40 | a blue hall alone on a white field, and flags that snap in the wind; a long open field, the hall and the piste in the middle, ruins E, the road along the S | S TagtreeThicket, W GlaseadoWest, W Montenevera, S SnowStair, N GlaseadoPeak, N GlaseadoEast, door GlaseadoSouth_Gym | 19 | 19 `ryme` to GlaseadoPeak; 20 `grusha` to GlaseadoEast |
+| GlaseadoPeak | 50 x 60 | the highest place in PALDEA, and nobody there; three hills on one another, the stair on another side each time, the road round the foot | W Montenevera, S GlaseadoSouth, E GlaseadoEast, N GlaseadoShore | 19 | 20 `grusha` to GlaseadoEast; 20 `grusha` to GlaseadoShore |
+| GlaseadoEast | 50 x 60 | a black stream that never freezes; a stream from N to S with two bridges, shelves E and W of it | S GlaseadoSouth, W GlaseadoPeak, N GlaseadoShore, E NorthLedge | 20 | 21 `ortega` to NorthLedge |
+| GlaseadoShore | 100 x 40 | grey sand, grey sea, and a wind that comes straight from the ice; a long beach under one long low cliff with a cave mouth | S GlaseadoPeak, S GlaseadoEast, W BloomBay, N NorthSeaFloes, door IceCave | 20 | 20 `grusha` to ice-cave; 23 `dondozo` to NorthSeaFloes |
+| IceCave | 40 x 40 | light that comes through the walls; a bent hall with two sheets of ice to slide over, a pool, the way out N | door GlaseadoWest, door GlaseadoShore | 18 | - |
+| GlaseadoSouth_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door GlaseadoSouth_Piste, door GlaseadoSouth | 19 | - |
+| GlaseadoSouth_Piste | 24 x 36 | ice underfoot and a flag at every turn; a long run of ice sheets with gates, a floor at its N end | door GlaseadoSouth_Gym | 19 | - |
+
+### MONTENEVERA
+
+7 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Montenevera | 50 x 40 | a beat one hears before one sees the village; streets like a Y, the stage at its fork, a hill of graves NE | S GlaseadoWest, E GlaseadoSouth, E GlaseadoPeak, door Montenevera_Gym, door Montenevera_Deli, door Montenevera_Supply, door Montenevera_SingersHouse, door Montenevera_LanternHouse | 18 | 19 `ryme` to GlaseadoSouth; 19 `ryme` to GlaseadoPeak |
+| Montenevera_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Montenevera_Graves, door Montenevera | 18 | - |
+| Montenevera_Graves | 24 x 20 | a court between old graves, lit by paper; a paved court, graves in rows on both sides, the way in S | door Montenevera_Gym | 18 | - |
+| Montenevera_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Montenevera | 18 | - |
+| Montenevera_Supply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Montenevera | 18 | - |
+| Montenevera_SingersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Montenevera | 18 | - |
+| Montenevera_LanternHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Montenevera | 18 | - |
+
+### NORTH PROVINCE
+
+9 maps, 8 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| BloomBay | 60 x 60 | a green bay with cherries in flower, and snow on three sides of it; a half round bay N with a light on its tip, a stream with a bridge, a cliff with falls SW, the road from S to E | S GlaseadoIceLake, E GlaseadoShore, W RuchbahCamp, N NorthSeaWest | 20 | 23 `dondozo` to NorthSeaWest |
+| RuchbahCamp | 50 x 40 | pink tents round a little lake; a wall of spikes with its gate E, tents in a ring round a lake | E BloomBay | 20 | - |
+| NorthLedge | 40 x 60 | a green shelf between a grey beach and the feet of the snow; a beach N, a cliff W, the road from W to E and down the S | W GlaseadoEast, E NorthLakes, S TowerHill, N NorthSeaEast | 21 | 23 `dondozo` to NorthSeaEast |
+| TowerHill | 40 x 60 | a tower on a hill, from which one sees four lands; a hill of two shelves W with the tower on it, the road round its E side | S TagtreeThicket, N NorthLedge, E BambooGrove | 21 | - |
+| NorthLakes | 60 x 50 | a lake full of islets, each with one birch; a lake of islets NE, ruins SW, the road W to S | W NorthLedge, S BambooGrove | 21 | - |
+| BambooGrove | 60 x 50 | light that falls in stripes through golden bamboo; lanes between stands of bamboo, a long cliff S with two falls and a sealed door over a violet pool | W TowerHill, N NorthLakes, E CaphCamp, E CraterLake, door BambooGrove_FirescourgeShrine | 21 | - |
+| CraterLake | 50 x 60 | three needles of rock in a violet lake; the lake in the middle with three spires, a hill NE, the road round the W side | S SkylineCoast, W BambooGrove | 21 | - |
+| CaphCamp | 50 x 40 | dust, drums and red light on the last cape; a wall of spikes with its gate W, a ring of trodden earth, the stage E | W BambooGrove | 21 | - |
+| BambooGrove_FirescourgeShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door BambooGrove | 21 | - |
+
+### SOUTH PALDEAN SEA
+
+4 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| SouthSeaReef | 60 x 50 | the beach seen from the water; a palm island W, two sands, a reef along the N | N AreaFourBeach, S SouthSeaPalms | 23 | - |
+| SouthSeaPalms | 60 x 44 | three sands with palms, one behind the other; three small islands in a bow | E CaboPoco, N SouthSeaReef | 23 | - |
+| SouthSeaMouth | 54 x 66 | the light over one's head; the river mouth N, a long hill island S | N ValleyRuins, S SouthSeaPoint | 23 | - |
+| SouthSeaPoint | 60 x 44 | an island like a hook; one island with a tail of sand | N SouthSeaMouth | 23 | - |
+
+### WEST PALDEAN SEA
+
+5 maps, 5 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| WestSeaStrait | 60 x 60 | two stacks like a gate; a pine island W, two stacks E | E CasseroyaHeadlands, S WestSeaBay | 23 | - |
+| WestSeaBay | 60 x 30 | an island that is only stacks; one sand with three stacks | E RoundBay, N WestSeaStrait, S WestSeaPort | 23 | - |
+| WestSeaPort | 60 x 40 | the lane of the boats; a scrap of green W, a sand SE | E PortoMarinada, N WestSeaBay | 23 | - |
+| WestSeaSand | 60 x 32 | a sandbar as long as a street; a sandbar N to S | E WestCoast, S WestSeaIslets | 23 | - |
+| WestSeaIslets | 60 x 44 | the biggest island of the W; one big island with a hill | E SixCoast, N WestSeaSand | 23 | - |
+
+### EAST PALDEAN SEA
+
+4 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| EastSeaCape | 60 x 50 | two islands that a beach joins; two green islands, sand between | W SkylineCoast, S EastSeaPier | 23 | - |
+| EastSeaPier | 50 x 70 | columns on a sand where nobody built; a palm island N, a sunken court S | W Levincia, N EastSeaCape, S EastSeaBeach | 23 | - |
+| EastSeaBeach | 60 x 50 | a hill with three trees; one big island with a hill and three trees, a sand SW | W EastBeach, N EastSeaPier | 23 | - |
+| EastSeaSand | 60 x 44 | one tree, far out; a small island E, a sand W | N SecludedBeach | 23 | - |
+
+### NORTH PALDEAN SEA
+
+3 maps, 3 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| NorthSeaWest | 60 x 40 | a block of ice as long as a ship; a fir island in the middle, a sand NE | S BloomBay, E NorthSeaFloes | 23 | - |
+| NorthSeaFloes | 100 x 40 | ice that ran aground and stayed; two bare islands, two sands | S GlaseadoShore, W NorthSeaWest, E NorthSeaEast | 23 | - |
+| NorthSeaEast | 80 x 40 | the last rock before nothing; two islands, the E one bare | S NorthLedge, W NorthSeaFloes | 23 | - |
+
+### ZERO GATE
+
+3 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| ZeroGate_Lift | 11 x 9 | a round floor that rises without a sound | door ZeroGate, door Terraces | 27 | - |
+| ZeroGate | 30 x 40 | a hall of blue glass on the edge of the cloud; three steps of rock, a stair now E, now W, the hall on the highest | door ZeroGate_Hall, door ZeroGate_Lift | 27 | - |
+| ZeroGate_Hall | 21 x 15 | four plates of light and a floor that opens | door ZeroGate | 27 | - |
+
+### AREA ZERO
+
+13 maps, 3 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| AreaZeroTop | 43 x 49 | green, so green, and a fall that comes out of the cloud; the road up the middle between a fall E and a terrace W, a white hut at its N end | N AreaZeroMiddle, door AreaZeroTop_StationOne | 27 | 28 `station1` to AreaZeroMiddle |
+| AreaZeroMiddle | 48 x 48 | two falls into one lake, and something that is no POKeMON one knows; a round lake under two falls, the road round its S and E side | S AreaZeroTop, E AreaZeroLow, door AreaZeroMiddle_StationTwo | 28 | 29 `station2` to AreaZeroLow |
+| AreaZeroLow | 48 x 48 | the shade of the wall, and the first tree that is no tree; a long dark lake, the road round its S end to a hole in the wall NE | W AreaZeroMiddle, door AreaZeroLow_StationThree, door CrystalCavern | 29 | 30 `station3` to cavern-mouth |
+| CrystalCavern | 60 x 40 | a wood of crystal on a floor like glass; a hall like an S on its side, two pools, the hut in its middle | door CrystalCavern_StationFour, door ZeroHall, door AreaZeroLow | 30 | 31 `station4` to tunnel |
+| ZeroHall | 50 x 40 | a laboratory that the crystal eats; one round hall, the laboratory N, a ring of pools | door ZeroLab, door CrystalCavern | 31 | 32 `door` to lab-door |
+| ZeroLab | 17 x 12 | a pipe as thick as a man, cut through by crystal | door ZeroLab_Study, door ZeroLab_Machine, door ZeroHall | 32 | - |
+| ZeroLab_Study | 13 x 10 | two cups on the desk, and one of them was never used | door ZeroLab | 32 | - |
+| ZeroLab_Machine | 21 x 16 | a ring of plates round a crystal heart | door Underdepths, door ZeroLab | 32 | 61 `kieran5` to shaft |
+| Underdepths | 50 x 60 | a light at the bottom that has every colour; a path over black water, a big hall, a spiral down to a round floor | door ZeroLab_Machine | 61 | - |
+| AreaZeroTop_StationOne | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroTop | 27 | - |
+| AreaZeroMiddle_StationTwo | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroMiddle | 28 | - |
+| AreaZeroLow_StationThree | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroLow | 29 | - |
+| CrystalCavern_StationFour | 11 x 9 | a bed, a machine that hums, a plate of light | door CrystalCavern | 30 | - |
+
+### KITAKAMI
+
+37 maps, 27 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| KitakamiRoad | 70 x 50 | the sky upside down in the rice; two paddies E, a loop for the coach W, the road between them | N Mossui, W AppleHills, N RevelersRoad, door LowCaves | 34 | 35 `carmine1` to Mossui; 36 `kieran1` to AppleHills; 37 `kieran2` to RevelersRoad |
+| AppleHills | 60 x 50 | rows and rows of red apples; two orchards on low steps, N and S, the track between them | E KitakamiRoad, E Mossui, N LoyaltyPlaza, door RaikiriCave | 36 | 46 `carmine2` to raikiri-cave |
+| LoyaltyPlaza | 40 x 30 | three stone heroes with their backs to the mountain; a paved terrace with a ring path, red gates on every side | E Mossui, S AppleHills, W WistfulSouth, N LoyaltyYard, N OniSouth | 36 | 40 `crystal` to LoyaltyYard; 37 `kieran2` to OniSouth |
+| LoyaltyYard | 24 x 20 | a small shrine in the shadow of a wall; a small court, the shrine at its N end | S LoyaltyPlaza | 40 | - |
+| WistfulNorth | 50 x 60 | pale grass that runs like water; a slope in three long ledges, birches, the road down the middle | S WistfulSouth, N ParadiseBarrens, E InfernalPass | 36 | 39 `festival` to InfernalPass |
+| WistfulSouth | 70 x 62 | an island of steps in a sea of grass; a hill of three steps in the E, a pond W of it, the road round both | E LoyaltyPlaza, N WistfulNorth, S WisteriaPond | 36 | 41 `kieran4` to WisteriaPond |
+| WisteriaPond | 24 x 20 | violet flowers that hang to the water; a round pond in a ring of violet trees | N WistfulSouth | 41 | - |
+| ParadiseBarrens | 60 x 50 | an old quarry where nothing was ever put back; curved ridges round an empty crater, pillars of rock | S WistfulNorth, S InfernalPass, W BarrensPit, E KitakamiWilds, door KanemitsuCrater | 36 | 39 `festival` to InfernalPass; 42 `munkidori` to BarrensPit; 43 `okidogi` to KitakamiWilds; 48 `kunitsuna` to ring-gate |
+| BarrensPit | 30 x 24 | a pit with slag as blue as a bruise; a round floor between sheer walls, a ramp E | E ParadiseBarrens | 42 | - |
+| OniSouth | 50 x 60 | cedars below, bare rock above, and no straight way up; four shelves with a stair each, the path in hairpins | S Mossui, S LoyaltyPlaza, N OniNorth, E FellhornGorge, E KitakamiHall, door OnisMaw, door DreadedDen, door ChillingWaterhead, door MunechikaCliff | 37 | 39 `festival` to OniNorth; 43 `okidogi` to FellhornGorge; 38 `kieran3` to KitakamiHall; 43 `okidogi` to waterhead; 50 `kotetsu` to ring-gate |
+| OniNorth | 50 x 50 | the cold side, where moss grows on the steps; a broad shelf W, a stream under a fall E | W InfernalPass, N KitakamiWilds, S OniSouth, door KunitsunaPool | 39 | 43 `okidogi` to KitakamiWilds; 47 `raikiri` to ring-gate |
+| InfernalPass | 50 x 60 | white rock that is warm to the hand; a hook: up the W side, round the N, down to the S under red gates | W WistfulNorth, N ParadiseBarrens, N KitakamiWilds, E OniNorth, S CrystalPool | 39 | 43 `okidogi` to KitakamiWilds |
+| CrystalPool | 30 x 30 | a pool that shines from below; a round pool in a white rim, a walk round it | N InfernalPass, door UnderPool | 39 | 43 `okidogi` to hole |
+| OnisMaw | 50 x 50 | a mouth with teeth; a hall with a river down its middle, teeth of rock at the S | door DreadedDen, door OniSouth | 37 | - |
+| DreadedDen | 30 x 25 | a hearth, a bed of straw, and nobody; a green ledge with a small pool, drop on three sides | door OgreCave, door OniSouth, door OnisMaw | 37 | 44 `fezandipiti` to ogre-cave |
+| OgreCave | 20 x 16 | a bed for two; one small round room | door DreadedDen | 44 | - |
+| RevelersRoad | 80 x 50 | red gates, one after the other, and drums far off; a winding road under red gates, a canyon N, a slope E | W Mossui, S KitakamiRoad, N KitakamiHall, N MossfellRiver, door CanyonCave | 37 | 38 `kieran3` to KitakamiHall; 45 `ogerpon` to MossfellRiver |
+| KitakamiHall | 50 x 40 | paper lights, sweet smoke, a hundred masks; a yard with stalls on both sides, the shrine N, the stair S | W OniSouth, N FellhornGorge, S RevelersRoad, door ChillingWaterhead, door MuramasaLanding, door KitakamiHall_DrumHouse | 38 | 43 `okidogi` to FellhornGorge; 43 `okidogi` to waterhead; 53 `masamune` to ring-gate |
+| FellhornGorge | 50 x 70 | stone tables in a river, and a horn on the largest; a river that spreads round tall platforms, falls W | W OniSouth, S KitakamiHall, E MossfellRiver, N TimelessWoods, door ChillingWaterhead, door FezandipitiCave, door HasebePlatform | 43 | 45 `ogerpon` to MossfellRiver; 51 `munechika` to ring-gate |
+| MossfellRiver | 50 x 60 | moss that drinks every sound; one river from N to S, bamboo on its E bank | S RevelersRoad, W FellhornGorge, E MossfellWaters, door MasamuneBamboo | 45 | 52 `hasebe` to ring-gate |
+| MossfellWaters | 40 x 60 | two rivers that run side by side and do not mix; a Y of two rivers, a hut on the E bank | W MossfellRiver | 45 | - |
+| KitakamiWilds | 88 x 50 | a ring of stones that somebody thanked; wide grass, a lake with islets in the middle, standing stones W | W ParadiseBarrens, S InfernalPass, S OniNorth, E TimelessWoods | 43 | - |
+| TimelessWoods | 60 x 60 | the same tree, for the third time; a maze of trees with one way through, a dark lake W | W KitakamiWilds, S FellhornGorge, door ChillingWaterhead | 43 | - |
+| ChillingWaterhead | 60 x 50 | a fall inside the mountain; one huge hall, a stream across it, five mouths | door UnderPool, door OniSouth, door KitakamiHall, door TimelessWoods, door FellhornGorge | 43 | - |
+| UnderPool | 30 x 30 | green light from the water overhead; a shaft that winds down round a pillar | door KotetsuFloor, door ChillingWaterhead, door CrystalPool | 43 | 49 `kanemitsu` to ring |
+| LowCaves | 30 x 30 | a cellar for radishes; two low rooms and a bend | door KitakamiRoad | 34 | - |
+| CanyonCave | 30 x 30 | sand that was a river once; a long room that turns twice | door RevelersRoad | 37 | - |
+| FezandipitiCave | 24 x 24 | a feather on a stone; a round hall behind a short neck | door FellhornGorge | 43 | - |
+| RaikiriCave | 24 x 20 | a room that smells of thunder; an oval floor, a stone seat N | door AppleHills | 46 | - |
+| KotetsuFloor | 24 x 20 | a floor worn flat by feet; a square floor at the bottom of everything | door UnderPool | 49 | - |
+| KunitsunaPool | 24 x 20 | a small pool no wind ever touches; a court round a small pool | door OniNorth | 47 | - |
+| KanemitsuCrater | 24 x 20 | a pillar and a scorched floor; a round crater with one pillar | door ParadiseBarrens | 48 | - |
+| MunechikaCliff | 24 x 20 | the whole basin under one foot; a ledge with a drop E | door OniSouth | 50 | - |
+| HasebePlatform | 24 x 20 | water on every side and no rail; a stone table in the river, one causeway | door FellhornGorge | 51 | - |
+| MasamuneBamboo | 24 x 20 | light in stripes; a clearing in the bamboo | door MossfellRiver | 52 | - |
+| MuramasaLanding | 24 x 20 | the last lantern; a paved landing between lanterns | door KitakamiHall | 53 | - |
+| KitakamiHall_DrumHouse | 15 x 11 | drums as high as a man | door KitakamiHall | 38 | - |
+
+### MOSSUI TOWN
+
+9 maps, 0 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Mossui | 60 x 50 | thatch, smoke, and eyes behind every paper window; one crooked lane S to N and one W to E, a river down the E side | S KitakamiRoad, W AppleHills, W LoyaltyPlaza, E RevelersRoad, N OniSouth, door Mossui_CommunityCenter, door Mossui_Peachys, door Mossui_KieransHouse, door Mossui_RadishHouse, door Mossui_WellHouse, door Mossui_HillHouse | 35 | 36 `kieran1` to AppleHills; 36 `kieran1` to LoyaltyPlaza; 37 `kieran2` to RevelersRoad; 37 `kieran2` to OniSouth |
+| Mossui_CommunityCenter | 21 x 13 | a hall of old wood that smells of tea | door Mossui_GuestRoom, door Mossui | 35 | - |
+| Mossui_GuestRoom | 13 x 10 | six beds on straw mats | door Mossui_CommunityCenter | 35 | - |
+| Mossui_Peachys | 13 x 9 | sweets in jars, and bean curd | door Mossui | 35 | - |
+| Mossui_KieransHouse | 15 x 11 | a hearth in the floor, a mask too high on the wall | door Mossui_KieransRoom, door Mossui | 35 | 62 `terapagos` to room-door |
+| Mossui_KieransRoom | 11 x 9 | an ogre drawn by a child, again and again | door Mossui_KieransHouse | 62 | - |
+| Mossui_RadishHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
+| Mossui_WellHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
+| Mossui_HillHouse | 11 x 9 | mats, a low table, a kettle | door Mossui | 35 | - |
+
+### BLUEBERRY ACADEMY
+
+11 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| BlueberryDeck | 30 x 22 | steel, gulls, and sea on every side; a round steel deck in the sea, a lift house in its middle, a pier S | door BlueberryHall | 54 | - |
+| BlueberryHall | 31 x 19 | a round floor, blue and white, and fish behind the glass | door SavannaSouth, door BlueberryCorridor, door Blueberry_ClubRoom, door BlueberryDeck | 54 | 55 `lacey1` to gates; 60 `drayton` to club-door |
+| BlueberryCorridor | 31 x 11 | a tube of glass, and a whale going by | door Blueberry_Cafeteria, door Blueberry_Store, door BlueberryCorridor_ClassOne, door BlueberryCorridor_ClassThree, door BlueberryCorridor_YourRoom, door BlueberryCorridor_CarminesRoom, door BlueberryCorridor_KieransRoom, door BlueberryHall | 54 | - |
+| Blueberry_ClubRoom | 21 x 15 | sofas nobody dares to sit on | door BlueberryHall | 60 | - |
+| Blueberry_Cafeteria | 21 x 15 | plum pizza, and it is good | door BlueberryCorridor | 54 | - |
+| Blueberry_Store | 11 x 9 | the one shop under the sea | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_ClassOne | 15 x 12 | rows of desks, and squid at the window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_ClassThree | 15 x 12 | rows of desks, and squid at the window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_YourRoom | 9 x 8 | a bed under a round window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_CarminesRoom | 9 x 8 | a bed under a round window | door BlueberryCorridor | 54 | - |
+| BlueberryCorridor_KieransRoom | 9 x 8 | a bed under a round window | door BlueberryCorridor | 54 | - |
+
+### TERARIUM
+
+13 maps, 9 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| SavannaNorth | 80 x 30 | yellow grass, and a sky that is a lamp; a valley between two curved cliffs, a swamp E | W TerariumPlaza, N CoastalSouth, S SavannaSouth | 55 | 57 `lacey2` to TerariumPlaza; 56 `crispin` to CoastalSouth |
+| SavannaSouth | 100 x 40 | flat trees, and the gate of the school in the glass; three swamps, stacks of rock W, a plaza W of the middle, the gate SE | N SavannaNorth, W CanyonSouth, door BlueberryHall | 55 | 58 `carmine3` to CanyonSouth |
+| CoastalNorth | 100 x 40 | a beach with a wall behind the sea; a long island W, another E, shallow sea between and a bar of sand | W PolarNorth, S CoastalSouth, door TorchlitLower | 56 | 59 `amarys` to PolarNorth |
+| CoastalSouth | 80 x 30 | a lake as clear as the glass over it; a lake in a bowl of cliffs, palms, a way round it | N CoastalNorth, W TerariumPlaza, S SavannaNorth, door TorchlitUpper | 56 | 57 `lacey2` to TerariumPlaza |
+| TerariumPlaza | 40 x 60 | a crystal as big as a house hangs over everything; a round court on white steps, a ramp to each corner | W PolarSouth, E CoastalSouth, W CanyonNorth, E SavannaNorth | 57 | 59 `amarys` to PolarSouth; 58 `carmine3` to CanyonNorth |
+| CanyonNorth | 80 x 30 | black stone N, red stone S; a river gorge W to E with one bridge of rock | E TerariumPlaza, N PolarSouth, S CanyonSouth, door ChargestoneUpper | 58 | 59 `amarys` to PolarSouth |
+| CanyonSouth | 100 x 40 | a round green hill between red walls; water W with the plaza on an island, a raised round lawn in the middle, mesas E | N CanyonNorth, E SavannaSouth, door ChargestoneLower | 58 | - |
+| PolarNorth | 100 x 40 | a cold sea under a painted sky; a sea with ice islands in the middle, a shore round it | E CoastalNorth, S PolarSouth | 59 | - |
+| PolarSouth | 80 x 30 | a round mountain of snow; a mountain in three rings W, a valley E | N PolarNorth, E TerariumPlaza, S CanyonNorth, door ChargestoneUpper | 59 | - |
+| TorchlitUpper | 50 x 40 | torches nobody lit; a maze of halls round a stair | door TorchlitLower, door CoastalSouth | 56 | - |
+| TorchlitLower | 50 x 50 | four square stones and a crack overhead; four pillars in a hall, a water path E, a way out S | door TorchlitUpper, door CoastalNorth | 56 | - |
+| ChargestoneUpper | 50 x 40 | stones as big as houses that hum; one great stone in the middle, a way round it on both sides | door ChargestoneLower, door PolarSouth, door CanyonNorth | 58 | 59 `amarys` to cold-end |
+| ChargestoneLower | 50 x 40 | sparks in the dark; three rooms on a bent corridor | door CanyonSouth, door ChargestoneUpper | 58 | - |
+
+### Choices that are the owner's
+
+Each stands as our best guess until the owner says otherwise.
+
+| What | What stands now |
+|---|---|
+| the first maps' names | POCO PATH is two maps, the lane and the lighthouse hill, so that the broken edge is a neck between them |
+
+### Left out
+
+| What | Why |
+|---|---|
+| a harbour in CABO POCO | the real place has none; the captain stands on the beach |
+<!-- 1c: end -->
+
 ## 2. Things found all over Paldea
 
 **POKeMON CENTER.** Outside towns it is an open-air booth: a round counter with a roof, a nurse, a MART clerk and a TM Machine, with a League

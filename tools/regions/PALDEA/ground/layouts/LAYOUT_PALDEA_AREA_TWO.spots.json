@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_AREA_TWO","spots":{"center":[46,20],"climb-north-foot":[25,7],"climb-north-top":[25,2],"bridge-sign":[32,19],"cortondo-sign":[29,35]},"doors":{},"areas":{},"edges":{"east":{"from":20,"to":22},"north":{"from":23,"to":27},"west":{"from":36,"to":40},"south":{"from":24,"to":29}}}

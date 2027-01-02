@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_POLAR_SOUTH","spots":{"classroom":[69,17]},"doors":{"cavern":{"at":[[24,24]],"from":"up"}},"areas":{},"edges":{"north":{"from":60,"to":65},"east":{"from":12,"to":14},"south":{"from":50,"to":52}}}

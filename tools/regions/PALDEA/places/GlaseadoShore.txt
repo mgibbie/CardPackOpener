@@ -1,0 +1,34 @@
+place Glaseado Shore   kind route, ground LAYOUT_PALDEA_GLASEADO_SHORE, title Glaseado Mountain, music sinnoh_MUS_DPP_ROUTE216
+	south -> Glaseado Peak, offset 40
+	south-2 -> Glaseado East, offset 90
+	west -> Bloom Bay, offset 20
+	north -> North Sea Floes, offset 0
+	door @ice-cave -> Ice Cave@north
+	shut @choke-dondozo-north, back down, until dondozo bested "The sea up here is as grey as slate and it RUNS. Blocks of ice go past, one after the other, like a goods train."
+	person FISHER#p1 @20,20, faces up
+		"I catch nothing at all here, and I have been doing it for forty years. Elsewhere I might catch something. I do not want to risk it."
+	trainer GREGORIA SCIENTIST @50,28, faces down, sees 3
+		FROSMOTH, GLALIE
+		meet "Whatever gets washed up here belongs to SCIENCE! So you as well!"
+		beaten "I take it back. I do not know where to put you."
+		talk "Yesterday: a boot, a bottle, a piece of crystal that glowed. It glowed at two in the morning. Exactly."
+	person SAILOR#p3 @78,21, faces up
+		before dondozo bested: "My ship is out there on the ice. She sailed on to it by herself, when the sea began to run. I come and look at her every day. She looks at me."
+		then: "The sea is still! She has come back down, all by herself! She has a dent. I have one too."
+	trainer VICTORIA-EUGENIA SINNOH_SCHOOL_KID_F @70,33, faces down, sees 3
+		TSAREENA, GLACEON
+		meet "No one in my class has been this far NORTH! And nobody has battled here in a SKIRT!"
+		beaten "I am going home now. South. Quickly."
+		talk "If one writes something in the sand here the wind has read it before one has finished."
+	sign @cave-sign "THE ICE CAVE, NORTH MOUTH."
+	sign @bay-sign "WEST: BLOOM BAY."
+	sign @peak-sign "SOUTH: THE PEAK."
+	sign @stream-sign "SOUTH: THE BLACK STREAM."
+	item TM Low Sweep @62,7
+	item TM Draining Kiss @82,26
+	item TM Poison Tail @96,20
+	item TM U-turn @4,19
+	hidden Pearl @27,16
+	wild grass: CUBCHOO 24, SNORUNT 18, SAWSBUCK 14, GALLADE 12, FRIGIBAX 10, ARCTIBAX 8, LYCANROC 6, BEARTIC 5, BANETTE 4, VELUZA 4, FAFURR 4, SNOPACH 4, ALPICO 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

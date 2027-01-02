@@ -1,0 +1,93 @@
+{
+ "name": "PaldeaZeroLab_Study",
+ "about": "the study of the Professor: a desk, a bed, two cups",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInZero",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "desk with papers",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "bed",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "computer",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "standing lamp",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "small crystals",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "small crystals",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

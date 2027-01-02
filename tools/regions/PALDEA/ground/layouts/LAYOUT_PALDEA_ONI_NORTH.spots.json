@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_ONI_NORTH","spots":{"shelf":[14,24]},"doors":{"ring-gate":{"at":[[6,11]],"from":"up"}},"areas":{"choke-okidogi-north":[20,0,22,0],"choke-raikiri":[6,12,6,12]},"edges":{"west":{"from":20,"to":25},"north":{"from":20,"to":22},"south":{"from":16,"to":18}}}

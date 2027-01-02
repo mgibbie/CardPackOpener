@@ -20,6 +20,7 @@ import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { returnUnovaRoamers } from './ow_features.js';
 import { returnFaintedKalos } from './ow_kalos_legends.js';
 import { returnFaintedAlola } from './ow_alola_legends.js';
+import { returnFaintedPaldea } from './ow_paldea_legends.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
@@ -645,7 +646,7 @@ export function returnFaintedLegendaries() {
 		if (Story.getFlag(e.flag) && !Dex.isCaught(e.species)) { Story.clearFlag(e.flag); if (e.ko) Story.clearFlag(e.ko); back.push(e.species); }
 	}
 	back.push(...returnUnovaRoamers());   // (UNOVA's two brothers are on the roads: ow_features.js)
-	back.push(...returnFaintedAlola());
+	back.push(...returnFaintedAlola(), ...returnFaintedPaldea());
 	back.push(...returnFaintedKalos());   // (KALOS's five are its maps' own people, who come out again: ow_kalos_legends.js)
 	// (SINNOH's are met by scripts, each with its own flag. ROTOM too: its room is shut without it)
 	for (const sp of [...SINNOH_LEGENDS, 'rotom']) if (Story.getFlag(sinnohDoneFlag(sp)) && !Dex.isCaught(sp)) { Story.clearFlag(sinnohDoneFlag(sp)); if (!back.includes(sp)) back.push(sp); }

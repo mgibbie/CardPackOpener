@@ -1,0 +1,117 @@
+{
+ "name": "PaldeaZeroGate_Hall",
+ "about": "the hall of the ZERO GATE: four plates of light, a round floor that opens, instruments",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInZero",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWW",
+  ".....................",
+  ".....................",
+  ".......mmmmmmm.......",
+  ".......mmmmmmm.......",
+  ".......mmmmmmm.......",
+  ".......mmmmmmm.......",
+  ".......mmmmmmm.......",
+  ".......mmmmmmm.......",
+  ".......mmmmmmm.......",
+  ".....................",
+  ".....................",
+  ".....................",
+  "....................."
+ ],
+ "stamps": [
+  {
+   "what": "instruments",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "dead screen",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "what": "console",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "computer",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "what": "plate of light",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "plate of light",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "what": "plate of light",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "what": "plate of light",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "what": "standing lamp",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "what": "standing lamp",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "what": "chair",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "wide mat",
+   "x": 9,
+   "y": 14,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "floor": [
+   10,
+   7
+  ],
+  "plate": [
+   4,
+   8
+  ]
+ }
+}

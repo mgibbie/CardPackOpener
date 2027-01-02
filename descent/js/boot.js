@@ -6,6 +6,6 @@
 //   /descent/?room=<CODE>        play together: that room
 const params = new URLSearchParams(location.search);
 const mode = params.get('replay') ? 'replay' : params.get('spectate') ? 'spectate' : params.get('room') || params.get('coop') ? 'coop' : 'play';
-if (mode === 'play') import('./main.js?v=27');
-else if (mode === 'coop') import('./coopmode.js?v=1').then((C) => C.start(params));
-else import('./watch.js?v=17').then((W) => W.start(mode, params));
+if (mode === 'play') import('./main.js?v=29');
+else if (mode === 'coop') import('./coopmode.js?v=3').then((C) => C.start(params));
+else import('./watch.js?v=19').then((W) => W.start(mode, params));

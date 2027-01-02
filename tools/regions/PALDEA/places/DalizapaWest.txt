@@ -1,0 +1,41 @@
+place Dalizapa West   kind route, ground LAYOUT_PALDEA_DALIZAPA_WEST, title Dalizapa Passage, music sinnoh_MUS_DPP_ROUTE210
+	east -> Dalizapa East, offset 0
+	west -> Terraces, offset 20
+	west-2 -> Medali, offset -20
+	north -> Snow Stair, offset 0
+	door @cave-west -> Dalizapa Cave@west
+	door @medali-cave -> Medali Cave@east
+	shut @choke-kofu-east, back right, until kofu bested "Fish crates in front of the east gate of MEDALI, piled three high. ONLY FOR KOFU OF CASCARRAFA, they say, and under that: I KNOW THAT IT SMELLS. K."
+	shut @choke-ryme-pass, back down, until ryme bested "A white rope across the stair, and on it forty little flags. AVALANCHE. Somebody down there is singing too loudly, it says. HAVE A WORD WITH RYME."
+	trainer ROGER BLACKBELT @14,20, faces up, sees 3
+		PRIMEAPE, HARIYAMA
+		meet "I take this stair two at a time! Since it is shut I take PEOPLE!"
+		beaten "One at a time, in future."
+		talk "My training plan says: STAIR. It has said that for three weeks. I look at it every day, and then I lie down."
+	trainer ALMA CHANNELER @35,28, faces left, sees 3
+		BANETTE, GLACEON
+		meet "I read the cards to everybody who goes over this pass! Yours say: FIGHT!"
+		beaten "The card was upside down."
+		talk "There was also a star in it. And a letter. And somebody who is waiting, and will not ring up."
+	trainer MARK SINNOH_SCHOOL_KID_F @47,23, faces up, sees 3
+		ARCANINE, COALOSSAL, COPPERAJAH
+		meet "I am on a study trip! The subject is COLD!"
+		beaten "I have understood the subject."
+		talk "I write a card to my mother every day. She writes back: then put a coat on."
+	trainer TRIANA PICNICKER @22,31, faces down, sees 3
+		GOTHORITA, TOEDSCRUEL
+		meet "I am sitting in the ruin and eating a roll! Do not laugh at me!"
+		beaten "The roll is frozen. Go on then, laugh."
+		talk "It was once an inn, they say. That is why one still feels hungry here."
+	person MAN_2#p5 @9,15, faces left
+		before kofu bested: "I used to carry fish from the coast to MEDALI. Now the crates are standing at the gate and KOFU has gone to market without his wallet. I was there. I saw the wallet. I said NOTHING."
+		then: "The gate is open and all MEDALI smells of grilled fish. I can look people in the face again."
+	sign @medali-sign "WEST: MEDALI. BRING AN APPETITE."
+	sign @west-sign "SOUTH-WEST: THE TERRACES AND THE MOOR."
+	sign @snow-sign "NORTH: THE SNOW STAIR."
+	sign @pass-sign "DALIZAPA PASSAGE. THE HIGHEST POINT. YOU MAY BREATHE IN. SLOWLY."
+	item TM Metal Claw @33,29
+	item Shiny Stone @52,35
+	item TM Aura Sphere @5,35
+	hidden PP Up @28,15
+	wild grass: SNORUNT 24, BAGON 18, MAGNETON 14, FRIGIBAX 12, LARVITAR 10, BEARTIC 8, WEAVILE 6, GREAVARD 5, COMETEOR 4, SCRATCHET 4

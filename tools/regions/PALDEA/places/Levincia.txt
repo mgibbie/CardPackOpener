@@ -1,0 +1,180 @@
+place Levincia   kind town, ground LAYOUT_PALDEA_LEVINCIA, music sinnoh_MUS_DPP_VEILSTONE
+	west -> East Shelf, offset 20
+	north -> Skyline Coast, offset 0
+	east -> East Sea Pier, offset 0
+	door @gym-door -> room Gym   closed until nemona bested thrice by NEMONA "Not yet! NOT yet! First me! I have been standing here since EIGHT!"
+	door @supermarket-door -> room Supermarket
+	door @deli-door -> room Deli
+	door @boutique-door -> room Boutique
+	door @north-tower-door -> room North Tower
+	door @stream-tower-door -> room Stream Tower
+	door @bolt-tower-door -> room Bolt Tower
+	door @south-tower-door -> room South Tower
+	badge ELECTRIC BADGE
+	shut @choke-iono, back down, until iono bested "The gate to the cape is shut. THE BRIDGE CLOSES WHEN THE STREAM BEGINS, it says, in letters that run from right to left. SMASH THAT BELL."
+	shut @choke-dondozo-sea, back left, until dondozo bested "The gap in the sea wall. Outside the water shoots past, and lights swim in it, torn into long threads."
+	leader IONO iono @iono, faces down, from guest found
+		WATTREL, BELLIBOLT, LUXIO, MISMAGIUS
+		meet "OHAYO-hello-and-good-evening! Your eyes are MINE! What am I? An ELECTRIC COMPANION! Say it with me! Nobody ever does!" "And HERE, live, in front of four hundred thousand people and my grandmother: the one from OVER THE SEA! Who found the DIRECTOR under a TABLE!" "Smash that bell! It is a BATTLE!"
+		beaten "..."
+		won: "For one whole breath IONO says nothing. Nobody in LEVINCIA has ever heard it before. People come to their windows." ; badge ; give TM Volt Switch ; set iono bested
+		talk "You want to know what I thought, when I was quiet? Nothing at ALL! It was LOVELY!" "The bridges are down! It said so in the contract: when I lose, the stream ends. I have never read it before. The quarry is north of the river! My grandmother sends her love!"
+	person SINNOH_LASS#p1 @21,12, faces down
+		"From this balcony one can see the sea, the lights, and my mother, who is waving for me to come down."
+	person MAN#p2 @16,10, faces right
+		"I sell light bulbs here. In LEVINCIA. I retire next year."
+	person BEAUTY#p3 @34,19, faces left
+		before iono bested: "Everybody here films himself. I film the people who film themselves. I have got a very good picture of elbows."
+		then: "The elbow picture has eleven thousand hearts! Yours is the third from the left."
+	person student-m#p4 @21,33, faces up
+		"This island goes up and down with the tide, they say. I have been standing on it for an hour. I do not know whether I have been up already."
+	person WOMAN_3#p5 @11,45, faces right
+		"Everybody is looking at the screens, and there is such a beautiful sunset right behind you. ...It is over now."
+	person YOUNGSTER#p6 @22,56, faces up
+		before nemona bested thrice: "A girl has been running on the spot in front of the GYM since this morning. I am learning from her."
+		then: "The GYM is open. They are looking for a guest. IONO has lost him. HIM, not a prize."
+	person SINNOH_POKEFAN_F#p7 @30,58, faces down
+		"I raise VOLTORB. Do not clap. Please. Never clap."
+	person FISHER#p8 @55,41, faces right
+		"The sea is so strange this year that I am fishing in the canal. So far: one umbrella, one telephone. It rang."
+	person SAILOR#p9 @50,26, faces right
+		before dondozo bested: "My ship has been lying here for weeks. Outside it runs like a river. I have learnt to knit."
+		then: "We sail tomorrow! I still have to finish this sleeve."
+	person OLD_MAN_2#p10 @41,60, faces up
+		"My stall is fifty years old. First it was fish, then it was lamps, then it was telephones. Now it is fish again. The young people think that it is new."
+	person LITTLE_GIRL_FRLG#p11 @39,18, faces left
+		"My sister is the other one. We have swapped three times today. I am not telling you which one I am. I have forgotten."
+	person NEMONA nemona#door @gym-door+0,2, faces down, here if mela bested and not nemona bested thrice
+		"THERE you are! I knew that you would come! It was on your hunt book! And I asked the TAXI DRIVER!"
+	person NEMONA nemona#early @gym-door+0,2, faces down, until mela bested
+		"I am early! I am never early! Go and do everything else first!"
+	scene Before the third GYM sprigatito   once, talk to NEMONA#door, if mela bested and not nemona bested thrice and sprigatito chosen
+		NEMONA faces you
+		NEMONA "You cannot go in to IONO yet! When you come out again you will be TIRED, and then it does not count! So: me FIRST!"
+		NEMONA "Look what it has become! It GREW! In the middle of a battle! I screamed so loudly that we had to stop!"
+		battle NEMONA#third-sprigatito (ROCKRUFF, PAWMI, QUAXWELL)
+			beaten "And AGAIN! You are getting better FASTER than I am! That has never HAPPENED!"
+		NEMONA "I have never in my life trained a team from the very beginning for just one person. It is so much WORK! I LOVE it!"
+		give Full Heal 3
+		set nemona bested thrice
+		NEMONA "Go in! Go in! I shall watch you on the big screen! And on the small one! And through the WINDOW!"
+		black
+		NEMONA vanishes
+		light
+	scene Before the third GYM fuecoco   once, talk to NEMONA#door, if mela bested and not nemona bested thrice and fuecoco chosen
+		NEMONA faces you
+		NEMONA "You cannot go in to IONO yet! When you come out again you will be TIRED, and then it does not count! So: me FIRST!"
+		NEMONA "Look what it has become! It GREW! In the middle of a battle! I screamed so loudly that we had to stop!"
+		battle NEMONA#third-fuecoco (ROCKRUFF, PAWMI, FLORAGATO)
+			beaten "And AGAIN! You are getting better FASTER than I am! That has never HAPPENED!"
+		NEMONA "I have never in my life trained a team from the very beginning for just one person. It is so much WORK! I LOVE it!"
+		give Full Heal 3
+		set nemona bested thrice
+		NEMONA "Go in! Go in! I shall watch you on the big screen! And on the small one! And through the WINDOW!"
+		black
+		NEMONA vanishes
+		light
+	scene Before the third GYM quaxly   once, talk to NEMONA#door, if mela bested and not nemona bested thrice and quaxly chosen
+		NEMONA faces you
+		NEMONA "You cannot go in to IONO yet! When you come out again you will be TIRED, and then it does not count! So: me FIRST!"
+		NEMONA "Look what it has become! It GREW! In the middle of a battle! I screamed so loudly that we had to stop!"
+		battle NEMONA#third-quaxly (ROCKRUFF, PAWMI, CROCALOR)
+			beaten "And AGAIN! You are getting better FASTER than I am! That has never HAPPENED!"
+		NEMONA "I have never in my life trained a team from the very beginning for just one person. It is so much WORK! I LOVE it!"
+		give Full Heal 3
+		set nemona bested thrice
+		NEMONA "Go in! Go in! I shall watch you on the big screen! And on the small one! And through the WINDOW!"
+		black
+		NEMONA vanishes
+		light
+	sign @cape-sign "NORTH: THE GREEN CAPE."
+	sign @city-sign "LEVINCIA." "POPULATION: LIVE."
+	sign @pier-sign "THE PIER. FIVE HALLS, ONE WIND."
+	sign @gym-sign "LEVINCIA GYM. LEADER: IONO." "WHAT AM I? YOUR ELECTRIC COMPANION."
+	item TM Light Screen @48,11
+	item TM Reflect @26,30
+	item TM Psychic Fangs @41,4
+	item TM Encore @3,65
+	item Wise Glasses @41,18
+	hidden Thunder Stone @52,48
+	person nurse#center-north @center-north+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center-north @center-north+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	person nurse#center-south @center-south+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center-south @center-south+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Gym   ground LAYOUT_PALDEA_GYM
+		door @field-door -> room Studio
+		person AIDE aide-f#gym @desk+2,1, faces down
+			before guest found: "We are on air in ONE minute and the special guest has gone! Out at the back, on to the deck, and look for him with her! That is your test. It was going to be something else."
+			before iono bested: "You found him! Under a TABLE! Now out to the court, by the water, south of here. She is already talking. She never stopped."
+			then: "She asks every evening when you are coming back. And then she answers for you. In your voice. It is quite good."
+	room Studio   ground LAYOUT_PALDEA_LEVINCIA_STUDIO
+		trainer VOLTA LASS_FRLG @11,5, faces down, sees 3
+			LUXIO, TADBULB
+			meet "You want to get to IONO? She is on the SCREEN! You have to get past ME, and I have no screen!"
+			beaten "I was live, was I not? Tell me that I was not live."
+			talk "Four hundred thousand people. My mother says that my collar was crooked."
+		trainer AMPERO MAN_2 @7,12, faces right, sees 3
+			MAGNEMITE, KILOWATTREL
+			meet "I hold the cable! Nobody moves the cable!"
+			beaten "You have moved the cable."
+			talk "For nine seconds nobody could see her. They wrote in from everywhere. They thought that it was ART."
+		person IONO iono#screen @middle, faces down, until guest found
+			"We are LIVE! And the special guest is... is... He was here just NOW!"
+		scene Who is hiding   once, talk to IONO#screen, if VOLTA beaten and AMPERO beaten
+			IONO faces you
+			IONO "You there, in the cap! You have EYES! Look at the screen with me! Three pictures, and in every one of them there is somebody who does not want to be found!"
+			choose "First picture: a cafe. A cook, a PSYDUCK, an enormous newspaper with two legs, a lady with a hat." The cook, The newspaper, The lady
+				The cook: IONO "That is MARIO! He really does work there! Look once more!" ; ask again
+				The newspaper: IONO "It is holding the newspaper UPSIDE DOWN! He has seen us! He is running!"
+				The lady: IONO "That is my GRANDMOTHER! Hello, GRANDMOTHER!" ; ask again
+				leave: IONO "Nobody goes away from a stream!" ; end for now
+			choose "Second picture: the CENTER. A nurse, a CHANSEY with a grey moustache, a boy with a plaster." The nurse, The boy, The CHANSEY
+				The nurse: IONO "She has worked here for ten years! She is waving! No, she is POINTING!" ; ask again
+				The boy: IONO "He has fallen off a wall. He says that he wants to be on television MORE often." ; ask again
+				The CHANSEY: IONO "CHANSEY do not have MOUSTACHES! Off he goes again! What a RUNNER!"
+				leave: IONO "Nobody goes away from a stream!" ; end for now
+			choose "Third picture: the water under the court. Three WINGULL, a buoy, a rowing boat with a cloth over it. The cloth is sneezing." The buoy, The boat
+				The buoy: IONO "It has been lying there since the STORM! It is called GERALD!" ; ask again
+				The boat: IONO "GOT him!"
+				leave: IONO "Nobody goes away from a stream!" ; end for now
+			CLAVELL enters from south to @middle+-2,1
+			CLAVELL "I was told that it was going to be a LECTURE. I have prepared SLIDES. I had no idea that there would be so many... hearts. They are flying up the screen. What does one do with them?"
+			IONO "The DIRECTOR of the ACADEMY! Under a cloth! Four hundred thousand people have seen your SOCKS!"
+			CLAVELL "...They are good socks."
+			set guest found
+			IONO "And YOU! Out to the court, with the sea behind you! It is the best light in the world! I am going on ahead! I am going on TALKING!"
+			black
+			IONO vanishes
+			CLAVELL vanishes
+			light
+		sign @rules "ON AIR." "IF THIS IS LIT, YOU HAVE ALREADY BEEN SEEN."
+	room Supermarket   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN#p1 @2,3, faces down
+			"Open day and night! When it is day I do not know either." ; sells Ultra Ball, Great Ball, Quick Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Thunder Stone 3000, Magnet 1000
+	room Deli   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Sushi with lights in it. No, one does not eat the lights. Most people do not." ; sells Lemonade, Soda Pop, Berry Juice
+	room Boutique   ground LAYOUT_PALDEA_BOUTIQUE
+		person WOMAN_2#p1 @1,3, faces down
+			"IONO's coat in your size? Then you need a second person, for the sleeves."
+	room North Tower   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_3#p1 @2,4, faces right
+			"Forty-one floors. There is a lift. It talks. I walk."
+	room Stream Tower   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_3#p1 @2,4, faces right
+			"Shh. I am streaming. ...I am streaming how I sleep. You have been in it now. They like you."
+	room Bolt Tower   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_1#p1 @2,4, faces right
+			"My window looks out on IONO's screen. For three years I have not had to buy curtains or a lamp, and I have not slept."
+	room South Tower   ground LAYOUT_PALDEA_FLAT
+		person WOMAN_1#p1 @2,4, faces right
+			"My son is in TEAM STAR. The one with the drums. He rings up every Sunday and shouts that he is well."

@@ -1,0 +1,104 @@
+place Area Zero Top   kind route, ground LAYOUT_PALDEA_AREA_ZERO_TOP, title Area Zero, music sinnoh_MUS_DPP_LAKE
+	north -> Area Zero Middle, offset -4
+	door @station-one-door -> room Station One
+	standing GREATTUSK @35,36, here if four home
+		"It is as big as a bus and it has got tusks like two anchors. It has dug up the whole meadow, in very tidy rows."
+		cry GREATTUSK
+		fight, boss
+			gone: "It sinks its head, blows the dust off your shoes, and trots off. The ground goes on shaking for quite a while."
+			caught: "The BALL is so heavy for a moment that you need both hands. Then it is as light as any other."
+			ran: "It looks after you. Then it goes on digging."
+	standing SCREAMTAIL @8,31, here if four home
+		"A round pink one with a mane down to the ground. It is singing. At least, its mouth is open and everything nearby is falling over."
+		cry SCREAMTAIL
+		fight, boss
+			gone: "It takes a bow, and goes. In your ears it sings on until evening."
+			caught: "It is quiet. You had forgotten what that is like."
+			ran: "It starts again, from the first verse."
+	standing IRONTREADS @17,16, here if four home
+		"A wheel of steel lies in the grass. Then it unrolls, and it has got two red lamps, and they are looking at you."
+		cry IRONTREADS
+		fight, boss
+			gone: "It rolls itself up and drives off. It keeps to the right."
+			caught: "In the BALL something goes on turning for a little while. Then it stops, with a click."
+			ran: "The lamps go out. It waits, like something that has been parked."
+	shut @choke-station1, back down, until lock one open "A wall of light stands across the path, thin as paper. Your hand simply does not go on. In it, like a watermark, a figure: 1."
+	scene A land with no sky scarlet   once, on enter, if dropped and not landed and scarlet chosen
+		ARVEN appears at @landing+-1,0
+		NEMONA appears at @landing+1,0
+		PENNY appears at @landing+2,1
+		"Grass. Waterfalls that come out of nowhere. Above you no sky, only a white ceiling, and it gives light."
+		"Crystals are growing out of the lawn like mushrooms. When one goes past them they ring a little."
+		NEMONA "We are INSIDE! Inside the CRATER! I have looked at this wall from the other side my whole LIFE!"
+		PENNY "No signal. None at all. My telephone says that we are nowhere. It means that quite literally."
+		"PROFESSOR SADA: You have landed well. Keep to the path. Do not ride, please. KORAIDON will not want to. It has its reasons."
+		ARVEN "My mother drew this place for me, once. I thought that it was a fairy tale. I said that the grass was the wrong GREEN."
+		NEMONA "I will go on ahead! To the first lock! Whoever is last has to CARRY something!"
+		set landed
+		black
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	scene A land with no sky violet   once, on enter, if dropped and not landed and violet chosen
+		ARVEN appears at @landing+-1,0
+		NEMONA appears at @landing+1,0
+		PENNY appears at @landing+2,1
+		"Grass. Waterfalls that come out of nowhere. Above you no sky, only a white ceiling, and it gives light."
+		"Crystals are growing out of the lawn like mushrooms. When one goes past them they ring a little."
+		NEMONA "We are INSIDE! Inside the CRATER! I have looked at this wall from the other side my whole LIFE!"
+		PENNY "No signal. None at all. My telephone says that we are nowhere. It means that quite literally."
+		"PROFESSOR TURO: You have landed well. Keep to the path. Do not ride, please. MIRAIDON will not want to. It has its reasons."
+		ARVEN "My father drew this place for me, once. I thought that it was a fairy tale. I said that the grass was the wrong GREEN."
+		NEMONA "I will go on ahead! To the first lock! Whoever is last has to CARRY something!"
+		set landed
+		black
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	person NEMONA nemona#one @choke-station1+1,2, faces down, here if landed and not lock one open
+		"First! Of COURSE I am first!"
+	person ARVEN arven#one @choke-station1+0,4, faces right, here if landed and not lock one open
+		"She RAN. All the way. Uphill. I have got a stitch and a saucepan."
+	person PENNY penny#one @choke-station1+2,4, faces left, here if landed and not lock one open
+		"There is a bed in that hut. And a computer. The last time anybody logged in was eleven years ago. ...And this morning."
+	scene The first lock   once, talk to NEMONA#one, if landed and not lock one open
+		NEMONA "Look at this! A wall of LIGHT! And a lever! I have not pulled it! I WAITED for you! Do you know how hard that was?"
+		NEMONA "I pull, and you watch. Ready? And... OH!"
+		shake
+		"The wall of light goes green. And out of the crystal beside it unfolds a flower of glass, that is not a flower."
+		cry GLIMMORA
+		NEMONA "GLIMMORA! It was sitting on the LOCK! You take the front, I take the back! TOGETHER! I have NEVER said that before!"
+		battle wild GLIMMORA, boss, no catching
+			gone: "The petals close. It folds itself back into the wall and is a crystal again, a rather offended one."
+			ran: "You all jump behind a rock. GLIMMORA turns round once and shuts the lever in again." ; end for now
+		NEMONA "Did you see that? We did not get in each other's WAY! I was here and you were there and then we SWAPPED!"
+		NEMONA "I have always won by myself, you know. One stands there afterwards, and everybody claps, and nobody was THERE."
+		"The wall of light bursts like a soap bubble. Somewhere below a bolt slides back."
+		set lock one open
+		black
+		NEMONA vanishes
+		ARVEN vanishes
+		PENNY vanishes
+		light
+	item TM Hydro Pump @8,27
+	item TM Aerial Ace @38,20
+	item TM Tera Blast @36,44
+	item TM Shadow Ball @5,16
+	wild grass: ZWEILOUS 24, DONPHAN 18, COPPERAJAH 14, HYPNO 12, LYCANROC 10, GLIMMORA 8, DUNSPARCE 6, CORVIKNIGHT 5, DUDUNSPARCE 4, BRAMBLEGHAST 4, PROTAURI 4, COMETILE 4
+	wild water: SLOWBRO 24, GOLDUCK 18, MILOTIC 14, BASCULIN 12
+	wild rods: SLOWBRO 24, GOLDUCK 18, MILOTIC 14, BASCULIN 12
+	room Station One   ground LAYOUT_PALDEA_STATION, title Area Zero Station One
+		read @1,4 "A computer, older than you are. LOG: DAY 1. THE GRASS IS GREENER THAN I DREW IT. I MUST TELL HIM THAT HE WAS RIGHT."
+		read @9,5
+			ask "A bed. The blanket has been folded for eleven years. Lie down?"
+				yes: black ; wait 1 ; heal ; light ; "You have slept without dreaming. It is very quiet down here."
+				no: "You smooth the blanket."
+		read @7,3
+			choose "A plate of light. A small board: WHERE TO?" Zero Gate, Station Two
+				Zero Gate: black ; warp to Zero Gate@15,13
+				Station Two:
+					if lock two open: black ; warp to Area Zero Middle@39,12
+					else: "The lamp for station two is dark. One has to have been there on foot."
+				leave: "You step back. The light goes on humming."

@@ -1,0 +1,39 @@
+place Poco Path   kind route, ground LAYOUT_PALDEA_POCO_PATH, music sinnoh_MUS_DPP_ROUTE201
+	south -> Cabo Poco, offset -12
+	west -> Inlet Beach, offset 0
+	north -> Lighthouse Hill, offset -2
+	shut @choke-grotto, back down, until lane mended "The lane stops. Where it went on there is only air, and far below it the surf. The cliff has fallen into the sea."
+	person NEMONA nemona @nemona, faces left, until cry heard
+		"Go on up! I am right behind you! I am looking at a LECHONK!"
+	scene Who lives in the broom   once, talk to NEMONA, if not cry heard
+		NEMONA faces you
+		NEMONA "Look! No, there! In the broom! That is a LECHONK. It smells mushrooms through a wall. Is it not GREAT?"
+		NEMONA "And PAWMI, and HOPPIP when the wind is right. You have seen hundreds, I know. But you have not seen THESE!"
+		give Great Ball 10 "I always buy too many. Or too few! Never the right number."
+		NEMONA "Go on up to the edge, you can see the lighthouse from there. I shall just have a very quick battle with this one."
+	scene The edge   once, step on @12,8..@14,8, if not cry heard
+		"The white rail, the sea far down, and the lighthouse at the end of the lane."
+		shake
+		"A cry comes up from below. It is no POKéMON that you have ever heard. It is hoarse, and it is very tired."
+		"NEMONA calls from the path: {player}! Come away from there! The EDGE!"
+		shake
+		"The ground is gone. There is a great deal of sky, and then there is sand."
+		set cry heard
+		black
+		wait 1
+		warp to Inlet Beach@landing
+	person NEMONA nemona#gap @11,8, faces right, here if cry heard and not lane mended
+		"You are ALIVE! You fell off a CLIFF! Did you lose anything? Did you lose? Sorry! Stupid question!" "The lane is gone. I am going to fetch planks. There is a way down to the cove, there in the west, over the ledges. That cry came from the cave!"
+	trainer ELIAN YOUNGSTER @21,18, faces right, sees 2
+		TAROUNTULA, SCATTERBUG
+		meet "My bugs have been practising on a fence post!"
+		beaten "The fence post was easier."
+		talk "They spin a thread between the rail and the broom. If you trip here, that was us."
+	sign @lane-sign "POCO PATH." "NORTH: THE LIGHTHOUSE, LOS PLATOS, MESAGOZA. KEEP TO THE RAIL. THE RAIL KEEPS TO ITSELF."
+	item TM Swift @6,11
+	item Potion @22,8
+	item Poke Ball @4,27
+	hidden Nugget @2,12
+	wild grass: TAROUNTULA 24, FLETCHLING 18, LECHONK 14, SCATTERBUG 12, PAWMI 10, HOPPIP 8, CHYINMUNK 4, PUPSEA 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

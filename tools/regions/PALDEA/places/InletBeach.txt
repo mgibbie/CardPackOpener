@@ -1,0 +1,39 @@
+place Inlet Beach   kind route, ground LAYOUT_PALDEA_INLET_BEACH, title Inlet Beach, music sinnoh_MUS_DPP_ROUTE213
+	south -> Cabo Poco, offset 20
+	east -> Poco Path, offset 0
+	door @grotto-mouth -> Inlet Grotto@way-out
+	scene Somebody on the sand   once, on enter, if cry heard and not ride fed
+		"Nothing is broken. Your team looks out of its BALLs, one after the other, and counts you."
+		"On the wet sand before the cave there lies something big. It lifts its head, and puts it down again."
+	person KORAIDON KORAIDON#beach @ride-fallen, faces down, here if scarlet chosen and cry heard and not ride fed
+		"It looks at your bag."
+	person MIRAIDON MIRAIDON#beach @ride-fallen, faces down, here if violet chosen and cry heard and not ride fed
+		"It looks at your bag."
+	scene Lunch scarlet   once, talk to KORAIDON#beach, if cry heard and not ride fed and scarlet chosen
+		"It is as long as a boat and as thin as a fence. Its crest hangs down. It must have been out in the sea for days."
+		KORAIDON ...
+		"It sniffs at your bag. It sniffs at the side pocket. It is very quiet, and then its stomach is not."
+		"The landlady said that lunch was for LATER. This must be later."
+		KORAIDON jumps
+		"The sandwich is gone, and the paper as well. It looks at you as nobody has looked at you over a sandwich before."
+		KORAIDON heart
+		"It gets up. It goes three steps towards the cave, turns its head, and waits for you."
+		set ride fed
+		KORAIDON leaves by @grotto-mouth
+	scene Lunch violet   once, talk to MIRAIDON#beach, if cry heard and not ride fed and violet chosen
+		"It is as long as a boat and as thin as a fence. Its crest hangs down. It must have been out in the sea for days."
+		MIRAIDON ...
+		"It sniffs at your bag. It sniffs at the side pocket. It is very quiet, and then its stomach is not."
+		"The landlady said that lunch was for LATER. This must be later."
+		MIRAIDON jumps
+		"The sandwich is gone, and the paper as well. It looks at you as nobody has looked at you over a sandwich before."
+		MIRAIDON heart
+		"It gets up. It goes three steps towards the cave, turns its head, and waits for you."
+		set ride fed
+		MIRAIDON leaves by @grotto-mouth
+	item Ether @8,20
+	item Pearl @11,10
+	hidden Stardust @16,20
+	wild grass: MUDBRAY 24, BOUNSWEET 18, YUNGOOS 14, ORICORIO 12, IGGLYBUFF 10, HAPPINY 8, FLABEBE 6, MANKEY 5, SPARRUFF 4, CUBBUG 4
+	wild water: FLAMIGO 24, TADBULB 18, BUIZEL 14, PSYDUCK 12, SLOWPOKE 10, ARROKUDA 8, FLOATOY 4
+	wild rods: FLAMIGO 24, TADBULB 18, BUIZEL 14, PSYDUCK 12, SLOWPOKE 10

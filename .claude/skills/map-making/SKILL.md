@@ -175,6 +175,11 @@ Smaller ones, all made more than once:
 - **A border shut with large boulders.** One can walk behind the top half of a 2 x 2 boulder: only its foot is solid. Close the last gap with small ones.
 - **A map drawn before its neighbour.** Its border is a guess. Once the neighbour exists, compare both sides, water and road as well as walls, and draw the older one again.
 - **A waterfall whose foot stands on rock.** Its columns lead into water below, or whoever comes down it is stuck there.
+- **A cave or a place in the sky with Hoenn's forest round it.** The game draws the map's `border` past its edge, and the default is trees.
+  Name the letter in the plan: `"map": {"border": "C"}`. Look at every closed map from its edge, in the game.
+- **A prop on the worn edge of a path, standing on a square of plain path.** The prop takes the one upper layer, so the rim is lost.
+  `tools/regions/RANSEI/ground/kit/rims.py` finds these by comparing pixels; `--mend` moves small things a few tiles (never a puzzle's or a track's pieces).
+  `kit/yards.py` lays lawn round a house that stands over water or road. A rim tree on sand needs `stands` in its sheet.
 - **Lawn against the shallow sea**, or a strip of sand one tile wide between them: both give a ruled line. Two tiles of sand everywhere.
 - **Light from above over water or rock, or right beside water**, cuts a straight edge. Keep one tile of plain floor round it.
 - **A person the game has no picture of.** GUITARIST, SCHOOL_KID_F, PSYCHIC_F and PARASOL_LADY exist only as SINNOH_..; an invisible person still blocks the way.

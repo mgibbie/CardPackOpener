@@ -1,0 +1,16 @@
+place Alfornada Cavern Top   kind cave, ground LAYOUT_PALDEA_ALFORNADA_CAVERN_TOP, title Alfornada Cavern, music sinnoh_MUS_DPP_MT_CORONET
+	door @top -> Six Tower@cavern-top
+	door @down -> Alfornada Cavern Pit@up
+	trainer MARINA BLACKBELT @18,22, faces down, sees 3
+		HITMONLEE, LYCANROC
+		meet "The third bend! From here it smells of sheep!"
+		beaten "I smell of sheep."
+		talk "It is a good sign. Where there are sheep there is a sky."
+	trainer NATALIA-SOL SINNOH_SCHOOL_KID_F @8,17, faces right, sees 3
+		GLIMMET, FLAPPLE
+		meet "The crystals sing when you walk past quite slowly! You were too FAST!"
+		beaten "Now they sing. They are laughing, I think."
+		talk "One of them has the same note as RYME's second song. I have told her. She has given me a hat."
+	item TM Focus Blast @12,8
+	item Max Ether @26,26
+	wild floor: LARVITAR 24, DUGTRIO 18, HARIYAMA 14, BANETTE 12, MUDBRAY 10, LOKIX 8, AMPHAROS 6, PUPITAR 5, TACTITE 4, SWABONE 4

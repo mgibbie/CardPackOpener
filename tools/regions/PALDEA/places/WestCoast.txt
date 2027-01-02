@@ -1,0 +1,32 @@
+place West Coast   kind route, ground LAYOUT_PALDEA_WEST_COAST, title West Province Area One, music sinnoh_MUS_DPP_ROUTE206
+	east -> West Road, offset 0
+	south -> Six Coast, offset 25
+	west -> West Sea Sand, offset 0
+	door @icerend-shrine-door -> room Icerend Shrine   closed until yellow open "A round stone door with four rings in it. There is ice on it, in the middle of the summer, and the ice has the shape of a paw."
+	shut @choke-dondozo-sea, back right, until dondozo bested "The sea is running from south to north, as if it had forgotten something there. Your foot is pulled away from under you."
+	shut @choke-quaking-shrine, back down, until quaking bested "The ground trembles, and stones roll down in front of the old door. You had better come back when the desert has calmed down."
+	person FISHER#p1 @18,14, faces down
+		"I have been here with my rod since yesterday. My shadow has caught more than I have."
+	person TUBER_F#p2 @24,13, faces left
+		"I found a shell! If you hold it to your ear, it says: put me down."
+	person SINNOH_PARASOL_LADY#p3 @39,12, faces down
+		"With this parasol I once flew over that cliff. Nobody believes it. I had to walk back for two days."
+	sign @door-sign "On the rock, four words, so old that the wind has nearly read them away: DO NOT WAKE WINTER."
+	sign @coast-sign "WEST PROVINCE, THE COAST."
+	sign @cliff-sign "SHEER DROP. ALFORNADA IS DOWN THERE. IT SAYS HELLO."
+	item TM Shadow Claw @17,21
+	item Sun Stone @3,5
+	item TM Helping Hand @56,23
+	item TM Dragon Tail @57,29
+	hidden Big Pearl @25,22
+	wild grass: CHARCADET 24, ROCKRUFF 18, PETILIL 14, MANKEY 12, FLITTLE 10, YUNGOOS 8, GIBLE 6, FLABEBE 5, MODRILLE 4, VOLCHIK 4
+	wild water: ARROKUDA 24, MISDREAVUS 18, PSYDUCK 14, CHEWTLE 12, HAUNTER 10, DRIFLOON 8
+	wild rods: ARROKUDA 24, MISDREAVUS 18, PSYDUCK 14, CHEWTLE 12, HAUNTER 10
+	room Icerend Shrine   ground LAYOUT_PALDEA_TREASURE_SHRINE, title West Province Area One Icerend Shrine
+		standing CHIENPAO @pedestal
+			"A broken sword, as white as snow. The two halves are teeth. Between them something laughs, without any warmth at all, like a cat in a dream."
+			cry CHIENPAO
+			fight, boss
+				gone: "It shatters, like a pane, and the splinters run away over the floor as if each of them had four feet."
+				caught: "There is frost on the BALL. It will not go away, not even in the sun."
+				ran: "It turns its back on you. Snow begins to fall, inside."

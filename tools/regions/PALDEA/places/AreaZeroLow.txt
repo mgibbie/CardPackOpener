@@ -1,0 +1,123 @@
+place Area Zero Low   kind route, ground LAYOUT_PALDEA_AREA_ZERO_LOW, title Area Zero, music sinnoh_MUS_DPP_LAKE
+	west -> Area Zero Middle, offset 0
+	door @station-three-door -> room Station Three
+	door @cavern-mouth -> Crystal Cavern@mouth
+	standing SLITHERWING @10,38, here if four home
+		"A moth that does not think much of flying. It walks. It walks right up to you, and the stones get out of its way."
+		cry SLITHERWING
+		fight, boss
+			gone: "It folds its wings like a coat and walks on, past you, straight through a rock."
+			caught: "There is dust on the BALL, red and gold. It does not come off. It looks good."
+			ran: "It does not run after you. It has never run in its life."
+	standing IRONMOTH @40,38, here if four home
+		"It flies in a very straight line, turns a corner, and flies in a very straight line back. Wherever it has been, the air smells of hot wire."
+		cry IRONMOTH
+		fight, boss
+			gone: "It rises, straight up, like something that has been called home."
+			caught: "On the BALL a little red light is blinking. After a while it blinks green."
+			ran: "Corner. Line. Corner. Line."
+	standing SANDYSHOCKS @10,35, here if four home
+		"Three magnets with moustaches of iron sand. All the spoons in your bag are suddenly pointing in one direction."
+		cry SANDYSHOCKS
+		fight, boss
+			gone: "The moustaches fall off. It picks them up, all three, and goes, offended."
+			caught: "The BALL sticks to your belt by itself from now on."
+			ran: "Your zip opens by itself. You shut it again, a little further away."
+	standing IRONJUGULIS @41,26, here if four home
+		"Three heads, and no two of them agree. The left one has seen you first, and the right one says that IT did."
+		cry IRONJUGULIS
+		fight, boss
+			gone: "The middle one decides: home. The other two go along, because they have to."
+			caught: "Inside, three voices are arguing about who gets the window."
+			ran: "All three look in different directions. Each of them is sure that you went THAT way."
+	shut @choke-station3, back down, until lock three open "The third wall of light fills the mouth of the cave. In it, like a watermark, a figure: 3."
+	scene About parents   once, on enter, if lock two open and not parents talked
+		ARVEN appears at @3,17
+		NEMONA appears at @3,15
+		PENNY appears at @4,16
+		"Here the wall stands so high over you that it is evening. Among the rocks stands a tree of glass."
+		PENNY "My father rings me up every evening at seven. Every evening. I always say: nothing new. I shall have to think of something else for today."
+		NEMONA "Mine own half the telephones in PALDEA! They never ring. They send me things! I have got four SURFBOARDS!"
+		PENNY "You do not surf."
+		NEMONA "NO!"
+		ARVEN "...Mine never rang either. And then they did ring, that time, and I did not pick it up. I was twelve. I was angry. I thought: let it ring for once."
+		"MABOSSTIFF has come out of his BALL by himself. He walks the whole rest of the way beside ARVEN, so close that they both stumble."
+		set parents talked
+		black
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	person ARVEN arven#three @choke-station3+0,3, faces up, here if parents talked and not lock three open
+		"I know those tracks. I shall know them for as long as I live."
+	person MABOSSTIFF MABOSSTIFF#three @choke-station3+1,3, faces up, here if parents talked and not lock three open
+		"All the hair on his back is standing up. But he does not go back. Not one step."
+	person PENNY penny#three @choke-station3+1,5, faces up, here if parents talked and not lock three open
+		"He has not said a word since the last bend. With him that is an alarm."
+	person NEMONA nemona#three @choke-station3+-1,5, faces up, here if parents talked and not lock three open
+		"I am NOT going to shout. Look. I am holding my own mouth shut."
+	scene The third lock SCARLET scarlet   once, talk to ARVEN#three, if parents talked and not lock three open and scarlet chosen
+		ARVEN "It was here. Exactly here. We had climbed down by ourselves, he and I. I wanted to surprise my mother. I had baked something."
+		ARVEN "And then it came out of that hole. He stood in front of me. He was so much SMALLER than it. He did not even growl. He just stood there."
+		"ARVEN puts his hand on the lever. It takes him two goes."
+		shake
+		cry GREATTUSK
+		"It comes out of the dark like a gate that has been torn off its hinges. It has got one old scar on its flank. In the shape of a bite."
+		ARVEN "You REMEMBER him! Good! He remembers you as well! MABOSSTIFF! This time we are FOUR!"
+		battle wild GREATTUSK, boss, no catching
+			gone: "It looks at MABOSSTIFF. MABOSSTIFF looks at it. Then the great thing bows its head, turns round, and goes, quite slowly, without hurting anybody."
+			ran: "ARVEN has dragged you behind a rock by your collar. It paws the ground in front of the lever." ; end for now
+		"Nobody cheers. ARVEN has sat down on the ground, and the dog has sat down on ARVEN."
+		ARVEN "I have been so angry with it, all these years. And it was only lost. It did not want to be here either."
+		PENNY "...Here. It is only a biscuit. It is broken."
+		ARVEN "Too much salt. Thank you. It is good."
+		set lock three open
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		PENNY vanishes
+		NEMONA vanishes
+		light
+	scene The third lock VIOLET violet   once, talk to ARVEN#three, if parents talked and not lock three open and violet chosen
+		ARVEN "It was here. Exactly here. We had climbed down by ourselves, he and I. I wanted to surprise my father. I had baked something."
+		ARVEN "And then it came out of that hole. He stood in front of me. He was so much SMALLER than it. He did not even growl. He just stood there."
+		"ARVEN puts his hand on the lever. It takes him two goes."
+		shake
+		cry IRONTREADS
+		"It comes out of the dark like a gate that has been torn off its hinges. It has got one old scar on its flank. In the shape of a bite."
+		ARVEN "You REMEMBER him! Good! He remembers you as well! MABOSSTIFF! This time we are FOUR!"
+		battle wild IRONTREADS, boss, no catching
+			gone: "It looks at MABOSSTIFF. MABOSSTIFF looks at it. Then the great thing bows its head, turns round, and goes, quite slowly, without hurting anybody."
+			ran: "ARVEN has dragged you behind a rock by your collar. It paws the ground in front of the lever." ; end for now
+		"Nobody cheers. ARVEN has sat down on the ground, and the dog has sat down on ARVEN."
+		ARVEN "I have been so angry with it, all these years. And it was only lost. It did not want to be here either."
+		PENNY "...Here. It is only a biscuit. It is broken."
+		ARVEN "Too much salt. Thank you. It is good."
+		set lock three open
+		black
+		ARVEN vanishes
+		MABOSSTIFF vanishes
+		PENNY vanishes
+		NEMONA vanishes
+		light
+	item TM Leaf Storm @44,28
+	item TM Flare Blitz @5,28
+	item TM Dazzling Gleam @33,42
+	item TM Focus Blast @11,8
+	wild grass: FLAMIGO 24, HAWLUCHA 18, MASQUERAIN 14, UMBREON 12, HONCHKROW 10, ESPEON 8, WEAVILE 6, GABITE 5, PROTAURI 4, COMETILE 4
+	wild water: MILOTIC 24, GOLDUCK 18, SLOWBRO 14, BASCULIN 12
+	wild rods: MILOTIC 24, GOLDUCK 18, SLOWBRO 14, BASCULIN 12
+	room Station Three   ground LAYOUT_PALDEA_STATION, title Area Zero Station Three
+		read @1,4 "LOG: I HAVE BUILT SOMEBODY WHO CAN HELP ME. IT HAS MY FACE. IT KNOWS WHAT I KNOW. IT ASKED ME TODAY WHETHER I HAVE EATEN."
+		read @9,5
+			ask "A bed. Nobody has ever slept in it. Lie down?"
+				yes: black ; wait 1 ; heal ; light ; "You have slept. The walls were humming. It was nearly a tune."
+				no: "You leave it as it is."
+		read @7,3
+			choose "A plate of light. A small board: WHERE TO?" Zero Gate, Station Two, Station Four
+				Zero Gate: black ; warp to Zero Gate@15,13
+				Station Two: black ; warp to Area Zero Middle@39,12
+				Station Four:
+					if lock four open: black ; warp to Crystal Cavern@33,23
+					else: "The lamp for station four is dark. One has to have been there on foot."
+				leave: "You step back. The light goes on humming."

@@ -18,11 +18,12 @@ import { FIGURINE_BALLS, grantFigurine } from './ow_figurine.js';
 // Crystal's plain _ROCK. That drift is what made the two files disagree about
 // who owns 400-odd objects — harmless only while a blanket flag rule happened to
 // hide them all. One predicate, one answer.
+const isBoulder = g => g.includes('BOULDER') && !g.includes('IRONBOULDER');   // (IRON BOULDER is a POKeMON and nobody pushes it)
 export function itemsOwns(graphicsId) {
 	const g = String(graphicsId || '');
 	return g.includes('BREAKABLE_ROCK') || g.includes('ROCK_SMASH') || /_ROCK$/.test(g)
 		|| g.includes('CUTTABLE_TREE') || g.includes('CUT_TREE')
-		|| g.includes('BOULDER')
+		|| isBoulder(g)
 		|| g.includes('ITEM_BALL') || g.includes('POKE_BALL')
 		|| g.includes('BERRY_TREE') || g.includes('FRUIT_TREE');
 }
@@ -196,7 +197,7 @@ export class Items {
 				this.fieldObjs.push({ tx: +o.x, ty: +o.y, kind: 'cut', flag: /^FLAG_/.test(o.flag || '') ? o.flag : null });
 				continue;
 			}
-			if (g.includes('BOULDER')) {
+			if (isBoulder(g)) {
 				// a boulder that has fallen to the floor below (or not fallen here yet)
 				// is hidden by its flag: Seafoam's lower floors showed every boulder
 				if (objectHiddenByFlag(o, !!map._crystal_tileset)) continue;

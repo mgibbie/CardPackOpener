@@ -1,0 +1,38 @@
+place Fellhorn Gorge   kind route, ground LAYOUT_PALDEA_FELLHORN_GORGE, title Fellhorn Gorge, music sinnoh_MUS_DPP_ROUTE210
+	west -> Oni South, offset 50
+	south -> Kitakami Hall, offset 0
+	east -> Mossfell River, offset 50
+	north -> Timeless Woods, offset -2
+	door @waterhead -> Chilling Waterhead@gorge
+	door @fezandipiti-cave -> Fezandipiti Cave@south
+	door @ring-gate -> Hasebe Platform@steps, open ground
+	shut @choke-ogerpon-gorge, back left, until ogerpon won "A straw rope across the path, where the gorge ends. The two watchmen wave from the other side. They have got a second pack of cards."
+	shut @choke-munechika, back down, until cut five "A red gate, a straw rope, and a mask with gills. Behind it something drips. Somebody is singing in the bath."
+	trainer AIRI SINNOH_DRAGON_TAMER @39,12, faces left, sees 3
+		DRAGONAIR, KOMMOO, DRAGONITE
+		meet "The river is a DRAGON that has lain down! Do not tread on its TAIL!"
+		beaten "It has turned over in its sleep."
+		talk "It starts up by the fall and ends at the town. That is a long dragon. It does not mind that one washes one's socks in it."
+	trainer GENJI FISHER @40,27, faces down, sees 3
+		WHISCASH, CRAWDAUNT, SWANNA
+		meet "Every pool has got a king! I have caught ELEVEN kings!"
+		beaten "Dethroned."
+		talk "One puts them back, of course. Otherwise there is nobody left who rules."
+	trainer SAWA SINNOH_PARASOL_LADY @18,22, faces right, sees 3
+		LUDICOLO, GOODRA
+		meet "It always rains here! That is the FALL! I have been standing under an umbrella for three years!"
+		beaten "Now I am wet. How NICE."
+		talk "You have to go through it once. Then you have got it behind you."
+	person kita-m#n14-55 @14,55, faces left
+		"Here one used to be able to cross to the other side. One still can. It only takes longer."
+	read @25,41
+		before wonder horn: "ONE OF THE SIX WONDERS. THE FALLEN HORN. IT BROKE OFF THE MOUNTAIN IN ONE SINGLE NIGHT. Under it somebody has carved: SORRY. It is a very old carving, and quite low down." ; set wonder horn
+		then: "THE FALLEN HORN. ONE OF THE SIX WONDERS."
+	read @32,12 "NORTH: THE TIMELESS WOODS. IF YOU HAVE READ THIS SIGN TWICE, YOU ARE ALREADY IN THEM."
+	item TM Night Shade @26,34
+	item TM Haze @5,46
+	item TM Dark Pulse @46,14
+	item TM Rain Dance @11,3
+	wild grass: HOUNDOUR 24, ARIADOS 18, GOOMY 14, LUXRAY 12, VULLABY 10, RIOLU 8, TOEDSCOOL 6, VOLBEAT 5, GREMLEAF 4
+	wild water: MAGIKARP 24, CRAWDAUNT 18, POLIWHIRL 14, DREDNAW 12, GYARADOS 10, FELOAM 4
+	wild rods: MAGIKARP 24, CRAWDAUNT 18, POLIWHIRL 14, DREDNAW 12, GYARADOS 10

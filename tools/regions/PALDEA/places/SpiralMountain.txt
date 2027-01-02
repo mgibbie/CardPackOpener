@@ -1,0 +1,27 @@
+place Spiral Mountain   kind route, ground LAYOUT_PALDEA_SPIRAL_MOUNTAIN, title Spiral Mountain, music sinnoh_MUS_DPP_ROUTE209
+	west -> Five Canyon, offset 0
+	trainer CARLOTA-INES HIKER @25,42, faces down, sees 3
+		STEELIX, ROCKRUFF
+		meet "One goes round three times! And one meets ME three times! No, I am joking! Once!"
+		beaten "Once was plenty."
+		talk "When you are up there, call down. I shall say whether I can hear it. I never can."
+	trainer VICTOR student-m2 @33,33, faces left, sees 3
+		SNOVER, DRIFLOON
+		meet "I am dizzy, but I am WINNING!"
+		beaten "I was only dizzy."
+		talk "I walk up forwards and down backwards. So as to unwind."
+	trainer IKER-JON BLACKBELT @23,25, faces left, sees 3
+		PRIMEAPE, WYRDEER
+		meet "The last ring! Up here the air is so thin that one only has SHORT names!"
+		beaten "Ow."
+		talk "Jon. That is what I am called, up here."
+	person OLD_MAN_1#p4 @26,16, faces down
+		before klawf bested: "From here you see it all. The red cliffs, the city, the sea. Down there in the cliffs something is going from left to right. And now from right to left."
+		then: "The cliffs stand still now. I rather miss it. It was like a clock."
+	sign @hill-sign "SPIRAL MOUNTAIN. UP: LEFT. DOWN: RIGHT. THE WHOLE TIME."
+	sign @path-sign "STILL LEFT."
+	item TM Fire Blast @23,17
+	item TM Iron Defense @41,8
+	item TM Fake Tears @11,31
+	item Rare Candy @46,46
+	wild grass: EEVEE 24, TALONFLAME 18, LARVITAR 14, SCATTERBUG 12, SKIPLOOM 10, GOOMY 8, CLODSIRE 6, STANTLER 5, TALKOO 4

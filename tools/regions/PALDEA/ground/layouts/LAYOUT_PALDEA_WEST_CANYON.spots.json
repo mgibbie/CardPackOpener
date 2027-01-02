@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_WEST_CANYON","spots":{"fall":[30,29],"desert-sign":[9,7],"city-sign":[28,2],"canyon-sign":[10,34]},"doors":{},"areas":{"choke-kofu":[30,0,32,0],"choke-larry":[5,0,7,0]},"edges":{"south":{"from":4,"to":9},"north":{"from":30,"to":32},"north-2":{"from":5,"to":7}}}

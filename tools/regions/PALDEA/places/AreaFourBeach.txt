@@ -1,0 +1,36 @@
+place Area Four Beach   kind route, ground LAYOUT_PALDEA_AREA_FOUR_BEACH, title South Province Area Four, music sinnoh_MUS_DPP_ROUTE205
+	north -> Area Four Lakes, offset 0
+	west -> Six Tower, offset -30
+	south -> South Sea Reef, offset 0
+	door @cavern-mouth -> Alfornada Cavern@foot
+	shut @choke-quaking-foot, back down, until quaking bested "The mouth of the cavern is full of rubble. Warm air comes out between the stones, and a knocking, quite even, as if somebody down there were waiting to be let out."
+	shut @choke-dondozo-sea, back up, until dondozo bested "A gap between two reefs, and behind it the water runs past like a train. A BUIZEL swims out, and comes back at once. It pretends that it had forgotten something."
+	person SAILOR#p1 @28,18, faces down
+		before dondozo bested: "I have a boat, and I have a sea. They do not get on. Nobody gets past the reef, since the spring."
+		then: "Out! Everybody out! The sea lies flat as a table! Do you hear? I am shouting because I am HAPPY!"
+	person TUBER_F#p2 @17,20, faces down
+		"This castle has a cellar. There is a WIGLETT in it. It pays no rent."
+	trainer ARMANDO FISHER @46,20, faces down, sees 3
+		CROAGUNK, NUMEL
+		meet "I have been fighting the sea since breakfast! Now it is your turn!"
+		beaten "I did better against the sea."
+		talk "One goes in and hits a wave, and the next one is already there. That teaches you something. I have not found out what."
+	trainer ISONA BLACK_BELT_FRLG @33,9, faces left, sees 3
+		PETILIL, SKIPLOOM
+		meet "No standing on the cliff! Somebody is sunbathing underneath! It is my grandmother!"
+		beaten "She says that I should have watched my left."
+		talk "She is ninety. She was the Champion of this beach."
+	trainer CARLA HIKER @10,23, faces left, sees 2
+		NUMEL, CACNEA
+		meet "The mountain is shut, so I am taking YOU!"
+		beaten "You were shut as well."
+		talk "On the other side of that there is ALFORNADA. Pots, glass, and a lady who tells your fortune by your eyebrows."
+	sign @beach-sign "THE WEST BEACH. NO LIFEGUARD. THERE IS A LIFE DOG."
+	sign @cavern-sign "ALFORNADA CAVERN. CLOSED. THE MOUNTAIN SNEEZED."
+	item TM Dragon Claw @57,17
+	item Water Stone @48,34
+	item TM Psychic Terrain @5,2
+	item Hyper Potion @51,12
+	wild grass: SWABLU 24, CHARCADET 18, FLOETTE 14, PAWMO 12, SKIDDO 10, ARCANINE 8, DEERLING 6, MASCHIFF 5, WATTREL 10, KANGALOOP 4
+	wild water: FLAMIGO 24, BASCULIN 18, GOOMY 14, TADBULB 12, BARBOACH 10, BUIZEL 8, BUBBALO 4
+	wild rods: FLAMIGO 24, BASCULIN 18, GOOMY 14, TADBULB 12, BARBOACH 10

@@ -1,0 +1,102 @@
+{
+ "name": "PaldeaZeroLab",
+ "about": "the entrance of the ZERO LAB: a pipe along the wall, crystals through the floor, two doors",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInZero",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  "......mmmmm......",
+  "......mmmmm......",
+  "......mmmmm......",
+  "......mmmmm......",
+  "......mmmmm......",
+  "......mmmmm......",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "door",
+   "x": 2,
+   "y": 0,
+   "name": "study-door"
+  },
+  {
+   "what": "pipe along the wall",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "door",
+   "x": 13,
+   "y": 0,
+   "name": "machine-door"
+  },
+  {
+   "what": "instruments",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "crystals",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "small crystals",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "crystals",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "what": "small crystals",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "crystals",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "console",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "standing lamp",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 11,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

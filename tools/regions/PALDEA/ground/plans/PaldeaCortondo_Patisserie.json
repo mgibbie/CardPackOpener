@@ -1,0 +1,110 @@
+{
+ "name": "PaldeaCortondo_Patisserie",
+ "about": "KATY's cake shop: a counter of cakes, little tables",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "board with the meals",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "shelves of boxes",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "more boxes",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "round table",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "round table",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "chair",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "what": "standing lamp",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 11,
+   "y": 6,
+   "who": "GIRL_2",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "katy": [
+   2,
+   3
+  ]
+ }
+}

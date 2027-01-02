@@ -1,0 +1,21 @@
+place Onis Maw   kind cave, ground LAYOUT_PALDEA_ONIS_MAW, title Oni's Maw, music sinnoh_MUS_DPP_MT_CORONET
+	door @north -> Dreaded Den@maw
+	door @south -> Oni South@maw
+	trainer GORO HIKER @29,27, faces left, sees 1
+		ONIX, EXCADRILL
+		meet "Welcome to its MOUTH! I am the TOOTH!"
+		beaten "Pulled out."
+		talk "Every evening I count the teeth of the mountain. There are thirty-one. I do not know whether one is missing or whether it never had more."
+	trainer ISAMU FISHER @37,40, faces left, sees 3
+		GYARADOS, BARRASKEWDA
+		meet "SHH! They bite better when it is quiet! ...AND NOW I AM SHOUTING!"
+		beaten "Gone. All of them. Right to the sea."
+		talk "There is no sea here. That makes it all the more astonishing."
+	read @25,41 "The rocks round the entrance are as sharp as teeth. In one of the gaps sticks an apple core. It is not old."
+	item TM Zen Headbutt @15,14
+	item TM Flamethrower @9,27
+	item TM Super Fang @40,34
+	item TM Air Slash @21,29
+	wild floor: WOOPER 24, NOIBAT 18, TIMBURR 14, ORTHWORM 12, NOSEPASS 10, SWINUB 8, PICHU 6, ARBOK 5, SWABONE 4, REBBLE 4
+	wild water: WOOPER 24, ARROKUDA 18, BARBOACH 14, MAGIKARP 12
+	wild rods: WOOPER 24, ARROKUDA 18, BARBOACH 14, MAGIKARP 12

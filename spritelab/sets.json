@@ -88,5 +88,11 @@
 		"name": "Livelier walks and fixed backs",
 		"base": "/spritelab/sets/lively/",
 		"meta": "/spritelab/sets/lively/meta.json"
+	},
+	{
+		"id": "mended",
+		"name": "Mended creatures, not in any game yet",
+		"base": "/spritelab/sets/mended/",
+		"meta": "/spritelab/sets/mended/meta.json"
 	}
 ]

@@ -1,0 +1,33 @@
+place Canyon South   kind route, ground LAYOUT_PALDEA_CANYON_SOUTH, title Canyon Biome, music sinnoh_MUS_DPP_ROUTE206
+	north -> Canyon North, offset 0
+	east -> Savanna South, offset 0
+	door @cavern -> Chargestone Lower@south
+	trainer YAMA blue-m @26,6, faces left, sees 3
+		MAGNEZONE, DURALUDON, BASTIODON
+		meet "STEEL! My whole team rusts for YOU!"
+		beaten "Rusty."
+		talk "I oil them in the evening. They squeak with joy. Or because of the oil."
+	trainer FIONA blue-f @50,16, faces right, sees 3
+		POLTEAGEIST, ALCREMIE
+		meet "I am giving a tea party! It is at the edge of a CLIFF! It is called ATMOSPHERE!"
+		beaten "The cake has gone over."
+		talk "I have invited everybody. They all said that it was too windy. Cowards."
+	trainer ART blue-m @82,13, faces left, sees 3
+		RHYPERIOR, ELECTIVIRE
+		meet "Do you hear that CRACKLING? That comes out of the CAVE! I am charging myself up with it!"
+		beaten "Flat battery."
+		talk "The stones in there float. I have tried to sit on one. It was offended."
+	person blue-f#n59-20 @59,20, faces left
+		"This is the garden. They have put up a hill for it, with a lake on the top. Here nobody battles. We have all agreed on it. Nobody knows when."
+	person blue-m#n72-36 @72,36, faces left
+		"I have dropped my pen over the edge. I heard it land on Tuesday."
+	read @45,19 "WEST: THE PLAZA ON THE WATER. EAST: THE SAVANNA."
+	read @62,30 "THE GARDEN. IT WAS HERE BEFORE THE SCHOOL. WE HAVE BUILT ROUND IT."
+	read @63,34 "OUTDOOR CLASSROOM. On the board: GRAVITY. Below it an arrow pointing down."
+	item TM Sunny Day @50,24
+	item TM Flare Blitz @84,27
+	item TM Hyper Voice @4,36
+	item TM Body Press @95,21
+	wild grass: SCRAFTY 24, MALAMAR 18, ALTARIA 14, BELDUM 12, SHIELDON 10, FRAXURE 8, METANG 6, SWABLU 5, TREECKO 3, JUNGORE 4, SHARMOR 4
+	wild water: BASCULIN 24, ALOMOMOLA 18, CHINCHOU 14, LANTURN 12, HORSEA 10
+	wild rods: BASCULIN 24, ALOMOMOLA 18, CHINCHOU 14, LANTURN 12, HORSEA 10

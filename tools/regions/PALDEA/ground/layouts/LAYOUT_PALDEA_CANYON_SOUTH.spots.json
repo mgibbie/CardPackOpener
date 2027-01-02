@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_CANYON_SOUTH","spots":{"plaza":[20,23],"preserve":[61,24]},"doors":{"cavern":{"at":[[87,9]],"from":"up"}},"areas":{},"edges":{"north":{"from":30,"to":35},"east":{"from":16,"to":18}}}

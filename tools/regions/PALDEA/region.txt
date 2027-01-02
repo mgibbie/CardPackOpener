@@ -1,0 +1,417 @@
+region PALDEA after SINNOH
+	# The frame of Paldea. draft/region.src; frame.py puts the pictures, the cast and the events of steps.txt in; the list of places comes last.
+	arrive Cabo Poco@26,30, captain @35,30
+	badges BUG BADGE, GRASS BADGE, ELECTRIC BADGE, WATER BADGE, NORMAL BADGE, PSYCHIC BADGE, GHOST BADGE, ICE BADGE
+
+	music town sinnoh_MUS_DPP_SANDGEM ; city sinnoh_MUS_DPP_JUBILIFE ; route sinnoh_MUS_DPP_ROUTE205
+	music sea sinnoh_MUS_DPP_ROUTE213 ; cave sinnoh_MUS_DPP_MT_CORONET ; underwater emerald_MUS_UNDERWATER
+	music building same ; gym sinnoh_MUS_DPP_LEAGUE_INSIDE ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
+
+	# ---- the named people: 22 sheets of December, the rest drawn by us (people.py)
+	picture aide-f = paldea_aide_f ; aide-m = paldea_aide_m ; amarys = paldea_amarys ; arven = paldea_arven ; atticus = paldea_atticus ; blue-f = paldea_blue_f
+	picture blue-m = paldea_blue_m ; brassius = paldea_brassius ; briar = paldea_briar ; carmine = paldea_carmine ; clavell = paldea_clavell ; clive = paldea_clive
+	picture crispin = paldea_crispin ; cyrano = paldea_cyrano ; dendra = paldea_dendra ; drayton = paldea_drayton ; eri = paldea_eri ; geeta = paldea_geeta
+	picture giacomo = paldea_giacomo ; grusha = paldea_grusha ; hassel = paldea_hassel ; iono = paldea_iono ; jacq = paldea_jacq ; katy = paldea_katy
+	picture kieran = paldea_kieran ; kieran-champion = paldea_kieran_champion ; kita-child = paldea_kita_child ; kita-f = paldea_kita_f ; kita-gran = paldea_kita_gran ; kita-m = paldea_kita_m
+	picture kita-old = paldea_kita_old ; kofu = paldea_kofu ; lacey = paldea_lacey ; landlady = paldea_landlady ; larry = paldea_larry ; league-f = paldea_league_f
+	picture league-m = paldea_league_m ; mela = paldea_mela ; miriam = paldea_miriam ; muramasa = paldea_muramasa ; nemona = paldea_nemona ; ogre-a = paldea_ogre_a
+	picture ogre-b = paldea_ogre_b ; olive = paldea_olive ; ortega = paldea_ortega ; penny = paldea_penny ; perrin = paldea_perrin ; poppy = paldea_poppy
+	picture raifort = paldea_raifort ; rika = paldea_rika ; ryme = paldea_ryme ; sada = paldea_sada ; saguaro = paldea_saguaro ; salvatore = paldea_salvatore
+	picture snacksworth = paldea_snacksworth ; stake-blue = paldea_stake_blue ; stake-green = paldea_stake_green ; stake-purple = paldea_stake_purple ; stake-yellow = paldea_stake_yellow ; star-caph = paldea_star_caph
+	picture star-navi = paldea_star_navi ; star-ruchbah = paldea_star_ruchbah ; star-schedar = paldea_star_schedar ; star-segin = paldea_star_segin ; student-f = paldea_student_f ; student-f2 = paldea_student_f2
+	picture student-m = paldea_student_m ; student-m2 = paldea_student_m2 ; tulip = paldea_tulip ; turo = paldea_turo ; tyme = paldea_tyme
+
+	class nemona = Pupil Council ; arven = Cook ; penny = Pupil ; clavell = Director ; clive = Pupil ; jacq = Teacher
+	class raifort = Teacher ; tyme = Teacher ; salvatore = Teacher ; saguaro = Teacher ; dendra = Teacher ; miriam = Nurse
+	class hassel = Elite Four ; katy = Leader ; brassius = Leader ; iono = Leader ; kofu = Leader ; larry = Leader
+	class ryme = Leader ; tulip = Leader ; grusha = Leader ; rika = Elite Four ; poppy = Elite Four ; geeta = Top Champion
+	class giacomo = Segin Squad ; mela = Schedar Squad ; atticus = Navi Squad ; ortega = Ruchbah Squad ; eri = Caph Squad ; sada = Professor
+	class turo = Professor ; kieran = Trainer ; carmine = Trainer ; perrin = Photographer ; cyrano = Director ; crispin = BB Elite Four
+	class lacey = BB Elite Four ; amarys = BB Elite Four ; drayton = BB Elite Four ; muramasa = Ogre Clan ; kieran-champion = BB Champion ; ogre-a = Ogre Clan
+	class ogre-b = Ogre Clan ; star-segin = Team Star ; star-schedar = Team Star ; star-navi = Team Star ; star-ruchbah = Team Star ; star-caph = Team Star
+	class student-m = Student ; student-f = Student ; student-m2 = Student ; student-f2 = Student ; blue-m = Student ; blue-f = Student
+	class league-m = League Staff ; league-f = League Staff ; aide-m = Gym Trainer ; aide-f = Gym Trainer
+
+	class FAT_MAN = Cook ; OLD_MAN_1 = Veteran ; OLD_WOMAN = Veteran ; LASS_FRLG = Lass ; BLACK_BELT_FRLG = Black Belt ; MAN = Office Worker ; MAN_2 = Office Worker ; WOMAN_3 = Cook ; WOMAN_1 = Waitress
+	class kita-m = Festival Boy ; kita-f = Festival Girl ; kita-old = Festival Elder ; kita-gran = Festival Elder ; kita-child = Festival Kid
+
+	# ---- people who may come in a scene without standing on the map
+	cast AIDE-F aide-f ; AIDE-M aide-m ; AMARYS amarys ; ARVEN arven ; ATTICUS atticus ; BLUE-F blue-f ; BLUE-M blue-m ; BRASSIUS brassius
+	cast BRIAR briar ; CARMINE carmine ; CLAVELL clavell ; CLIVE clive ; CRISPIN crispin ; CYRANO cyrano ; DENDRA dendra ; DRAYTON drayton
+	cast ERI eri ; GEETA geeta ; GIACOMO giacomo ; GRUSHA grusha ; HASSEL hassel ; IONO iono ; JACQ jacq ; KATY katy
+	cast KIERAN kieran ; KIERAN-CHAMPION kieran-champion ; KITA-CHILD kita-child ; KITA-F kita-f ; KITA-GRAN kita-gran ; KITA-M kita-m ; KITA-OLD kita-old ; KOFU kofu
+	cast LACEY lacey ; LANDLADY landlady ; LARRY larry ; LEAGUE-F league-f ; LEAGUE-M league-m ; MELA mela ; MIRIAM miriam ; MURAMASA muramasa
+	cast NEMONA nemona ; OGRE-A ogre-a ; OGRE-B ogre-b ; ORTEGA ortega ; PENNY penny ; POPPY poppy ; RAIFORT raifort ; RIKA rika
+	cast RYME ryme ; SADA sada ; SAGUARO saguaro ; SALVATORE salvatore ; SNACKSWORTH snacksworth ; STAR-CAPH star-caph ; STAR-NAVI star-navi ; STAR-RUCHBAH star-ruchbah
+	cast STAR-SCHEDAR star-schedar ; STAR-SEGIN star-segin ; STUDENT-F student-f ; STUDENT-M student-m ; TULIP tulip ; TURO turo ; TYME tyme ; BOMBIRDIER BOMBIRDIER
+	cast DONDOZO DONDOZO ; FEZANDIPITI FEZANDIPITI ; FUECOCO FUECOCO ; GLIMMORA GLIMMORA ; GREATTUSK GREATTUSK ; HOUNDOOM HOUNDOOM ; HOUNDOUR HOUNDOUR ; IRONBUNDLE IRONBUNDLE
+	cast IRONTREADS IRONTREADS ; KLAWF KLAWF ; KORAIDON KORAIDON ; MABOSSTIFF MABOSSTIFF ; MILOTIC MILOTIC ; MIRAIDON MIRAIDON ; MUNKIDORI MUNKIDORI ; OGERPON OGERPON
+	cast OKIDOGI OKIDOGI ; ORTHWORM ORTHWORM ; PECHARUNT PECHARUNT ; QUAXLY QUAXLY ; REVAVROOM REVAVROOM ; SCREAMTAIL SCREAMTAIL ; SPRIGATITO SPRIGATITO ; SUNFLORA SUNFLORA
+	cast TATSUGIRI TATSUGIRI ; TERAPAGOS TERAPAGOS
+
+	# ---- the way through, step by step (ground/chokes.json)
+	event scarlet chosen "1 the SCARLET book: SADA, KORAIDON rides with you, MIRAIDON guards the lab"
+	event violet chosen "1 the VIOLET book: TURO, MIRAIDON rides with you, KORAIDON guards the lab"
+	only one of scarlet chosen, violet chosen
+	event sprigatito chosen "1 yours is SPRIGATITO; NEMONA has the QUAXLY"
+	event fuecoco chosen "1 yours is FUECOCO; NEMONA has the SPRIGATITO"
+	event quaxly chosen "1 yours is QUAXLY; NEMONA has the FUECOCO"
+	only one of sprigatito chosen, fuecoco chosen, quaxly chosen
+	event landlady met "1 CaboPoco"
+	event book chosen "1 CaboPoco"
+	event starter chosen "1 CaboPoco"
+	event nemona bested once "1 DONE. CaboPoco_NemonasHouse"
+	event cry heard "2 PocoPath"
+	event ride fed "2 PocoPath"
+	event ride woken "2 PocoPath"
+	event lane mended "2 DONE. InletGrotto"
+	event arven bested once "3 LighthouseHill"
+	event ball given "3 DONE. LighthouseHill"
+	event ride ridden "4 Valley"
+	event nemona bested twice "4 Valley"
+	event orb given "4 DONE. StairRoad"
+	event recruits bested "5 Mesagoza"
+	event clavell greeted "5 Mesagoza"
+	event class seen "5 Mesagoza"
+	event arven asked "5 Mesagoza"
+	event cassiopeia rang "5 Mesagoza"
+	event hunt begun "5 DONE. Academy_YourRoom"
+	event olive rolled "6 AreaTwoSouth"
+	event katy bested "6 DONE. Cortondo_Patisserie"
+	event bombirdier fled "7 WestMills"
+	event bombirdier bested "7 WestMills"
+	event herb one eaten "7 DONE. OpenSkyMountain"
+	event segin gate won "8 SeginCamp"
+	event segin raided "8 SeginCamp"
+	event giacomo bested "8 SeginCamp"
+	event segin left "8 DONE. SeginCamp"
+	event klawf fled "9 StonyCliffs"
+	event klawf bested "9 StonyCliffs"
+	event herb two eaten "9 DONE. AreaThree"
+	event sunflora home "10 Artazon"
+	event brassius bested "10 DONE. Artazon_Pen"
+	event schedar gate won "11 EastGully"
+	event schedar raided "11 EastGully"
+	event mela bested "11 EastGully"
+	event schedar left "11 DONE. EastSlopes"
+	event nemona bested thrice "12 EastBeach"
+	event guest found "12 EastBeach"
+	event iono bested "12 DONE. Levincia_Studio"
+	event orthworm chased "13 Quarry"
+	event orthworm bested "13 Quarry"
+	event herb three eaten "13 Quarry"
+	event mabosstiff seen "13 DONE. QuarryMine"
+	event navi gate won "14 TagtreeThicket"
+	event navi raided "14 TagtreeThicket"
+	event atticus bested "14 TagtreeThicket"
+	event navi left "14 DONE. NaviCamp"
+	event wallet carried "15 DalizapaWest"
+	event seaweed won "15 DalizapaWest"
+	event kofu bested "15 DONE. PortoMarinada_Auction"
+	event dish ordered "16 Medali"
+	event larry bested "16 Medali"
+	event nemona bested four times "16 Medali"
+	event geeta spoke "16 DONE. Medali_Yard"
+	event tracks followed "17 AsadoEast"
+	event quaking bested "17 AsadoEast"
+	event herb four eaten "17 DONE. WestRoad"
+	event poses held "18 AlfornadaCavern"
+	event tulip bested "18 AlfornadaCavern"
+	event pass given "18 DONE. Alfornada_Stage"
+	event nemona bested five times "19 GlaseadoWest"
+	event crowd warm "19 GlaseadoWest"
+	event ryme bested "19 DONE. Montenevera"
+	event piste run "20 GlaseadoSouth"
+	event grusha bested "20 DONE. IceCave"
+	event ruchbah gate won "21 GlaseadoEast"
+	event ruchbah raided "21 GlaseadoEast"
+	event ortega bested "21 GlaseadoEast"
+	event ruchbah left "21 DONE. RuchbahCamp"
+	event caph gate won "22 NorthAreaTwo"
+	event caph raided "22 NorthAreaTwo"
+	event eri bested "22 NorthAreaTwo"
+	event caph left "22 DONE. GlaseadoShore"
+	event dondozo bested "23 CasseroyaFalls"
+	event tatsugiri bested "23 CasseroyaFalls"
+	event herb five eaten "23 CasseroyaFalls"
+	event mabosstiff well "23 DONE. CasseroyaIslands"
+	event badges counted "24 LeagueCave"
+	event interview passed "24 LeagueCave"
+	event four bested "24 LeagueCave"
+	event geeta bested "24 DONE. League_Roof"
+	event nemona equal "25 DONE. Mesagoza_Court"
+	event lab open "26 LighthouseHill"
+	event arven bested twice "26 LighthouseHill"
+	event book asked "26 DONE. LighthouseLab"
+	event clive unmasked "27 Academy"
+	event clavell bested "27 Academy"
+	event cassiopeia bested "27 Academy"
+	event star forgiven "27 Academy"
+	event professor called "27 DONE. Academy_DirectorsOffice"
+	event four met "28 ZeroGate"
+	event dropped "28 ZeroGate"
+	event lock one open "28 DONE. AreaZeroTop"
+	event book found "29 AreaZeroMiddle"
+	event lock two open "29 DONE. AreaZeroMiddle"
+	event lock three open "30 DONE. AreaZeroLow"
+	event lock four open "31 DONE. AreaZeroCavern"
+	event waves held "32 DONE. AreaZeroDeep"
+	event copy bested "33 ZeroLab"
+	event guardian bested "33 ZeroLab"
+	event machine off "33 ZeroLab"
+	event four home "33 DONE. ZeroLab"
+	event cup won "34 Academy_Hall"
+	event trip drawn "34 DONE. Academy_AceCourt"
+	event briar met "35 KitakamiRoad"
+	event carmine bested once "35 DONE. KitakamiRoad"
+	event pairs drawn "36 Mossui"
+	event kieran bested once "36 DONE. Mossui_KieransHouse"
+	event sign one read "37 AppleHills"
+	event sign two read "37 DONE. ParadiseBarrens"
+	event sign three read "38 RevelersRoad"
+	event kieran bested twice "38 DONE. DreadedDen"
+	event festival lit "39 KitakamiHall"
+	event ogre seen "39 KitakamiHall"
+	event tale told "39 DONE. Mossui_KieransHouse"
+	event carmine bested twice "40 InfernalPass"
+	event shard found "40 DONE. CrystalPool"
+	event kieran bested thrice "41 LoyaltyPlaza"
+	event three awake "41 DONE. LoyaltyYard"
+	event wellspring held "42 DONE. WisteriaPond"
+	event cornerstone held "43 DONE. BarrensPit"
+	event hearthflame held "44 DONE. FezandipitiCave"
+	event town told "45 DreadedDen"
+	event kieran bested four times "45 DreadedDen"
+	event ogerpon won "45 DONE. OgreCave"
+	event carmine bested thrice "46 LoyaltyPlaza"
+	event plaque given "46 DONE. LoyaltyPlaza"
+	event cut one "47 DONE. RaikiriCave"
+	event cut two "48 DONE. KunitsunaPool"
+	event cut three "49 DONE. KanemitsuCrater"
+	event cut four "50 DONE. KotetsuFloor"
+	event cut five "51 DONE. MunechikaCliff"
+	event cut six "52 DONE. HasebePlatform"
+	event cut seven "53 DONE. MasamuneBamboo"
+	event cut eight "54 MuramasaLanding"
+	event blueberry asked "54 DONE. MuramasaLanding"
+	event cyrano met "55 BlueberryDeck"
+	event lacey bested once "55 BlueberryDeck"
+	event class two seen "55 DONE. BlueberryCorridor_ClassOne"
+	event carmine told "56 SavannaNorth"
+	event fee paid "56 SavannaNorth"
+	event dish hot "56 SavannaNorth"
+	event crispin bested "56 DONE. SavannaNorth"
+	event quiz passed "57 CoastalNorth"
+	event lacey bested twice "57 DONE. CoastalNorth"
+	event carmine bested four times "58 DONE. TerariumPlaza"
+	event course run "59 CanyonNorth"
+	event amarys bested "59 DONE. CanyonNorth"
+	event borrowed team won "60 PolarNorth"
+	event drayton bested "60 DONE. ChargestoneUpper"
+	event kieran champion bested "61 Blueberry_ClubRoom"
+	event disk given "61 DONE. BlueberryCorridor_ClassOne"
+	event descent begun "62 ZeroLab"
+	event kieran bested deep "62 ZeroLab"
+	event terapagos loose "62 ZeroLab"
+	event terapagos calm "62 DONE. Underdepths"
+	event letter read "63 Mossui"
+	event plush seen "63 Mossui"
+	event town dancing "63 Mossui"
+	event street held "63 DONE. KitakamiHall"
+	event nemona freed "64 LoyaltyPlaza"
+	event pecharunt caught "64 DONE. LoyaltyPlaza"
+
+	# ---- what comes beside it: the four treasures of Ruin (RAIFORT), and the legends that come home from HOOPA's rings
+	event landed "28 Area Zero" ; event school talked "29 Area Zero" ; event parents talked "30 Area Zero" ; event rivals talked "31 Area Zero"
+	event wallet given "Porto Marinada"
+	event raifort told "Academy: four sealed treasures"
+	event purple open "Valley Ruins: four purple stakes, WO-CHIEN" ; event yellow open "West Coast: four yellow stakes, CHIEN-PAO"
+	event green open "Socarrat Trail: four green stakes, TING-LU" ; event blue open "North Area Two: four blue stakes, CHI-YU"
+	event sun one "Artazon" ; event sun two "Artazon" ; event sun three "Artazon" ; event sun four "Artazon" ; event sun five "Artazon" ; event sun six "Artazon"
+	mould sunflora(N, AT, LINE)
+		person SUNFLORA SUNFLORA#N AT, faces down, until sun N
+			"LINE" ; set sun N
+	event purple one "Valley: a purple stake" ; event purple two "Valley: a purple stake" ; event purple three "Valley: a purple stake" ; event purple four "Valley: a purple stake"
+	event yellow one "West Coast: a yellow stake" ; event yellow two "West Coast: a yellow stake" ; event yellow three "West Coast: a yellow stake" ; event yellow four "West Coast: a yellow stake"
+	event green one "Socarrat: a green stake" ; event green two "Socarrat: a green stake" ; event green three "Socarrat: a green stake" ; event green four "Socarrat: a green stake"
+	event blue one "Bamboo Grove: a blue stake" ; event blue two "Bamboo Grove: a blue stake" ; event blue three "Bamboo Grove: a blue stake" ; event blue four "Bamboo Grove: a blue stake"
+	# ---- KITAKAMI, beside the road
+	event wonder pool "Crystal Pool" ; event wonder pass "Infernal Pass" ; event wonder pond "Wisteria Pond" ; event wonder stones "Kitakami Wilds" ; event wonder horn "Fellhorn Gorge" ; event wonder waters "Mossfell Waters" ; event wonders paid "Mossui: all six plates read"
+	event perrin asked "Mossui: PERRIN" ; event beast calm "Timeless Woods: the beast with the moon" ; event berries set "Kitakami Hall: Ogre Oustin'"
+	cast URSALUNA URSALUNA
+	event window opened "Crystal Pool, after TERAPAGOS: the true Professor" ; event treat given "Blueberry Hall: SNACKSWORTH"
+	event elders awake "63 Kitakami Hall" ; event friends awake "63 Mossui"
+	class KALOS_PUNK_GIRL = Punk Girl ; KALOS_PUNK_GUY = Punk Guy
+	cast SHIGE kita-m ; AYA kita-f ; ENZO blue-m ; LIV blue-f
+	class SHIGE = Festival Boy ; ENZO = Student
+
+	places
+		Cabo Poco
+		Inlet Beach
+		Poco Path
+		Lighthouse Hill
+		Inlet Grotto
+		Lighthouse Lab
+		Valley
+		Los Platos
+		Stair Road
+		Valley Lakes
+		Valley Ruins
+		Mesagoza
+		Mesagoza Stair
+		Academy
+		League Cave
+		League
+		Area Two
+		Area Two South
+		Area Two Orchard
+		Cortondo
+		Area Four Lakes
+		Area Four Beach
+		Area Three
+		Stony Cliffs
+		Stony Plateau
+		Artazon
+		Five Canyon
+		Five Swamp
+		Spiral Mountain
+		Secluded Beach
+		Alfornada Cavern
+		Alfornada Cavern Pit
+		Alfornada Cavern Top
+		Six Tower
+		Six Coast
+		Alfornada
+		West Mills
+		Open Sky Mountain
+		Segin Camp
+		West Canyon
+		West Road
+		West Coast
+		East Slopes
+		East Beach
+		East Gully
+		East Shelf
+		Levincia
+		Quarry
+		Spiral Mountain 2
+		Skyline Coast
+		Quarry Mine
+		Zapapico
+		Tagtree Thicket
+		Navi Camp
+		Dalizapa East
+		Dalizapa West
+		Dalizapa Cave
+		Medali Cave
+		Cascarrafa
+		Moor South
+		River Moor
+		Terraces
+		Medali
+		Asado East
+		Asado West
+		Cliffs
+		Round Bay
+		Colonnade Hollow
+		Porto Marinada
+		Casseroya Shore
+		Casseroya Islands
+		Casseroya Headlands
+		Casseroya Falls
+		Socarrat
+		Glaseado West
+		Glaseado Ice Lake
+		Snow Stair
+		Glaseado South
+		Glaseado Peak
+		Glaseado East
+		Glaseado Shore
+		Ice Cave
+		Montenevera
+		Bloom Bay
+		Ruchbah Camp
+		North Ledge
+		Tower Hill
+		North Lakes
+		Bamboo Grove
+		Crater Lake
+		Caph Camp
+		South Sea Reef
+		South Sea Palms
+		South Sea Mouth
+		South Sea Point
+		West Sea Strait
+		West Sea Bay
+		West Sea Port
+		West Sea Sand
+		West Sea Islets
+		East Sea Cape
+		East Sea Pier
+		East Sea Beach
+		East Sea Sand
+		North Sea West
+		North Sea Floes
+		North Sea East
+		Zero Gate
+		Area Zero Top
+		Area Zero Middle
+		Area Zero Low
+		Crystal Cavern
+		Zero Hall
+		Zero Lab
+		Underdepths
+		Kitakami Road
+		Mossui
+		Apple Hills
+		Loyalty Plaza
+		Loyalty Yard
+		Wistful North
+		Wistful South
+		Wisteria Pond
+		Paradise Barrens
+		Barrens Pit
+		Oni South
+		Oni North
+		Infernal Pass
+		Crystal Pool
+		Onis Maw
+		Dreaded Den
+		Ogre Cave
+		Revelers Road
+		Kitakami Hall
+		Fellhorn Gorge
+		Mossfell River
+		Mossfell Waters
+		Kitakami Wilds
+		Timeless Woods
+		Chilling Waterhead
+		Under Pool
+		Low Caves
+		Canyon Cave
+		Fezandipiti Cave
+		Raikiri Cave
+		Kotetsu Floor
+		Kunitsuna Pool
+		Kanemitsu Crater
+		Munechika Cliff
+		Hasebe Platform
+		Masamune Bamboo
+		Muramasa Landing
+		Blueberry Deck
+		Savanna North
+		Savanna South
+		Coastal North
+		Coastal South
+		Terarium Plaza
+		Canyon North
+		Canyon South
+		Polar North
+		Polar South
+		Torchlit Upper
+		Torchlit Lower
+		Chargestone Upper
+		Chargestone Lower
+		Blueberry Hall
+		Blueberry Corridor
+		Blueberry

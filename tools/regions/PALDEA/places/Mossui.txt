@@ -1,0 +1,310 @@
+place Mossui   kind town, ground LAYOUT_PALDEA_MOSSUI, title Mossui Town, music sinnoh_MUS_DPP_FLOAROMA
+	south -> Kitakami Road, offset 0
+	west -> Apple Hills, offset 30
+	west-2 -> Loyalty Plaza, offset 0
+	east -> Revelers Road, offset 0
+	north -> Oni South, offset -10
+	door @center-door -> room Community Center
+	door @peachys-door -> room Peachys
+	door @kieran-door -> room Kierans House
+	door @radish-house-door -> room Radish House
+	door @well-house-door -> room Well House
+	door @hill-house-door -> room Hill House
+	shut @choke-kieran1, back right, until kieran bested once "A straw rope, waist high. ONLY IN PAIRS, says a strip of paper. Behind you somebody is clearing his throat very, very quietly."
+	shut @choke-kieran1-hill, back right, until kieran bested once "The same straw rope, the same strip of paper: ONLY IN PAIRS. Somebody here has got a lot of rope."
+	shut @choke-kieran2, back left, until sign two read "The red bridge has a bar across it, tied with a neat bow. FIRST THE FIRST TWO SIGNS, says the strip of paper. OTHERWISE YOU KNOW HOW IT ENDS."
+	shut @choke-kieran2-mountain, back down, until sign two read "A rope over the path up the mountain. NOT ALONE. NOT AT NIGHT. NOT BEFORE THE THIRD SIGN. The N of NIGHT has been underlined twice."
+	person KIERAN kieran#pair @38,18, faces right, here if pairs drawn and not kieran bested once
+		"Uh! There you are! I thought that you might have gone with somebody else. That would have been all right. I mean, it would not."
+	scene A polite request   once, talk to KIERAN#pair, if pairs drawn and not kieran bested once
+		KIERAN faces you
+		KIERAN "So. We are a pair. Uh. I have never been a pair. I always stayed behind with the caretaker and folded paper."
+		KIERAN "Before we go... could I ask you something? You can say no. You beat my SISTER. Nobody beats my sister. I do not beat her even at cards."
+		KIERAN "Would you battle against me? Properly? I shall not be any good. But I should like to know what it is LIKE."
+		battle KIERAN#pair (FURRET, YANMEGA, DIPPLIN)
+			beaten "Wowzers. So THAT is what it is like."
+		KIERAN "I lost! And I did not even... it did not even HURT! You are so STRONG! How do you DO that? Do you eat something for it?"
+		KIERAN "All right. Three signs. The first stands on LOYALTY PLAZA. Over the hill to the west, or through the orchard. I am quick. I shall run ahead! Is that all right? I am running!"
+		set kieran bested once
+		black
+		KIERAN vanishes
+		light
+	person CARMINE carmine#square @24,26, faces down, here if town told and ogerpon won and not plaque given
+		"KIERAN has shut his door. I have knocked. I have put a cake in front of it. The cake is still standing there." "Come up to LOYALTY PLAZA. I have got something for you. I do not want to do it here, where everybody looks."
+	person CARMINE carmine#town @24,26, faces down, here if hearthflame held and not town told
+		"Everybody is here. I asked them all. I told them that there would be free food. There is no free food."
+	person YUKITO kita-old#town @26,26, faces left, here if hearthflame held and not town told
+		"I have carried this for sixty years. It is quite small, when one looks at it, and so heavy."
+	scene What the town did not know   once, talk to CARMINE#town, if hearthflame held and not town told
+		CARMINE faces you
+		CARMINE "You have got all three. Good. Hold them up. Higher! They are supposed to SEE them."
+		CARMINE "EVERYBODY LISTEN! GRANDPA HAS GOT SOMETHING TO SAY! AND IF ANYBODY LAUGHS, I SHALL COME ROUND TO YOUR HOUSE!"
+		YUKITO "...Good evening. You all know me. I make the masks. My father made them and his father made them. There is one thing that we never told you."
+		YUKITO "The ogre of our story never came for the town. She came HOME. She lived up there with a man, and the two of them had four masks, and my forefather had made them. As a gift. He liked them."
+		YUKITO "The three whose stones we wash came as thieves. They wanted the masks. The man stood in their way, and after that he was not there any more. And she ran down the mountain, all alone, and did what she did."
+		YUKITO "Our people only saw the end of it. An ogre with a club, and three who lay on the ground. So they wrote it down like that. And my forefather was afraid, and said nothing. And so did we all, every year, and hung up the lanterns."
+		"Nobody laughs. Nobody says anything at all. Somewhere a shutter bangs."
+		"Then an old woman goes up to the sign by the gate, takes down the picture of the ogre that one is supposed to throw beans at, and folds it up small, and puts it in her apron."
+		OGERPON appears at @22,28
+		"On the edge of the square stands somebody in a straw coat. Nobody had seen her come. She is holding on to her mask with both hands."
+		CARMINE "...Do not run off. Please. Nobody is going to do anything to you. I promise you that. I have got the worst BEHAVIOUR in my whole school."
+		"The old woman holds out a rice cake. It takes a very long time. Then it is gone, and the plate as well, and somebody in the crowd begins to cry, quite loudly, and it is the caretaker."
+		"She runs across the square and stops in front of you. She takes hold of your sleeve. She does not let go of it."
+		CARMINE "Oh. OH. She wants to go with YOU."
+		"Behind the well somebody is standing who has heard it all. KIERAN. He looks at the hand on your sleeve. He says nothing."
+		CARMINE "KIERAN. Wait..."
+		"He has already gone. Up the mountain. She looks after him, and then she lets go of you and runs after him, because one does not let anybody go up there alone in the dark."
+		set town told
+		black
+		OGERPON vanishes
+		CARMINE vanishes
+		YUKITO vanishes
+		light
+	person TOKI kita-old#toki @21,41, faces down
+		before kieran bested once: "My grandson says that you are from PALDEA. Is that past the orchard?"
+		before three awake: "When I was small, one did not say the word at all. One said: THE ONE UP THERE. And then one threw a bean over one's shoulder. I have thrown a great many beans."
+		before town told: "The THREE are back! They marched down the lane like princes! We gave them the masks! We gave them FLOWERS! The fat one sat down on my turnips!"
+		before pecharunt caught: "I have been up at the den and swept out. She was not at home. I left a bean there. Not thrown. In a bowl, with butter."
+		then: "I danced for two days. I have got a new hip and I danced like a goat. It cannot have been all bad, this stuff."
+	person AYAME kita-gran#ayame @46,20, faces left
+		before kieran bested once: "CARMINE has already told everybody that the sun was in her eyes."
+		before town told: "My turnips are crooked this year. That was the OGRE. ...My husband says that it is the soil."
+		then: "My turnips are crooked. It was the soil. It was the soil all the time. I have gone up there and said sorry. About the turnips."
+	person HANA kita-child#hana @14,44, faces up
+		before town told: "I am playing OGRE! You have to run away! ...You did not run away. Nobody ever plays it properly."
+		then: "I am playing OGRE! You have to GIVE me something! That is the new rule!"
+	person POSTLADY kita-f#post @25,34, faces down
+		if wonder pool and wonder pass and wonder pond and wonder stones and wonder horn and wonder waters and not wonders paid: "All SIX! You have been to all SIX! Most people do two and then they eat something!" ; give Nugget 2 "The town has been saving this for somebody since 1974." ; set wonders paid
+		before wonders paid: "KITAKAMI has got SIX WONDERS. There is a plate at each one. Read all six, and there is a prize. Nobody has ever fetched it. I dust it every Friday."
+		then: "They want to put up a seventh plate now. On the mountain. WE WERE WRONG, it is going to say. I have to carry it up. It is made of iron."
+	person kita-m#n23-45 @23,45, faces right
+		"My brother has been standing in the paddy since the morning. ...That is not my brother. That is the scarecrow. Where is my brother?"
+	person kita-f#n53-18 @53,18, faces down
+		"This side of the river belongs to the washing. The other one belongs to the people. It has always been like that."
+	person OLD_WOMAN#n55-28 @55,28, faces left
+		"The bridge is red so that one finds it in the fog. And the fog is white so that one finds the bridge. That is what my mother said."
+	person kita-m#n4-31 @4,31, faces right
+		"I have built a fence. It goes all the way round nothing. I want to think about what goes in later."
+	read @33,41 "MOSSUI TOWN. 61 PEOPLE, 60 OF THEM OVER 60."
+	read @21,2 "ONI MOUNTAIN. Somebody has stuck a bean on the O."
+	person PERRIN perrin#town @6,18, faces right, here if ogerpon won and not beast calm
+		before perrin asked:
+			ask "I am PERRIN. I have come from very far away for ONE photograph. In the woods in the north-east there is a beast with a red moon on its forehead. Nobody has got a picture of it. Would you come with me?"
+				yes: "Good. I have got a lamp, and a thermos flask, and no sense of direction. I am going ahead to the TIMELESS WOODS. Over the WILDS. I hope." ; set perrin asked
+				no: "No hurry. I have been waiting for it for three years. I have read a lot."
+		then: "I was on my way, and then I was here again. That is the third time. THIS time I am going left."
+	person KIERAN kieran#night @35,37, faces down, here if town dancing and not street held
+		"They all have the same SMILE."
+	person KIERAN kieran#elders @35,37, faces down, here if town dancing and street held and not elders awake
+		"Grandma and Grandpa are up at the HALL. I can hear the drum. I shall keep the lane clear behind you. Go! I can DO this!"
+	person ARVEN arven#mochi @24,28, faces down, here if elders awake and not friends awake
+		"Mo-chi. Mo-chi. Needs more mo-chi."
+	person PENNY penny#mochi @26,28, faces down, here if elders awake and not friends awake
+		"Mo. Chi. Hop. Mo. Chi. Hop."
+	person ARVEN arven#after @24,28, faces right, here if friends awake
+		before pecharunt caught: "My legs! What have I... did I DANCE? Did anybody take a PICTURE? NEMONA is up there, by the statues. Get her out of there! I shall cook something in the meantime. Anything but MOCHI."
+		then: "HIDEKO has given me her recipe for pickles. She said that I have got the HANDS for it. I am not crying. That is the vinegar."
+	person PENNY penny#after @26,28, faces left, here if friends awake
+		before pecharunt caught: "It is in the filling. Somebody has got at the FILLING. I have let them make me do the HOP. Nobody hears about this. Nobody."
+		then: "There are eleven videos of me doing the hop. I have deleted nine. The other two are... actually quite good."
+	person CARMINE carmine#after @39,34, faces down, here if town dancing and pecharunt caught
+		"My legs hurt in places where I did not know that I had LEGS. And do you know what the worst thing is? I was GOOD at it."
+	scene The town is dancing   once, step on @36,33..@38,34, if kieran bested once and town told and plaque given and plush seen and not town dancing
+		you walk to @37,34
+		"It has got dark. Nobody has lit the lanterns. And yet there is somebody in the street. A whole lot of somebodies."
+		KIERAN appears at @36,35
+		NEMONA appears at @38,35
+		you face down
+		KIERAN "Uh. Good evening? Mr. TOKI? ...He is hopping."
+		"Left, left, turn. Left, left, turn. Nobody is laughing, and nobody is singing. They all have the same smile on, as if somebody had handed it round."
+		"The whole street, quite softly, all at once: MO-CHI. MO-CHI. MO-CHI."
+		CARMINE appears at @37,36
+		KIERAN "SIS! There you are! Something is wrong with the..."
+		CARMINE "Mo-chi. Have some. It is so LOVELY. Everything is so easy. Mo-chi."
+		NEMONA "A DANCE! They are all so FIT! What is it that they are eating? Is that for EVERYBODY?"
+		KIERAN "NEMONA, DO NOT..."
+		"She has already got it in her mouth. She chews. She beams. Then she beams a little longer than one beams. Then she begins to hop."
+		KIERAN "...She EATS things. Just like THAT."
+		black
+		NEMONA vanishes
+		CARMINE vanishes
+		KIERAN vanishes
+		light
+		set town dancing
+	scene Side by side in the dark   once, talk to KIERAN#night, if town dancing and not street held
+		KIERAN faces you
+		KIERAN "It was the PARCEL. I gave them some. I thought that it was something nice, from you. I handed it ROUND. I am such an..."
+		KIERAN "No. Stop. I do not do that any more. Uh. So: what do we do? I ask that now. I used to only ask it afterwards."
+		SHIGE appears at @33,38
+		AYA appears at @37,38
+		"Two of them turn round. They are not hopping any more. They look at you, and hold something out to you on a plate. Mo-chi, they say. They do not say it as a question."
+		KIERAN "Back to back? I have read that one does it back to back!"
+		battle SHIGE (ARIADOS, NOCTOWL, SALAZZLE, VICTREEBEL) with KIERAN (POLITOED, INCINEROAR, HYDRAPPLE)
+			beaten "Mo... chi? ...Where am I? Whose PLATE is that?"
+		black
+		SHIGE vanishes
+		AYA vanishes
+		light
+		KIERAN "It WORKS! If they lose, they wake up! And we... we were GOOD! Did you see? You went left, and I had ALREADY gone right!"
+		KIERAN "My grandparents. They ate the most. Grandpa had FOUR. I saw them walking up to the HALL."
+		set street held
+	scene Two friends wake up   once, talk to ARVEN#mochi, if elders awake and not friends awake
+		"ARVEN has a pan in his hand and is stirring, and there is nothing in it. PENNY has pulled her hood over her eyes, and hops. MABOSSTIFF is running round the two of them, and barks, and nobody pats him."
+		battle ARVEN#mochi (GREEDENT, CLOYSTER, SCOVILLAIN, GARGANACL, MABOSSTIFF)
+			beaten "Mo... MABOSSTIFF? Down! Why are you licking me? Why am I holding a PAN?"
+		heal "He has woken up before he has even finished falling over, and the first thing that he does is to push a sandwich into your hand."
+		battle PENNY#mochi (UMBREON, VAPOREON, JOLTEON, FLAREON, LEAFEON, SYLVEON)
+			beaten "Hop. ...No. NO. Did I just say HOP?"
+		ARVEN "NEMONA! Where is NEMONA? She ate a whole PLATE of them! She went up the hill, to LOYALTY PLAZA! She was HAPPY! It was HORRIBLE!"
+		set friends awake
+		black
+		ARVEN vanishes
+		PENNY vanishes
+		light
+	item TM Charge @45,12
+	item TM Amnesia @11,24
+	item TM Rock Tomb @18,6
+	item TM Spite @55,32
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Community Center   ground LAYOUT_PALDEA_MOSSUI_COMMUNITY_CENTER, title Mossui Town Community Center
+		door @guest-door -> room Guest Room
+		person TOKUZO OLD_MAN_1#desk @6,4, faces down
+			before pairs drawn: "Shoes off. Thank you. I am the caretaker. I have cooked rice for twelve. You are seven. So it will last."
+			before festival lit: "The rooms are at the back. I have warmed the futons with a BALL with a GROWLITHE in it. Do not be alarmed if one of them barks."
+			before town told: "I made those ropes myself. Every one. It calms me down."
+			then: "I have sat in this hall for forty years under that picture of the THREE. Yesterday I turned it round. On the back it says 1961, and somebody's shopping list. I like it better."
+		person BRIAR briar#hall @10,7, faces down, here if carmine bested once and not pairs drawn
+			"Five, six. All here! Shoes, all here! Number four has got a frog. All right."
+		person CARMINE carmine#hall @8,7, faces right, here if carmine bested once and not pairs drawn
+			"Do not sit there. That is my place. ...All of them are my place."
+		person KIERAN kieran#hall @12,7, faces left, here if carmine bested once and not pairs drawn
+			"Uh. Hi. I saved you a cushion. It is not a very good one. You can have mine."
+		scene Out of a hat   once, talk to BRIAR#hall, if carmine bested once and not pairs drawn
+			BRIAR faces you
+			BRIAR "Welcome, everybody! This is our task. In this country there are three old signboards, and on each of them stands a piece of an old story. Find them! Read them! Together they make a whole."
+			BRIAR "We go in PAIRS. I have put all the names into this hat. It is not my hat. Whose hat is this?"
+			"She puts her hand in, and takes out two strips of paper, and the boy on the cushion shuts his eyes very tightly."
+			BRIAR "{player}... and... KIERAN!"
+			KIERAN jumps
+			KIERAN "Really? REALLY? Uh. I mean. All right."
+			CARMINE "What? NO! He is going with ME! He always goes with me!"
+			KIERAN "Sis. You are not even doing the project. You said that it was for babies."
+			CARMINE "...It IS for babies. Tsk. If he comes home with a single scratch on him, {player}, I shall know where you sleep. You sleep HERE. I know it already."
+			KIERAN "I shall wait outside! I shall be right outside! By the lamp!"
+			BRIAR "The paths are roped off, so that nobody goes alone. Say to the rope that there are two of you. The caretaker insists on that."
+			set pairs drawn
+			black
+			BRIAR vanishes
+			CARMINE vanishes
+			KIERAN vanishes
+			light
+		person blue-m#n15-11 @15,11, faces left
+			"I am in pair number two. We drew the THIRD sign. But the third sign only opens after the second sign. We are playing cards."
+		person blue-f#n3-11 @3,11, faces right
+			"In the BLUEBERRY ACADEMY one sees fish at the window. Here one sees GRASS. I have been looking at it for an hour. It does not do anything. It is wonderful."
+		read @17,5 "Twelve bowls, twelve pairs of chopsticks, and one very small bowl at the end. FOR WHOEVER COMES AS WELL, it says underneath. Nobody knows who wrote it."
+	room Guest Room   ground LAYOUT_PALDEA_MOSSUI_GUEST_ROOM, title Mossui Town Guest Room
+		read @3,4
+			ask "A futon, rolled out quite straight. Lie down for a while?"
+				yes: black ; wait 1 ; heal ; light ; "You slept like a stone in a river. Something barked once, very far off. Or under you."
+				no: "The frog next door has started to sing. Perhaps later."
+	room Peachys   ground LAYOUT_PALDEA_MOSSUI_PEACHYS, title Mossui Town Peachy's
+		person PEACHY kita-gran#shop @6,4, faces down
+			before street held: "Sweets, tofu, and everything that one forgets. What may it be?" ; sells Moomoo Milk, Fresh Water, Lemonade, Hyper Potion, Full Heal, Revive, Max Repel, Ultra Ball, Dusk Ball, Net Ball
+			then: "No more mochi until further notice. Everything else is still here. What may it be?" ; sells Moomoo Milk, Fresh Water, Lemonade, Hyper Potion, Full Heal, Revive, Max Repel, Ultra Ball, Dusk Ball, Net Ball
+		person kita-child#n10-4 @10,4, faces left
+			"I have got five coins. A sweet costs six. I come every day, in case it has got cheaper."
+		read @10,6 "A jar of candied apples. They are so red that one sees oneself in them, seven times, and looks a little hungry each time."
+	room Kierans House   ground LAYOUT_PALDEA_MOSSUI_KIERANS_HOUSE, title Mossui Town Kieran's House
+		door @room-door -> room Kierans Room
+		shut @choke-terapagos, back down, until terapagos calm "KIERAN's door. It is locked. Before it stands a cake, with one slice missing, and behind it somebody is turning over the pages of a book, very quickly."
+		person YUKITO kita-old#home @10,5, faces left, here if not town dancing and not hearthflame held
+			before festival lit: "Good day, good day. Our two are out. They are always out. Sit down. Do you like persimmons? I hope that you like persimmons. We have got four hundred."
+			before tale told: "CARMINE has told me. Shut the door, please. The other one as well."
+			then: "The mask will hold, if you bring me the crystal. I have been practising on a soup bowl."
+		person YUKITO kita-old#late @10,5, faces left, here if hearthflame held and town told and not town dancing
+			before ogerpon won: "He has gone up to the DEN. I should have told him myself. One always thinks that there is still time for it, and then it comes in through a door that one had thought was shut."
+			then: "The little one has been here. She looked at every mask on the wall. Then she took my glasses. I am letting her have them."
+		person HIDEKO kita-gran#home @4,6, faces right, here if not town dancing
+			before festival lit: "You are the one who beat CARMINE! Eat something! She has been slamming doors since noon, and she is so HAPPY!"
+			before three awake: "He asks me every evening for the story of the ogre. Since he was three years old. He always wants me to change the end."
+			before ogerpon won: "KIERAN has not come home to eat. I have put a plate over it. And a second plate over that."
+			then: "He talks through the door. He says: I AM TRAINING. I say: TRAIN WITH SOUP."
+		person CARMINE carmine#home @9,7, faces up, here if ogre seen and not tale told
+			"Grandpa. We saw HER. The real one. She is about as big as an umbrella stand. Say something!"
+		scene The other half of the story   once, talk to YUKITO, if ogre seen and not tale told
+			YUKITO "So. She is still there. All this time. ...Sit down, the two of you. I have to begin further back, and my knee has to begin even further back."
+			YUKITO "Once there came two from over the sea. A man and a small creature that had never been seen here before. People were afraid of them. So they moved up into the cave on the mountain, where they were in nobody's way."
+			YUKITO "My forefather carved masks. He went up there with four of them, set with crystal, and hung them on the two of them. And then they came down to the festival, and nobody was afraid, for behind a mask we are all the same. They danced. All night."
+			CARMINE "That is not in the STORY."
+			YUKITO "No. One night three thieves came because of the masks. The man would not give them up. In the morning she found one single mask in the grass, and him she did not find at all."
+			YUKITO "Then she went down to the town, where the three were sitting and eating. And what the people saw, they wrote on a board. And what they had NOT seen, my forefather told his son. And he me. And nobody told them."
+			CARMINE "So the THREE... with the STATUES... were the THIEVES? And we throw BEANS at HER?"
+			YUKITO "Every year. I always throw mine next to her."
+			"The mask lies on the table between you. A crack runs right through it, and where the crystal was, there is a hole."
+			YUKITO "I can mend it. But I need a splinter from the CRYSTAL POOL, at the very top. There is a red gate before the INFERNAL PASS. Tell them that YUKITO sends you."
+			CARMINE "We shall fetch it. And {player}... not a word to KIERAN. He has loved that ogre since he was THREE. If he hears that we have seen her WITHOUT him... I shall tell him myself. Later. When it is mended."
+			"Behind the paper door a floorboard creaks. Then it is quiet. When CARMINE tears the door open, there is nobody there."
+			set tale told
+			black
+			CARMINE vanishes
+			light
+		read @10,2 "Two drawings side by side. On the one an ogre eats the town. On the other one the same ogre eats an apple, and somebody small sits next to it. The second one is signed: KIERAN, 4."
+		person YUKITO kita-old#after @10,5, faces left, here if town dancing and elders awake
+			before pecharunt caught: "My knee. Sixty years it has been stiff, and now I have danced it loose. Do not tell HIDEKO that it was GOOD for something."
+			then: "I am carving a new mask. It has got a pink chin. My forefather would say: make them one as well, then they will belong to us. That is how it always goes."
+		person HIDEKO kita-gran#after @4,6, faces right, here if town dancing and elders awake
+			before pecharunt caught: "I do not remember anything. Only that my husband can lead. He has never told me that. Fifty-one years!"
+			then: "He laughs in his sleep now, our boy. Eat something. You ALL have to eat something."
+	room Kierans Room   ground LAYOUT_PALDEA_MOSSUI_KIERANS_ROOM, title Mossui Town Kieran's Room
+		person KIERAN kieran#room @5,5, faces down, here if letter read and not plush seen
+			"You came! You really came! I have tidied up TWICE!"
+		person PLUSH PECHARUNT#plush @3,4, faces right, here if letter read and not plush seen
+			"A plush like a peach, with a little pink face. It is sitting on the shelf between the books. You could have sworn that it was looking the other way just now."
+		scene A plush like a peach   once, talk to KIERAN#room, if letter read and not plush seen
+			KIERAN faces you
+			KIERAN "This is my room. That is my bed. That is my... uh. Ogre. And that is the window. I have thought for three days about what I was going to show you, and that was it."
+			NEMONA enters from @mat to @6,7
+			NEMONA "HELLO! NEMONA! You are KIERAN! I have heard EVERYTHING! Battle! Out there, before supper! Yes? YES?"
+			KIERAN "Now? Uh. Yes. YES! Gladly! Only... for FUN, right?"
+			NEMONA "Is there any OTHER way?"
+			black
+			wait 1
+			light
+			"From the window you can hear them. HYDRAPPLE bellows. NEMONA cheers, for BOTH of them. When they come back in, KIERAN has lost by one single BALL, and is as red as an apple, and is laughing."
+			KIERAN "She is so STRONG! And it does not matter! I mean, it DOES matter! But it is also... it is just NICE!"
+			KIERAN "Oh, and that is the peach. It was in the parcel. There were sweets in it as well. MOCHI. I have handed them round, in the whole street. Everybody thought they were delicious. I have saved you one."
+			"You are just about to reach for it when the plush falls off the shelf. Nobody has touched it. It lies there on its face. Then it is no longer lying there."
+			KIERAN "...Where has it gone?"
+			"From outside comes a sound like a great many slippers, all in time."
+			set plush seen
+			black
+			NEMONA vanishes
+			KIERAN vanishes
+			PLUSH vanishes
+			light
+		person KIERAN kieran#peace @5,5, faces down, here if plush seen and pecharunt caught
+			"Uh. Hi. I am reading. Just like that. It is about a tortoise. Miss BRIAR wrote it. I am in it, on page ninety. It says: A BRAVE YOUNG MAN. I have read the page a hundred times. I have got to start at the beginning some time." "Shall we go to the DEN later? I have got three apples. One for you, one for me, and one for HER."
+		read @8,4 "On the desk lies a new notebook. On the first page stands, very neatly: THINGS THAT WERE NICE. He is already on page eleven."
+	room Radish House   ground LAYOUT_PALDEA_FARMHOUSE, title Mossui Town Radish House
+		person kita-old#n7-6 @7,6, faces left
+			"Radishes. I have built them their own house. In winter I move in with them."
+		person kita-gran#n2-6 @2,6, faces right
+			"He says that one can hear them growing. I have been listening since Tuesday. It was the clock."
+	room Well House   ground LAYOUT_PALDEA_FARMHOUSE, title Mossui Town Well House
+		person kita-gran#n7-6 @7,6, faces left
+			"There is a well under this floor. At night it counts. It always gets as far as nine."
+		person kita-old#n2-6 @2,6, faces right
+			before town told: "My wife is afraid of the well. I say, the ogre lives on the MOUNTAIN, not in the well. That is what one has to keep apart."
+			then: "We have hung up a lamp on the outside. In case SHE comes past and wants a drink."
+	room Hill House   ground LAYOUT_PALDEA_FARMHOUSE, title Mossui Town Hill House
+		person kita-gran#n7-6 @7,6, faces left
+			"From up here one sees when the coach comes. It came three times this year. I waved three times. Once it was the milk."
+		person kita-f#n2-6 @2,6, faces right
+			"I knit. I have knitted a coat for the scarecrow, and now my son would like one as well."

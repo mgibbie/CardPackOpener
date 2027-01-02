@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_EAST_SLOPES","spots":{"center":[15,26],"tower":[47,12],"gully-sign":[19,29],"artazon-sign":[27,38],"bridge-sign":[24,4],"beach-sign":[52,27]},"doors":{},"areas":{"choke-mela":[20,0,22,0]},"edges":{"south":{"from":30,"to":32},"west":{"from":26,"to":31},"east":{"from":21,"to":26},"north":{"from":20,"to":22}}}

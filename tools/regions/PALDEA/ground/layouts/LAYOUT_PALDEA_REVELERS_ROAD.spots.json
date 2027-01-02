@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_REVELERS_ROAD","spots":{"sign":[14,15],"old-tale-2":[15,14]},"doors":{"canyon-cave":{"at":[[33,8]],"from":"up"}},"areas":{"choke-kieran3":[10,0,12,0],"choke-ogerpon":[54,0,56,0]},"edges":{"west":{"from":26,"to":28},"south":{"from":4,"to":6},"north":{"from":10,"to":12},"north-2":{"from":54,"to":56}}}

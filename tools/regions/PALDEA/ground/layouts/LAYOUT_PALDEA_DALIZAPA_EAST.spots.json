@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_DALIZAPA_EAST","spots":{"center":[37,17],"springs":[36,26],"tagtree-sign":[33,12],"zapapico-sign":[55,13],"pass-sign":[5,20]},"doors":{"cave-east":{"at":[[20,10]],"from":"up"}},"areas":{},"edges":{"east":{"from":14,"to":16},"north":{"from":30,"to":32},"west":{"from":20,"to":25}}}

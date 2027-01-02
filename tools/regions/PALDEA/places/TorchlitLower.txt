@@ -1,0 +1,13 @@
+place Torchlit Lower   kind cave, ground LAYOUT_PALDEA_TORCHLIT_LOWER, title Torchlit Labyrinth, music sinnoh_MUS_DPP_OLD_CHATEAU
+	door @stair -> Torchlit Upper@stair
+	door @south -> Coastal North@labyrinth
+	trainer PRUDENCE blue-f @37,18, faces left, sees 3
+		GRANBULL, CAMERUPT
+		meet "I came in by the top and I am going out at the bottom! Or has it turned ROUND?"
+		beaten "It has turned round."
+		talk "If you put your hand on the wall and just keep walking you always get out. If the wall does not mind."
+	read @22,20 "Four square stones. In each of them there is a hollow, as if somebody had sat on it for a very long time and thought."
+	item TM Grass Pledge @41,8
+	item TM Metal Sound @8,23
+	item TM Drill Run @22,15
+	wild floor: ZANGOOSE 24, SLAKOTH 18, PIKIPEK 14, TACTITE 12, DUGTRIO 10, CAMERUPT 8, DIGLETT 6, HAPPINY 5, CHIKORITA 3

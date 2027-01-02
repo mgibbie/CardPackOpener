@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_BLUEBERRY_HALL","spots":{"desk":[23,8]},"doors":{"mat":{"at":[[14,18],[15,18]],"from":"down"},"gates":{"at":[[14,2],[15,2]],"from":"up"},"club-door":{"at":[[4,2],[5,2]],"from":"up"},"terminal-door":{"at":[[25,2],[26,2]],"from":"up"}},"areas":{"choke-lacey1":[14,2,15,2],"choke-drayton":[4,2,5,2]},"edges":{}}

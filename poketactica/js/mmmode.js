@@ -99,7 +99,7 @@ export function createMmMode(ctx) {
 			// (plan item M4: the boss's arena wears ground of the boss's own kind)
 			else if (k === 1 && F.arena && (i % F.w) >= F.arena.x0 && (i % F.w) <= F.arena.x1 && Math.floor(i / F.w) >= F.arena.y0 && Math.floor(i / F.w) <= F.arena.y1) ground[i] = 'arena' + F.arena.kind;
 		}
-		const map = { w: F.w, h: F.h, height, ground, theme: M.dungeon.theme || 'cave', base: { x: 0, y: 0 } };
+		const map = { w: F.w, h: F.h, height, ground, theme: M.dungeon.theme || 'cave', bare: true, base: { x: 0, y: 0 } };
 		// (the page reads the rules' board for everything but the ground it draws)
 		P.S = Object.assign(Object.create(S.B), { map });
 		if (!P.disp) P.disp = { units: {}, geo: S.B.geo };

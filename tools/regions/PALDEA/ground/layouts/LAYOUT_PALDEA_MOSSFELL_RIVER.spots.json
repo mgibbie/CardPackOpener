@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_MOSSFELL_RIVER","spots":{"bank":[37,25]},"doors":{"ring-gate":{"at":[[42,12]],"from":"up"}},"areas":{"choke-hasebe":[42,13,42,13]},"edges":{"south":{"from":24,"to":26},"west":{"from":8,"to":10},"east":{"from":50,"to":55}}}

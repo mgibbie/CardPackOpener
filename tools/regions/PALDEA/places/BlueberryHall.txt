@@ -1,0 +1,38 @@
+place Blueberry Hall   kind building, ground LAYOUT_PALDEA_BLUEBERRY_HALL, title Blueberry Academy, music sinnoh_MUS_DPP_SUNYSHORE
+	door @gates -> Savanna South@school-gate
+	door @terminal-door -> Blueberry Corridor@mat
+	door @club-door -> Blueberry Club Room@mat
+	door @mat -> Blueberry Deck@lift-door
+	shut @choke-lacey1, back down, until class two seen "The TERARIUM gates. Two lamps, both red. NO PASS, says a voice, NO PLANTS. Then it says it again, more kindly."
+	shut @choke-drayton, back down, until drayton bested "The door of the LEAGUE CLUB. Four round hollows are let into it, for four seals. CHALLENGERS ONLY, says a sheet of paper. The writing is very tidy, and it has been pressed right through the paper."
+	person LACEY lacey#gate @15,5, faces down, here if cyrano met and not lacey bested once
+		"Halt! Is that right, what you are doing there?"
+	scene Right and wrong   once, talk to LACEY#gate, if cyrano met and not lacey bested once
+		LACEY faces you
+		LACEY "I am LACEY, one of the BB ELITE FOUR, and I do the door today. It is not my turn. But somebody was doing it WRONG, so I am doing it."
+		LACEY "They say that an exchange pupil is coming who is very strong. Everybody here says of themselves that they are very strong. Most of that is not RIGHT. I have to make sure. Nicely, and properly, and at once!"
+		battle LACEY#gate (GRANBULL, EXCADRILL)
+			beaten "That was... quite RIGHT! Completely and utterly right!"
+		LACEY "I am sorry that I doubted it. No, I am not. Doubting was right as well. Excadrill comes from my father, he leads a GYM, far away. He says, LACEY, be a little less strict. I said that that was not right."
+		LACEY "Miss BRIAR's lesson is just beginning. Through the door at the back on the right, and then CLASS ONE. Your pass is lying on your desk. One does not run in the corridor."
+		set lacey bested once
+		black
+		LACEY vanishes
+		light
+	person SNACKSWORTH snacksworth#hall @12,5, faces down
+		before pecharunt caught: "SNACKSWORTH. I travel about with a bag of very old treats, and look for somebody to whom something very rare will come running because of them. I do not think that it is you yet. But I am going to remember your face."
+		before treat given: "Now your face is the right one. Here. One bag is enough. It smells of thunder, does it not? Whoever smells that comes by itself. One only has to wait, somewhere high up, and be quiet." ; give Rare Candy 5 ; set treat given
+		then: "You have not eaten them YOURSELF, have you? ...People have done that."
+	person RECEPTION blue-f#desk @23,5, faces down
+		before class two seen: "Welcome to the BLUEBERRY ACADEMY! Classrooms: back right. TERARIUM: straight on. Exit: up, and then hold your breath."
+		before drayton bested: "For the BB LEAGUE you need four seals. SAVANNA, COAST, CANYON, POLAR. Each of the four of them has got one, and each of them is a bit odd. That is not in the brochure."
+		before kieran champion bested: "Four seals! The club room is right over there on the left. Shall I... shall I hold your bag?"
+		then: "New CHAMPION! That is you! I have to enter a hobby for you. I have written WALKING ABOUT."
+	person blue-m#n8-12 @8,12, faces right
+		"There is a WAILORD on Tuesdays. It looks in at that window there. The whole school waves. It is the best part of Tuesday."
+	person blue-f#n22-16 @22,16, faces left
+		"We battle two at a time here. My partner is ill. I have been battling two at a time by myself. I have been arguing with myself about it."
+	person blue-m#n1-5 @1,5, faces right
+		before kieran champion bested: "Four of them used to sit in the club room and eat crisps. Then the new one came and said, NO CRISPS. And he WON. Now nobody says anything any more."
+		then: "There are crisps again!"
+	read @24,9 "A model of the whole school under glass. It looks like a jellyfish that has swallowed a garden."

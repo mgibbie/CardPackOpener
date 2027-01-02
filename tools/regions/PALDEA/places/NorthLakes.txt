@@ -1,0 +1,37 @@
+place North Lakes   kind route, ground LAYOUT_PALDEA_NORTH_LAKES, title North Province Area One, music sinnoh_MUS_DPP_ROUTE225
+	west -> North Ledge, offset -10
+	south -> Bamboo Grove, offset 10
+	trainer ARTURITO FISHER @20,17, faces right, sees 2
+		GOREBYSS, LUDICOLO
+		meet "Forty islets and on every one a birch! And on THIS one: ME!"
+		beaten "I am going over to the next one."
+		talk "One always catches the same number of fish as there are birches. Do not ask me. I count them afterwards."
+	trainer FERDINAND SCIENTIST @28,32, faces down, sees 3
+		BRONZONG, GARGANACL
+		meet "This ruin has FIVE corners! Nobody builds FIVE corners! Except for a BATTLE!"
+		beaten "Six, if one counts mine."
+		talk "Gold, they say. A thousand coins that walk about by themselves. I have had nine hundred and ninety-eight. They ran off."
+	person SINNOH_POKEFAN_M#p3 @46,33, faces down
+		"My wife paints the birches, and I hold the water glass. Forty birches. It is a very good marriage, if one has an arm like mine."
+	trainer CLARISA SINNOH_SCHOOL_KID_F @10,24, faces up, sees 3
+		CLEFAIRY, FLORGES
+		meet "The grove is that way! Whoever asks has to FIGHT!"
+		beaten "Nobody had asked. Oh."
+		talk "I am learning to give directions. I have got as far as LEFT."
+	person STAKE stake-blue @14,38, faces down, until blue four
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if blue one and blue two and blue three: "In the middle of the ruins, where all the walls point to it, a post with blue rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set blue four ; set blue open
+		then: "In the middle of the ruins, where all the walls point to it, a post with blue rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set blue four
+	sign @ledge-sign "WEST: THE GREEN LEDGE."
+	sign @cross-sign "NORTH PROVINCE, AREA TWO."
+	sign @grove-sign "SOUTH: THE GOLDEN BAMBOO."
+	sign @lake-sign "THE LAKE OF BIRCHES. THERE ARE FORTY. THE FORTY-FIRST IS A SUDOWOODO."
+	item TM Fling @45,10
+	item TM Pollen Puff @18,32
+	item TM Poison Jab @55,46
+	item TM Dragon Dance @5,5
+	item TM Hurricane @38,18
+	hidden Rare Candy @32,12
+	wild grass: URSARING 24, BLISSEY 18, NOIVERN 14, FROSMOTH 12, AMPHAROS 10, HOUNDSTONE 8, LUCARIO 6, FRAXURE 5, OWLMINOUS 4, HARYLECT 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

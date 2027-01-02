@@ -1,0 +1,33 @@
+place Blueberry Deck   kind route, ground LAYOUT_PALDEA_BLUEBERRY_DECK, title Blueberry Academy, music sinnoh_MUS_DPP_ROUTE213
+	door @lift-door -> Blueberry Hall@mat
+	person MATE SAILOR#mate @captain, faces up
+		choose "MATE: I have tied up. I do not trust these ropes, so I am holding on to her as well. Where to?" Cabo Poco, Kitakami
+			Cabo Poco: black ; warp to Cabo Poco@37,31
+			Kitakami: black ; warp to Kitakami Road@21,40
+			leave: "MATE: Good. I like it here. Everywhere is sea."
+	scene A roof in the sea   once, on enter, if blueberry asked and not cyrano met
+		"Water to every side, and in the middle of it a round plate of steel with a house on it that is no bigger than a garden shed. That is the whole school. That is what you think."
+	person CYRANO cyrano#deck @15,10, faces down, here if blueberry asked and not cyrano met
+		"Ha ha ha! There you are! I saw you ages ago! One sees EVERYTHING here! There is nothing here!"
+	scene Somebody who laughs   once, talk to CYRANO, if blueberry asked and not cyrano met
+		CYRANO faces you
+		CYRANO "CYRANO! Director! Ha ha! Your CLAVELL is a hoot! I said, we have got no windows on the ground floor, because the ground floor is on the GROUND, and he was silent for a whole minute! What timing!"
+		CYRANO "We teach battling here. Two against two, mostly. We have got the biggest greenhouse in the world downstairs, with four climates in it, and when it rains, it is on purpose."
+		CYRANO "You are here for as long as you like. Miss BRIAR swears by you. She swears by you very quickly, and she waves her arms about while she does it."
+		CYRANO "Down with the lift! Mind your ears! And if something looks in at the window: it is only curious. Ha ha ha!"
+		set cyrano met
+		black
+		CYRANO vanishes
+		light
+	trainer PAOLO SAILOR#paolo @6,6, faces right, sees 3
+		BARRASKEWDA, PELIPPER
+		meet "I have got WATCH! Here comes a ship! Where? There! ...You were ON it!"
+		beaten "Ship ahoy. I am sinking."
+		talk "The captain of the school submarine was ill, so they made me lookout. We have not got a submarine."
+	person blue-f#n24-8 @24,8, faces left
+		"I come up here to see the sun. It is a real one. The one downstairs has got a SWITCH."
+	person blue-m#n19-13 @19,13, faces left
+		before kieran champion bested: "If you are going down, do not go near the club room. The CHAMPION is in there. He does not shout. He only looks. That is worse."
+		then: "He has laughed. The CHAMPION. At lunch. Somebody had a pea on their nose."
+	read @12,13 "BLUEBERRY ACADEMY. PLEASE DO NOT DIVE IN. THE ROOF IS BELOW YOU."
+	fly @fly-landing

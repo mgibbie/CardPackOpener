@@ -10,7 +10,7 @@ import { sfx } from '/site/ui/sfx.js';
 import { loadFont } from '/site/ui/canvas.js';
 import { Tape, hashJSON } from '/site/plat/tape.js';
 import * as E from './engine.js';
-import { makeRenderer } from './draw.js';
+import { makeRenderer, held } from './draw.js';
 import { decodeTape } from './live.js';
 
 /** A world with several players is seen through the eyes it was recorded (or is being played) from. */
@@ -23,7 +23,11 @@ const clock = (ticks) => { const sec = Math.floor(ticks / 60); return Math.floor
 
 export async function start(mode, params) {
 	const canvas = $('fl-canvas'), R = makeRenderer(canvas);
-	const fit = () => R.resize(innerWidth, innerHeight - 56, devicePixelRatio || 1);
+	const fit = () => {
+		const how = held(matchMedia('(pointer: coarse)').matches);
+		document.body.classList.toggle('fl-up', how === 'up'); document.body.classList.toggle('fl-side', how === 'side');
+		R.resize(innerWidth, innerHeight - (how === 'up' ? 112 : 56), devicePixelRatio || 1, how);
+	};
 	addEventListener('resize', fit); fit(); loadFont();
 	document.body.classList.add('fl-watching');
 	const bar = $('fl-bar'); bar.hidden = false;

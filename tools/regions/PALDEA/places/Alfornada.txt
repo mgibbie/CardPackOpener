@@ -1,0 +1,117 @@
+place Alfornada   kind city, ground LAYOUT_PALDEA_ALFORNADA, music sinnoh_MUS_DPP_FLOAROMA
+	east -> Six Tower, offset 0
+	west -> Six Coast, offset 10
+	door @gym-door -> room Gym
+	door @mart-door -> room Mart
+	door @bakery-door -> room Bakery
+	door @potters-house-door -> room Potters House
+	door @glazers-house-door -> room Glazers House
+	door @shepherds-house-door -> room Shepherds House
+	badge PSYCHIC BADGE
+	leader TULIP tulip @tulip, faces down, from poses held
+		FARIGIRAF, GARDEVOIR, ESPATHRA, FLORGES
+		meet "Turn to the light. A little more. ...There. That is your good side. The other one is too." "TULIP. I paint faces. I paint RYME tonight, for the concert, so I have very little time, and for this I take it." "A face shows what one feels. A battle as well. I shall see you clearly in a moment. Do not blink, darling."
+		beaten "...Oh. Who would paint over THAT."
+		won: badge ; give TM Psychic ; set tulip bested ; set pass given ; "This is my guest pass for RYME's concert. They let in whoever holds it, and nobody asks. I never go through the front gate."
+		talk "MEDALI, the north gate, and then up into the snow. Show them the pass, and do not smile. Nobody who really belongs to it smiles." "And darling? Eyebrows UP. You have nothing to hide."
+	person MAN#p1 @33,41, faces up
+		"I have burnt pots in this kiln for forty years. In the beginning they cracked. Now I crack, and the pots are whole."
+	person WOMAN_3#p2 @26,40, faces right
+		"I paint the jars. Blue, white, blue. Today I did one with a smile on it. Nobody is going to notice. I know."
+	person LITTLE_GIRL_FRLG#p3 @41,43, faces down
+		"We are playing CAVE! I am the dark!"
+	person OLD_WOMAN#p4 @13,28, faces up
+		before tulip bested: "You have come through the mountain! Nobody has come through the mountain since the spring! What do they wear out there now?"
+		then: "My grandson rang up! The mountain is open and he is coming on Sunday! With people! I have got four cups."
+	person SINNOH_LASS#p5 @22,30, faces left
+		before poses held: "On the stage one has to make the same face as she does! Mine got stuck. Look. Since Tuesday."
+		then: "You did it! What was the third one? The one with the eyebrow?"
+	person OLD_WOMAN#p6 @36,11, faces up
+		"TULIP was a girl here. She painted the sheep. All of them. My husband did not recognise a single one."
+	person WOMAN_3#p7 @38,28, faces left
+		"We only have up and down here. Left and right is for rich people."
+	person SINNOH_POKEFAN_M#p8 @16,11, faces up
+		"I am in the audience! There is always an audience! That is what it is FOR!"
+	sign @gym-sign "ALFORNADA GYM. LEADER: TULIP." "SHE SEES RIGHT THROUGH THE POWDER."
+	sign @town-sign "ALFORNADA." "POTS, GLASS, VIEW."
+	sign @kiln-sign "THE KILN. THE SMOKE IS WHITE. IF IT IS BLACK IT IS LUNCH."
+	sign @garden-sign "THE CHILDREN'S GARDEN. ADULTS MUST BE ACCOMPANIED."
+	item TM Imprison @7,46
+	item TM Substitute @43,11
+	item TM Bulk Up @41,18
+	item Light Clay @36,47
+	hidden Heart Scale @10,46
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Gym   ground LAYOUT_PALDEA_GYM
+		door @field-door -> room Stage
+		person AIDE aide-f @desk+2,1, faces down
+			before poses held: "The test is a mirror. Out on the stage somebody shows you a face, and you show the same one. Then a battle, and then once more. TULIP is watching from above. She is always watching from above."
+			before tulip bested: "She has come DOWN for you! She is in the court, by the pillar, up at the top!"
+			then: "She has taken your picture along. She says that she is going to call the lipstick after you."
+	room Stage   ground LAYOUT_PALDEA_ALFORNADA_STAGE
+		trainer EMMA WOMAN_3 @11,4, faces down, sees 3
+			GOTHITELLE, KIRLIA
+			meet "First position! And BATTLE!"
+			beaten "And a tear. Left eye only."
+			talk "TULIP says: if you do not feel it, they see it. If you do feel it they see it too. So you may as well."
+		trainer ELIA LASS_FRLG @5,7, faces right, sees 3
+			DROWZEE, GRUMPIG
+			meet "Second position! My good side is at the BACK!"
+			beaten "I shall leave by the good side."
+			talk "My mother wanted me to be a potter. I said: I AM the pot."
+		trainer RENE MAN @18,7, faces left, sees 3
+			HYPNO, MEDICHAM
+			meet "Third position! The most difficult one of all! It is called: OFFICE!"
+			beaten "Dismissed."
+			talk "I really did use to be in an office. One has to practise that face for YEARS."
+		person DENDRA dendra @middle, faces down, here if quaking bested and not poses held
+			"HUP! I am standing in for the dance teacher! I only teach BATTLE! But a face is a MUSCLE!"
+		person PARTNER aide-m @middle, faces down, until quaking bested
+			"There is no class until the mountain holds still."
+		scene The mirror   once, talk to DENDRA, if EMMA beaten and ELIA beaten and RENE beaten
+			DENDRA faces you
+			DENDRA "HUP! Here I am! I make the faces, and you make them after me! Easy! GO!"
+			choose "DENDRA puts her hands on her hips and blows up her cheeks." Puff your cheeks, Smile, Look away
+				Puff your cheeks: "The crowd claps. Somebody on the left has to be taken out, laughing."
+				Smile: DENDRA "That was a SMILE! Since when do I SMILE? Once more from the top!" ; end for now
+				Look away: DENDRA "I am over HERE! Once more!" ; end for now
+				leave: DENDRA "No leaving the stage in the middle of a FACE!" ; end for now
+			choose "She raises one eyebrow. Only one. The left one. It trembles with the effort." Both eyebrows, The left one, The right one
+				Both eyebrows: DENDRA "TWO! Anybody can do TWO!" ; end for now
+				The left one: "A murmur goes through the rows. An old potter takes off his hat."
+				The right one: DENDRA "The OTHER left!" ; end for now
+				leave: DENDRA "No leaving the stage in the middle of a FACE!" ; end for now
+			choose "And now she does nothing at all. She only stands there, and looks at you, and thinks of something beautiful." Do the same, Wave, Puff your cheeks
+				Do the same: "You think of something beautiful. It is quite easy. It gets very quiet."
+				Wave: DENDRA "I had nearly CRIED! Once more!" ; end for now
+				Puff your cheeks: DENDRA "That was the FIRST one! Once more!" ; end for now
+				leave: DENDRA "No leaving the stage in the middle of a FACE!" ; end for now
+			"Somewhere above you, at a window, two hands begin to clap. Slowly. With rings on them."
+			DENDRA "That is HER! She NEVER claps! Out, up to the top, to the court! Before she has to go to her concert!"
+			set poses held
+			black
+			DENDRA vanishes
+			light
+		sign @rules "THE STAGE." "SHOW WHAT YOU SEE. THEN SHOW WHAT YOU DO NOT SEE."
+	room Mart   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN_2#p1 @2,3, faces down
+			"Powder, paint, potions! In that order!" ; sells Ultra Ball, Luxury Ball 1000, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Twisted Spoon 1000, Wise Glasses 4000
+	room Bakery   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Our bread is baked in pots. Sometimes we sell the bread, and sometimes we sell the pot." ; sells Lava Cookie, Old Gateau, Moomoo Milk
+	room Potters House   ground LAYOUT_PALDEA_HOME
+		person OLD_WOMAN#p1 @3,6, faces down
+			once: "You have carried dust in from the mountain. That is good clay, that! Hold still. ...So. Here. It is a little crooked. So is the tower." ; give Soft Sand
+			then: "Everything in this house was once the floor."
+	room Glazers House   ground LAYOUT_PALDEA_HOME
+		person SINNOH_LASS#p1 @3,6, faces down
+			"I made the window in my daughter's room blue, so that it is always early morning for her. She is always tired."
+	room Shepherds House   ground LAYOUT_PALDEA_HOME
+		person MAN_2#p1 @3,6, faces down
+			"I have forty sheep, and since TULIP was a little girl I have known what they feel. Number eleven is JEALOUS."

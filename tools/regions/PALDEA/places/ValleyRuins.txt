@@ -1,0 +1,34 @@
+place Valley Ruins   kind route, ground LAYOUT_PALDEA_VALLEY_RUINS, title South Province Area One, music sinnoh_MUS_DPP_ROUTE201
+	west -> Valley, offset -30
+	north -> Valley Lakes, offset 0
+	south -> South Sea Mouth, offset 6
+	door @grasswither-shrine-door -> room Grasswither Shrine   closed until purple open "A round stone door. Four rings are carved into it, and something behind it is breathing very slowly, like a wood in winter."
+	shut @choke-klawf-shrine, back down, until klawf bested "An old door in the cliff, sealed with red rock. Your hand gets cold before it touches it."
+	shut @choke-dondozo-mouth, back up, until dondozo bested "The river is quiet, and the sea is not. A tide race runs past the mouth from left to right, and it throws out everything that is not fish."
+	trainer GONZALO HIKER @24,9, faces left, sees 2
+		BRONZOR, NOSEPASS
+		meet "These columns held up a roof once! Now they hold up ME!"
+		beaten "Down I come."
+		talk "Nobody lives here. The grass does not even grow right. Look, it leans AWAY from the door."
+	trainer BRUNO SWIMMER_M_LAND @31,18, faces up, sees 3
+		WINGULL, CRABRAWLER
+		meet "I swam out as far as I could, and the sea brought me back like a stray dog!"
+		beaten "It has done it again."
+		talk "All round the coast the same. You can set your watch by it, if your watch is waterproof."
+	sign @ruins-sign "THE OLD COLUMNS." "WHOEVER FINDS A PURPLE STAKE IN THE EARTH, LEAVE IT WHERE IT IS."
+	item HP Up @44,9
+	item TM Calm Mind @30,9
+	item TM Struggle Bug @48,15
+	item Potion @4,5
+	hidden Big Pearl @37,13
+	wild grass: PICHU 24, ORICORIO 18, APPLIN 14, HAPPINY 12, STARLY 10, ROOKIDEE 8, ROCKRUFF 6, HATENNA 5, GIMMIGHOUL 4, SPARRUFF 4, CUBBUG 4
+	wild water: AZURILL 24, TADBULB 18, BASCULIN 14, PSYDUCK 12, GOOMY 10, SLOWPOKE 8, FLOATOY 4
+	wild rods: AZURILL 24, TADBULB 18, BASCULIN 14, PSYDUCK 12, GOOMY 10
+	room Grasswither Shrine   ground LAYOUT_PALDEA_TREASURE_SHRINE, title South Province Area One Grasswither Shrine
+		standing WOCHIEN @pedestal
+			"Wooden tablets, strung on a cord, hundreds of them. They begin to rattle. Out of the middle of them a snail is looking at you, and where it looks the moss goes brown."
+			cry WOCHIEN
+			fight, boss
+				gone: "The tablets fall silent, one after another. On the last one there is a sentence, scratched by a small hand: THE KING TOOK OUR BREAD. Then it is gone."
+				caught: "The BALL smells of wet leaves. On the floor one tablet has been left over. It is blank."
+				ran: "It draws back into its tablets. It has been reading the same ones for a thousand years. It has time."

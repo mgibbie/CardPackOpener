@@ -1,0 +1,14 @@
+place Chargestone Upper   kind cave, ground LAYOUT_PALDEA_CHARGESTONE_UPPER, title Chargestone Cavern, music sinnoh_MUS_DPP_MT_CORONET
+	door @stair -> Chargestone Lower@stair
+	door @cold-end -> Polar South@cavern
+	door @south -> Canyon North@cavern
+	shut @choke-amarys, back down, until amarys bested "A steel shutter, and it is so cold that your hand sticks to it. THREE SEALS, says the lamp. Your hand comes off again by itself. After a while."
+	trainer HARRY blue-m @31,27, faces right, sees 3
+		HAXORUS, GOLEM_ALOLA
+		meet "My HAIR has been standing up since MONDAY! Now it is YOUR turn!"
+		beaten "Mine is lying down. I feel quite bare."
+		talk "One does not need a torch here. One rubs one's socks on the floor."
+	read @22,29 "A blue stone as big as a house hangs a hand's breadth above the floor, and turns, very slowly. If you breathe on it, it turns back."
+	item TM Electric Terrain @11,11
+	item TM Rock Slide @41,29
+	wild floor: JOLTIK 24, DRILBUR 18, TYNAMO 14, ROTOM 12, METANG 10, MINUN 8, MAGNEMITE 6, CRABRAWLER 5, SLOTHOHM 4, MONOHM 4

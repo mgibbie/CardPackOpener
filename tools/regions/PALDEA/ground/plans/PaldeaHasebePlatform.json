@@ -1,0 +1,37 @@
+{
+ "name": "PaldeaHasebePlatform",
+ "about": "the court of HASEBE: a table of stone in the river, one causeway",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "PaldeaGorge"],
+ "stamps": [
+  {"what": "steps out", "x": 10, "y": 19, "name": "steps"},
+  {"what": "rock in the river", "x": 4, "y": 6},
+  {"what": "rock in the river", "x": 19, "y": 10},
+  {"what": "rock in the river", "x": 4, "y": 14}
+ ],
+ "exits": [],
+ "marks": {"master": [12, 8]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTppppppppppppppppppppTT",
+  "TTppppppppppppppppppppTT",
+  "TTppppppppppppppppppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTpppp############ppppTT",
+  "TTppppppp......pppppppTT",
+  "TTppppppp......pppppppTT",
+  "TTppppppp......pppppppTT",
+  "TTppppppp.dddd.pppppppTT",
+  "TTTTTTTTTTddddTTTTTTTTTT",
+  "TTTTTTTTTT####TTTTTTTTTT"
+ ]
+}

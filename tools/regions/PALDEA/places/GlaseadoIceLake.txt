@@ -1,0 +1,28 @@
+place Glaseado Ice Lake   kind route, ground LAYOUT_PALDEA_GLASEADO_ICE_LAKE, title Glaseado Mountain, music sinnoh_MUS_DPP_ROUTE216
+	west -> Socarrat, offset 4
+	south -> Glaseado West, offset 50
+	north -> Bloom Bay, offset 10
+	shut @choke-grusha-gorge, back down, until grusha bested "The gorge to the north is blown full of snow. GRUSHA HAS THE KEY TO THE OLD RUN, it says on a pole. ASK HIM. HE DOES NOT BITE. HE ONLY LOOKS."
+	shut @0,19..@0,21, back right, until caph left "The trail to the west is barred, blue and yellow, and a bell hangs there. You hear a crowd counting. ...eight! ...nine! Somebody gets up again."
+	person SINNOH_POKEFAN_M#p1 @28,17, faces down
+		"Half of it is ice and half is water. I have been waiting for thirty years to see which one wins."
+	trainer VINCENZ HIKER @17,12, faces down, sees 3
+		CETITAN, FROSLASS
+		meet "It bears! It BEARS! Come over here and we shall see if it bears TWO!"
+		beaten "It bears two. It does not bear a battle."
+		talk "There are fish under the ice that are looking up. I always wave."
+	trainer IGNATIUS OLD_MAN_1 @51,22, faces left, sees 3
+		HYPNO, MAGNEZONE, MUK
+		meet "I have been skating for sixty years! I can only turn LEFT!"
+		beaten "So you came from the right."
+		talk "My wife could only turn right. We were the best pair in the north."
+	sign @trail-sign "WEST: THE SOCARRAT TRAIL."
+	sign @gorge-sign "NORTH: BLOOM BAY. THROUGH THE GORGE."
+	sign @slope-sign "SOUTH: THE SNOW FIELD."
+	item TM Grass Knot @18,5
+	item TM Thunderbolt @4,36
+	item Ice Stone @56,8
+	hidden Star Piece @54,16
+	wild grass: GARDEVOIR 24, FROSMOTH 18, MAGNETON 14, CETODDLE 12, CRYOGONAL 10, GREAVARD 8, FROSLASS 6, GALLADE 5, PINCURCHIN 4, BANETTE 4, FAFURR 4, SNOPACH 4, ALPICO 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

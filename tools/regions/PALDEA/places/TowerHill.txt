@@ -1,0 +1,46 @@
+place Tower Hill   kind route, ground LAYOUT_PALDEA_TOWER_HILL, title Tower Hill, music sinnoh_MUS_DPP_ROUTE225
+	south -> Tagtree Thicket, offset -30
+	north -> North Ledge, offset -10
+	east -> Bamboo Grove, offset 0
+	trainer YANIRA HIKER @25,29, faces left, sees 3
+		KROOKODILE, CRABOMINABLE
+		meet "Four countries you can see from up there! And on the way down you see ME!"
+		beaten "Now I see the grass."
+		talk "Wood, snow, sea and bamboo. My sister lives in one of them. I have forgotten which. I wave at all four."
+	trainer PEDRO student-m @19,45, faces right, sees 3
+		ORANGURU, GLALIE
+		meet "I am preparing for the exam! Question one: who is going to win?"
+		beaten "I shall have to sit that again."
+		talk "ORANGURU helps me with my homework. He sighs all the time."
+	trainer DIANA OLD_WOMAN @26,12, faces left, sees 3
+		GOODRA, SIRFETCHD
+		meet "My old bones want to sit! My old POKéMON does NOT!"
+		beaten "Now they both want to sit."
+		talk "I was born in the tower. My mother had only wanted to look at the view."
+	person WOMAN_1#p4 @12,35, faces up
+		before caph left: "From up there you see a red light, at night, right on the cape in the east. And you hear a bell. DING. And then a great many people are counting."
+		then: "It is dark on the cape. I rather miss it. I had got as far as counting along."
+	person STAKE stake-blue @11,19, faces down, until blue three
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if blue one and blue two and blue four: "On the hill beside the tower, a post with blue rings. Birds sit on everything here, except on that. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set blue three ; set blue open
+		then: "On the hill beside the tower, a post with blue rings. Birds sit on everything here, except on that. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set blue three
+	sign @cross-sign "EAST: THE GOLDEN BAMBOO."
+	sign @wood-sign "SOUTH: TAGTREE THICKET."
+	sign @ledge-sign "NORTH: THE GREEN LEDGE."
+	sign @hill-sign "TOWER HILL. THE TOWER IS AT THE TOP. NATURALLY."
+	item TM Brave Bird @7,14
+	item TM Swords Dance @16,13
+	item TM Seed Bomb @36,57
+	item TM Blast Burn @36,4
+	item TM Hydro Cannon @4,35
+	hidden Nugget @7,25
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: HOUNDSTONE 24, ESPATHRA 18, FROSMOTH 14, NOIVERN 12, BLISSEY 10, MUDSDALE 8, DRAKLOAK 6, WIGGLYTUFF 5, OWLMINOUS 4, HARYLECT 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

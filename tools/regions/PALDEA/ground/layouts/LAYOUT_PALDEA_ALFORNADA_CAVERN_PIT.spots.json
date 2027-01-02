@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_ALFORNADA_CAVERN_PIT","spots":{"pit":[25,29],"north-mouth":[9,10]},"doors":{"down":{"at":[[40,39],[41,39],[42,39]],"from":"down"},"up":{"at":[[42,8]],"from":"up"},"north":{"at":[[9,8]],"from":"up"}},"areas":{},"edges":{}}

@@ -1,0 +1,37 @@
+place River Moor   kind route, ground LAYOUT_PALDEA_RIVER_MOOR, title West Province Area Three, music sinnoh_MUS_DPP_ROUTE210
+	south -> Moor South, offset 0
+	east -> Medali, offset 10
+	west -> Casseroya Shore, offset 0
+	shut @choke-kofu-west, back left, until kofu bested "Carts in front of the west gate of MEDALI. They are waiting for fish. The horses are asleep. The drivers are asleep. LET NO ONE THROUGH WITHOUT A CRATE, it says on the first one."
+	shut @choke-eri-moor, back right, until caph left "Blue and yellow boards across the road to the lake, and a bell, such as they have at the ringside. CAPH SQUAD. ROUND FIVE OF FIVE."
+	trainer DANIEL FISHER @37,13, faces up, sees 2
+		SNEASEL, ZANGOOSE
+		meet "The river turns here, because it does not like MEDALI! It likes ME!"
+		beaten "It does not like me."
+		talk "There is another river under this one. You can hear it at night. It is going the other way."
+	trainer ELSA HIKER @28,20, faces right, sees 3
+		PERSIAN, GREEDENT
+		meet "What a lovely ruin! What a lovely battle! What a LOVELY... ouch!"
+		beaten "That was less lovely."
+		talk "I had wanted to go by the lake. At the lake there is a young lady with very large gloves."
+	person OLD_WOMAN#p3 @14,25, faces down
+		"I was married in that ruin. It had a roof then. We were not a very quiet wedding."
+	person WOMAN_3#p4 @43,34, faces up
+		before kofu bested: "The gate is blocked with carts, and behind it is my sister with the soup. I can SMELL it."
+		then: "The soup was worth waiting for. Three days! It was very thick."
+	trainer IRMA BUG_CATCHER @25,39, faces right, sees 3
+		MASQUERAIN, VENOMOTH
+		meet "I have a net, a jar, and forty minutes until supper!"
+		beaten "Thirty-eight."
+		talk "Somebody down there by the lake shouts at night. WHO IS THE GREATEST, it shouts. Nobody dares to answer."
+	sign @lake-sign "WEST: LAKE CASSEROYA."
+	sign @medali-sign "EAST: MEDALI. IF YOU SMELL IT, YOU ARE THERE."
+	sign @moor-sign "SOUTH: THE MOOR."
+	item Dawn Stone @15,23
+	item TM Water Pulse @54,43
+	item TM Eerie Impulse @5,45
+	item TM X-Scissor @56,14
+	hidden Star Piece @9,24
+	wild grass: DITTO 24, VOLTORB 18, URSARING 14, BRELOOM 12, PINECO 10, ALTARIA 8, VIGOROTH 6, ELECTRODE 5, MONOHM 4, DIALITH 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

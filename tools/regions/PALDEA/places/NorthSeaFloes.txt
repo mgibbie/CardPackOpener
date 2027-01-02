@@ -1,0 +1,17 @@
+place North Sea Floes   kind route, ground LAYOUT_PALDEA_NORTH_SEA_FLOES, title North Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	south -> Glaseado Shore, offset 0
+	west -> North Sea West, offset 20
+	east -> North Sea East, offset 20
+	trainer GISELA HIKER @66,18, faces down, sees 2
+		AVALUGG, GLACEON
+		meet "I walked here! Over the ICE! In March! And then it was APRIL!"
+		beaten "Well, now I am staying."
+		talk "One gets used to it. One has always got ice for the drinks. One has only got ice for the drinks."
+	read @isle "Bare rock. Somebody has built a little man out of stones. He has got a stone scarf."
+	item TM Stored Power @29,19
+	item TM Brick Break @70,16
+	item TM Crunch @50,8
+	item Nugget @81,28
+	hidden Ice Stone @25,22
+	wild water: DRAGALGE 24, AVALUGG 18, VELUZA 14, GLASLUG 12, CLOYSTER 10, PELIPPER 8
+	wild rods: DRAGALGE 24, AVALUGG 18, VELUZA 14, GLASLUG 12, CLOYSTER 10

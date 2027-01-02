@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_RIVER_MOOR","spots":{"ruin":[14,28],"lake-sign":[5,12],"medali-sign":[53,28],"moor-sign":[25,44]},"doors":{},"areas":{"choke-eri-moor":[0,14,0,16],"choke-kofu-west":[59,30,59,32]},"edges":{"south":{"from":26,"to":31},"east":{"from":30,"to":32},"west":{"from":14,"to":16}}}

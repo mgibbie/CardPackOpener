@@ -18,6 +18,7 @@ import { dexMilestoneCheck, legendFaintedNotice, scriptLegendFor } from './ow_fo
 import { syncOverworldAchievements } from './ow_saves.js';
 import { KALOS_FIVE } from './ow_kalos_legends.js';
 import { ALOLA_HOME, knowsYours } from './ow_alola_legends.js';
+import { PALDEA_HOME } from './ow_paldea_legends.js';
 import { SINNOH_LEGENDS } from './ow_sinnoh.js';
 import { spent } from './ow_unova_legends.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
@@ -241,7 +242,7 @@ export function staticBattleOutcome(result, legendFlag = null, ko = null) {
 		return true;
 	}
 	if (result === 'victory') {
-		if (ko) { Story.setFlag(ko); legendFaintedNotice([...KALOS_FIVE, ...ALOLA_HOME].find(e => e.ko === ko)); }
+		if (ko) { Story.setFlag(ko); legendFaintedNotice([...KALOS_FIVE, ...ALOLA_HOME, ...PALDEA_HOME].find(e => e.ko === ko)); }
 		S.lastBattleOutcome = B_OUTCOME_WON;
 		Story.setVar('VAR_RESULT', B_OUTCOME_WON);
 		evolution.check(S.party, battle.data);

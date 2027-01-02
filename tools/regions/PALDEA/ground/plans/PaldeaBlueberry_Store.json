@@ -1,0 +1,67 @@
+{
+ "name": "PaldeaBlueberry_Store",
+ "about": "the school store: one counter, shelves of boxes",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInBlueberry",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "....mmm....",
+  "....mmm....",
+  "....mmm...."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "shelves of boxes",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "shelves of boxes",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "shelves of boxes",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "shelves of boxes",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

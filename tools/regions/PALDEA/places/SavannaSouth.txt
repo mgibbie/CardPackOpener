@@ -1,0 +1,53 @@
+place Savanna South   kind route, ground LAYOUT_PALDEA_SAVANNA_SOUTH, title Savanna Biome, music sinnoh_MUS_DPP_ROUTE228
+	north -> Savanna North, offset 20
+	west -> Canyon South, offset 0
+	door @school-gate -> Blueberry Hall@gates
+	shut @choke-carmine3-west, back right, until carmine bested four times "Two club pupils before the gateway to the canyon. WHOEVER HAS NOT GOT TWO SEALS GOES ROUND THE OUTSIDE, says the one. There is no outside, says the other."
+	person CARMINE carmine#terra @86,27, faces up, here if class two seen and not carmine told
+		"{player}! HERE! Behind the... I am not hiding. I am standing behind a BUSH."
+	scene A changed boy   once, talk to CARMINE#terra, if class two seen and not carmine told
+		CARMINE faces you
+		CARMINE "I said that I would do it WITHOUT you. I have tried. I cannot do it without you. There. Now I have said it, and you are never to mention it."
+		CARMINE "When we got back he went to his room. For three weeks. I put food down. I put NOTES down. And then he came out, and he had combed his HAIR, and he walked past me as if I were a LAMP."
+		CARMINE "The same evening he challenged the CHAMPION. And won. And the next day he had made a list of rules for the club, and the first one is: NOBODY LAUGHS WHO HAS NOT WON."
+		CARMINE "That is not him. He is afraid of TOASTERS. He apologises to DOORS. Somebody has to beat him, so that he stops thinking that winning is the... I do not know. I am not good at this. But YOU are good at the one part."
+		CARMINE "Somebody else thinks so as well. DRAYTON. He is always in the CAFETERIA. Always. Go and see him. And eat something. You look as if you had been UNDERGROUND."
+		set carmine told
+		black
+		CARMINE vanishes
+		light
+	trainer CARMELA blue-f @75,13, faces left, sees 3
+		PYROAR, ARCANINE
+		meet "Meow! That is not a cat, that is a LION, and it is hungry!"
+		beaten "The lion would like a saucer of milk."
+		talk "For CRISPIN? He sent you? All right. Here is the ONION. I have been crying since this morning, so I am glad to be rid of it."
+	trainer ROUX blue-m @40,24, faces left, sees 3
+		TORKOAL, VILEPLUME, MAGMORTAR
+		meet "I grow chillies! They grow MUCH better if one shouts at them! GROW!"
+		beaten "You shout better."
+		talk "CRISPIN wants a PEPPER? Take the small one. No. Put on a glove. No. TWO gloves."
+	trainer RILEY blue-f @18,15, faces left, sees 3
+		ALCREMIE, RABSCA
+		meet "One of my two rolls a ball, and the other one puts cream on it!"
+		beaten "The cream is off."
+		talk "We are practising for the cake competition. So far RABSCA has rolled every cake away."
+	trainer IMANI & KENZO blue-f & student-m2 @32,32 & @33,32, faces up, sees 2
+		EXEGGUTOR & DODRIO
+		meet "Five heads against one!" & "I count your head as well, so that it is fair!"
+		beaten "All five of them have got a headache." & "Mine are arguing about whose fault it was."
+		talk "We share one brain between the two of us. I have got it on Mondays." & "And it is Wednesday."
+	person blue-m#n95-19 @95,19, faces down
+		"The savanna is 24 degrees. ALWAYS. I come from a place with winters. I have brought my own ice cube."
+	person blue-f#n11-25 @11,25, faces right
+		"The sun goes out at eight. Somebody forgot once. We had Thursday for two days."
+	read @62,24 "REST STOP. SOUP, SHADE, SILENCE."
+	read @40,21 "SAVANNA PLAZA. NORTH: THE REST STOP AND THE KITCHEN. WEST: THE CANYON."
+	read @90,29 "TO THE SCHOOL."
+	item TM Fire Punch @95,36
+	item TM Ice Punch @4,35
+	item TM Reflect @56,4
+	item TM Upper Hand @12,9
+	fly @fly-landing
+	wild grass: VENOMOTH 24, SCYTHER 18, TRAPINCH 14, VULLABY 12, BLISSEY 10, PYROAR 8, SAWSBUCK 6, ELECTABUZZ 5, FENNEKIN 3, KANGALOOP 4, RAITORA 4
+	wild water: BRUXISH 24, DEWPIDER 18, LOMBRE 14, QUAGSIRE 12
+	wild rods: BRUXISH 24, DEWPIDER 18, LOMBRE 14, QUAGSIRE 12
