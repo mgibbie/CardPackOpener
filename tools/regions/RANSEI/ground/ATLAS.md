@@ -2,14 +2,17 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-151 maps, 65 under the sky and 86 inside, on 134 plans; 51 joins, 105 doors, 22 necks for 9 chokes, 57 sets.
+213 maps, 94 under the sky and 119 inside, on 189 plans; 74 joins, 147 doors, 28 necks for 11 chokes, 81 sets.
 
 ## Ways that wait for land without maps
 
 - `shoals`: RanseiReedRoadSouth, right 9 to 11, water; after `cragspur` to R49 Rainbow Shoals. the boat stage, the one gap in the reef
-- `chrysalia-stage`: RanseiChrysalia, right 12 to 14, water; after `illusio` to R47 Stack Sound. the boat stage on the E shore
-- `palisade`: RanseiThornwallWest, right 14 to 16, trodden earth; after `illusio` to R15 Thornwall Road (east of the palisade). the gate in the palisade
-- `shingens-gate`: RanseiBannerRoadWest, right 18 to 20, trodden earth; after `pugilis` to R23 Banner Road (east of SHINGEN's gate). SHINGEN's red gate
+- `quarry-gate`: RanseiStrandRoadEast, right 6 to 10, pale sand; after `None` to R26 Quarry Gate. the first cut blocks of CRAGSPUR
+- `southsand`: RanseiStrandRoadEast, down 41 to 45, pale sand; after `None` to R27 Southsand. sand that darkens
+- `cloudfoot-south`: RanseiFourWindsCross, up 2 to 6, trodden earth; after `None` to R20 Cloudfoot Road. the road N under AVIA's wall
+- `deepwood`: RanseiFourWindsCross, right 74 to 78, trodden earth; after `None` to R34 Deepwood Road. the tan rocks of the E
+- `cloudfoot-west`: RanseiMirageShoreEast, right 10 to 14, trodden earth; after `None` to R20 Cloudfoot Road. a green wall with cloud pouring down it
+- `hollow-strait`: RanseiMirageShoreWest, up 34 to 36, water; after `valora` to R48 Hollow Strait. the one gap in the reef
 
 ## Chokes
 
@@ -20,8 +23,10 @@ Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and p
 - 5 `violight`: Violight `choke-violight` (3 wide, border): a fence with current in it across the foot of the grade; Violight `choke-violight-cable` (1 wide, door): the cable car, which runs for nobody without the crest
 - 6 `chrysalia`: MulberryRoad `choke-chrysalia` (3 wide, border): YOSHIMOTO's giant ball, stuck fast between the ridge and the sea wall; Chrysalia `choke-chrysalia-stalk` (1 wide, door): the beanstalk, whose gardener lets up nobody without the crest
 - 7 `pugilis`: Ignis `choke-pugilis-north` (3 wide, border): the north gate, barred until the PUGILIS CREST; ReedRoadSouth `choke-pugilis-toll` (3 wide, border): the toll gate on the boardwalk, stakes through the water to both banks; Violight `choke-pugilis-pylon` (3 wide, border): a pylon fallen across the cut, until YOSHIHIRO's wrestlers lift it; BannerRoadWest `choke-pugilis-gate` (3 wide, border): SHINGEN's red gate, with his men on it
-- 9 `illusio`: Chrysalia `choke-illusio-stage` (3 wide, border): a chain, and KENSHIN's boats on patrol behind it; ThornwallWest `choke-illusio-palisade` (3 wide, border): the palisade, half SHINGEN's and half KENSHIN's
-- 10 `cragspur`: ReedRoadSouth `choke-cragspur-stage` (3 wide, border): a chain across the boat stage, the one gap in the reef
+- 8 `terrera`: Terrera `choke-terrera` (3 wide, border): SHINGEN's cavalry in the caravan yard, nose to tail
+- 9 `illusio`: Chrysalia `choke-illusio-stage` (3 wide, border): a chain, and KENSHIN's boats on patrol behind it; ThornwallWest `choke-illusio-palisade` (3 wide, border): the palisade, half SHINGEN's and half KENSHIN's; Terrera `choke-illusio-sand` (3 wide, border): the upper east gate, shut against the black banners; Illusio `choke-illusio-north` (3 wide, border): the north gate of white paper and iron; Illusio `choke-illusio` (3 wide, border): the gate by the lake: black banners stand outside
+- 10 `cragspur`: ReedRoadSouth `choke-cragspur-stage` (3 wide, border): a chain across the boat stage, the one gap in the reef; Terrera `choke-cragspur-strand` (3 wide, border): the lower east gate, shut until UJIYASU's crest
+- 15 `valora`: MirageShoreWest `choke-valora-strait` (3 wide, border): a chain of patrol boats across the gap in the reef
 
 ## The sets
 
@@ -41,8 +46,8 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInAurora`: the castle of AURORA inside: white plaster, pale boards, red and gold. On it: AuroraCastle_Hall, AuroraCastle_Lord.
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
 - `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
-- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank.
-- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine.
+- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank, Terrera_Shop, Terrera_Ponigiri, Terrera_Bank, Illusio_Ponigiri, Illusio_Bank.
+- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine, Terrera_GoldMine, Illusio_GoldMine.
 - `RanseiIgnis`: IGNIS: the keep of black wood and gold, the stair with the red carpet, a cone that runs over, the black bridge, olives. On it: Ignis.
 - `RanseiInIgnis`: the castle of IGNIS inside. On it: IgnisCastle_Hall, IgnisCastle_Lord.
 - `RanseiIgnisField`: the battlefield of IGNIS: a cross of black rock in a lake of lava. On it: IgnisCastle_Court, IgnisCastle_Field.
@@ -70,7 +75,7 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiSkyGarden`: the sky gardens: blocks of turf in a blue sky, ways of light between them, lamps. On it: ViolightSkyGarden, ChrysaliaSkyGarden.
 - `RanseiChrysalia`: CHRYSALIA: the violet keep, white gravel raked in rings, a pond under a red bridge, the alchemist's tent, the beanstalk. On it: Chrysalia.
 - `RanseiMulberryRoad`: the road S of CHRYSALIA: mulberries in rows, curtains of silk, the dryers' house, the giant ball. On it: MulberryRoad.
-- `RanseiThornwall`: the thorn wall: walls of bramble, a palisade half red and half white. On it: ThornwallWest.
+- `RanseiThornwall`: the thorn wall: walls of bramble, a palisade half red and half white. On it: ThornwallWest, ThornwallEast.
 - `RanseiCocoonPass`: the cocoon pass: a green notch, webs across it, a cocoon as big as a man. On it: CocoonPass.
 - `RanseiChrysaliaRavine`: the ravine of CHRYSALIA: a stream with fords in a wood of webs and cocoons. On it: ChrysaliaRavine.
 - `RanseiInChrysalia`: the castle of CHRYSALIA inside. On it: ChrysaliaCastle_Hall, ChrysaliaCastle_Lord.
@@ -84,6 +89,30 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiPugilisFarm`: the farm of PUGILIS: a field in rings, a long barn, heaps of straw with the print of a fist. On it: PugilisFarm.
 - `RanseiInPugilis`: the castle of PUGILIS inside. On it: PugilisCastle_Hall, PugilisCastle_Lord.
 - `RanseiPugilisField`: the court and the battlefield of PUGILIS: rings of sand, banks of seats, bells. On it: PugilisCastle_Court, PugilisCastle_Field.
+- `RanseiTerrera`: NOT DRAWN YET. On it: Terrera.
+- `RanseiBannerSands`: NOT DRAWN YET. On it: BannerRoadEast.
+- `RanseiTerreraPark`: NOT DRAWN YET. On it: TerreraPark.
+- `RanseiTerreraFarm`: NOT DRAWN YET. On it: TerreraFarm.
+- `RanseiCaravanRoad`: NOT DRAWN YET. On it: CaravanRoadWest, CaravanRoadEast.
+- `RanseiGreatSand`: NOT DRAWN YET. On it: GreatSandWest, GreatSandEast.
+- `RanseiStrandRoad`: NOT DRAWN YET. On it: StrandRoadWest, StrandRoadEast.
+- `RanseiInTerrera`: NOT DRAWN YET. On it: TerreraCastle_Hall, TerreraCastle_Lord.
+- `RanseiTerreraField`: NOT DRAWN YET. On it: TerreraCastle_Court, TerreraCastle_Field.
+- `RanseiInSands`: NOT DRAWN YET. On it: Terrera_Lodge, Terrera_CarpetWeaver, Terrera_Potter, Terrera_WaterKeeper, Terrera_JunkDealer, BannerRoadEast_CooksHut, TerreraFarm_DateHouse, StrandRoadEast_SingersTent.
+- `RanseiSunkenHall`: NOT DRAWN YET. On it: CaravanRoad_SunkenHall.
+- `RanseiInTower`: NOT DRAWN YET. On it: GreatSand_Tower4F, GreatSand_Tower3F, GreatSand_Tower2F, GreatSand_Tower1F.
+- `RanseiIllusio`: NOT DRAWN YET. On it: Illusio.
+- `RanseiMirrorBend`: NOT DRAWN YET. On it: MirrorBendWest, MirrorBendEast, MirrorBend_Glade.
+- `RanseiDreamersRoad`: NOT DRAWN YET. On it: DreamersRoad.
+- `RanseiMirageShore`: NOT DRAWN YET. On it: MirageShoreWest, MirageShoreEast.
+- `RanseiFourWinds`: NOT DRAWN YET. On it: FourWindsCross.
+- `RanseiStackSound`: NOT DRAWN YET. On it: StackSoundWest, StackSoundEast, StackSound_RedGate.
+- `RanseiInIllusio`: NOT DRAWN YET. On it: IllusioCastle_Hall, IllusioCastle_Lord.
+- `RanseiIllusioField`: NOT DRAWN YET. On it: IllusioCastle_Court, IllusioCastle_Field.
+- `RanseiInMist`: NOT DRAWN YET. On it: Illusio_Lodge, Illusio_DreamReader, Illusio_TwinSisters, Illusio_HeartReader, ThornwallEast_DiceHut, MirageShoreEast_PaintersHut, FourWindsCross_Inn, FourWindsCross_DiningHall.
+- `RanseiDreamRock`: NOT DRAWN YET. On it: IllusioFloatingRock.
+- `RanseiSnowSlope`: NOT DRAWN YET. On it: IllusioSnowyMountain, IllusioSnowyMountain_Summit.
+- `RanseiTideCave`: NOT DRAWN YET. On it: MirageShore_StackCave.
 
 ## Choices that are the owner's, and what stands here
 
@@ -575,10 +604,10 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### F1. CHRYSALIA
 
 - **RanseiChrysalia** (village, 40 x 40, `RanseiChrysalia`, opens after step 5). Remember: nine stone lanterns in raked white gravel. Shape: a path of stepping stones from the S gate to a pond with a red bridge, the keep N on the headland, gravel in the W and lanes in the E.
-  - joins: down to MULBERRY_ROAD, 18 to 20, offset -41, trodden earth; left to CHRYSALIA_RAVINE, 19 to 21, offset 0, trodden earth
+  - joins: down to MULBERRY_ROAD, 18 to 20, offset -41, trodden earth; left to CHRYSALIA_RAVINE, 19 to 21, offset 0, trodden earth; right to STACK_SOUND_WEST, 12 to 14, offset -21, water
   - doors: `castle-door` to CHRYSALIA_CASTLE_HALL `mat`; `lodge-door` to CHRYSALIA_LODGE `mat`; `shop-door` to CHRYSALIA_SHOP `mat`; `bank-door` to CHRYSALIA_BANK `mat`; `gold-mine-door` to CHRYSALIA_GOLD_MINE `mat`; `alchemist-door` to CHRYSALIA_ALCHEMIST `mat`; `silk-house-door` to CHRYSALIA_SILK_HOUSE `mat`; `tea-house-door` to CHRYSALIA_TEA_HOUSE `mat`; `beanstalk` to CHRYSALIA_SKY_GARDEN `way-out`
   - holds: the keep on the headland in the N; the pond with the red bridge, the path of stepping stones from the S gate; the gravel garden in the W with nine lanterns and a mulberry tree; lodge, shop, alchemist's tent, gold mine, bank, silk house, tea house in the lanes; the boat stage in the E, the beanstalk behind the keep; hidden HONEY, NUGGET
-  - spots: `choke-chrysalia-stalk`, `choke-illusio-stage`, `fly-landing`, `lodge`
+  - spots: `cart`, `choke-chrysalia-stalk`, `choke-illusio-stage`, `fly-landing`, `lodge`
 - **RanseiChrysaliaCastle_Court** (roof, 30 x 24, `RanseiChrysaliaField`, opens after step 5). Remember: white gravel raked in rings round three rocks. Shape: a walk of stepping stones over raked gravel, a pond on one side.
   - doors: `field-door` to CHRYSALIA_CASTLE_FIELD `way-in`; `hall-door` to CHRYSALIA_CASTLE_HALL `court-door`
   - holds: raked gravel, rocks, a pond
@@ -598,7 +627,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `choke-chrysalia`
   - seams: CHRYSALIA_RAVINE: the ridge, trees on top
 - **RanseiThornwallWest** (field, 74 x 30, `RanseiThornwall`, opens after step 6). Remember: a palisade half red and half white, and dice rolling through a hole in it. Shape: a way woven between walls of bramble, two dead ends, an opening S in the mountain wall.
-  - joins: left to MULBERRY_ROAD, 7 to 9, offset -10, trodden earth; down to COCOON_PASS, 50 to 54, offset 38, trodden earth
+  - joins: left to MULBERRY_ROAD, 7 to 9, offset -10, trodden earth; down to COCOON_PASS, 50 to 54, offset 38, trodden earth; right to THORNWALL_EAST, 14 to 16, offset 0, trodden earth
   - holds: walls of bramble, two dead ends with items; the opening S to the pass; the palisade at the E end; wild: grass in the bends
   - spots: `choke-illusio-palisade`
 
@@ -650,6 +679,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiCocoonPass** (field, 37 x 90, `RanseiCocoonPass`, opens after step 6). Remember: a cocoon as big as a man, and a page on guard before it. Shape: a deep green notch with three curtains of web across it, a way round each between the rocks.
   - joins: up to THORNWALL_WEST, 12 to 16, offset -38, trodden earth; down to WRESTLERS_MEADOW, 12 to 16, offset -25, trodden earth
   - holds: three curtains of web, a way round each; the great cocoon; SILVERPOWDER; hidden NET BALL x2; wild: fern
+  - seams: THORNWALL_EAST: the mountain wall
 
 ### G1. PUGILIS
 
@@ -681,13 +711,14 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiPugilisPark** (field, 40 x 40, `RanseiPugilisPark`, opens after step 6). Remember: a red beam across the whole lawn, and a slide at its end. Shape: a flat lawn cut in two by the beam, logs of three heights to climb it, a sandpit.
   - joins: down to PUGILIS, 30 to 32, offset 23, trodden earth
   - holds: the beam with its logs, a sandpit, a slide, balls; SOFT SAND; hidden MACHO BRACE; wild: grass on both sides
+  - seams: CARAVAN_ROAD_WEST: red rock, steep on both sides
 - **RanseiPugilisFarm** (field, 40 x 40, `RanseiPugilisFarm`, opens after step 6). Remember: haystacks with the print of a fist in each. Shape: a field ploughed in rings, a barn beside it, haystacks round both.
   - joins: up to BANNER_ROAD_WEST, 7 to 11, offset -17, trodden earth
   - doors: `barn-door` to PUGILIS_FARM_SLEEPING_HALL `mat`
   - holds: haystacks, log piles, the field in rings, the barn; LEPPA trees x2, CARBOS; hidden POWER WRISTBAND; wild: grass round the field
-  - seams: CHAMPIONS_MILE: a wood down to the reeds
+  - seams: CHAMPIONS_MILE: a wood down to the reeds; TERRERA_PARK: pines, then a dune
 - **RanseiBannerRoadWest** (field, 57 x 40, `RanseiBannerRoad`, opens after step 6). Remember: twenty banners in rows, every one of them SHINGEN's. Shape: a slalom between rows of banners to a red gate.
-  - joins: left to PUGILIS, 28 to 30, offset 20, trodden earth; down to PUGILIS_FARM, 24 to 28, offset 17, trodden earth
+  - joins: left to PUGILIS, 28 to 30, offset 20, trodden earth; down to PUGILIS_FARM, 24 to 28, offset 17, trodden earth; right to BANNER_ROAD_EAST, 18 to 20, offset 0, trodden earth
   - holds: rows of banners, low red cliffs; SHINGEN's gate; the gate of the farm in the S; wild: grass between the rows
   - spots: `choke-pugilis-gate`
 
@@ -736,3 +767,272 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiPugilis_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 6). Remember: a strongbox behind bars, and two scales that never quite agree.
   - doors: `mat` to PUGILIS `bank-door`
   - holds: counter
+
+### H1. TERRERA
+
+- **RanseiTerrera** (village, 40 x 40, `RanseiTerrera`, opens after step 7). Remember: a red tower over flat white roofs, and a pipe on legs that crosses the whole town. Shape: streets in a grid, three blocks by three, the castle square in the NE, a stepped pit in the SE.
+  - joins: left to BANNER_ROAD_EAST, 28 to 30, offset 9, pale sand; down to TERRERA_FARM, 19 to 21, offset 0, pale sand; up to CARAVAN_ROAD_EAST, 10 to 12, offset -48, pale sand; right to GREAT_SAND_WEST, 8 to 10, offset -50, pale sand; right to STRAND_ROAD_WEST, 30 to 32, offset 26, pale sand
+  - doors: `castle-door` to TERRERA_CASTLE_HALL `mat`; `lodge-door` to TERRERA_LODGE `mat`; `shop-door` to TERRERA_SHOP `mat`; `ponigiri-door` to TERRERA_PONIGIRI `mat`; `bank-door` to TERRERA_BANK `mat`; `gold-mine-door` to TERRERA_GOLD_MINE `mat`; `carpet-weaver-door` to TERRERA_CARPET_WEAVER `mat`; `potter-door` to TERRERA_POTTER `mat`; `water-keeper-door` to TERRERA_WATER_KEEPER `mat`; `junk-dealer-door` to TERRERA_JUNK_DEALER `mat`
+  - holds: the castle square in the NE; the pipe on legs from W to E on row 14; three blocks by three of flat white houses: lodge, shop, rice-ball shop, bank, weaver, potter, water-keeper, junk dealer; the stepped pit with the gold mine in the SE, the sundial; SOFT SAND, RED SHARD, RARE CANDY; hidden NUGGET
+  - spots: `cart`, `choke-cragspur-strand`, `choke-illusio-sand`, `choke-terrera`, `fly-landing`, `lodge`
+- **RanseiTerreraCastle_Court** (roof, 30 x 24, `RanseiTerreraField`, opens after step 7). Remember: clipped hedges round a white square, and a lion drawn in black on the wall. Shape: a white square in four parts between clipped hedges, a cross of ways.
+  - doors: `field-door` to TERRERA_CASTLE_FIELD `way-in`; `hall-door` to TERRERA_CASTLE_HALL `court-door`
+  - holds: hedges, four squares
+- **RanseiTerreraCastle_Field** (roof, 32 x 28, `RanseiTerreraField`, opens after step 7). Remember: three towers with banners, and lifts that go up while the others go down. Shape: sand from wall to wall, three towers in a triangle, two oases.
+  - doors: `lord-door` to TERRERA_CASTLE_LORD `mat`; `way-in` to TERRERA_CASTLE_COURT `field-door`
+  - holds: three towers with banners, two oases
+- **RanseiTerreraPark** (field, 40 x 40, `RanseiTerreraPark`, opens after step 7). Remember: a red beam that comes out of the dunes twice. Shape: a playground half under three dunes, a hollow between them.
+  - joins: up to BANNER_ROAD_EAST, 16 to 20, offset 0, pale sand
+  - holds: the beam that comes out of the dunes twice, a stone slide, blocks; SMOOTH ROCK; hidden HEART SCALE, BLACKGLASSES; wild: sand
+  - seams: PUGILIS_FARM: pines, then a dune; TERRERA_FARM: a long dune
+- **RanseiTerreraFarm** (field, 40 x 40, `RanseiTerreraFarm`, opens after step 7). Remember: melons under nets, and date palms with their feet in the water. Shape: an oasis in the middle, channels from it like the fingers of a hand, dry canals in the S.
+  - joins: up to TERRERA, 19 to 21, offset 0, pale sand
+  - doors: `date-door` to TERRERA_FARM_DATE_HOUSE `mat`
+  - holds: the oasis, channels, melon fields, date palms, the date house; two SITRUS BERRY, MAX ETHER; hidden STARDUST, HARD STONE; wild: grass by the water
+  - seams: BANNER_ROAD_EAST: palms on a dune; STRAND_ROAD_WEST: the town wall, and palms; TERRERA_PARK: a long dune
+
+### H2. the pass and the road of banners
+
+- **RanseiCaravanRoadWest** (field, 72 x 50, `RanseiCaravanRoad`, opens after step 8). Remember: wheel ruts as deep as a knee through a pass of red rock. Shape: a rock pass from the NW that opens on the first dunes, a well at its mouth.
+  - joins: right to CARAVAN_ROAD_EAST, 26 to 30, offset 0, pale sand; up to THORNWALL_EAST, 1 to 5, offset -46, trodden earth
+  - holds: the rock pass, ruts, the well; MAX REVIVE; hidden STARDUST; wild: sand
+  - seams: PUGILIS_PARK: red rock, steep on both sides
+- **RanseiBannerRoadEast** (field, 40 x 40, `RanseiBannerSands`, opens after step 7). Remember: a stone where two armies once stopped because it was dinner time. Shape: meadow that thins to sand, twenty more banners, a fork round one big stone.
+  - joins: left to BANNER_ROAD_WEST, 18 to 20, offset 0, trodden earth; right to TERRERA, 19 to 21, offset -9, pale sand; down to TERRERA_PARK, 16 to 20, offset 0, pale sand
+  - doors: `cooks-door` to BANNER_ROAD_EAST_COOKS_HUT `mat`
+  - holds: twenty banners in rows; the dinner stone and the cook's hut; SOFT SAND, HYPER POTION; hidden NUGGET; wild: grass in the W, sand in the E
+  - seams: TERRERA_FARM: palms on a dune
+
+### H7. the rooms of TERRERA
+
+- **RanseiTerreraCastle_Hall** (hall, 15 x 14, `RanseiInTerrera`, opens after step 7). Remember: a gate hall with the colours of TERRERA hung from its beams, a statue at either hand.
+  - doors: `court-door` to TERRERA_CASTLE_COURT `hall-door`; `mat` to TERRERA `castle-door`
+  - holds: guards, the lion, the door to the court
+- **RanseiTerreraCastle_Lord** (hall, 15 x 12, `RanseiInTerrera`, opens after step 7). Remember: a fan of iron on the wall, as big as a door.
+  - doors: `mat` to TERRERA_CASTLE_FIELD `lord-door`
+  - holds: the dais, the iron fan
+  - spots: `lord`
+- **RanseiTerrera_Lodge** (house, 15 x 10, `RanseiInSands`, opens after step 7). Remember: a cool dark room with a pool in the floor.
+  - doors: `mat` to TERRERA `lodge-door`
+  - holds: counter, pool, PC
+- **RanseiTerrera_CarpetWeaver** (house, 11 x 9, `RanseiInSands`, opens after step 7). Remember: carpets up to the ceiling, and a MEOWTH asleep in the seventh.
+  - doors: `mat` to TERRERA `carpet-weaver-door`
+  - holds: carpets, a loom
+- **RanseiTerrera_Potter** (house, 11 x 9, `RanseiInSands`, opens after step 7). Remember: one wheel, one kiln, and ninety pots that did not come out.
+  - doors: `mat` to TERRERA `potter-door`
+  - holds: wheel, kiln, pots
+- **RanseiTerrera_WaterKeeper** (house, 9 x 8, `RanseiInSands`, opens after step 7). Remember: the end of the great pipe, with a brass tap on it.
+  - doors: `mat` to TERRERA `water-keeper-door`
+  - holds: the pipe, the tap
+- **RanseiTerrera_JunkDealer** (house, 11 x 9, `RanseiInSands`, opens after step 7). Remember: a heap of things nobody knows the use of, each with its price.
+  - doors: `mat` to TERRERA `junk-dealer-door`
+  - holds: a heap, a counter
+
+### H8. three rooms in the sand
+
+- **RanseiBannerRoadEast_CooksHut** (house, 9 x 8, `RanseiInSands`, opens after step 7). Remember: a pot that fed two armies, and the spoon to go with it.
+  - doors: `mat` to BANNER_ROAD_EAST `cooks-door`
+  - holds: the pot
+- **RanseiTerreraFarm_DateHouse** (house, 11 x 9, `RanseiInSands`, opens after step 7). Remember: dates on strings like curtains.
+  - doors: `mat` to TERRERA_FARM `date-door`
+  - holds: dates on strings
+- **RanseiStrandRoadEast_SingersTent** (house, 11 x 9, `RanseiInSands`, opens after step 10). Remember: carpets on sand, a lute, and a jar of cold water.
+  - doors: `mat` to STRAND_ROAD_EAST `tent-door`
+  - holds: carpets, a lute, a jar
+
+### H9. the shops of the middle
+
+- **RanseiTerrera_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 7). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to TERRERA `shop-door`
+  - holds: counter
+- **RanseiTerrera_Ponigiri** (house, 11 x 9, `RanseiInShops`, opens after step 7). Remember: a rice ball as big as a child under a glass bell.
+  - doors: `mat` to TERRERA `ponigiri-door`
+  - holds: counter
+- **RanseiTerrera_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 7). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to TERRERA `bank-door`
+  - holds: counter
+- **RanseiTerrera_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 7). Remember: rails that end before three cracked walls.
+  - doors: `mat` to TERRERA `gold-mine-door`
+  - holds: rails, three walls
+- **RanseiIllusio_Ponigiri** (house, 11 x 9, `RanseiInShops`, opens after step 8). Remember: a rice ball as big as a child under a glass bell.
+  - doors: `mat` to ILLUSIO `ponigiri-door`
+  - holds: counter
+- **RanseiIllusio_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 8). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to ILLUSIO `bank-door`
+  - holds: counter
+- **RanseiIllusio_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 8). Remember: rails that end before three cracked walls.
+  - doors: `mat` to ILLUSIO `gold-mine-door`
+  - holds: rails, three walls
+
+### H3. the street of pillars
+
+- **RanseiCaravanRoadEast** (field, 72 x 50, `RanseiCaravanRoad`, opens after step 8). Remember: two rows of broken pillars, and a funnel in the sand between them. Shape: a street of pillars from W to E, three funnels of quicksand beside it, a yard with three wells before the town.
+  - joins: down to TERRERA, 58 to 60, offset 48, pale sand; left to CARAVAN_ROAD_WEST, 26 to 30, offset 0, pale sand
+  - doors: `funnel` to CARAVAN_ROAD_SUNKEN_HALL `way-out`
+  - holds: two rows of pillars, three funnels, the yard with three wells; RARE ANTIQUE, SMOOTH ROCK; hidden STARDUST x2; wild: sand
+- **RanseiCaravanRoad_SunkenHall** (cave, 20 x 15, `RanseiSunkenHall`, opens after step 8). Remember: the first seventeen lords in paint on one wall.
+  - doors: `way-out` to CARAVAN_ROAD_EAST `funnel`
+  - holds: wall pictures, pillars; RED SHARD; wild: the floor
+
+### I1. ILLUSIO
+
+- **RanseiIllusio** (village, 40 x 40, `RanseiIllusio`, opens after step 8). Remember: a castle that hangs on crystals, and its reflection with one room too many. Shape: three shelves of rock, a lake in the SE, the lower hamlet W and the upper hamlet N.
+  - joins: left to MIRROR_BEND_EAST, 18 to 22, offset 0, trodden earth; up to MIRAGE_SHORE_WEST, 6 to 8, offset -56, trodden earth; right to DREAMERS_ROAD, 28 to 30, offset 16, trodden earth
+  - doors: `castle-door` to ILLUSIO_CASTLE_HALL `mat`; `lodge-door` to ILLUSIO_LODGE `mat`; `ponigiri-door` to ILLUSIO_PONIGIRI `mat`; `bank-door` to ILLUSIO_BANK `mat`; `gold-mine-door` to ILLUSIO_GOLD_MINE `mat`; `dream-reader-door` to ILLUSIO_DREAM_READER `mat`; `twins-door` to ILLUSIO_TWIN_SISTERS `mat`; `heart-reader-door` to ILLUSIO_HEART_READER `mat`; `pink-plate` to ILLUSIO_FLOATING_ROCK `way-out`; `mountain-stair` to ILLUSIO_SNOWY_MOUNTAIN `way-out`
+  - holds: the castle on crystals in the NE; the lake, the great tree, the pink plate; lower hamlet: lodge, rice-ball shop, bank; upper hamlet: dream reader, twin sisters, the gold mine; the stair to the mountain; MOON STONE; hidden TWISTEDSPOON, DAWN STONE
+  - spots: `choke-illusio`, `choke-illusio-north`, `fly-landing`, `lodge`
+  - seams: MIRAGE_SHORE_EAST: the rock the castle hangs on
+- **RanseiIllusioCastle_Court** (roof, 30 x 24, `RanseiIllusioField`, opens after step 8). Remember: pink crystals that chime when one passes. Shape: a terrace of blue flags round a black pool.
+  - doors: `field-door` to ILLUSIO_CASTLE_FIELD `way-in`; `hall-door` to ILLUSIO_CASTLE_HALL `court-door`
+  - holds: the pool, crystals
+- **RanseiIllusioCastle_Field** (roof, 32 x 32, `RanseiIllusioField`, opens after step 8). Remember: great platforms in the air, and plates in three colours. Shape: three great platforms and five small ones, nothing under them.
+  - doors: `lord-door` to ILLUSIO_CASTLE_LORD `mat`; `way-in` to ILLUSIO_CASTLE_COURT `field-door`
+  - holds: platforms, plates
+- **RanseiIllusioFloatingRock** (roof, 32 x 32, `RanseiDreamRock`, opens after step 8). Remember: a tall statue on a slab that no plate shows. Shape: seven slabs in a ring, an eighth in the middle, violet mist.
+  - doors: `way-out` to ILLUSIO `pink-plate`
+  - holds: seven slabs round an eighth; ODD INCENSE, KING'S ROCK; wild: the slabs
+- **RanseiIllusioSnowyMountain** (roof, 30 x 40, `RanseiSnowSlope`, opens after step 8). Remember: crystals that glow under the snow. Shape: a zigzag of four legs, a frozen stream straight down through all of them.
+  - doors: `summit-stair` to ILLUSIO_SNOWY_MOUNTAIN_SUMMIT `way-down`; `way-out` to ILLUSIO `mountain-stair`
+  - holds: four legs, the frozen stream, crystals; ICY ROCK, NEVERMELTICE; wild: snow
+- **RanseiIllusioSnowyMountain_Summit** (roof, 20 x 15, `RanseiSnowSlope`, opens after step 8). Remember: a bell with a CHINGLING in it. Shape: one round top, white on every side.
+  - doors: `way-down` to ILLUSIO_SNOWY_MOUNTAIN `summit-stair`
+  - holds: the bell in its shrine; hidden STAR PIECE; wild: snow
+
+### I2. to the mirrors
+
+- **RanseiThornwallEast** (field, 54 x 30, `RanseiThornwall`, opens after step 8). Remember: the other side of the palisade, where the dice are kept. Shape: brambles in two long combs, the way between them, an opening S in the corner.
+  - joins: left to THORNWALL_WEST, 14 to 16, offset 0, trodden earth; right to MIRROR_BEND_WEST, 7 to 11, offset -45, trodden earth; down to CARAVAN_ROAD_WEST, 47 to 51, offset 46, trodden earth
+  - doors: `dice-door` to THORNWALL_EAST_DICE_HUT `mat`
+  - holds: bramble walls, the palisade in the W, the dice hut; ULTRA BALL x2, FULL HEAL; hidden METAL COAT; wild: grass
+  - seams: COCOON_PASS: the mountain wall
+- **RanseiMirrorBendWest** (field, 45 x 60, `RanseiMirrorBend`, opens after step 8). Remember: ponds so still that one sees the clouds in them twice. Shape: two ways that part at the landing, teal cones between them.
+  - joins: left to THORNWALL_EAST, 52 to 56, offset 45, trodden earth; left to STACK_SOUND_EAST, 6 to 10, offset -26, water; right to MIRROR_BEND_EAST, 26 to 30, offset 0, trodden earth
+  - holds: the landing, still ponds, teal cones; SUPER REPEL; hidden STAR PIECE; wild: grass
+  - seams: MIRAGE_SHORE_WEST: teal cones
+- **RanseiMirrorBend_Glade** (roof, 15 x 10, `RanseiMirrorBend`, opens after step 8). Remember: a boy who copies every step the other way round. Shape: one pond, one tree, one way out.
+  - doors: `way-out` to MIRROR_BEND_EAST `reflected-bridge`
+  - holds: the pond, DAWN STONE
+
+### I3. mirrors and dreams
+
+- **RanseiMirrorBendEast** (field, 45 x 60, `RanseiMirrorBend`, opens after step 8). Remember: a bridge that is only in the water. Shape: the two ways meet at one round pond and go up as one to the town.
+  - joins: left to MIRROR_BEND_WEST, 26 to 30, offset 0, trodden earth; right to ILLUSIO, 18 to 22, offset 0, trodden earth
+  - doors: `reflected-bridge` to MIRROR_BEND_GLADE `way-out`
+  - holds: the round pond with the bridge that is only in the water; TWISTEDSPOON; wild: grass
+  - seams: MIRAGE_SHORE_WEST: teal cones
+- **RanseiDreamersRoad** (field, 90 x 24, `RanseiDreamersRoad`, opens after step 9). Remember: stones with sleeping faces, and the last of them is awake. Shape: along a lake, over two footbridges, through three glades that look the same.
+  - joins: left to ILLUSIO, 12 to 14, offset -16, trodden earth; right to FOUR_WINDS_CROSS, 10 to 14, offset -31, trodden earth
+  - holds: the lake, two footbridges, three glades alike, sleeping stones; MENTAL HERB, ULTRA BALL; hidden MOON STONE; wild: grass
+
+### I5. the sound, W
+
+- **RanseiStackSoundWest** (field, 74 x 50, `RanseiStackSound`, opens after step 8). Remember: a red gate on top of a rock in the sea. Shape: open shallows, seven stacks, one long bar of sand.
+  - joins: left to CHRYSALIA, 33 to 35, offset 21, water; right to STACK_SOUND_EAST, 24 to 28, offset 0, water
+  - doors: `gate-steps` to STACK_SOUND_RED_GATE `way-down`
+  - holds: seven stacks, a bar, the steps to the red gate; DIVE BALL; hidden BIG PEARL; wild: water
+- **RanseiStackSound_RedGate** (roof, 10 x 10, `RanseiStackSound`, opens after step 8). Remember: both shores at once, through one red gate. Shape: the flat top of one rock.
+  - doors: `way-down` to STACK_SOUND_WEST `gate-steps`
+  - holds: the gate, WINGED BOOTS
+
+### I6. the sound, E
+
+- **RanseiStackSoundEast** (field, 74 x 50, `RanseiStackSound`, opens after step 8). Remember: a row of stacks like the back of something asleep. Shape: two lanes N and S of a row of seven stacks, two bars of sand.
+  - joins: left to STACK_SOUND_WEST, 24 to 28, offset 0, water; right to MIRROR_BEND_WEST, 32 to 36, offset 26, water
+  - holds: seven stacks in a row, two bars; PEARL, DIVE BALL x2; wild: water, sand
+
+### I8. the rooms of ILLUSIO
+
+- **RanseiIllusioCastle_Hall** (hall, 15 x 14, `RanseiInIllusio`, opens after step 8). Remember: a gate hall with the colours of ILLUSIO hung from its beams, a statue at either hand.
+  - doors: `court-door` to ILLUSIO_CASTLE_COURT `hall-door`; `mat` to ILLUSIO `castle-door`
+  - holds: guards, crystals, the door to the court
+- **RanseiIllusioCastle_Lord** (hall, 15 x 12, `RanseiInIllusio`, opens after step 8). Remember: two seats side by side, and a bow over both.
+  - doors: `mat` to ILLUSIO_CASTLE_FIELD `lord-door`
+  - holds: two seats, the bow
+  - spots: `lord`
+- **RanseiIllusio_Lodge** (house, 15 x 10, `RanseiInMist`, opens after step 8). Remember: five guests who all dreamt the same dream.
+  - doors: `mat` to ILLUSIO `lodge-door`
+  - holds: counter, beds, PC
+- **RanseiIllusio_DreamReader** (house, 11 x 9, `RanseiInMist`, opens after step 8). Remember: a ball of crystal that shows what one had for breakfast.
+  - doors: `mat` to ILLUSIO `dream-reader-door`
+  - holds: the crystal ball
+- **RanseiIllusio_TwinSisters** (house, 13 x 9, `RanseiInMist`, opens after step 8). Remember: one room, two of everything.
+  - doors: `mat` to ILLUSIO `twins-door`
+  - holds: two of everything
+- **RanseiIllusio_HeartReader** (house, 9 x 9, `RanseiInMist`, opens after step 8). Remember: a room in a tree that is older than the castle.
+  - doors: `mat` to ILLUSIO `heart-reader-door`
+  - holds: roots, a low table
+
+### I9. rooms by the road
+
+- **RanseiThornwallEast_DiceHut** (house, 9 x 8, `RanseiInMist`, opens after step 8). Remember: two dice on a drum, and who owes whom on the wall.
+  - doors: `mat` to THORNWALL_EAST `dice-door`
+  - holds: a drum, two mats
+- **RanseiMirageShoreEast_PaintersHut** (house, 9 x 8, `RanseiInMist`, opens after step 9). Remember: forty pictures of a city that is not there.
+  - doors: `mat` to MIRAGE_SHORE_EAST `painters-door`
+  - holds: pictures, an easel
+- **RanseiFourWindsCross_Inn** (house, 15 x 10, `RanseiInMist`, opens after step 9). Remember: four clocks over the desk, all of them wrong.
+  - doors: `hall-door` to FOUR_WINDS_CROSS_DINING_HALL `mat`; `mat` to FOUR_WINDS_CROSS `inn-door`
+  - holds: desk, four clocks, beds, PC
+- **RanseiFourWindsCross_DiningHall** (hall, 17 x 12, `RanseiInMist`, opens after step 9). Remember: one long table with a guest from every side of the sky.
+  - doors: `mat` to FOUR_WINDS_CROSS_INN `hall-door`
+  - holds: one long table
+
+### H4. the great sand, W
+
+- **RanseiGreatSandWest** (field, 56 x 70, `RanseiGreatSand`, opens after step 9). Remember: a line of clay jars, and the top floor of a tower. Shape: from jar to jar round two dunes, the buried tower in the N.
+  - joins: left to TERRERA, 58 to 60, offset 50, pale sand; right to GREAT_SAND_EAST, 30 to 34, offset 0, pale sand
+  - doors: `tower-window` to GREAT_SAND_TOWER_4F `way-out`
+  - holds: clay jars along the way, two dunes; the buried tower; NUGGET; hidden STARDUST; wild: sand
+- **RanseiGreatSand_Tower4F** (hall, 12 x 12, `RanseiInTower`, opens after step 9). Remember: a window one climbs in by, and sand on the sill.
+  - doors: `down` to GREAT_SAND_TOWER_3F `up`; `way-out` to GREAT_SAND_WEST `tower-window`
+  - holds: the window, a stair
+- **RanseiGreatSand_Tower3F** (hall, 12 x 12, `RanseiInTower`, opens after step 9). Remember: helmets in a row, each filled with sand.
+  - doors: `down` to GREAT_SAND_TOWER_2F `up`; `up` to GREAT_SAND_TOWER_4F `down`
+  - holds: helmets
+- **RanseiGreatSand_Tower2F** (hall, 12 x 12, `RanseiInTower`, opens after step 9). Remember: a table laid for a watch that never came down.
+  - doors: `down` to GREAT_SAND_TOWER_1F `up`; `up` to GREAT_SAND_TOWER_3F `down`
+  - holds: a laid table
+- **RanseiGreatSand_Tower1F** (hall, 12 x 12, `RanseiInTower`, opens after step 9). Remember: a map of RANSEI on the floor, drawn without borders.
+  - doors: `up` to GREAT_SAND_TOWER_2F `down`
+  - holds: the map on the floor, DRAGON SCALE
+
+### H5. the great sand, E
+
+- **RanseiGreatSandEast** (field, 55 x 70, `RanseiGreatSand`, opens after step 9). Remember: the bones of something long beside a jar with a cork in it. Shape: from jar to jar round two more dunes and up a stair of rock in the NE.
+  - joins: left to GREAT_SAND_WEST, 30 to 34, offset 0, pale sand; up to FOUR_WINDS_CROSS, 20 to 24, offset 12, pale sand
+  - holds: clay jars, two dunes, bones, a stair of rock; SOFT SAND, MAX POTION; hidden STARDUST, HARD STONE; wild: sand
+
+### I4. the mirage
+
+- **RanseiMirageShoreWest** (field, 72 x 40, `RanseiMirageShore`, opens after step 9). Remember: a far city that hangs over the bay and is not there. Shape: a beach way and a dune way side by side, a sandbar out to a stack.
+  - joins: down to ILLUSIO, 62 to 64, offset 56, trodden earth; right to MIRAGE_SHORE_EAST, 18 to 22, offset 0, pale sand
+  - doors: `stack-cave` to MIRAGE_SHORE_STACK_CAVE `way-out`
+  - holds: beach way and dune way, the sandbar, the stack with a cave; BIG PEARL, ETHER; hidden SHELL BELL; wild: grass, water
+  - spots: `choke-valora-strait`
+  - seams: MIRROR_BEND_EAST: teal cones; MIRROR_BEND_WEST: teal cones
+- **RanseiMirageShoreEast** (field, 72 x 40, `RanseiMirageShore`, opens after step 9). Remember: an easel in the sand, and every painting of the same city. Shape: the two ways cross once among teal cones and climb to a green rise in the E.
+  - joins: left to MIRAGE_SHORE_WEST, 18 to 22, offset 0, pale sand
+  - doors: `painters-door` to MIRAGE_SHORE_EAST_PAINTERS_HUT `mat`
+  - holds: the easel, the painter's hut, the rise; WAVE INCENSE; wild: grass, water
+  - seams: ILLUSIO: the rock the castle hangs on
+- **RanseiMirageShore_StackCave** (cave, 15 x 15, `RanseiTideCave`, opens after step 9). Remember: tide pools with a light in each.
+  - doors: `way-out` to MIRAGE_SHORE_WEST `stack-cave`
+  - holds: tide pools, METAL COAT; wild: the floor
+
+### I7. the cross
+
+- **RanseiFourWindsCross** (field, 44 x 90, `RanseiFourWinds`, opens after step 9). Remember: four wind towers that hum four notes. Shape: a round place with a signpost, four roads that curl into it like spokes.
+  - joins: left to DREAMERS_ROAD, 41 to 45, offset 31, trodden earth; down to GREAT_SAND_EAST, 8 to 12, offset -12, pale sand
+  - doors: `inn-door` to FOUR_WINDS_CROSS_INN `mat`
+  - holds: the round place, the signpost, four wind towers; the inn; FULL HEAL, RARE CANDY; hidden EVERSTONE; wild: grass in four quarters
+
+### H6. the strand
+
+- **RanseiStrandRoadWest** (field, 50 x 50, `RanseiStrandRoad`, opens after step 10). Remember: palms that all lean the same way. Shape: a shore road between a low dune and the open sea, rock stacks in the S.
+  - joins: left to TERRERA, 4 to 6, offset -26, pale sand; right to STRAND_ROAD_EAST, 10 to 14, offset 0, pale sand
+  - holds: palms, the beach, rock stacks; HEAT ROCK; hidden PEARL; wild: grass behind the dune, water
+  - seams: TERRERA_FARM: the town wall, and palms
+- **RanseiStrandRoadEast** (field, 50 x 50, `RanseiStrandRoad`, opens after step 10). Remember: an oasis with three tents, and a singer in the middle one. Shape: the way round an oasis, then a fork: E to the quarry, S to the black sands.
+  - joins: left to STRAND_ROAD_WEST, 10 to 14, offset 0, pale sand
+  - doors: `tent-door` to STRAND_ROAD_EAST_SINGERS_TENT `mat`
+  - holds: the oasis with three tents, the fork; FULL RESTORE; hidden PEARL; wild: sand, water

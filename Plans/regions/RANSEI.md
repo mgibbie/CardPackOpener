@@ -80,7 +80,7 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 <!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-151 maps, 65 under the sky and 86 inside, on 134 plans; 22 necks for 9 chokes. Sizes in tiles, a screen is 15 x 10.
+213 maps, 94 under the sky and 119 inside, on 189 plans; 28 necks for 11 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
 
@@ -237,9 +237,9 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Chrysalia | 40 x 40 | nine stone lanterns in raked white gravel; a path of stepping stones from the S gate to a pond with a red bridge, the keep N on the headland, gravel in the W and lanes in the E | S MulberryRoad, W ChrysaliaRavine, door ChrysaliaCastle_Hall, door Chrysalia_Lodge, door Chrysalia_Shop, door Chrysalia_Bank, door Chrysalia_GoldMine, door Chrysalia_Alchemist, door Chrysalia_SilkHouse, door Chrysalia_TeaHouse, door ChrysaliaSkyGarden | 5 | 9 `illusio` to chrysalia-stage; 6 `chrysalia` to beanstalk |
+| Chrysalia | 40 x 40 | nine stone lanterns in raked white gravel; a path of stepping stones from the S gate to a pond with a red bridge, the keep N on the headland, gravel in the W and lanes in the E | S MulberryRoad, W ChrysaliaRavine, E StackSoundWest, door ChrysaliaCastle_Hall, door Chrysalia_Lodge, door Chrysalia_Shop, door Chrysalia_Bank, door Chrysalia_GoldMine, door Chrysalia_Alchemist, door Chrysalia_SilkHouse, door Chrysalia_TeaHouse, door ChrysaliaSkyGarden | 5 | 9 `illusio` to StackSoundWest; 6 `chrysalia` to beanstalk |
 | MulberryRoad | 101 x 40 | purple silk on lines, as high as two men, for half a mile; orchards in rows with the curtains of silk set across the way, a spur N to the castle | S LanternGrade, N Chrysalia, E ThornwallWest, door MulberryRoad_DryersHouse | 5 | 6 `chrysalia` to ThornwallWest |
-| ThornwallWest | 74 x 30 | a palisade half red and half white, and dice rolling through a hole in it; a way woven between walls of bramble, two dead ends, an opening S in the mountain wall | W MulberryRoad, S CocoonPass | 6 | 9 `illusio` to palisade |
+| ThornwallWest | 74 x 30 | a palisade half red and half white, and dice rolling through a hole in it; a way woven between walls of bramble, two dead ends, an opening S in the mountain wall | W MulberryRoad, S CocoonPass, E ThornwallEast | 6 | 9 `illusio` to ThornwallEast |
 | CocoonPass | 37 x 90 | a cocoon as big as a man, and a page on guard before it; a deep green notch with three curtains of web across it, a way round each between the rocks | N ThornwallWest, S WrestlersMeadow | 6 | - |
 | ChrysaliaRavine | 40 x 40 | cocoons that sway although there is no wind; a wooded cleft with a stream that bends three times, a fall in the W, a high ledge in the N | E Chrysalia, door ChrysaliaRavine_Hollow | 5 | - |
 | ChrysaliaCastle_Hall | 15 x 14 | a gate hall with the colours of CHRYSALIA hung from its beams, a statue at either hand | door ChrysaliaCastle_Court, door Chrysalia | 5 | - |
@@ -266,7 +266,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Pugilis | 40 x 40 | a gold and white ring in a pool of blue water, and stands all round it; an oval of stands in the middle with one street round it, a causeway from the S | S ChampionsMile, W WrestlersMeadow, N PugilisPark, E BannerRoadWest, door PugilisCastle_Hall, door Pugilis_Lodge, door Pugilis_Shop, door Pugilis_GoldMine, door Pugilis_Bank, door Pugilis_Arena, door Pugilis_OldMansHouse, door Pugilis_DrumHouse, door Pugilis_Bath | 6 | - |
 | WrestlersMeadow | 90 x 40 | seven rings worn in the grass; green downs with a fork in the middle, a brook, rises to go round | W PylonGap, E Pugilis, N CocoonPass, S AshBridge | 6 | - |
 | AshBridge | 30 x 90 | a poet who lives in the middle pier and sells bad verses; one long bridge of black stone from cliff to cliff, a ledge far under it | S Ignis, N WrestlersMeadow, door AshBridge_PoetsNiche | 6 | - |
-| BannerRoadWest | 57 x 40 | twenty banners in rows, every one of them SHINGEN's; a slalom between rows of banners to a red gate | W Pugilis, S PugilisFarm | 6 | 7 `pugilis` to shingens-gate |
+| BannerRoadWest | 57 x 40 | twenty banners in rows, every one of them SHINGEN's; a slalom between rows of banners to a red gate | W Pugilis, S PugilisFarm, E BannerRoadEast | 6 | 7 `pugilis` to BannerRoadEast |
 | PugilisPark | 40 x 40 | a red beam across the whole lawn, and a slide at its end; a flat lawn cut in two by the beam, logs of three heights to climb it, a sandpit | S Pugilis | 6 | - |
 | PugilisFarm | 40 x 40 | haystacks with the print of a fist in each; a field ploughed in rings, a barn beside it, haystacks round both | N BannerRoadWest, door PugilisFarm_SleepingHall | 6 | - |
 | PugilisCastle_Hall | 15 x 14 | a gate hall with the colours of PUGILIS hung from its beams, a statue at either hand | door PugilisCastle_Court, door Pugilis | 6 | - |
@@ -283,6 +283,82 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Pugilis_Bath | 11 x 9 | a tub for twelve wrestlers, and a list of who has to scrub it | door Pugilis | 6 | - |
 | PugilisFarm_SleepingHall | 13 x 9 | four cots, and a TIMBURR who uses its log for a pillow | door PugilisFarm | 6 | - |
 | AshBridge_PoetsNiche | 8 x 8 | verses from the floor to the ceiling, all about ash | door AshBridge | 6 | - |
+
+### TERRERA
+
+31 maps, 12 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Terrera | 40 x 40 | a red tower over flat white roofs, and a pipe on legs that crosses the whole town; streets in a grid, three blocks by three, the castle square in the NE, a stepped pit in the SE | W BannerRoadEast, S TerreraFarm, N CaravanRoadEast, E GreatSandWest, E StrandRoadWest, door TerreraCastle_Hall, door Terrera_Lodge, door Terrera_Shop, door Terrera_Ponigiri, door Terrera_Bank, door Terrera_GoldMine, door Terrera_CarpetWeaver, door Terrera_Potter, door Terrera_WaterKeeper, door Terrera_JunkDealer | 7 | 8 `terrera` to CaravanRoadEast; 9 `illusio` to GreatSandWest; 10 `cragspur` to StrandRoadWest |
+| BannerRoadEast | 40 x 40 | a stone where two armies once stopped because it was dinner time; meadow that thins to sand, twenty more banners, a fork round one big stone | W BannerRoadWest, E Terrera, S TerreraPark, door BannerRoadEast_CooksHut | 7 | - |
+| TerreraPark | 40 x 40 | a red beam that comes out of the dunes twice; a playground half under three dunes, a hollow between them | N BannerRoadEast | 7 | - |
+| TerreraFarm | 40 x 40 | melons under nets, and date palms with their feet in the water; an oasis in the middle, channels from it like the fingers of a hand, dry canals in the S | N Terrera, door TerreraFarm_DateHouse | 7 | - |
+| CaravanRoadWest | 72 x 50 | wheel ruts as deep as a knee through a pass of red rock; a rock pass from the NW that opens on the first dunes, a well at its mouth | E CaravanRoadEast, N ThornwallEast | 8 | - |
+| CaravanRoadEast | 72 x 50 | two rows of broken pillars, and a funnel in the sand between them; a street of pillars from W to E, three funnels of quicksand beside it, a yard with three wells before the town | S Terrera, W CaravanRoadWest, door CaravanRoad_SunkenHall | 8 | - |
+| GreatSandWest | 56 x 70 | a line of clay jars, and the top floor of a tower; from jar to jar round two dunes, the buried tower in the N | W Terrera, E GreatSandEast, door GreatSand_Tower4F | 9 | - |
+| GreatSandEast | 55 x 70 | the bones of something long beside a jar with a cork in it; from jar to jar round two more dunes and up a stair of rock in the NE | W GreatSandWest, N FourWindsCross | 9 | - |
+| StrandRoadWest | 50 x 50 | palms that all lean the same way; a shore road between a low dune and the open sea, rock stacks in the S | W Terrera, E StrandRoadEast | 10 | - |
+| StrandRoadEast | 50 x 50 | an oasis with three tents, and a singer in the middle one; the way round an oasis, then a fork: E to the quarry, S to the black sands | W StrandRoadWest, door StrandRoadEast_SingersTent | 10 | - |
+| TerreraCastle_Hall | 15 x 14 | a gate hall with the colours of TERRERA hung from its beams, a statue at either hand | door TerreraCastle_Court, door Terrera | 7 | - |
+| TerreraCastle_Court | 30 x 24 | clipped hedges round a white square, and a lion drawn in black on the wall; a white square in four parts between clipped hedges, a cross of ways | door TerreraCastle_Field, door TerreraCastle_Hall | 7 | - |
+| TerreraCastle_Field | 32 x 28 | three towers with banners, and lifts that go up while the others go down; sand from wall to wall, three towers in a triangle, two oases | door TerreraCastle_Lord, door TerreraCastle_Court | 7 | - |
+| TerreraCastle_Lord | 15 x 12 | a fan of iron on the wall, as big as a door | door TerreraCastle_Field | 7 | - |
+| Terrera_Lodge | 15 x 10 | a cool dark room with a pool in the floor | door Terrera | 7 | - |
+| Terrera_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Terrera | 7 | - |
+| Terrera_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Terrera | 7 | - |
+| Terrera_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Terrera | 7 | - |
+| Terrera_GoldMine | 20 x 15 | rails that end before three cracked walls | door Terrera | 7 | - |
+| Terrera_CarpetWeaver | 11 x 9 | carpets up to the ceiling, and a MEOWTH asleep in the seventh | door Terrera | 7 | - |
+| Terrera_Potter | 11 x 9 | one wheel, one kiln, and ninety pots that did not come out | door Terrera | 7 | - |
+| Terrera_WaterKeeper | 9 x 8 | the end of the great pipe, with a brass tap on it | door Terrera | 7 | - |
+| Terrera_JunkDealer | 11 x 9 | a heap of things nobody knows the use of, each with its price | door Terrera | 7 | - |
+| BannerRoadEast_CooksHut | 9 x 8 | a pot that fed two armies, and the spoon to go with it | door BannerRoadEast | 7 | - |
+| TerreraFarm_DateHouse | 11 x 9 | dates on strings like curtains | door TerreraFarm | 7 | - |
+| StrandRoadEast_SingersTent | 11 x 9 | carpets on sand, a lute, and a jar of cold water | door StrandRoadEast | 10 | - |
+| CaravanRoad_SunkenHall | 20 x 15 | the first seventeen lords in paint on one wall | door CaravanRoadEast | 8 | - |
+| GreatSand_Tower4F | 12 x 12 | a window one climbs in by, and sand on the sill | door GreatSand_Tower3F, door GreatSandWest | 9 | - |
+| GreatSand_Tower3F | 12 x 12 | helmets in a row, each filled with sand | door GreatSand_Tower2F, door GreatSand_Tower4F | 9 | - |
+| GreatSand_Tower2F | 12 x 12 | a table laid for a watch that never came down | door GreatSand_Tower1F, door GreatSand_Tower3F | 9 | - |
+| GreatSand_Tower1F | 12 x 12 | a map of RANSEI on the floor, drawn without borders | door GreatSand_Tower2F | 9 | - |
+
+### ILLUSIO
+
+31 maps, 17 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Illusio | 40 x 40 | a castle that hangs on crystals, and its reflection with one room too many; three shelves of rock, a lake in the SE, the lower hamlet W and the upper hamlet N | W MirrorBendEast, N MirageShoreWest, E DreamersRoad, door IllusioCastle_Hall, door Illusio_Lodge, door Illusio_Ponigiri, door Illusio_Bank, door Illusio_GoldMine, door Illusio_DreamReader, door Illusio_TwinSisters, door Illusio_HeartReader, door IllusioFloatingRock, door IllusioSnowyMountain | 8 | 9 `illusio` to MirageShoreWest; 9 `illusio` to DreamersRoad |
+| ThornwallEast | 54 x 30 | the other side of the palisade, where the dice are kept; brambles in two long combs, the way between them, an opening S in the corner | W ThornwallWest, E MirrorBendWest, S CaravanRoadWest, door ThornwallEast_DiceHut | 8 | - |
+| MirrorBendWest | 45 x 60 | ponds so still that one sees the clouds in them twice; two ways that part at the landing, teal cones between them | W ThornwallEast, W StackSoundEast, E MirrorBendEast | 8 | - |
+| MirrorBendEast | 45 x 60 | a bridge that is only in the water; the two ways meet at one round pond and go up as one to the town | W MirrorBendWest, E Illusio, door MirrorBend_Glade | 8 | - |
+| DreamersRoad | 90 x 24 | stones with sleeping faces, and the last of them is awake; along a lake, over two footbridges, through three glades that look the same | W Illusio, E FourWindsCross | 9 | - |
+| MirageShoreWest | 72 x 40 | a far city that hangs over the bay and is not there; a beach way and a dune way side by side, a sandbar out to a stack | S Illusio, E MirageShoreEast, door MirageShore_StackCave | 9 | 15 `valora` to hollow-strait |
+| MirageShoreEast | 72 x 40 | an easel in the sand, and every painting of the same city; the two ways cross once among teal cones and climb to a green rise in the E | W MirageShoreWest, door MirageShoreEast_PaintersHut | 9 | - |
+| FourWindsCross | 44 x 90 | four wind towers that hum four notes; a round place with a signpost, four roads that curl into it like spokes | W DreamersRoad, S GreatSandEast, door FourWindsCross_Inn | 9 | - |
+| StackSoundWest | 74 x 50 | a red gate on top of a rock in the sea; open shallows, seven stacks, one long bar of sand | W Chrysalia, E StackSoundEast, door StackSound_RedGate | 8 | - |
+| StackSoundEast | 74 x 50 | a row of stacks like the back of something asleep; two lanes N and S of a row of seven stacks, two bars of sand | W StackSoundWest, E MirrorBendWest | 8 | - |
+| IllusioCastle_Hall | 15 x 14 | a gate hall with the colours of ILLUSIO hung from its beams, a statue at either hand | door IllusioCastle_Court, door Illusio | 8 | - |
+| IllusioCastle_Court | 30 x 24 | pink crystals that chime when one passes; a terrace of blue flags round a black pool | door IllusioCastle_Field, door IllusioCastle_Hall | 8 | - |
+| IllusioCastle_Field | 32 x 32 | great platforms in the air, and plates in three colours; three great platforms and five small ones, nothing under them | door IllusioCastle_Lord, door IllusioCastle_Court | 8 | - |
+| IllusioCastle_Lord | 15 x 12 | two seats side by side, and a bow over both | door IllusioCastle_Field | 8 | - |
+| Illusio_Lodge | 15 x 10 | five guests who all dreamt the same dream | door Illusio | 8 | - |
+| Illusio_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Illusio | 8 | - |
+| Illusio_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Illusio | 8 | - |
+| Illusio_GoldMine | 20 x 15 | rails that end before three cracked walls | door Illusio | 8 | - |
+| Illusio_DreamReader | 11 x 9 | a ball of crystal that shows what one had for breakfast | door Illusio | 8 | - |
+| Illusio_TwinSisters | 13 x 9 | one room, two of everything | door Illusio | 8 | - |
+| Illusio_HeartReader | 9 x 9 | a room in a tree that is older than the castle | door Illusio | 8 | - |
+| IllusioFloatingRock | 32 x 32 | a tall statue on a slab that no plate shows; seven slabs in a ring, an eighth in the middle, violet mist | door Illusio | 8 | - |
+| IllusioSnowyMountain | 30 x 40 | crystals that glow under the snow; a zigzag of four legs, a frozen stream straight down through all of them | door IllusioSnowyMountain_Summit, door Illusio | 8 | - |
+| IllusioSnowyMountain_Summit | 20 x 15 | a bell with a CHINGLING in it; one round top, white on every side | door IllusioSnowyMountain | 8 | - |
+| ThornwallEast_DiceHut | 9 x 8 | two dice on a drum, and who owes whom on the wall | door ThornwallEast | 8 | - |
+| MirrorBend_Glade | 15 x 10 | a boy who copies every step the other way round; one pond, one tree, one way out | door MirrorBendEast | 8 | - |
+| MirageShoreEast_PaintersHut | 9 x 8 | forty pictures of a city that is not there | door MirageShoreEast | 9 | - |
+| MirageShore_StackCave | 15 x 15 | tide pools with a light in each | door MirageShoreWest | 9 | - |
+| StackSound_RedGate | 10 x 10 | both shores at once, through one red gate; the flat top of one rock | door StackSoundWest | 8 | - |
+| FourWindsCross_Inn | 15 x 10 | four clocks over the desk, all of them wrong | door FourWindsCross_DiningHall, door FourWindsCross | 9 | - |
+| FourWindsCross_DiningHall | 17 x 12 | one long table with a guest from every side of the sky | door FourWindsCross_Inn | 9 | - |
 
 ### Choices that are the owner's
 

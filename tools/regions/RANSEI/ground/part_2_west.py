@@ -119,7 +119,6 @@ own('AshBridge', P, 'PoetsNiche', 'house', 8, 8, 'InWest', 'verses from the floo
 
 later('ViolightFloatingRock', 'Expanse of Ideals', 'tower', 'the last slab opens')
 
-later('Chrysalia', 'Terrera', 'terrera', 'SHINGEN\'s cart stands at the gate and goes there and back')
 seam('AshBridge', 'ChampionsMile', 'cliffs, and deep water under the bridge')
 seam('ChrysaliaRavine', 'MulberryRoad', 'the ridge, trees on top')
 seam('PugilisFarm', 'ChampionsMile', 'a wood down to the reeds')
