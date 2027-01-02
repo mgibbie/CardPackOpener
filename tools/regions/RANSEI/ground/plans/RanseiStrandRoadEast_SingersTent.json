@@ -1,0 +1,76 @@
+{
+ "name": "RanseiStrandRoadEast_SingersTent",
+ "about": "the tent at the oasis: carpets on sand, a lute",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSands",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "..mmmmmmm..",
+  "..mmmmmmm..",
+  "..mmmmmmm..",
+  "..mmmmmmm..",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "table with a lute",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "red carpet on the wall",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "blue carpet on the wall",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

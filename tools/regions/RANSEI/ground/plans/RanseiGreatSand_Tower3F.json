@@ -1,0 +1,75 @@
+{
+ "name": "RanseiGreatSand_Tower3F",
+ "about": "helmets in a row, each filled with sand",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInTower",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWW",
+  "WWWWWWWWWWWW",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............"
+ ],
+ "stamps": [
+  {
+   "what": "stair up",
+   "x": 8,
+   "y": 4,
+   "name": "up"
+  },
+  {
+   "what": "stair down",
+   "x": 2,
+   "y": 4,
+   "name": "down"
+  },
+  {
+   "what": "helmet on a stand",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "what": "helmet on a stand",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "helmet on a stand",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "helmet on a stand",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "what": "helmet on a stand",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "what": "spears",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 6,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

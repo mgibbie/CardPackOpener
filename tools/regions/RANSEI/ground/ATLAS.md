@@ -89,18 +89,18 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiPugilisFarm`: the farm of PUGILIS: a field in rings, a long barn, heaps of straw with the print of a fist. On it: PugilisFarm.
 - `RanseiInPugilis`: the castle of PUGILIS inside. On it: PugilisCastle_Hall, PugilisCastle_Lord.
 - `RanseiPugilisField`: the court and the battlefield of PUGILIS: rings of sand, banks of seats, bells. On it: PugilisCastle_Court, PugilisCastle_Field.
-- `RanseiTerrera`: NOT DRAWN YET. On it: Terrera.
-- `RanseiBannerSands`: NOT DRAWN YET. On it: BannerRoadEast.
-- `RanseiTerreraPark`: NOT DRAWN YET. On it: TerreraPark.
-- `RanseiTerreraFarm`: NOT DRAWN YET. On it: TerreraFarm.
-- `RanseiCaravanRoad`: NOT DRAWN YET. On it: CaravanRoadWest, CaravanRoadEast.
-- `RanseiGreatSand`: NOT DRAWN YET. On it: GreatSandWest, GreatSandEast.
-- `RanseiStrandRoad`: NOT DRAWN YET. On it: StrandRoadWest, StrandRoadEast.
-- `RanseiInTerrera`: NOT DRAWN YET. On it: TerreraCastle_Hall, TerreraCastle_Lord.
-- `RanseiTerreraField`: NOT DRAWN YET. On it: TerreraCastle_Court, TerreraCastle_Field.
-- `RanseiInSands`: NOT DRAWN YET. On it: Terrera_Lodge, Terrera_CarpetWeaver, Terrera_Potter, Terrera_WaterKeeper, Terrera_JunkDealer, BannerRoadEast_CooksHut, TerreraFarm_DateHouse, StrandRoadEast_SingersTent.
-- `RanseiSunkenHall`: NOT DRAWN YET. On it: CaravanRoad_SunkenHall.
-- `RanseiInTower`: NOT DRAWN YET. On it: GreatSand_Tower4F, GreatSand_Tower3F, GreatSand_Tower2F, GreatSand_Tower1F.
+- `RanseiTerrera`: TERRERA: the red tower, white houses with flat roofs, the great pipe on its legs, a sundial, a pit with trays of ore. On it: Terrera.
+- `RanseiBannerSands`: the road of banners where the meadow thins to sand: the dinner stone, the cook's hut. On it: BannerRoadEast.
+- `RanseiTerreraPark`: the park of TERRERA half under the dunes: a red beam, a slide, blocks. On it: TerreraPark.
+- `RanseiTerreraFarm`: the farm of TERRERA: an oasis, channels, melons under nets, date palms. On it: TerreraFarm.
+- `RanseiCaravanRoad`: the caravan road: a pass of red rock, a street of broken pillars, funnels of quicksand, wells. On it: CaravanRoadWest, CaravanRoadEast.
+- `RanseiGreatSand`: the great sand: clay jars along the way, a tower buried to its top floor, bones, cactus. On it: GreatSandWest, GreatSandEast.
+- `RanseiStrandRoad`: the strand: palms, an oasis with three tents, the sea with its stacks. On it: StrandRoadWest, StrandRoadEast.
+- `RanseiInTerrera`: the castle of TERRERA inside. On it: TerreraCastle_Hall, TerreraCastle_Lord.
+- `RanseiTerreraField`: the court with clipped hedges and the battlefield with three banner towers of TERRERA. On it: TerreraCastle_Court, TerreraCastle_Field.
+- `RanseiInSands`: homes of the sands: carpets, a potter's kiln, the end of the pipe, dates on strings. On it: Terrera_Lodge, Terrera_CarpetWeaver, Terrera_Potter, Terrera_WaterKeeper, Terrera_JunkDealer, BannerRoadEast_CooksHut, TerreraFarm_DateHouse, StrandRoadEast_SingersTent.
+- `RanseiSunkenHall`: a hall under the sand: yellow stone, pillars, jars. On it: CaravanRoad_SunkenHall.
+- `RanseiInTower`: the floors of the buried tower: helmets full of sand, a laid table, the map of RANSEI. On it: GreatSand_Tower4F, GreatSand_Tower3F, GreatSand_Tower2F, GreatSand_Tower1F.
 - `RanseiIllusio`: NOT DRAWN YET. On it: Illusio.
 - `RanseiMirrorBend`: NOT DRAWN YET. On it: MirrorBendWest, MirrorBendEast, MirrorBend_Glade.
 - `RanseiDreamersRoad`: NOT DRAWN YET. On it: DreamersRoad.

@@ -1,0 +1,81 @@
+{
+ "name": "RanseiTerreraFarm_DateHouse",
+ "about": "the date house: dates on strings like curtains",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSands",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "dates on strings",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "dates on strings",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "dates on strings",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "blue futon",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "great pan",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

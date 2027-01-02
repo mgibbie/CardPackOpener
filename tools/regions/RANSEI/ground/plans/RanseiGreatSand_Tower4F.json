@@ -1,0 +1,60 @@
+{
+ "name": "RanseiGreatSand_Tower4F",
+ "about": "the top floor of the buried tower: a window one climbs in by, sand on the sill",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInTower",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWW",
+  "WWWWWWWWWWWW",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............"
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 2,
+   "y": 11,
+   "name": "way-out"
+  },
+  {
+   "what": "stair down",
+   "x": 8,
+   "y": 4,
+   "name": "down"
+  },
+  {
+   "what": "heap of sand",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "heap of sand",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "spears",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "helmet on a stand",
+   "x": 9,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

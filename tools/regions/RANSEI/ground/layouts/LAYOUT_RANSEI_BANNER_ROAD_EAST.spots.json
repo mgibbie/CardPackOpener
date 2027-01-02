@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_BANNER_ROAD_EAST","spots":{},"doors":{"cooks-door":{"at":[[23,11]],"from":"up"}},"areas":{},"edges":{"west":{"from":18,"to":20},"east":{"from":19,"to":21},"south":{"from":16,"to":20}}}

@@ -1,0 +1,71 @@
+{
+ "name": "RanseiTerrera_CarpetWeaver",
+ "about": "the carpet weaver: carpets up to the ceiling",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSands",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "loom",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "what": "stack of carpets",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "stack of carpets",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "red carpet on the wall",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "blue carpet on the wall",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

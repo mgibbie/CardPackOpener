@@ -1,0 +1,60 @@
+{
+ "name": "RanseiTerrera_WaterKeeper",
+ "about": "the water-keeper: the end of the great pipe with a tap on it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSands",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "brass tap",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "pool in the floor",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "red carpet on the wall",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

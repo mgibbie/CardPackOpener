@@ -1,0 +1,57 @@
+{
+ "name": "RanseiCaravanRoad_SunkenHall",
+ "about": "the SUNKEN HALL: pillars that still stand, seventeen lords painted on one wall",
+ "kind": "cave",
+ "sheet": ["hoenn", "RanseiSunkenHall"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [10, 14], "name": "way-out"},
+  {"what": "whole pillar", "x": 3, "y": 6},
+  {"what": "whole pillar", "x": 15, "y": 6},
+  {"what": "broken pillar", "x": 6, "y": 9},
+  {"what": "stump of a pillar", "x": 13, "y": 10},
+  {"what": "great jar", "x": 9, "y": 5},
+  {"what": "clay jar", "x": 8, "y": 6},
+  {"what": "clay jar", "x": 11, "y": 6},
+  {"what": "pebbles", "x": 10, "y": 9},
+  {"what": "small boulder", "x": 17, "y": 11}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 16, "y": 11, "item": "RED SHARD"}
+ ],
+ "height": [
+  "                    ",
+  "                    ",
+  "                    ",
+  "    000000000000    ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "  0000000000000000  ",
+  "         000        ",
+  "         000        "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCWWWWWWWWWWWWCCCC",
+  "CCWWWWWWWWWWWWWWWWCC",
+  "CCWW............WWCC",
+  "CC................CC",
+  "CC................CC",
+  "CC................CC",
+  "CC................CC",
+  "CC................CC",
+  "CC................CC",
+  "CC................CC",
+  "CC................CC",
+  "CC................CC",
+  "CCCCCCCCC...CCCCCCCC",
+  "CCCCCCCCC...CCCCCCCC"
+ ]
+}

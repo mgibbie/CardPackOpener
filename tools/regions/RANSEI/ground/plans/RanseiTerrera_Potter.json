@@ -1,0 +1,71 @@
+{
+ "name": "RanseiTerrera_Potter",
+ "about": "the potter: one wheel, one kiln, ninety pots",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSands",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "kiln",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "potter's wheel",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "shelf of pots",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "shelf of pots",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "blue cushion",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "low table",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

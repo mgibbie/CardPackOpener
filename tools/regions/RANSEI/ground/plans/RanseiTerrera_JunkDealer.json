@@ -1,0 +1,66 @@
+{
+ "name": "RanseiTerrera_JunkDealer",
+ "about": "the junk dealer: a heap of things, each with its price",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSands",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "heap of junk",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "counter",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "shelf of pots",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "stack of carpets",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "red cushion",
+   "x": 9,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

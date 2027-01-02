@@ -1,0 +1,65 @@
+{
+ "name": "RanseiBannerRoadEast_CooksHut",
+ "about": "the cook's hut: a pot that fed two armies",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInSands",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "great pan",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "shelf of pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "shelf of pots",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "red cushion",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "blue futon",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

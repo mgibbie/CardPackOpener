@@ -1,0 +1,85 @@
+{
+ "name": "RanseiGreatSand_Tower2F",
+ "about": "a table laid for a watch that never came down",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInTower",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWW",
+  "WWWWWWWWWWWW",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............"
+ ],
+ "stamps": [
+  {
+   "what": "stair up",
+   "x": 2,
+   "y": 4,
+   "name": "up"
+  },
+  {
+   "what": "stair down",
+   "x": 8,
+   "y": 4,
+   "name": "down"
+  },
+  {
+   "what": "low table",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "what": "low table",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "red cushion",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "red cushion",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "heap of sand",
+   "x": 0,
+   "y": 9
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
