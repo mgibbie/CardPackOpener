@@ -1,0 +1,36 @@
+place Glaseado East   kind route, ground LAYOUT_PALDEA_GLASEADO_EAST, title Glaseado Mountain, music sinnoh_MUS_DPP_ROUTE216
+	south -> Glaseado South, offset -50
+	west -> Glaseado Peak, offset 0
+	north -> Glaseado Shore, offset -90
+	east -> North Ledge, offset -20
+	shut @choke-ortega, back left, until ruchbah left "A toll house, pink, with turrets. The little bar is down. A slot for coins, and next to it a counter. However much you put in, it says: NOT ENOUGH."
+	trainer ALEIX student-m @20,15, faces down, sees 3
+		LOKIX, TALONFLAME
+		meet "I have been sent for WATER! Nobody said that it was MOVING!"
+		beaten "It has gone by."
+		talk "It never freezes, and nobody knows why. I have written: because it does not feel like it. I got a good mark."
+	trainer GUILLEM FISHER @28,32, faces down, sees 3
+		SLOWBRO, EELEKTROSS, KINGDRA
+		meet "I have got a bite! It is the OTHER BANK!"
+		beaten "The line has snapped. The bank is still there."
+		talk "One sees black fish in black water by not seeing them. That sounds silly. But there is always a place where one does not see anything."
+	trainer JULIO CAMPER @40,50, faces up, sees 3
+		FLAREON, BEARTIC
+		meet "The fire is going out! Say something HOT!"
+		beaten "You have said it."
+		talk "Over there they wanted a toll from me. I gave them a log. They thanked me and put up the price."
+	person BEAUTY#p4 @12,24, faces down
+		before ruchbah left: "They want money at the toll house. So I gave them my ring. Not enough, they said, and gave it back to me, and polished it."
+		then: "The boy has come round to everybody in person, in a pink coat. He said SORRY as if it were a word out of another language. But he did say it."
+	sign @shore-sign "NORTH: THE GREY SHORE."
+	sign @peak-sign "WEST: THE PEAK."
+	sign @field-sign "SOUTH: THE SNOW FIELD."
+	sign @ledge-sign "EAST: NORTH PROVINCE. TOLL. THE AMOUNT DEPENDS ON YOUR FACE."
+	item TM Flamethrower @6,34
+	item TM Fake Tears @45,25
+	item TM Earth Power @46,55
+	item TM Heavy Slam @46,5
+	hidden Nugget @21,33
+	wild grass: SNEASEL 24, CETODDLE 18, HOUNDSTONE 14, CRYOGONAL 12, ZWEILOUS 10, DELIBIRD 8, GLALIE 6, SNOM 5, DRIFBLIM 4, MISMAGIUS 4, FAFURR 4, SNOPACH 4, ALPICO 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

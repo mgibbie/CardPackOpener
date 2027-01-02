@@ -1,0 +1,32 @@
+place Mossfell River   kind route, ground LAYOUT_PALDEA_MOSSFELL_RIVER, title Mossfell Confluence, music sinnoh_MUS_DPP_ROUTE210
+	south -> Revelers Road, offset -30
+	west -> Fellhorn Gorge, offset -50
+	east -> Mossfell Waters, offset 40
+	door @ring-gate -> Masamune Bamboo@steps, open ground
+	shut @choke-hasebe, back down, until cut six "A red gate, a straw rope, and a mask with pink cheeks. Somebody has tied a bow on the rope. It is the bow of a professional."
+	trainer KAZUHIRO GENTLEMAN @20,25, faces left, sees 3
+		INDEEDEE, GREEDENT, PERSIAN
+		meet "I am on a business trip! My business is LUNCH!"
+		beaten "I shall put that down as an expense."
+		talk "My firm thinks that I am in a meeting. I am in a meeting. With this sandwich."
+	trainer KOSUKE CAMPER @28,15, faces left, sees 3
+		VIKAVOLT, GOLEM
+		meet "I am walking round the whole world! This is the SECOND country!"
+		beaten "And the second defeat. That is a good average."
+		talk "In the first one I lost to a girl who ran on the spot the whole time. She has written to me since. Nine pages."
+	trainer MINATO FISHER @20,46, faces left, sees 3
+		CRAWDAUNT, GYARADOS, WHISCASH
+		meet "Two rivers meet here! So I have got TWO rods!"
+		beaten "Both of them in a knot."
+		talk "The left river is cold and the right one is warm. I stand in the middle. Left foot, right foot."
+	person kita-old#n43-24 @43,24, faces left
+		"I moved here because of the quiet. Then I noticed that the river talks all day. Now we are both quite loud."
+	read @21,48 "SOUTH: REVELER'S ROAD. EAST: THE WATERS MEET."
+	read @20,11 "WEST: FELLHORN GORGE. HIGH WATER TO HERE. Above it a second line: NO, TO HERE."
+	item TM Body Slam @3,23
+	item TM Thief @36,9
+	item TM Aerial Ace @5,55
+	item TM Giga Drain @46,42
+	wild grass: RIOLU 24, SKWOVET 18, ARBOK 14, MASQUERAIN 12, NOIBAT 10, SENTRET 8, STANTLER 6, FLAPPLE 5, COLARVA 4
+	wild water: CHEWTLE 24, QUAGSIRE 18, BARBOACH 14, CORPHISH 12, POLIWHIRL 10, CAIMANOE 4
+	wild rods: CHEWTLE 24, QUAGSIRE 18, BARBOACH 14, CORPHISH 12, POLIWHIRL 10

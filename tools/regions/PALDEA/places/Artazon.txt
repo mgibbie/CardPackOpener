@@ -1,0 +1,101 @@
+place Artazon   kind city, ground LAYOUT_PALDEA_ARTAZON, music sinnoh_MUS_DPP_HEARTHOME
+	west -> Area Three, offset 0
+	north -> East Slopes, offset 20
+	door @gym-door -> room Gym
+	door @bakery-door -> room Bakery
+	door @deli-door -> room Deli
+	door @mart-door -> room Mart
+	door @painters-house-door -> room Painters House
+	door @gardeners-house-door -> room Gardeners House
+	badge GRASS BADGE
+	shut @choke-brassius, back down, until brassius bested "Scaffolding across the whole road, and a cloth over something large. MASTER BRASSIUS IS LOOKING FOR THE LAST LINE, says a board. ONE DOES NOT WALK THROUGH A LAST LINE."
+	leader BRASSIUS brassius @brassius, faces down, from sunflora home
+		PETILIL, SMOLIV, SUDOWOODO
+		meet "They came back. All of them. I heard them dance over the grass. Now there is only the statue that I cannot finish." "I call it SURRENDER. It is a SUNFLORA that bows down. I lay on the ground for three years, and could not get up, and a child brought me a flower. Every leaf of it is from that day." "But it lacks something. AVANT-GARDE! Show me what it lacks!"
+		beaten "THERE! That is it! Hold that! Nobody MOVE!"
+		won: badge ; give TM Trailblaze ; set brassius bested
+		talk "It did not lack anything. It was finished for months. What was lacking was somebody to tell me to stop." "It goes up beside the road to the north, where everybody can walk past. That is where it belongs."
+	person SINNOH_POKEFAN_F#p1 @33,26, faces left
+		"It is a shell, they say. I say it is an ear. It listens to what people say about it. So: VERY pretty!"
+	person OLD_MAN_1#p2 @25,24, faces right
+		before brassius bested: "The Master has been standing there since Thursday with one hand in the air. A bird has sat down on it."
+		then: "He has taken his hand down. The bird was offended."
+	person WOMAN_3#p3 @18,23, faces left
+		"Each bed has a colour, and each colour has a gardener, and we do not speak to YELLOW."
+	person MAN#p4 @47,24, faces up
+		"The MART gives a paper hat to everybody who buys something. I have got eleven potions and a hat."
+	person student-m2#p5 @28,44, faces up
+		before sunflora home: "You want to go to the GYM? First the SUNFLORA. There are six of them, somewhere in the town. They went off this morning. In a line. Holding hands."
+		then: "My own record is four SUNFLORA. Two were real sunflowers. I talked to them for ages."
+	person SINNOH_LASS#p6 @45,40, faces right
+		"I hide every day among the flowers and nobody has ever found me. ...Oh. You do not count."
+	person YOUNGSTER#p7 @17,9, faces left
+		"I have been in the maze since yesterday. I am not lost. I am LIVING here."
+	person WOMAN_1#p8 @51,12, faces down
+		before brassius bested: "My brother lives on the other side of the scaffolding. I throw him his lunch over it."
+		then: "He caught it with his face, every day. He says that he will miss it."
+	use sunflora(one, @22,18, "It stands behind the hedge and holds a leaf over its eyes. It thinks that you cannot see it.")
+	use sunflora(two, @50,36, "It stands quite stiff among the sunflowers. It is the only one with a smile.")
+	use sunflora(three, @4,28, "It is looking at itself in the pool. It straightens a petal. Then it takes your hand.")
+	use sunflora(five, @52,4, "It is standing on the lawn in the sun with its arms out. It is charging.")
+	use sunflora(six, @57,47, "It has walked as far as the town goes. It was just going to turn round anyway.")
+	person SUNFLORA SUNFLORA#four @31,7, faces down, until sun four
+		"In the heart of the maze somebody is dancing."
+	scene The dancer in the maze   once, talk to SUNFLORA#four, if not sun four
+		SUNFLORA !
+		"It does not want to go home. It puts up its leaves like a boxer."
+		battle wild SUNFLORA, no catching
+			gone: "Good. It had only wanted somebody to ask properly. It walks ahead of you, out of the maze, without going wrong once."
+			ran: "It goes on dancing. It has won, it thinks." ; end for now
+		set sun four
+		black
+		SUNFLORA vanishes
+		light
+	sign @north-sign "NORTH: EAST PROVINCE, AREA ONE."
+	sign @gym-sign "ARTAZON GYM. LEADER: BRASSIUS." "THE MASTER OF THE LIVING LINE."
+	sign @town-sign "ARTAZON." "PLEASE DO WALK ON THE ART."
+	sign @maze-sign "THE HEDGE MAZE." "IF YOU ARE READING THIS FROM THE INSIDE, YOU ARE UPSIDE DOWN."
+	item TM Poison Tail @30,9
+	item TM Skill Swap @3,37
+	item TM Fling @56,21
+	item Quick Claw @48,13
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Gym   ground LAYOUT_PALDEA_GYM
+		door @field-door -> room Pen
+		person AIDE aide-m @desk+2,1, faces down
+			before sunflora home: "The test is the same as every morning. The SUNFLORA have gone off. Six of them, all over the town. Bring them to the pen behind this house, and the MASTER will see you."
+			before brassius bested: "All six! The MASTER is out on the plaza, by the great shell. Do not say that it is PRETTY. Say anything else."
+			then: "He has been singing since you left. We did not know that he could. He cannot."
+	room Pen   ground LAYOUT_PALDEA_ARTAZON_PEN
+		person LASS_FRLG#p1 @15,10, faces left
+			before sun one and sun two and sun three and sun four and sun five and sun six: "My pen is empty! Six of them! One likes the water, one likes the maze, one likes other sunflowers. One always goes as far as the town goes. And one does not hide very well. And one just stands in the sun."
+			before sunflora home: "One, two, three, four, five... six! They are all here! They are so PLEASED with themselves!" ; give Sun Stone ; set sunflora home ; "Go to the plaza! The MASTER has heard them singing!"
+			then: "They go off every morning. I could mend the fence. But then they would not have anything to come back from."
+		person SUNFLORA SUNFLORA#p1 @7,7, wanders 1, from sunflora home
+			"It sways. You sway too. You cannot help it."
+		person SUNFLORA SUNFLORA#p2 @13,6, wanders 1, from sunflora home
+			"It offers you a place in the line."
+		person SUNFLORA SUNFLORA#p3 @10,10, wanders 1, from sunflora home
+			"It is already planning tomorrow."
+		sign @rules "THE PEN." "SIX SUNFLORA. IF THERE ARE FEWER, IT IS MORNING."
+	room Bakery   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Bread in the shape of flowers. Flowers in the shape of bread. I get muddled myself." ; sells Lava Cookie, Old Gateau, Honey 300
+	room Deli   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"Everybody in this town is an artist. Somebody has to cut the ham." ; sells Moomoo Milk, Lemonade
+	room Mart   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN#p1 @2,3, faces down
+			"Paints, potions, paper hats!" ; sells Poke Ball, Great Ball, Nest Ball, Super Potion, Full Heal, Revive, Super Repel, Miracle Seed 1000, Leaf Stone 3000, Sun Stone 3000
+	room Painters House   ground LAYOUT_PALDEA_HOME
+		person artist#n3-6 @3,6, faces down
+			"I have painted this table forty times. On the forty-first time it was somewhere else. I painted it anyway."
+	room Gardeners House   ground LAYOUT_PALDEA_HOME
+		person old_woman#n3-6 @3,6, faces down
+			"My husband talks to the roses. The roses told me what he says. We have to have a word, he and I."

@@ -1,0 +1,9 @@
+place League Cave   kind cave, ground LAYOUT_PALDEA_LEAGUE_CAVE, title League Cave, music sinnoh_MUS_DPP_MT_CORONET
+	door @top -> League@cave-mouth
+	door @way-out -> Mesagoza Stair@league-tunnel
+	person HIKER#p1 @24,22, faces left
+		before dondozo bested: "Here it goes up, and nobody has a ladder. The League does not WANT us to have a ladder. I have written to them."
+		then: "Your animal goes up there as if it were a staircase! And I have been chalking hand-holds since SPRING!"
+	read @climb-sheer-foot+2,-1 "Chalk marks: hands, feet, hands. Right at the top somebody has written: EIGHT BADGES? THEN WELCOME."
+	item PP Up @21,10
+	wild floor: YUNGOOS 24, ROOKIDEE 18, SKWOVET 14, DEERLING 12, STANTLER 10, MANKEY 8, LECHONK 6, TOEDSCOOL 5, SPARRUFF 4, CUBBUG 4

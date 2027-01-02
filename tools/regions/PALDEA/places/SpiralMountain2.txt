@@ -1,0 +1,29 @@
+place Spiral Mountain 2   kind route, ground LAYOUT_PALDEA_SPIRAL_MOUNTAIN_2, title Spiral Mountain, music sinnoh_MUS_DPP_ROUTE209
+	south -> Quarry, offset 0
+	trainer GERARD HIKER @29,36, faces left, sees 2
+		LYCANROC, SCYTHER
+		meet "Three rings! I have lost count twice!"
+		beaten "You may go on. I am starting from the bottom again."
+		talk "Each time the steps are on the other side. Whoever built that had a sense of humour and good knees."
+	trainer ESTHER CAMPER @27,26, faces right, sees 2
+		SUNFLORA, DONPHAN
+		meet "My tent has blown away! YOU are holding still, at least!"
+		beaten "You are not holding still at all."
+		talk "There it flies. The tent. It has passed this spot three times. It knows the way by now."
+	person OLD_WOMAN#p3 @30,17, faces down
+		once: "I come up here every year on the same day and say sorry to somebody. He is not here any more. But the wind is very reliable. Here, child, you have carried it up so nicely, your own weight." ; give Sharp Beak
+		then: "He always said, one day I shall fly off this hill. He was a baker. He is buried in ARTAZON."
+	trainer LIDIA PICNICKER @10,43, faces down, sees 2
+		KRICKETUNE, SWABLU
+		meet "Down here one still has one's HAT on!"
+		beaten "So. Now you have that as well."
+		talk "The hat is the tax. Everybody pays it, on the third ring."
+	sign @hill-sign "THE SNAIL. THREE RINGS." "HOLD ON TO YOUR HAT. NO, WITH YOUR HAND."
+	item TM Rock Slide @31,14
+	item TM Drill Run @45,11
+	item TM Brick Break @21,13
+	item Oval Stone @55,23
+	hidden Star Piece @15,11
+	wild grass: BRAMBLIN 24, SABLEYE 18, SILICOBRA 14, TANDEMAUS 12, VAROOM 10, LARVITAR 8, RUFFLET 6, SALANDIT 5, SHUPPET 4, GASTLY 4, MOBIPUP 4, TERRABBIT 4
+	wild water: MAGIKARP 24, PSYDUCK 18, PROTOWATT 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, PROTOWATT 4

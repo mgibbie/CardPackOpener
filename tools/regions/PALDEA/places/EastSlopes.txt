@@ -1,0 +1,57 @@
+place East Slopes   kind route, ground LAYOUT_PALDEA_EAST_SLOPES, title East Province Area One, music sinnoh_MUS_DPP_ROUTE203
+	south -> Artazon, offset -20
+	west -> East Gully, offset 10
+	east -> East Beach, offset 0
+	north -> East Shelf, offset 0
+	shut @choke-mela, back down, until schedar left "Two carts, painted red, stand across the road, and something burns in a barrel between them. Somebody has laid out sausages. They are burning as well."
+	trainer XAVIER student-m @26,20, faces left, sees 3
+		KIRLIA, NOIBAT, ZANGOOSE
+		meet "I am at the top of my class! I want to see what is BELOW it!"
+		beaten "I am below it."
+		talk "I have written down the battle and given myself a six. That is one below a five."
+	trainer JAVIER CAMPER @30,43, faces right, sees 3
+		ROTOM, SQUAWKABILLY
+		meet "You have walked past my tent! That is the same as knocking!"
+		beaten "Come in, then."
+		talk "My toaster has a ROTOM in it. It makes toast when IT feels like it."
+	person WOMAN_3#p3 @43,27, faces up
+		before brassius bested: "Have you seen a cloth, as big as a house? The MASTER has hung it up. My sheets were on the line next to it."
+		then: "The statue bows to everybody who goes by. I have started to bow back."
+	trainer ABEL HIKER @8,30, faces up, sees 3
+		GREEDENT, SKWOVET
+		meet "This slope is steeper than it looks! So am I!"
+		beaten "I have rolled down."
+		talk "Every evening from that tower I see the crater light up. Just for a moment. Like somebody striking a match."
+	trainer SAUL BLACK_BELT_FRLG @40,12, faces left, sees 3
+		RIOLU, KOMALA
+		meet "Komala and I train together! It trains LYING DOWN!"
+		beaten "It has won, you know. It did not wake up."
+		talk "I wish that I could sleep like that. I have a mortgage."
+	trainer PETRA PICNICKER @56,25, faces left, sees 3
+		FLITTLE, AZUMARILL
+		meet "My picnic! You are in my picnic!"
+		beaten "And now there is no picnic any more."
+		talk "Everybody who comes from that fort smells of smoke. But they said hello. Very loudly."
+	person CLAVELL clavell#stroll @center+3,3, faces left, here if segin left and not schedar left
+		"Ah! You do not know me. I mean, of course you do. I am on a walk. A long one. Have you by any chance seen a... a very youthful pupil, in a red cap? No? GOOD."
+	sign @gully-sign "WEST: THE GULLY. TEAM STAR. IT IS WARM THERE."
+	sign @artazon-sign "SOUTH: ARTAZON."
+	sign @bridge-sign "NORTH: EAST PROVINCE, AREA TWO. LEVINCIA."
+	sign @beach-sign "EAST: THE LONG BEACH."
+	read @tower "From the tower: behind you flowers, in front of you a town that never goes dark."
+	item TM Rain Dance @52,7
+	item TM Swift @8,36
+	item TM Tailwind @48,38
+	item TM Grassy Terrain @4,6
+	item Hyper Potion @56,45
+	hidden Nugget @33,6
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: ROOKIDEE 24, TANDEMAUS 18, TOEDSCOOL 14, LITLEO 12, BOUNSWEET 10, MURKROW 8, FLETCHINDER 6, TEDDIURSA 5, AGNITE 4, SCURLEY 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

@@ -1,0 +1,51 @@
+place Glaseado West   kind route, ground LAYOUT_PALDEA_GLASEADO_WEST, title Glaseado Mountain, music sinnoh_MUS_DPP_ROUTE216
+	south -> Medali, offset 0
+	west -> Casseroya Falls, offset 0
+	north -> Glaseado Ice Lake, offset -50
+	north-2 -> Montenevera, offset 10
+	east -> Glaseado South, offset -20
+	door @ice-cave -> Ice Cave@south
+	shut @choke-ryme-west, back left, until ryme bested "Loudspeakers as high as a house, and between them cables, cables, cables. SOUND CHECK, it says. Your hat is trembling."
+	shut @0,24..@0,26, back right, until caph left "Beyond the edge of the snow the falls are roaring. Across the way hangs a chain in blue and yellow. CAPH SQUAD. NO FISHING, NO SWIMMING, NO GIVING UP."
+	trainer MANUELA HIKER @31,30, faces right, sees 3
+		CAMERUPT, DEDENNE, VELUZA
+		meet "The GRASP! Four fingers! And the thumb is ME!"
+		beaten "The thumb has gone numb."
+		talk "They say that a giant is lying underneath. He wanted to get up once and then it began to snow."
+	trainer ROBERTO SCIENTIST @45,11, faces up, sees 3
+		JOLTEON, MAGNEZONE
+		meet "My snow gauge! You are standing on my snow gauge! How deep is it NOW?"
+		beaten "Ankle-deep. I am in it up to the neck."
+		talk "In that cave there are blue walls, and behind the walls there is light. I have asked where it comes from. My professor said: coffee break."
+	trainer MARCOS BLACK_BELT_FRLG @14,26, faces up, sees 3
+		PAWMOT, HARIYAMA
+		meet "I climb the fingers of the GRASP with my TEETH!"
+		beaten "I have lost a tooth."
+		talk "It was a milk tooth. At thirty-four. The doctor was delighted."
+	person MAN_2#p4 @38,45, faces left
+		before ryme bested: "Up there they are singing tonight, and I have got a ticket. I have had it since birth, near enough. My mother bought it."
+		then: "My ears are still whistling. In tune."
+	trainer VALERIA SINNOH_SCHOOL_KID_F @24,39, faces left, sees 3
+		ZOROARK, MISMAGIUS, TAUROS
+		meet "I am a DUNSPARCE, a tree, and a snowman! In that order!"
+		beaten "You saw through the snowman."
+		talk "ZOROARK was my teacher for a whole week. The marks got better."
+	sign @village-sign "NORTH: MONTENEVERA. CONCERT TONIGHT. EVERY NIGHT."
+	sign @cross-sign "WEST: THE GRASP. NORTH: THE ICE CAVE, MONTENEVERA. EAST: THE SNOW FIELD."
+	sign @medali-sign "SOUTH: MEDALI. THE WAY BACK TO SOUP."
+	sign @cave-sign "THE ICE CAVE. SLIPPERY. THAT IS THE WHOLE POINT."
+	sign @lake-sign "NORTH-WEST: THE LAKE THAT STANDS STILL."
+	read @grasp "Four fingers of rock, as high as towers. In the lee of the third one somebody has made a fire, once, and scratched in a name. It is too long ago to read it."
+	item TM Snowscape @6,33
+	item TM Pollen Puff @53,17
+	item TM Aura Sphere @5,54
+	item TM Metronome @55,52
+	hidden Never Melt Ice @26,31
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: GREAVARD 24, FROSLASS 18, CRABOMINABLE 14, GLACEON 12, CETITAN 10, SNEASEL 8, BERGMITE 6, GALLADE 5, PINCURCHIN 4, MISMAGIUS 4, FAFURR 4, SNOPACH 4, ALPICO 4

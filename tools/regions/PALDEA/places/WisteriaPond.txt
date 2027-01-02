@@ -1,0 +1,40 @@
+place Wisteria Pond   kind route, ground LAYOUT_PALDEA_WISTERIA_POND, title Wisteria Pond, music sinnoh_MUS_DPP_LAKE
+	north -> Wistful South, offset 0
+	person CARMINE carmine#pond @10,5, faces right, here if three awake and not wellspring held
+		"Psst! Down there! It has got the BLUE one on! It is looking at itself in the water and it thinks that it looks GOOD."
+	person MUNKIDORI MUNKIDORI#thief @munkidori, faces up, here if three awake and not wellspring held
+		"It lifts the blue mask by a finger's breadth, and smiles."
+	scene The one that laughs   once, talk to MUNKIDORI#thief, if three awake and not wellspring held
+		"It lets you come quite close. It has parted the hedge for you, you see that now. It wanted somebody to look at it."
+		"Then it touches its forehead, and your head is full of laughter that is not yours."
+		cry MUNKIDORI
+		CARMINE "It laughs in my HEAD! Get OUT of there! That is MY head! There is no ROOM in it!"
+		battle wild MUNKIDORI, boss, no catching
+			gone: "It sits down in the water. Now it is laughing at nobody."
+			ran: "You stumble back under the blossoms. The laughing follows you for a while, and then it turns round." ; end for now
+		shake
+		"It presses the mask to its face with both hands. It GROWS. The pond runs over its banks. The blossoms hang down on its shoulders like a collar."
+		heal "CARMINE: Here! Eat! My grandmother's pickles! Nobody thinks anything at ALL after those!"
+		battle wild MUNKIDORI, boss, no catching
+			gone: "Your head is quiet. It is yours again. There is not very much in it just now, but all of it is yours."
+			ran: "You stumble back under the blossoms. The laughing follows you for a while, and then it turns round." ; end for now
+		black
+		MUNKIDORI vanishes
+		light
+		"Something blue is floating on the pond, quite slowly, between the petals. The WELLSPRING MASK."
+		set wellspring held
+		CARMINE "ONE! Did you see its FACE? It looked like me after the maths test!"
+		CARMINE "The fat one is next. It went to PARADISE BARRENS. Somebody has dug a hole there, out on the west side. I can SMELL it from here."
+		black
+		CARMINE vanishes
+		light
+	standing MUNKIDORI#late @munkidori, here if wellspring held and ogerpon won
+		"It is sitting by the water again. It has not got a mask any more. It looks at its own face, and seems to be getting used to it."
+		fight, boss
+			gone: "A last giggle between the blossoms, and the pond is empty."
+			ran: "It waves. It has won something, it thinks."
+	read @14,6
+		before wonder pond: "ONE OF THE SIX WONDERS. WISTERIA POND. THE BLOSSOMS HAVE NEVER FALLEN. Ten of them fall on your shoe while you are reading." ; set wonder pond
+		then: "WISTERIA POND. ONE OF THE SIX WONDERS."
+	wild water: GOLDEEN 24, LOMBRE 18, SWANNA 14, LOTAD 12, POLIWHIRL 10, WOOPER 8, AQUALISK 4
+	wild rods: GOLDEEN 24, LOMBRE 18, SWANNA 14, LOTAD 12, POLIWHIRL 10

@@ -1,0 +1,33 @@
+place Casseroya Falls   kind route, ground LAYOUT_PALDEA_CASSEROYA_FALLS, title Casseroya Lake, music sinnoh_MUS_DPP_ROUTE225
+	south -> Casseroya Shore, offset -60
+	west -> Casseroya Islands, offset 0
+	north -> Socarrat, offset -100
+	east -> Glaseado West, offset 0
+	person BEAUTY#p1 @38,26, faces up
+		"I hold my face into the spray once a year and then I am beautiful again. It lasts until about the car park."
+	trainer AIMAR student-m @27,29, faces up, sees 3
+		SCIZOR, SLOWKING
+		meet "Three falls, and I have DRAWN all three! They will not hold still!"
+		beaten "I shall draw you instead. Hold still."
+		talk "In the middle one there is a face. I have looked at it so long that it looks like my teacher."
+	trainer RUFINO HIKER @53,30, faces up, sees 3
+		RHYPERIOR, BARRASKEWDA
+		meet "I have come over the SNOW! Under this spray it turns back to WATER! And so do I!"
+		beaten "I am quite soft now."
+		talk "That mountain up there has been sending its snow down here for ten thousand years. And what does the lake do? It DRINKS it."
+	person SINNOH_POKEFAN_F#p4 @17,12, faces up
+		"My husband is over on the other side and waves to me. I have been waving back since breakfast. I think that it is a bush."
+	person MAN_2#p5 @10,46, faces left
+		"The road goes on over the narrows, and I go on with it. I have sold fish soup in every port. Nowhere is there so much WATER in it."
+	sign @falls-sign "THE THREE FALLS." "FROM LEFT TO RIGHT: THE OLD ONE, THE OTHER ONE, AND CARLOS."
+	sign @shore-sign "SOUTH: THE LAKE SHORE."
+	sign @snow-sign "EAST: GLASEADO MOUNTAIN."
+	sign @trail-sign "NORTH: THE SOCARRAT TRAIL."
+	item TM Hurricane @64,43
+	item TM Brick Break @26,9
+	item TM Encore @5,4
+	item TM Thunder @35,45
+	hidden Mystic Water @56,21
+	wild grass: SLIGGOO 24, VENOMOTH 18, BRONZONG 14, SKUNTANK 12, GOGOAT 10, AVALUGG 8, TOXICROAK 6, DRATINI 5, HONCHKROW 4, DREDNAW 4, LUMINAY 4
+	wild water: MAGIKARP 24, PSYDUCK 18, AQUALISK 4, SNAELSTROM 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, AQUALISK 4, SNAELSTROM 4

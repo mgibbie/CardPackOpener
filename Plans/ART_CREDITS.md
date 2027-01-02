@@ -47,3 +47,9 @@ one was made from the same colours. The villagers, the GALAXY TEAM's crews, the 
 so are its page of the fly map (`tools/build_hisui_townmap.py`) and its five stars (`tools/gen_badge_art.py`).
 WYRDEER, KLEAVOR, URSALUNA, BASCULEGION, SNEASLER, OVERQWIL and ENAMORUS stand and walk in pictures cut from **PMD SpriteCollab**'s sheets
 (sprites.pmdcollab.org, CC BY-NC 4.0; each artist is named in `micasurvivor/CREDITS.md`).
+
+## Paldea's people and Pokémon
+22 of PALDEA's people walk in **POKéMON FIRE ASH**'s sheets (**Reinhartmax**), at half size; where it has no back view or no step, one was made
+from the same colours. The other 44 are our own drawings, and so are its page of the fly map (`tools/build_paldea_townmap.py`) and its eight
+badges (`tools/gen_badge_art.py`). Its 120 species stand and walk in pictures cut from **PMD SpriteCollab**'s sheets (sprites.pmdcollab.org,
+CC BY-NC 4.0; each artist is named in `micasurvivor/CREDITS.md`).

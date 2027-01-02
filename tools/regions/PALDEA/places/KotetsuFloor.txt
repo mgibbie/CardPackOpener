@@ -1,0 +1,16 @@
+place Kotetsu Floor   kind cave, ground LAYOUT_PALDEA_KOTETSU_FLOOR, title Chilling Waterhead, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Under Pool@ring
+	person KOTETSU ogre-b#kotetsu @master, faces down
+		before cut four: "HA! ...HA! ...Oh. A visitor. HA!"
+		then: "MUNECHIKA. East side of the mountain, on the cliff. A GHOST. She comes through walls. I do not go there. HA!"
+	scene The fourth cut   once, talk to KOTETSU, if cut three and not cut four
+		KOTETSU faces you
+		"He is about as high as the cave. He has to put his head on one side so that it fits in."
+		KOTETSU "SMALL? Who said SMALL? I am KOTETSU! I hit a rock every day! One THOUSAND times! That one over there was a WALL once!"
+		KOTETSU "One of the beetles is right, though. He is called HERACROSS. HA!"
+		battle KOTETSU (HERACROSS, GALLADE, CONKELDURR, KOMMOO)
+			beaten "HA! ...ha."
+		"The fourth notch. He makes it with the edge of his hand. He needs three attempts, because the plaque is so small."
+		give Rare Candy 5 "I am not allowed sweets. HA!"
+		set cut four
+		KOTETSU "NUMBER FIVE. MUNECHIKA. Up through the gate on the south side of ONI MOUNTAIN. Take a LAMP with you. Because of the GHOSTS."

@@ -1,0 +1,22 @@
+place Oni North   kind route, ground LAYOUT_PALDEA_ONI_NORTH, title Oni Mountain, music sinnoh_MUS_DPP_ROUTE210
+	west -> Infernal Pass, offset 0
+	north -> Kitakami Wilds, offset -40
+	south -> Oni South, offset 0
+	door @ring-gate -> Kunitsuna Pool@steps, open ground
+	shut @choke-okidogi-north, back down, until cornerstone held "A boulder lies in the path to the north, and under it, quite flat, a sign: BEWARE OF THE BOULDER."
+	shut @choke-raikiri, back down, until cut one "A red gate, a straw rope, a mask with icicles on its chin. It is so cold here that the rope is stiff. NUMBER TWO, somebody has burnt into the wood."
+	trainer SEIJI OLD_MAN_1 @25,27, faces right, sees 3
+		NOCTOWL, TREVENANT
+		meet "On this side of the mountain it has never been noon!"
+		beaten "And now it is evening again."
+		talk "My watch stands still here. I have got used to it. It is always time for tea."
+	trainer TAMAKI SINNOH_PSYCHIC_F @36,15, faces left, sees 3
+		BRONZONG, HATTERENE
+		meet "I felt you coming! ...For half an hour! What took you so LONG?"
+		beaten "I did not feel THAT coming."
+		talk "Two thoughts are following you. The one is hungry. The other one is as well."
+	read @16,25 "NORTH FACE. Under it somebody has drawn a face. It looks grumpy."
+	item TM Hurricane @3,31
+	item TM Earthquake @34,32
+	item TM Thunder Fang @47,20
+	wild grass: MIMIKYU 24, GLIMMORA 18, GEODUDE 14, GRAVELER 12, CHIMECHO 10, GREEDENT 8, KRICKETUNE 6, BRONZONG 5, SKOWL 4, MOUNTAM 4

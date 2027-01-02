@@ -1,0 +1,79 @@
+place Blueberry   kind building, title Blueberry Academy, music sinnoh_MUS_DPP_SUNYSHORE
+	floor Club Room   ground LAYOUT_PALDEA_BLUEBERRY_CLUB_ROOM, title Blueberry Academy Club Room
+	floor Cafeteria   ground LAYOUT_PALDEA_BLUEBERRY_CAFETERIA, title Blueberry Academy Cafeteria
+	floor Store   ground LAYOUT_PALDEA_BLUEBERRY_STORE, title Blueberry Academy Store
+	on Club Room:
+		door @mat -> Blueberry Hall@club-door
+		person KIERAN kieran-champion#desk @kieran, faces down, here if drayton bested and not kieran champion bested
+			"You are late."
+		person DRAYTON drayton#club @7,8, faces right, here if drayton bested and not kieran champion bested
+			"Do not mind me. I am only here because of the sofa."
+		person CARMINE carmine#club @13,8, faces left, here if drayton bested and not kieran champion bested
+			"KIERAN. It is ME. ...He does not look at me. He does not look at ANYBODY."
+		scene Everything for this one fight   once, talk to KIERAN#desk, if drayton bested and not kieran champion bested
+			"He has combed his hair back, tightly, as if it had done something to him. Under his eyes it is blue. He does not say UH."
+			KIERAN "I knew that you would come. I have calculated it. Every day I have gone through all of our battles. Thirty times. I know now what I did wrong."
+			KIERAN "I was weak. That was all. So I stopped. I do not sleep much. One wins a lot of time that way. I beat DRAYTON in three weeks. I beat them all. Nobody laughs here any more."
+			DRAYTON "He can say that again."
+			KIERAN "You got everything. HER. The trip. All of it, without even wanting it. I have only got this chair. So come and try to take it away from me. I have got a plan for everything that you can do."
+			battle KIERAN#desk (POLITOED, DRAGONITE, INCINEROAR, PORYGON-Z, GRIMMSNARL, HYDRAPPLE)
+				beaten "...That was not in the plan."
+			"It is very quiet. He stands there with his hand on his last BALL, and keeps on standing there. He opens his mouth. Nothing comes out."
+			CARMINE "KIERAN..."
+			KIERAN "I did everything right. I did... I did not even SLEEP. What else is there? What else is there that I could have done?"
+			DRAYTON "Have a crisp, kid."
+			"DRAYTON holds out the bag. For a long time nobody moves. Then KIERAN goes past all of you and out, very straight, and it is only outside in the corridor that one hears him begin to run."
+			CARMINE "I am going after him. And this time I am not going to say anything. I am going to sit down next to him. That is the whole plan."
+			DRAYTON "That means that you are CHAMPION now. Congratulations. It means that you have to buy the crisps."
+			give Master Ball "It was lying on the chair. It had a strip of paper on it: FOR SOMEBODY SPECIAL. Nobody knows when he wrote that."
+			set kieran champion bested
+			DRAYTON "There is a lady in CLASS ONE with a lot of hair who wants to see you. She asked me whether I was a PUPIL. I said, it depends who is asking."
+			black
+			KIERAN vanishes
+			DRAYTON vanishes
+			CARMINE vanishes
+			light
+		person DRAYTON drayton#after @7,8, faces right, here if kieran champion bested
+			before terapagos calm: "The chair is free. I am not sitting down in it. I have only just stopped having to get up for it."
+			then: "We take turns with the chair now. KIERAN on Mondays, me on Tuesdays. On Tuesdays I sleep in it. Everybody says that the club has never been run so well."
+		person CRISPIN crispin#after @17,7, faces left, here if kieran champion bested
+			"I am cooking for EVERYBODY today! It has got FOUR chillies in it! LACEY has already asked whether that is RIGHT! It is NOT!"
+		person LACEY lacey#after @4,12, faces right, here if kieran champion bested
+			"We have voted on the crisps. Three to one. It is RIGHT to accept a vote. It is still not right to eat them on the SOFA."
+		person AMARYS amarys#after @13,3, faces down, here if kieran champion bested
+			"Good day. You are four minutes and ten seconds earlier than I had expected. I had expected you with pleasure."
+		read @3,5 "The club computer. On the screen stands a list of every battle that has been won here. The last three hundred all have the same name. Under that, yours. Somebody has drawn a pea next to it."
+	on Cafeteria:
+		door @mat -> Blueberry Corridor@cafeteria-door
+		person DRAYTON drayton#lunch @12,5, faces down, here if carmine told and not fee paid
+			"Mmf. One moment. This bit here is the best bit."
+		scene Somebody pays for you   once, talk to DRAYTON#lunch, if carmine told and not fee paid
+			DRAYTON faces you
+			DRAYTON "So you are the one whose name is on the first page of every notebook. DRAYTON. Third year in the third year. I used to be CHAMPION here. It was wonderful. One had a chair."
+			DRAYTON "Then the little one came out of his room and took me apart like a sandwich. I do not mind losing. It is less work. But look about you. Can you hear that?"
+			"You listen. Forty pupils are eating. Nobody is saying a word."
+			DRAYTON "Exactly. HE did that. Training plans, points, marks for everybody. He thinks that that is strength. And nobody can tell him, because he beats everybody who tries. So somebody has to come who beats HIM."
+			DRAYTON "To stand for the BB LEAGUE costs more than you have got in your pocket. I have paid it. Do not say thank you. It was my CRISP money, and I am going to be sad about it all week."
+			DRAYTON "Four trials, four seals. CRISPIN first, he is out on the SAVANNA. You will smell him. I come last. I always come last. Have you ever seen a dragon that was in a hurry?"
+			set fee paid
+			black
+			DRAYTON vanishes
+			light
+		person CANTEEN OLD_WOMAN#canteen @5,4, faces down
+			"Pizza, chips, the big set meal, and something with a flag in it. Everything warm." ; sells Fresh Water, Soda Pop, Lemonade, Moomoo Milk, Hyper Potion, Full Heal
+		trainer BEATRIX blue-f @16,8, faces left, sees 1
+			SNORLAX, GREEDENT
+			meet "That is MY chair! And that is my chair as well! I need BOTH!"
+			beaten "Then take the left one."
+			talk "The pudding here comes at 12:20. At 12:21 there is no pudding."
+		person blue-m#n7-8 @7,8, faces left
+			before kieran champion bested: "...Shh. We get marks for chewing."
+			then: "And then my sister said, that is not a HAT, that is a SLOWPOKE! Ha ha ha! ...Sorry. I have been saving that one up since the spring."
+		person blue-f#n13-12 @13,12, faces left
+			"My tray slid away on its own. Now it is over there. I think that the school is at a slight angle."
+	on Store:
+		door @mat -> Blueberry Corridor@store-door
+		person SELLER blue-m#store @5,4, faces right
+			"School store! Everything that one needs in the sea!" ; sells Ether, Max Ether, Elixir, Max Elixir, Max Potion, Full Restore 3000, Max Revive, Ultra Ball, Net Ball, Dive Ball, Quick Ball, Max Repel, Rare Candy 9000
+		person blue-f#n8-6 @8,6, faces left
+			"I am buying a swimming ring. We live forty metres UNDER the sea. My mother says that it makes her feel better."

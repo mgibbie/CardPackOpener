@@ -1,0 +1,37 @@
+place Wistful South   kind route, ground LAYOUT_PALDEA_WISTFUL_SOUTH, title Wistful Fields, music sinnoh_MUS_DPP_ROUTE228
+	east -> Loyalty Plaza, offset 50
+	north -> Wistful North, offset 0
+	south -> Wisteria Pond, offset 0
+	shut @choke-kieran4, back up, until three awake "A hedge of thorns, grown together as thick as a wall. Violet blossoms fall over it from the other side. There is no gap. It looks as if somebody had wanted it like that."
+	trainer YOSHIAKI OLD_MAN_1 @19,9, faces right, sees 3
+		SHIFTRY, LUDICOLO, SUDOWOODO
+		meet "One of my trees is not a tree! Find it! It is IN HERE!"
+		beaten "Found."
+		talk "It always stands in the same place in the evening. I have put a bench there, for it. Nobody else is allowed to sit there."
+	trainer KAZUKI BLACKBELT @52,55, faces left, sees 3
+		PRIMEAPE, ANNIHILAPE
+		meet "I come here to be ANGRY! In town it bothers people!"
+		beaten "AAARGH! ...Thank you. That helped."
+		talk "I shout, and the grass shouts back. We understand each other."
+	trainer YOSHIYUKI RICH_BOY @62,51, faces left, sees 3
+		TAUROS, CLODSIRE
+		meet "My father has bought this field! It is as big as the SEA! What does one DO with it?"
+		beaten "One loses on it, it seems."
+		talk "I have thought of something. I shall leave it as it is. My father says that this is my first good idea."
+	trainer MUTSU KALOS_PUNK_GIRL @46,6, faces left, sees 3
+		MIGHTYENA, GLISCOR
+		meet "I have run away from home! For the sixth time!"
+		beaten "I am home by six, as usual."
+		talk "I always get exactly as far as this. Then it smells of dinner."
+	person kita-f#n7-22 @7,22, faces right
+		"If you lie down on your back here, you fall into the sky. Hold on to the grass. I am serious."
+	read @29,4 "WISTFUL FIELDS. NORTH: PARADISE BARRENS. SOUTH: THE POND. NOBODY HAS EVER BEEN IN A HURRY HERE."
+	read @33,50 "EAST: LOYALTY PLAZA."
+	read @14,48 "TO WISTERIA POND. In very small letters under it: PLEASE SPEAK SOFTLY. THE POND IS LISTENING."
+	item TM Poison Tail @58,30
+	item TM Solar Beam @4,36
+	item TM Psychic Terrain @61,14
+	item TM Fly @64,59
+	wild grass: GRUBBIN 24, MIENFOO 18, ORICORIO 14, PIKACHU 12, GRAVELER 10, PICHU 8, JANGMOO 6, CUTIEFLY 5, FAWNLORA 4, LUNAPUP 4
+	wild water: GOLDEEN 24, WOOPER 18, POLIWHIRL 14, LOTAD 12, LOMBRE 10, SWANNA 8
+	wild rods: GOLDEEN 24, WOOPER 18, POLIWHIRL 14, LOTAD 12, LOMBRE 10

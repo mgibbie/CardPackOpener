@@ -1,0 +1,54 @@
+place East Shelf   kind route, ground LAYOUT_PALDEA_EAST_SHELF, title East Province Area Two, music sinnoh_MUS_DPP_ROUTE203
+	south -> East Slopes, offset 0
+	east -> Levincia, offset -20
+	north -> Quarry, offset 10
+	shut @choke-iono-inlet, back down, until iono bested "The bridge is up. On a screen at the side a girl with MAGNEMITE in her hair is waving. THE QUARRY BRIDGE COMES DOWN WHEN THE STREAM IS OVER, runs the writing under her. THE STREAM IS NEVER OVER."
+	trainer CRISTIAN SINNOH_POKEFAN_M @19,36, faces right, sees 3
+		KLEFKI, TADBULB
+		meet "I have lost my keys! I think that they are FIGHTING!"
+		beaten "There they are."
+		talk "KLEFKI has collected all the keys of the office. I have been on holiday since."
+	trainer BEATRIZ BEAUTY @46,29, faces up, sees 3
+		ALOMOMOLA, LUVDISC
+		meet "I am a model! Look at me! No, not at my POKéMON!"
+		beaten "You looked at the POKéMON."
+		talk "My manager says, the light in LEVINCIA is unkind. I say, it is at least on."
+	trainer ANAS SCIENTIST @29,19, faces down, sees 3
+		LOKIX, RUFFLET
+		meet "One measures a river by throwing something in! Would you mind?"
+		beaten "I am wet myself now."
+		talk "Forty-one seconds from this shelf to the sea. I have thrown my watch in, by mistake."
+	trainer ARTURO CAMPER @34,10, faces left, sees 3
+		SANDILE, VAROOM
+		meet "The mesa up there is older than anything! Except my socks!"
+		beaten "That hurt the socks as well."
+		talk "The ruin has no door and no roof. My friend says that it is a flat in LEVINCIA."
+	person MAN_2#p5 @57,28, faces up
+		before iono bested: "LEVINCIA. I worked there as a lamp. I mean, I sold lamps. In the end I did not know any more."
+		then: "You were on the big screen! Life size! I said to my wife, that one bought a lamp from me once. That is not true. But she was so pleased."
+	trainer JONATHAN HIKER @12,7, faces right, sees 3
+		DEERLING, STANTLER
+		meet "Listen! No, do not listen! LOOK! Oh, now it has gone."
+		beaten "You frightened it away. I think."
+		talk "There was a STANTLER with twelve points. I have one with ten. I do not tell it."
+	sign @bridge-sign "NORTH: THE INLET BRIDGE. THE QUARRY."
+	sign @levincia-sign "EAST: LEVINCIA." "PLEASE SWITCH ON YOUR SUNGLASSES."
+	sign @road-sign "SOUTH: THE GREEN SLOPE, ARTAZON."
+	sign @inlet-sign "THE QUARRY. HELMETS ARE COMPULSORY. SO IS SOUP."
+	read @ruin "An old stone with a wheel carved into it. In the middle of the wheel somebody has carved a hole, and round the hole four small things that are running away."
+	item TM Mud Shot @18,4
+	item TM Charge Beam @60,35
+	item Fire Stone @47,5
+	item TM Toxic Spikes @4,45
+	item TM Psychic Terrain @66,8
+	hidden Star Piece @41,35
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: KIRLIA 24, TADBULB 18, TOEDSCOOL 14, NACLI 12, SPIDOPS 10, TINKATINK 8, MAGNEMITE 6, FLAMIGO 5, AVEDEN 4
+	wild water: MAGIKARP 24, PSYDUCK 18, SELKID 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, SELKID 4

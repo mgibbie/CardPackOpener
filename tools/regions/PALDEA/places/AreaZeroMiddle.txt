@@ -1,0 +1,138 @@
+place Area Zero Middle   kind route, ground LAYOUT_PALDEA_AREA_ZERO_MIDDLE, title Area Zero, music sinnoh_MUS_DPP_LAKE
+	south -> Area Zero Top, offset 4
+	east -> Area Zero Low, offset 0
+	door @station-two-door -> room Station Two
+	standing BRUTEBONNET @5,14, here if four home
+		"A mushroom. A perfectly ordinary mushroom, if a mushroom could be in a bad temper, and as tall as you are."
+		cry BRUTEBONNET
+		fight, boss
+			gone: "It pulls its cap down over its eyes and stumps off into the shade."
+			caught: "From the BALL comes a smell of wood after rain."
+			ran: "It pretends to be a mushroom again. It is not good at it."
+	standing IRONBUNDLE @40,21, here if four home
+		"A parcel on two legs. It waddles about in a circle and throws snow in front of itself, so that it has got something to walk on."
+		cry IRONBUNDLE
+		fight, boss
+			gone: "It packs itself up and slides away over its own snow."
+			caught: "The BALL is cold. On the button sits a very small flower of ice."
+			ran: "It goes on with its circle. It has still got a lot of snow."
+	standing IRONHANDS @43,36, here if four home
+		"Two hands, each as big as a door, and between them somebody who is rather proud of them. It claps once. The birds go up, all over the crater."
+		cry IRONHANDS
+		fight, boss
+			gone: "It holds one of them out to you. You shake a finger of it."
+			caught: "The BALL hums. It is the sort of hum that means: AGAIN."
+			ran: "It claps behind you. Possibly it is applause."
+	standing FLUTTERMANE @8,40, here if four home
+		"Something hangs in the air and has too much hair. It is not there when you look straight at it. It is there when you look at the flowers."
+		cry FLUTTERMANE
+		fight, boss
+			gone: "You look at the flowers. Now it is not there either."
+			caught: "The BALL weighs nothing at all. You look inside three times."
+			ran: "Something blows cold on the back of your neck, and giggles."
+	shut @choke-station2, back left, until lock two open "The second wall of light. In it there stands, like a watermark, a figure: 2."
+	scene About school scarlet   once, on enter, if lock one open and not school talked and scarlet chosen
+		ARVEN appears at @12,45
+		NEMONA appears at @14,45
+		PENNY appears at @13,45
+		"The path goes on downhill. The four of you walk side by side, because there is room, and because nobody wants to be at the back."
+		NEMONA "I have got a question! Why do you never come to class, PENNY? They have kept your chair free! For a YEAR and a half!"
+		PENNY "...It is a long story. There were some people. They were loud. I was not. And then I had an idea, and the idea got out of hand."
+		ARVEN "I do not go either. They always asked me: and what does your mother do? I got tired of saying: no idea."
+		NEMONA "And I always go. Every day. And everybody is nice to me. VERY nice. They step aside in the corridor. ...I thought that was normal."
+		"For a while one only hears the water."
+		PENNY "So we could have sat next to each other. All four of us. In the last row."
+		ARVEN "I would have brought something to eat."
+		set school talked
+		black
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	scene About school violet   once, on enter, if lock one open and not school talked and violet chosen
+		ARVEN appears at @12,45
+		NEMONA appears at @14,45
+		PENNY appears at @13,45
+		"The path goes on downhill. The four of you walk side by side, because there is room, and because nobody wants to be at the back."
+		NEMONA "I have got a question! Why do you never come to class, PENNY? They have kept your chair free! For a YEAR and a half!"
+		PENNY "...It is a long story. There were some people. They were loud. I was not. And then I had an idea, and the idea got out of hand."
+		ARVEN "I do not go either. They always asked me: and what does your father do? I got tired of saying: no idea."
+		NEMONA "And I always go. Every day. And everybody is nice to me. VERY nice. They step aside in the corridor. ...I thought that was normal."
+		"For a while one only hears the water."
+		PENNY "So we could have sat next to each other. All four of us. In the last row."
+		ARVEN "I would have brought something to eat."
+		set school talked
+		black
+		ARVEN vanishes
+		NEMONA vanishes
+		PENNY vanishes
+		light
+	person PENNY penny#two @choke-station2+-2,1, faces left, here if school talked and not lock two open
+		"Wait. Do not touch anything. Something is standing on that hill, and it is in no database. None at all."
+	person ARVEN arven#two @choke-station2+-4,1, faces right, here if school talked and not lock two open
+		before book found: "I am not going into that hut. I know that handwriting on the door. You go."
+		then: "The last pages. They were torn out of my copy. I always thought that it was ME, when I was small."
+	person NEMONA nemona#two @choke-station2+-4,-2, faces down, here if school talked and not lock two open
+		"I asked the thing on the hill whether it wanted to battle. It looked at me as if I were the strange one!"
+	scene The second lock SCARLET scarlet   once, talk to PENNY#two, if school talked and not lock two open and scarlet chosen
+		PENNY "I have got the lock nearly open. Three more numbers. I only need the day when the station was founded. It must be written down somewhere in that hut."
+		if not book found: PENNY "Have you been in? On the desk, by the computer. Something is lying there." ; end for now
+		PENNY "SCARLET BOOK, last page. There it is, the date. ...That is ARVEN's birthday. Do not tell him now. Tell him later."
+		"She types it in. The wall turns green. And then something is standing right behind you, without having come."
+		cry SCREAMTAIL
+		"It looks like something that you know. Like a picture of it by somebody who had only had it described to them. It is a beast out of a time before there were people."
+		PENNY "It has a pulse of nothing that I know. I am NOT screaming. This is my normal VOICE! EEVEE! COME OUT!"
+		battle wild SCREAMTAIL, boss, no catching
+			gone: "It stops in the middle of a step. It looks up at the white ceiling, as if it had heard its name, and hops away."
+			ran: "You all lie flat in the grass. After a time it gets bored, and the wall turns red again." ; end for now
+		PENNY "That does not belong here. Not to this PLACE. To this TIME. I have read the page. I thought that it was a metaphor."
+		PENNY "By the way. You stood in front of me, just now. Without thinking. ...I have noticed. That is all. Go on."
+		set lock two open
+		black
+		PENNY vanishes
+		ARVEN vanishes
+		NEMONA vanishes
+		light
+	scene The second lock VIOLET violet   once, talk to PENNY#two, if school talked and not lock two open and violet chosen
+		PENNY "I have got the lock nearly open. Three more numbers. I only need the day when the station was founded. It must be written down somewhere in that hut."
+		if not book found: PENNY "Have you been in? On the desk, by the computer. Something is lying there." ; end for now
+		PENNY "VIOLET BOOK, last page. There it is, the date. ...That is ARVEN's birthday. Do not tell him now. Tell him later."
+		"She types it in. The wall turns green. And then something is standing right behind you, without having come."
+		cry IRONBUNDLE
+		"It looks like something that you know. Like a picture of it by somebody who had only had it described to them. It is a beast out of a time when there will be no people."
+		PENNY "It has a pulse of nothing that I know. I am NOT screaming. This is my normal VOICE! EEVEE! COME OUT!"
+		battle wild IRONBUNDLE, boss, no catching
+			gone: "It stops in the middle of a step. It looks up at the white ceiling, as if it had heard its name, and hops away."
+			ran: "You all lie flat in the grass. After a time it gets bored, and the wall turns red again." ; end for now
+		PENNY "That does not belong here. Not to this PLACE. To this TIME. I have read the page. I thought that it was a metaphor."
+		PENNY "By the way. You stood in front of me, just now. Without thinking. ...I have noticed. That is all. Go on."
+		set lock two open
+		black
+		PENNY vanishes
+		ARVEN vanishes
+		NEMONA vanishes
+		light
+	item TM Draco Meteor @5,28
+	item TM Fly @23,26
+	item TM Steel Beam @43,42
+	item TM Psychic Terrain @34,37
+	wild grass: GIRAFARIG 24, ESPATHRA 18, BISHARP 14, GABITE 12, RAICHU 10, LYCANROC 8, MEDICHAM 6, HOUNDSTONE 5, GHOLDENGO 3, PROTAURI 4, COMETILE 4
+	wild water: BASCULIN 24, MILOTIC 18, GOLDUCK 14, SLOWBRO 12
+	wild rods: BASCULIN 24, MILOTIC 18, GOLDUCK 14, SLOWBRO 12
+	room Station Two   ground LAYOUT_PALDEA_STATION, title Area Zero Station Two
+		read @1,4
+			if not lock one open: "A computer. It asks for a password. It is very polite about it."
+			before book found: "On the desk lie a few loose pages, in violet and red ink. They are the last pages of the BOOK. Somebody has torn them out, very carefully." "WE HAVE CALLED THE FIRST ONE THROUGH TODAY. IT WAS AFRAID. IT ATE FROM MY HAND. I HAVE NAMED IT AFTER THE OLD RIDING BEASTS." "AND THEN THE SECOND ONE CAME. IT IS THE SAME, AND IT IS NOT THE SAME. IT DOES NOT SHARE." "Under it is a date, with a small cake drawn beside it." ; set book found
+			then: "THE SECOND ONE DOES NOT SHARE, it says. And then the cake, in biro."
+		read @9,5
+			ask "A bed, and under it a pair of slippers, in a child's size. New. The label is still on them. Lie down?"
+				yes: black ; wait 1 ; heal ; light ; "You have slept. You put the slippers straight again."
+				no: "You leave them where they are."
+		read @7,3
+			choose "A plate of light. A small board: WHERE TO?" Zero Gate, Station One, Station Three
+				Zero Gate: black ; warp to Zero Gate@15,13
+				Station One: black ; warp to Area Zero Top@15,11
+				Station Three:
+					if lock three open: black ; warp to Area Zero Low@43,18
+					else: "The lamp for station three is dark. One has to have been there on foot."
+				leave: "You step back. The light goes on humming."

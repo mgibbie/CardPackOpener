@@ -1,0 +1,42 @@
+place North Ledge   kind route, ground LAYOUT_PALDEA_NORTH_LEDGE, title North Province Area One, music sinnoh_MUS_DPP_ROUTE225
+	west -> Glaseado East, offset 20
+	east -> North Lakes, offset 10
+	south -> Tower Hill, offset 10
+	north -> North Sea East, offset -40
+	shut @choke-dondozo-ledge-north, back down, until dondozo bested "The grey water tears along past the beach. Far out a rock stands in the middle of it, and the sea parks its foam there."
+	trainer ESTEBANA FISHER @20,15, faces up, sees 3
+		BARRASKEWDA, BASCULIN
+		meet "The sea is going THAT way, my line is going THIS way, and I am going MAD!"
+		beaten "You win. The sea wins."
+		talk "The same thing has been floating past since the spring. It is my other line."
+	trainer DIONISIO BLACKBELT @25,36, faces left, sees 3
+		MACHAMP, HARIYAMA
+		meet "I am a BRIDGE! Whoever wants to cross has to fight a BRIDGE!"
+		beaten "The bridge is closed for repairs."
+		talk "Since the toll house went I have been standing in for it. I only take handshakes."
+	trainer PALOMA BEAUTY @35,30, faces down, sees 3
+		NOIVERN, MILOTIC
+		meet "The sea suits my eyes! And what suits YOURS?"
+		beaten "Winning, it seems."
+		talk "In BLOOM BAY it is always spring and in GLASEADO always winter. Here it is always Tuesday."
+	trainer GEMMA CAMPER @20,48, faces right, sees 3
+		DRAGALGE, FLAPPLE
+		meet "My tent is at the crossing! So EVERYBODY goes through my tent!"
+		beaten "Wipe your feet on the way out."
+		talk "To the left the toll, to the right the lakes, and straight down the tower. I ought to sell maps."
+	person STAKE stake-blue @24,46, faces down, until blue two
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if blue one and blue three and blue four: "At the foot of the cliff, where the snow begins, a post with blue rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set blue two ; set blue open
+		then: "At the foot of the cliff, where the snow begins, a post with blue rings. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set blue two
+	sign @toll-sign "WEST: GLASEADO. THE TOLL HAS BEEN ABOLISHED. WITH APOLOGIES. AND CAKE."
+	sign @lakes-sign "EAST: THE LAKE OF BIRCHES."
+	sign @hill-sign "SOUTH: TOWER HILL."
+	sign @beach-sign "NORTH: THE SEA. IT IS BUSY."
+	item TM Stone Edge @5,22
+	item TM Shadow Claw @36,21
+	item TM Leech Life @5,50
+	item TM Energy Ball @37,13
+	hidden Star Piece @16,14
+	wild grass: WIGGLYTUFF 24, COPPERAJAH 18, REVAVROOM 14, NOIVERN 12, DRAKLOAK 10, LUCARIO 8, FRAXURE 6, GALLADE 5, OWLMINOUS 4, HARYLECT 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

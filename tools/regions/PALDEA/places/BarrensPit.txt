@@ -1,0 +1,35 @@
+place Barrens Pit   kind route, ground LAYOUT_PALDEA_BARRENS_PIT, title Paradise Barrens, music sinnoh_MUS_DPP_ROUTE228
+	east -> Paradise Barrens, offset -10
+	person CARMINE carmine#pit @20,12, faces left, here if wellspring held and not cornerstone held
+		"It is eating STONES. I have been watching for ten minutes. It does not even CHEW."
+	person OKIDOGI OKIDOGI#thief @okidogi, faces right, here if wellspring held and not cornerstone held
+		"It has the grey mask pushed up on to its forehead, so that it can eat better."
+	scene The one that eats   once, talk to OKIDOGI#thief, if wellspring held and not cornerstone held
+		"It notices you. It looks at your hands. There is nothing to eat in them. That annoys it."
+		cry OKIDOGI
+		battle wild OKIDOGI, boss, no catching
+			gone: "It sits down on its behind, and the ground gives a jump."
+			ran: "You run up the ramp. It does not run after you. It has found another stone." ; end for now
+		shake
+		"It pulls the mask down over its snout, and it grows, and the pit gets too small. The chain round its neck creaks like a ship."
+		heal "CARMINE: PICKLES! Quick! And do not breathe out in my DIRECTION!"
+		battle wild OKIDOGI, boss, no catching
+			gone: "It falls over backwards like a cupboard. Somewhere behind the GRACIOUS STONES something round begins to roll, and it rolls for a long time."
+			ran: "You run up the ramp. It does not run after you. It has found another stone." ; end for now
+		black
+		OKIDOGI vanishes
+		light
+		"The CORNERSTONE MASK. It has got tooth marks on it, and it is quite wet."
+		set cornerstone held
+		CARMINE "TWO! I am NOT carrying that one. YOU are carrying that one."
+		CARMINE "The bird is left. It flew over to FELLHORN GORGE. I have asked a farmer. He said, IT SMELT SO LOVELY, and then he fell over."
+		CARMINE "The boulders have gone out of the way, and the planks on the mountain are lying straight again. From ONI MOUNTAIN you get there on the east side."
+		black
+		CARMINE vanishes
+		light
+	standing OKIDOGI#late @okidogi, here if cornerstone held and ogerpon won
+		"It is lying in its pit, chewing. It growls when you come, but only out of habit."
+		fight, boss
+			gone: "It trots off. You can hear it for a long time. Then there is a splash."
+			ran: "It goes on chewing."
+	read @10,8 "A heap of bones, neatly stacked by size. On closer inspection they are all sugar cane."

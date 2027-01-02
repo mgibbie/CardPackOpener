@@ -1,0 +1,16 @@
+place Snow Stair   kind route, ground LAYOUT_PALDEA_SNOW_STAIR, title Snow Stair, music sinnoh_MUS_DPP_ROUTE216
+	south -> Dalizapa West, offset 0
+	north -> Glaseado South, offset 0
+	trainer SEBASTIAN BLACKBELT @13,32, faces up, sees 3
+		LUCARIO, GALLADE
+		meet "The third flight! Up to here they all come on foot! From here on I send them back DOWN!"
+		beaten "I shall sit down for a bit. Here. In the snow."
+		talk "There are four flights. I have counted them. It took me four years."
+	person WOMAN_1#p2 @14,7, faces left
+		before ryme bested: "You have come DOWN the stair? From where? It is shut at the bottom."
+		then: "They have taken the rope away. It was not an avalanche. It was the bass drum."
+	sign @pass-sign "DOWN: DALIZAPA PASSAGE."
+	sign @field-sign "UP: THE SNOW FIELD." "FORTY-ONE STEPS. THEN ANOTHER FORTY-ONE. THEN DO NOT ASK."
+	item TM Dark Pulse @26,20
+	item TM Thief @3,42
+	wild grass: CETODDLE 24, LYCANROC 18, GABITE 14, GLACEON 12, CUBCHOO 10, FROSLASS 8, CRYOGONAL 6, BEARTIC 5, PRIMEAPE 4, BANETTE 4, FAFURR 4, SNOPACH 4, ALPICO 4

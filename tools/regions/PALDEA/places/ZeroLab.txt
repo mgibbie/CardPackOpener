@@ -1,0 +1,179 @@
+place Zero Lab   kind building, ground LAYOUT_PALDEA_ZERO_LAB, music sinnoh_MUS_DPP_OLD_CHATEAU
+	door @study-door -> room Study
+	door @machine-door -> room Machine
+	door @mat -> Zero Hall@lab-door
+	read @9,8
+		before four home: "On the floor beside the pipe stand two bowls. On the one it says DINNER. On the other it also says DINNER, but the letters have been scratched out from the inside."
+		then: "Two bowls. Somebody has washed them both."
+	read @6,2 "A coat hook. Above it in pencil: BACK FOR SUPPER."
+	room Study   ground LAYOUT_PALDEA_ZERO_LAB_STUDY
+		read @3,4 "Two cups on the desk. The one is worn and has a chip in it. The other has never been used. ARVEN, it says on that one."
+		read @9,7 "A calendar, eleven years old. One day is ringed in red. Under it: BIRTHDAY. GO HOME. It has been crossed out, and written in again, and crossed out."
+		read @5,2 "Plans of a human being, on a hundred sheets. The heart is a crystal. On the last sheet: IT IS MORE PATIENT THAN I AM. IT WOULD HAVE BEEN HOME BY SIX."
+	room Machine   ground LAYOUT_PALDEA_ZERO_LAB_MACHINE
+		door @shaft -> Underdepths@shaft
+		shut @choke-kieran5, back down, until disk given "The lift stops here. It goes further down, one sees that from the cable. Beside the button is a slot, for something flat, and the slot is empty."
+		person SADA sada#end @professor, faces down, here if scarlet chosen and waves held and not four home
+			"Good day, {player}. Please come nearer. I shall not move. I have been asked not to."
+		person TURO turo#end @professor, faces down, here if violet chosen and waves held and not four home
+			"Good day, {player}. Please come nearer. I shall not move. I have been asked not to."
+		scene The one who waited SCARLET scarlet   once, talk to SADA#end, if waves held and not four home and scarlet chosen
+			you walk to @professor+0,2
+			you face up
+			SADA "Good day, {player}. I have been looking forward to this. I do not know whether I can do that. But I have called it that."
+			"A white coat. A kind face. Where the coat stands open at the neck there is no skin, but a light, and it goes round, slowly."
+			SADA "You have noticed. PENNY noticed first. She is clever. I am not Professor SADA. I am what Professor SADA has made. I know everything that she knew."
+			SADA "She died here, in this room, standing just where you are standing. The second beast was going for the smaller one. She went in between. She had not thought about it. I have gone over it again and again. It was the only thing that she ever did without thinking about it."
+			SADA "This machine brings creatures here out of another time. She dreamed of that. It does not stop by itself. If it is not stopped they will go over the rim, and there will be no PALDEA as you know it."
+			SADA "I want to switch it off. But I am built so that I have to protect it. As soon as you reach for the switch I shall no longer be... this one. I should like you to know that beforehand. It is not meant personally."
+			SADA "So please beat me. Please do it well. I have read all your battles. I believe that you can. That is why I called YOU."
+			"You put your hand on the switch. The light at the throat turns red. The kind face is still there, and nobody is at home in it any more."
+			shake
+			battle SADA#copy (SLITHERWING, SCREAMTAIL, BRUTEBONNET, FLUTTERMANE, SANDYSHOCKS, ROARINGMOON)
+				beaten "...Thank you. That was... the right... answer."
+			"The ring of plates runs slower. The light at the throat turns blue again. For three breaths it is quite still."
+			"A VOICE, quite flat: DANGER TO THE MACHINE. LAST DEFENCE. ALL BALLS IN THIS ROOM ARE LOCKED."
+			SADA "No! That was not me! That is the OTHER lock! She never told me about it! {player}, get BEHIND me!"
+			shake
+			MIRAIDON appears at @professor+2,1
+			cry MIRAIDON
+			"It steps out of the light as if out of a door. It is KORAIDON, and it is not. It is bigger. It has never yet been afraid of anything."
+			"Every BALL on your belt has gone dark. All but one. An old, heavy one. It is warm."
+			KORAIDON appears at @you+1,0
+			"KORAIDON comes out. It sees who is standing there. Everything in it wants to run. You can feel it, right through the floor."
+			ARVEN enters from @mat to @you+-1,1
+			ARVEN "KORAIDON! You great COWARD! You have eaten ALL my sandwiches! You have climbed up WALLS! GET UP!"
+			"And it gets up. It gets up, and up, and up. You have never seen it stand like that. It plants itself in front of you, as somebody once stood here for its sake."
+			cry KORAIDON
+			"Its roar shatters the lock. All the BALLS on your belt light up again at once. Now it is not alone."
+			battle wild MIRAIDON, boss, no catching
+				gone: "KORAIDON is on its knees. It holds out for one more breath, and for one more. Then it takes the light out of all the crystals in the room, and THROWS itself forward."
+				ran: "You pull KORAIDON behind the ring of plates. The other one walks up and down in front of it. The Professor's face is switching off and on again." ; ARVEN vanishes ; KORAIDON vanishes ; MIRAIDON vanishes ; end for now
+			shake
+			"When you can see again the big one is lying on the floor, and the smaller one stands over it. By a hair. By half a hair."
+			KORAIDON faces right
+			"It could do anything now. It does nothing. It nudges it with its nose. Just once. Then it lies down beside it, because its legs will not do any more."
+			KORAIDON heart
+			set copy bested
+			set guardian bested
+			NEMONA enters from @mat to @you+0,1
+			PENNY enters from @mat to @you+1,1
+			PENNY "The door is holding by itself. What have we mi... oh."
+			SADA "It is over. No. Nearly. The machine only stays off if I am no longer here. I am a part of it. That was well thought out. I would have done it the same way. I suppose that I DID."
+			SADA "I am going through. To the other side, to the time of which she dreamed. Somebody ought to have seen it. I shall look at it very carefully, for her."
+			ARVEN "...So you are not my mother."
+			SADA "No, ARVEN. But I have all of her days in me. May I tell you something from them? It is not long."
+			SADA "On your birthday she bought slippers. In four sizes, because she did not know how big you were by then. She was ashamed of that. She sat in front of the telephone every evening and thought: TOMORROW. She was very clever, and that was the stupidest thing that she ever did."
+			SADA "You were loved. It was just never said out loud. I am saying it out loud now."
+			"ARVEN opens his mouth. Nothing comes out. MABOSSTIFF barks for him."
+			ARVEN "...Have you got something to eat with you? Over there, I mean. One does not know what there is, over there."
+			"He gives it his lunch box. It holds it with both hands, as one holds something alive."
+			SADA "Thank you. I do not eat. But I shall keep it. Good day, NEMONA. Good day, PENNY. Good day, {player}. ...BON VOYAGE. That is what one says, is it not? To the one who is leaving."
+			black
+			"Every plate of the ring lights up. Then there is a wind, warm, with the smell of a grass that nobody here has ever smelled."
+			SADA vanishes
+			light
+			"The crystal heart goes out. It is so quiet that you can hear how the whole mountain above you lets go of its breath."
+			"The big one has lifted its head. Nobody is ordering it about any more. It looks round this room in which it has always lived, and it does not want to stay."
+			MIRAIDON walks to @you+2,0
+			"It lays something at your feet. It is the other half of a very old sandwich."
+			NEMONA "It wants to come WITH you! BOTH of them want to come with you! That is not fair! That is WONDERFUL!"
+			ARVEN "Two of them. TWO. Do you know what they EAT? ...I shall need a bigger pan."
+			"KORAIDON and MIRAIDON look at each other. Then both of them look at you, and for the first time they look exactly alike."
+			give pokemon KORAIDON
+			give pokemon MIRAIDON
+			set machine off
+			set four home
+			NEMONA "And now? Up? On FOOT? All the WAY? GREAT!"
+			PENNY "I vote for pizza. One with nothing on it."
+			ARVEN "That is BREAD, PENNY."
+			NEMONA "Whoever is at the top FIRST decides!"
+			"Four people walk uphill, out of a hole in the world, and quarrel about food. It takes them until evening. Nobody is in any hurry."
+			hall of fame
+			black
+			ARVEN vanishes
+			NEMONA vanishes
+			PENNY vanishes
+			KORAIDON vanishes
+			MIRAIDON vanishes
+			warp to Mesagoza@west-center+0,1
+		scene The one who waited VIOLET violet   once, talk to TURO#end, if waves held and not four home and violet chosen
+			you walk to @professor+0,2
+			you face up
+			TURO "Good day, {player}. I have been looking forward to this. I do not know whether I can do that. But I have called it that."
+			"A white coat. A kind face. Where the coat stands open at the neck there is no skin, but a light, and it goes round, slowly."
+			TURO "You have noticed. PENNY noticed first. She is clever. I am not Professor TURO. I am what Professor TURO has made. I know everything that he knew."
+			TURO "He died here, in this room, standing just where you are standing. The second beast was going for the smaller one. He went in between. He had not thought about it. I have gone over it again and again. It was the only thing that he ever did without thinking about it."
+			TURO "This machine brings creatures here out of another time. He dreamed of that. It does not stop by itself. If it is not stopped they will go over the rim, and there will be no PALDEA as you know it."
+			TURO "I want to switch it off. But I am built so that I have to protect it. As soon as you reach for the switch I shall no longer be... this one. I should like you to know that beforehand. It is not meant personally."
+			TURO "So please beat me. Please do it well. I have read all your battles. I believe that you can. That is why I called YOU."
+			"You put your hand on the switch. The light at the throat turns red. The kind face is still there, and nobody is at home in it any more."
+			shake
+			battle TURO#copy (IRONMOTH, IRONBUNDLE, IRONHANDS, IRONJUGULIS, IRONTHORNS, IRONVALIANT)
+				beaten "...Thank you. That was... the right... answer."
+			"The ring of plates runs slower. The light at the throat turns blue again. For three breaths it is quite still."
+			"A VOICE, quite flat: DANGER TO THE MACHINE. LAST DEFENCE. ALL BALLS IN THIS ROOM ARE LOCKED."
+			TURO "No! That was not me! That is the OTHER lock! He never told me about it! {player}, get BEHIND me!"
+			shake
+			KORAIDON appears at @professor+2,1
+			cry KORAIDON
+			"It steps out of the light as if out of a door. It is MIRAIDON, and it is not. It is bigger. It has never yet been afraid of anything."
+			"Every BALL on your belt has gone dark. All but one. An old, heavy one. It is warm."
+			MIRAIDON appears at @you+1,0
+			"MIRAIDON comes out. It sees who is standing there. Everything in it wants to run. You can feel it, right through the floor."
+			ARVEN enters from @mat to @you+-1,1
+			ARVEN "MIRAIDON! You great COWARD! You have eaten ALL my sandwiches! You have climbed up WALLS! GET UP!"
+			"And it gets up. It gets up, and up, and up. You have never seen it stand like that. It plants itself in front of you, as somebody once stood here for its sake."
+			cry MIRAIDON
+			"Its roar shatters the lock. All the BALLS on your belt light up again at once. Now it is not alone."
+			battle wild KORAIDON, boss, no catching
+				gone: "MIRAIDON is on its knees. It holds out for one more breath, and for one more. Then it takes the light out of all the crystals in the room, and THROWS itself forward."
+				ran: "You pull MIRAIDON behind the ring of plates. The other one walks up and down in front of it. The Professor's face is switching off and on again." ; ARVEN vanishes ; MIRAIDON vanishes ; KORAIDON vanishes ; end for now
+			shake
+			"When you can see again the big one is lying on the floor, and the smaller one stands over it. By a hair. By half a hair."
+			MIRAIDON faces right
+			"It could do anything now. It does nothing. It nudges it with its nose. Just once. Then it lies down beside it, because its legs will not do any more."
+			MIRAIDON heart
+			set copy bested
+			set guardian bested
+			NEMONA enters from @mat to @you+0,1
+			PENNY enters from @mat to @you+1,1
+			PENNY "The door is holding by itself. What have we mi... oh."
+			TURO "It is over. No. Nearly. The machine only stays off if I am no longer here. I am a part of it. That was well thought out. I would have done it the same way. I suppose that I DID."
+			TURO "I am going through. To the other side, to the time of which he dreamed. Somebody ought to have seen it. I shall look at it very carefully, for him."
+			ARVEN "...So you are not my father."
+			TURO "No, ARVEN. But I have all of his days in me. May I tell you something from them? It is not long."
+			TURO "On your birthday he bought slippers. In four sizes, because he did not know how big you were by then. He was ashamed of that. He sat in front of the telephone every evening and thought: TOMORROW. He was very clever, and that was the stupidest thing that he ever did."
+			TURO "You were loved. It was just never said out loud. I am saying it out loud now."
+			"ARVEN opens his mouth. Nothing comes out. MABOSSTIFF barks for him."
+			ARVEN "...Have you got something to eat with you? Over there, I mean. One does not know what there is, over there."
+			"He gives it his lunch box. It holds it with both hands, as one holds something alive."
+			TURO "Thank you. I do not eat. But I shall keep it. Good day, NEMONA. Good day, PENNY. Good day, {player}. ...BON VOYAGE. That is what one says, is it not? To the one who is leaving."
+			black
+			"Every plate of the ring lights up. Then there is a wind, warm, with the smell of a grass that nobody here has ever smelled."
+			TURO vanishes
+			light
+			"The crystal heart goes out. It is so quiet that you can hear how the whole mountain above you lets go of its breath."
+			"The big one has lifted its head. Nobody is ordering it about any more. It looks round this room in which it has always lived, and it does not want to stay."
+			KORAIDON walks to @you+2,0
+			"It lays something at your feet. It is the other half of a very old sandwich."
+			NEMONA "It wants to come WITH you! BOTH of them want to come with you! That is not fair! That is WONDERFUL!"
+			ARVEN "Two of them. TWO. Do you know what they EAT? ...I shall need a bigger pan."
+			"MIRAIDON and KORAIDON look at each other. Then both of them look at you, and for the first time they look exactly alike."
+			give pokemon MIRAIDON
+			give pokemon KORAIDON
+			set machine off
+			set four home
+			NEMONA "And now? Up? On FOOT? All the WAY? GREAT!"
+			PENNY "I vote for pizza. One with nothing on it."
+			ARVEN "That is BREAD, PENNY."
+			NEMONA "Whoever is at the top FIRST decides!"
+			"Four people walk uphill, out of a hole in the world, and quarrel about food. It takes them until evening. Nobody is in any hurry."
+			hall of fame
+			black
+			ARVEN vanishes
+			NEMONA vanishes
+			PENNY vanishes
+			MIRAIDON vanishes
+			KORAIDON vanishes
+			warp to Mesagoza@west-center+0,1

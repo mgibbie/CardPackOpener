@@ -1,0 +1,47 @@
+place Dreaded Den   kind route, ground LAYOUT_PALDEA_DREADED_DEN, title Dreaded Den, music sinnoh_MUS_DPP_LAKE
+	door @ogre-cave -> Ogre Cave@south
+	door @path -> Oni South@den-path
+	door @maw -> Onis Maw@north
+	shut @choke-fezandipiti, back down, until hearthflame held "A stone has been rolled before the cave, from the inside. Somebody is at home, and would prefer that nobody knew."
+	person KIERAN kieran#den @14,10, faces down, here if sign three read and not kieran bested twice
+		"Shh. This is it."
+	scene Nobody at home   once, talk to KIERAN#den, if sign three read and not kieran bested twice
+		KIERAN faces you
+		KIERAN "This is where it lives. There is the hearth. And the pond. And in there it sleeps. I have never been inside. One does not go into somebody's bedroom."
+		"It is a green place, high up, and very quiet. By the pond there lies an apple, quite fresh. He has put a second one beside it."
+		KIERAN "It has never been here when I was here. I always say: HELLO. IT IS ONLY ME. And then I tell it about my day. It is quite easy to talk to somebody who is not there."
+		KIERAN "You are the first person who... with whom it is easy as well. Uh. I did not want to say that out loud."
+		KIERAN "I want to get strong. Not like Sis. Like YOU. So that one day, when it IS here, I am somebody who can help it. Would you battle with me again? Here? So that it SEES it, perhaps?"
+		battle KIERAN#den (POLIWRATH, FURRET, YANMEGA, DIPPLIN)
+			beaten "Lost again. But longer! That was LONGER than last time!"
+		"Up on the rock something rattles. A pebble jumps down and falls into the pond. When you both look up, there is only grass there, and it is moving."
+		KIERAN "...The wind. Probably."
+		KIERAN "Tonight is the FESTIVAL. You have to come! Sis is lending you a mask! There are candied apples! I shall buy you TWO!"
+		set kieran bested twice
+		black
+		KIERAN vanishes
+		light
+	person KIERAN kieran#last @14,11, faces down, here if town told and not kieran bested four times
+		"I knew that you would come. You always come."
+	person OGERPON OGERPON#watch @16,9, faces down, here if town told and not kieran bested four times
+		"She is sitting on a stone with the green mask in her lap, and is looking from one of you to the other."
+	scene The one who wanted it most   once, talk to KIERAN#last, if town told and not kieran bested four times
+		KIERAN "I have said HELLO to her. IT IS ONLY ME. She looked at me. She KNOWS my voice. She knows all about my days. She has heard it ALL."
+		KIERAN "And then I asked her. Whether she wants to live with us. And she took my hand, and she patted it. Like that. And then she pointed down the mountain. At YOU."
+		KIERAN "I have loved her since I was three. You have known her for a WEEK."
+		KIERAN "That is not fair. I know that it is nobody's fault. That makes it worse. So let us settle it. With everything that I have got. And if I lose... then I lose."
+		battle KIERAN#last (SHIFTRY, PROBOPASS, GLISCOR, YANMEGA, POLIWRATH, DIPPLIN)
+			beaten "..."
+		"For a long time he says nothing. He puts his BALLS back into his belt, one after another, and the last one misses twice."
+		KIERAN "I see. So that is how big the difference is."
+		KIERAN "I was stupid. I thought that one only has to WANT something. One has to be STRONG. It was that the whole time. You never said so. You could have said so."
+		"OGERPON gets up and runs to him, and holds out an apple. His apple. He looks at it. Then he shakes his head."
+		KIERAN "Keep it. ...Look after her."
+		KIERAN leaves south
+		"She stands there with the apple in her hand until one can no longer hear his steps. Then she goes into the cave, quite slowly, and leaves the stone open behind her. That is for you."
+		set kieran bested four times
+		black
+		OGERPON vanishes
+		light
+	read @11,9 "A hearth of round stones. The ashes are cold, and swept together. Beside it stand two cups, one large and one small."
+	item TM Ice Fang @4,16

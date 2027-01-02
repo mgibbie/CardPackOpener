@@ -1,0 +1,46 @@
+place Bloom Bay   kind route, ground LAYOUT_PALDEA_BLOOM_BAY, title North Province Area Three, music sinnoh_MUS_DPP_ROUTE225
+	south -> Glaseado Ice Lake, offset -10
+	east -> Glaseado Shore, offset -20
+	west -> Ruchbah Camp, offset 0
+	north -> North Sea West, offset 0
+	shut @choke-dondozo-bay-north, back down, until dondozo bested "Cherry petals float out from the beach, turn to the left, and are gone before you can say so."
+	person BEAUTY#p1 @28,30, faces down
+		"I came for a day to see the blossom. Then I rang my office. I said that I had something in my eye. It was blossom."
+	trainer GUILLERMO SINNOH_RUIN_MANIAC @37,40, faces left, sees 3
+		PUPITAR, SLOWBRO, EELEKTROSS
+		meet "I am collecting petals, sorted by SIZE! You are standing in the THIRDS!"
+		beaten "Now they are all firsts."
+		talk "Somebody in that pink fort has offered me his weight in gold for the collection. I asked HIS weight. He went red."
+	trainer TONO SINNOH_GUITARIST @48,17, faces down, sees 3
+		TOXTRICITY, LOUDRED
+		meet "The lighthouse is my audience! It turns round every time!"
+		beaten "It has seen it. It has looked away."
+		talk "I play until it shines on me, and then I bow."
+	person MAN#p4 @14,22, faces down
+		before ruchbah left: "They have built themselves a castle out of my boxes! Pink! Now I have to sell my apples out of a HAT!"
+		then: "I have got my boxes back. Pink. They sell better."
+	trainer NAIA SINNOH_SCHOOL_KID_F @27,57, faces right, sees 3
+		LURANTIS, FLORGES
+		meet "Blossom behind me, snow in front of me! What a PICTURE! And then YOU!"
+		beaten "You are in it too now. It is a better picture."
+		talk "I have been through the gorge. GRUSHA opened it himself. He said: mind your step. Three times."
+	sign @gorge-sign "SOUTH: THE GORGE, THE FROZEN LAKE."
+	sign @light-sign "THE NORTH LIGHT. IT TURNS. THE ONE IN PORTO MARINADA ONLY WINKS."
+	sign @camp-sign "WEST: A CASTLE. PINK. ADMISSION BY ARRANGEMENT."
+	sign @cross-sign "NORTH PROVINCE, AREA THREE. EAST: THE GREY SHORE."
+	item TM Encore @13,34
+	item TM Bulldoze @55,44
+	item TM Leaf Storm @4,18
+	item Full Restore @55,33
+	item TM Body Press @5,57
+	hidden Big Pearl @48,11
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: BLISSEY 24, HONCHKROW 18, HAWLUCHA 14, VESPIQUEN 12, BELLIBOLT 10, UMBREON 8, DRAKLOAK 6, DEDENNE 5, NARPOON 4, KIRICORN 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

@@ -1,0 +1,37 @@
+place Valley Lakes   kind route, ground LAYOUT_PALDEA_VALLEY_LAKES, title South Province Area One, music sinnoh_MUS_DPP_ROUTE201
+	west -> Valley, offset 20
+	south -> Valley Ruins, offset 0
+	north -> Stony Cliffs, offset 10
+	east -> Five Canyon, offset 0
+	shut @choke-giacomo-south, back down, until segin left "A cart with four loudspeakers, chained across the gap in the cliff. TEAM STAR, it says, in letters that somebody has painted with a broom. It hums."
+	shut @choke-klawf-lakes, back left, until klawf bested "Red rocks on the stone bridge, as big as ovens. Something that breaks rocks could break these."
+	trainer TOMAS FISHER @33,30, faces down, sees 3
+		SURSKIT, BUIZEL
+		meet "Three ponds, one below the other! What the first one does not catch, the second one does!"
+		beaten "And what the third one does not catch is me."
+		talk "There is an islet in every pond, and something on every islet. I can see it from here. I cannot swim."
+	trainer SANCHO HIKER @19,20, faces down, sees 3
+		DIGLETT, MAKUHITA
+		meet "I have come to look at the back of the waterfall!"
+		beaten "I have only seen the front of you."
+		talk "There IS no back. It is rock. I have been married for thirty years and learn something new every day."
+	trainer OLIVIA student-m2 @48,19, faces left, sees 3
+		RALTS, TADBULB
+		meet "This is where I learn my words! Nobody hears me! Except you!"
+		beaten "I lost my place. In the book as well."
+		talk "TADBULB blinks when I get one wrong. It is like learning beside a lighthouse."
+	trainer JUANA PICNICKER @26,41, faces left, sees 3
+		FLAMIGO, MARILL
+		meet "If you stand on one leg, they think that you belong to them!"
+		beaten "I fell over."
+		talk "They have accepted me. I am third from the left."
+	sign @ways-sign "NORTH: THE CLIFFS, AREA THREE. EAST: THE STONE BRIDGE, AREA FIVE." "WEST: HOME."
+	item Luxury Ball @25,14
+	item TM Endure @44,40
+	item TM Metal Claw @11,24
+	item Poke Ball @4,47
+	item Ether @52,10
+	hidden Pearl @35,8
+	wild grass: SHINX 24, SQUAWKABILLY 18, APPLIN 14, RUFFLET 12, ORICORIO 10, HATENNA 8, PICHU 6, HAPPINY 5, SPARRUFF 4, CUBBUG 4
+	wild water: AZURILL 24, MAGIKARP 18, DREEPY 14, CHEWTLE 12, MASQUERAIN 10, MARILL 8, FLOATOY 4
+	wild rods: AZURILL 24, MAGIKARP 18, DREEPY 14, CHEWTLE 12, MASQUERAIN 10

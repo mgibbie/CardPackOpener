@@ -3,6 +3,7 @@
 //   LEG=<name>       only that leg, from the save the leg before it left in SAVES
 //   FROM=<name>      from that leg on             TO=<name>  up to and with that leg
 //   SAVES=<dir>      keep the save at the end of every leg there (and read them for LEG / FROM)
+//   FIXTURES=<dir>   those saves are read and written there instead
 //   HALF=1           write the save the next walk starts from again (fixtures/kalos_walk_<n>.json)
 //   ALL=1            also talk to everybody and read everything in the towns (`w.chat`), and say who cannot be reached
 //   LOG=1            say everything that is said and fought
@@ -29,7 +30,7 @@ const data = (...rel) => { const own = OVER && path.join(OVER, ...rel); return J
 // A Champion of the regions before it, at the level they come at, whose party can learn every field move
 const mv = id => ({ id, name: id.toUpperCase(), pp: 20, maxPp: 20 });
 const mon = (speciesId, level, moves) => { const all = data('species_battle.json'), s = (all.species || all)[speciesId]; return { speciesId, name: speciesId.toUpperCase(), level, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 900, atk: 600, def: 600, spa: 600, spd: 600, spe: 600 }, maxHP: 900, curHP: 900, exp: 0, moves: moves.map(mv), sprite: s.sprite, num: s.num }; };
-export const party = () => [mon('lapras', 255, ['surf', 'waterfall', 'whirlpool', 'strength']), mon('rhyperior', 250, ['flash', 'rocksmash', 'fly', REGION === 'HISUI' ? 'rockclimb' : 'cut'])];
+export const party = () => [mon('lapras', 255, ['surf', 'waterfall', 'whirlpool', 'strength']), mon('rhyperior', 250, ['flash', 'rocksmash', 'fly', ['HISUI', 'PALDEA'].includes(REGION) ? 'rockclimb' : 'cut'])];
 // a field move and how many badges of the region (or which flag of its story) it asks for (regions_extra.json "gates"); ROCK SMASH asks for none
 const GATES = { ...JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).find(r => r.region === REGION).gates };
 GATES.rock = GATES.rocksmash ?? 0;
@@ -247,7 +248,7 @@ export class Kalos extends Walker {
 const KEEP = ['story', 'party_v1', 'bag_v1', 'badges_v1', 'pos_v1', 'flypoints', 'defeated_v1', 'collected_v1', 'dex_v1', 'region', 'settings', 'healpoint_v1', 'roamers_v1', 'phone_v1', 'ow_rev', 'local_owner_v1'].map(k => 'magepunk_' + k);
 /** What the story of a save has come to: where it is, what has happened, its badges. (Who was fought on the way may differ.) */
 const cameTo = s => { const st = JSON.parse(s.magepunk_story); return [JSON.parse(s.magepunk_pos_v1).map, ...Object.keys(st.flags).filter(k => /^FLAG_[A-Z]+_(EV_|BADGE_\d)/.test(k) && st.flags[k]).sort(), ...Object.keys(JSON.parse(s.magepunk_badges_v1).badges[REGION] || {}).sort()].join(' '); };
-export const fixture = n => path.join(ROOT, `overworld/tests/fixtures/${LAND}_walk_${n}.json`);
+export const fixture = n => path.join(process.env.FIXTURES || path.join(ROOT, 'overworld/tests/fixtures'), `${LAND}_walk_${n}.json`);
 
 /** Walk the legs declared with `leg`. `n`: which walk this is (it ends by comparing itself with fixtures/kalos_walk_<n>.json,
  *  the save the next one starts from, but the `end` of the last walk, with nobody after it); the first starts on the pier of VERMILION, the others from the fixture before it. */

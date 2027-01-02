@@ -1,0 +1,48 @@
+place Timeless Woods   kind route, ground LAYOUT_PALDEA_TIMELESS_WOODS, title Timeless Woods, music sinnoh_MUS_DPP_ETERNA_FOREST
+	west -> Kitakami Wilds, offset 10
+	south -> Fellhorn Gorge, offset 2
+	door @waterhead -> Chilling Waterhead@north
+	trainer YORU CHANNELER @27,49, faces left, sees 1
+		TREVENANT, DUSKNOIR, MISMAGIUS
+		meet "How long have you been here? ...I ask everybody that. Nobody LIKES the answer."
+		beaten "Then perhaps I shall go home today."
+		talk "I went out to get milk. I still have got the money."
+	trainer SUZU kita-f @31,46, faces left, sees 1
+		HATTERENE, GRIMMSNARL
+		meet "I am playing hide and seek! Have you seen the others? We started in the SPRING!"
+		beaten "Found. At last."
+		talk "They went home long ago, did they not? ...I have got the best hiding place."
+	read @33,53 "WAY OUT: LEFT. Under it, in the same hand, but shakier: NO."
+	read @5,34 "THE TIMELESS WOODS. PLEASE WIND YOUR WATCH BEFOREHAND."
+	person PERRIN perrin#wood @beast+-2,1, faces right, here if perrin asked and not beast calm
+		"You have found me! I have not found ANYTHING! I have got twelve pictures of fog, and one of my thumb."
+	scene The moon in the fog   once, talk to PERRIN#wood, if perrin asked and not beast calm
+		PERRIN faces you
+		PERRIN "Quiet now. It is somewhere here. I can hear it breathing. Before I take you any further, I would like to know whether I can rely on you. It is big. Battle me."
+		battle PERRIN#wood (NOCTOWL, ARCANINE_HISUI, LEAFEON)
+			beaten "I can rely on you. I shall stand BEHIND you."
+		"The fog turns red. Not all of it. One round spot, high up between the trees. It looks like a moon. It has got eyes underneath."
+		URSALUNA appears at @beast
+		cry URSALUNA
+		PERRIN "...There it is. There it IS. It has come across the sea, a very long time ago. It has stood in this peat so long that the moon has stuck to it. Hold it! I need ONE SECOND!"
+		battle wild URSALUNA, boss
+			gone: "Click."
+			ran: "You crouch behind a root, side by side. The red moon goes past, quite slowly, and goes out." ; URSALUNA vanishes ; end for now
+		black
+		URSALUNA vanishes
+		light
+		PERRIN "I have got it. I have got it. It is sharp. And do you know what? It is not evil at all in the picture. It only looks as if it had been standing there for a very long time, and nobody had asked it why."
+		give Choice Scarf "I had it with me for the cold. I am not cold any more."
+		give pokemon GROWLITHE_HISUI
+		PERRIN "And that little one there has been running after me since my first journey. It wants to go to somebody who wins. It said so. Well. It bit my sleeve and pointed at you."
+		set beast calm
+		black
+		PERRIN vanishes
+		light
+	item TM Iron Head @9,6
+	item TM Thunder @55,20
+	item TM Dragon Claw @7,48
+	item TM Ice Beam @55,53
+	wild grass: GALLADE 24, NUZLEAF 18, DUSKULL 14, GRIMMSNARL 12, CHARJABUG 10, HATTERENE 8, HATTREM 6, ANNIHILAPE 5, MUMBAO 4, NUPIN 4, CIGUAPO 4
+	wild water: QUAGSIRE 24, LOMBRE 18, BASCULIN 14, DREDNAW 12
+	wild rods: QUAGSIRE 24, LOMBRE 18, BASCULIN 14, DREDNAW 12

@@ -1,0 +1,43 @@
+place Area Two South   kind route, ground LAYOUT_PALDEA_AREA_TWO_SOUTH, title South Province Area Two, music sinnoh_MUS_DPP_ROUTE205
+	east -> Stair Road, offset 0
+	north -> Area Two, offset -15
+	west -> Area Two Orchard, offset 4
+	south -> Area Four Lakes, offset -5
+	door @press-house-door -> room Press House
+	shut @choke-katy-river, back up, until katy bested "The causeway is full of barrels. NOT UNTIL THE OLIVE HAS BEEN ROLLED, somebody has chalked on them. CORTONDO takes its olives seriously."
+	person WOMAN_3#p1 @29,27, faces down
+		before katy bested: "We press in the morning. In the afternoon we stand in front of the press and say how good it was."
+		then: "The barrels are rolling again! Mind your feet. They do not stop. They have no brakes and no manners."
+	trainer RAUL student-m2 @37,24, faces up, sees 3
+		MASCHIFF, PAWMI
+		meet "My dog has found a treasure! It was my lunch!"
+		beaten "And now it has lost a battle."
+		talk "It buries everything. I have no left shoe any more."
+	trainer ADAY YOUNGSTER @8,24, faces down, sees 3
+		SCATTERBUG, NYMBLE
+		meet "Did you see it jump? No? Then look again!"
+		beaten "It has jumped into the river."
+		talk "NYMBLE folds up one pair of legs. It believes that nobody notices. I have not said anything."
+	trainer CARLOS MAN @46,12, faces left, sees 3
+		TADBULB, DEERLING
+		meet "Halt! This terrace belongs to a family of five hundred trees!"
+		beaten "The trees let you pass."
+		talk "This one was planted by my great-great-grandfather. He did not like olives."
+	trainer ANGEL FISHER @21,38, faces down, sees 2
+		PSYDUCK, MUDBRAY
+		meet "Quiet, the fish are asleep! So now I am AWAKE!"
+		beaten "So is the duck. Poor thing."
+		talk "I hold my rod, and PSYDUCK holds its head. We are both waiting for something."
+	sign @ways-sign "EAST: THE STAIR ROAD. WEST: THE ORCHARD. NORTH: CORTONDO."
+	sign @south-sign "SOUTH: AREA FOUR. LAKES, AND THEN THE SEA."
+	item TM Low Kick @40,29
+	item TM Disarming Voice @3,46
+	item Super Potion @46,28
+	item Net Ball @52,47
+	hidden Nugget @8,33
+	wild grass: VESPIQUEN 24, PACHIRISU 18, COMBEE 14, MUDBRAY 12, DROWZEE 10, TINKATINK 8, APPLIN 6, FIDOUGH 5, MISDREAVUS 4, DRIFLOON 4, NYMBLE 10, KITLING 4, BIRBIE 4, BERRYUM 4
+	wild water: CHEWTLE 24, MARILL 18, BARBOACH 14, PSYDUCK 12, SURSKIT 10, WOOPER 8
+	wild rods: CHEWTLE 24, MARILL 18, BARBOACH 14, PSYDUCK 12, SURSKIT 10
+	room Press House   ground LAYOUT_PALDEA_HOME, title South Province Area Two Press House
+		person OLD_MAN_1#n3-6 @3,6, faces down
+			"Three hundred olives go into one bottle. I have counted them all my life. I have never yet counted one of them wrong. Nobody has ever checked."

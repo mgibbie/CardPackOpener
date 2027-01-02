@@ -1,0 +1,102 @@
+place Cascarrafa   kind city, ground LAYOUT_PALDEA_CASCARRAFA, music sinnoh_MUS_DPP_PASTORIA
+	south -> West Canyon, offset -15
+	north -> Moor South, offset 45
+	west -> Asado East, offset 0
+	door @gym-door -> room Gym
+	door @mart-door -> room Mart
+	door @deli-door -> room Deli
+	door @boutique-door -> room Boutique
+	door @tilers-house-door -> room Tilers House
+	door @ribbon-house-door -> room Ribbon House
+	badge WATER BADGE
+	shut @choke-larry-west, back right, until geeta spoke "The west gate opens on sand. A warden has put his hand on the bar. MADAME GEETA has the key, he says. Nobody has ever seen her hurry."
+	leader KOFU kofu @kofu, faces down, from seaweed won
+		VELUZA, WUGTRIO, CRABOMINABLE
+		meet "AHOY! There is my wallet on two legs! The seaweed is in the pot! It needs exactly as long as a BATTLE!" "I cook for people who have worked, and I fight against people who are hungry! Are you HUNGRY? GOOD!" "Water! Salt! And NO MERCY!"
+		beaten "And DONE! Well done! Done on both sides! What a cook you would make!"
+		won: badge ; give TM Chilling Water ; set kofu bested
+		talk "One crate for MEDALI, one badge for you! I have written PASS on the crate and FISH on the badge. I may have muddled it. Go to the TREASURE EATERY and say that KOFU sends you! No, say: KOFU'S FISH sends you!"
+	person WOMAN_3#p1 @33,16, faces up
+		"We do not turn the fountain off at night. If we did, nobody here could sleep any more."
+	person SINNOH_SCHOOL_KID_F#p2 @27,21, faces right
+		"I can hold my breath from the top fall to the bottom one! I did not do the swimming. I ran alongside."
+	person OLD_MAN_1#p3 @21,31, faces right
+		"I have put down half the white tiles here, and my brother the other half. You can see exactly where mine begin. He is buried under his."
+	person BEAUTY#p4 @40,31, faces left
+		"From the fall one always gets a little spray on one's face. That is why everybody in CASCARRAFA looks so fresh. They are WET."
+	person FISHER#p5 @21,43, faces up
+		before kofu bested: "There are no fish in this pool. KOFU has thought about it. They were thinking about it as well."
+		then: "He has thrown in a crab. As a present to the city. It has pinched the mayor."
+	person FAT_MAN#p6 @42,43, faces left
+		before wallet carried: "KOFU came down here like a storm! To the MARKET, he shouted! And his wallet lies in the GYM and looks sad!"
+		before seaweed won: "You have got the wallet? Then quick! North gate, over the moor, over the cliffs, round the bay! He is probably already bidding with his SHOES!"
+		then: "Did he pay with his shoes? No? I have lost five hundred."
+	person BOY#p7 @54,24, faces down
+		"Look, I am brave! I have stood under the palm the whole day, and nothing has fallen on me!"
+	person HIKER#p8 @7,22, faces left
+		before geeta spoke: "I wanted to go through the desert. The warden showed me a footprint. I am going round."
+		then: "So it has stopped running? Then I shall set off! ...Tomorrow. It looks warm."
+	person LASS_FRLG#p9 @56,11, faces left
+		"I came to buy a coat. Here one only needs half a coat. So I got it for half."
+	person SINNOH_POKEFAN_M#p10 @14,26, faces right
+		"I have sat down on this bench to rest and it is WET. Everything here is wet. Nobody tells you."
+	person BLACKBELT#p11 @53,42, faces right
+		"One has to train beside the falls. Nobody hears one shouting. AAAH! You see? You did not hear anything."
+	person MAN#p12 @9,36, faces down
+		"My little shop has the desert on the left and the water on the right. I sell towels."
+	sign @south-sign "SOUTH: THE CANYON."
+	sign @desert-sign "WEST: THE ASADO DESERT."
+	sign @north-sign "NORTH: THE GREY MOOR."
+	sign @gym-sign "CASCARRAFA GYM. LEADER: KOFU." "THE WILD WAVE OF THE KITCHEN. TODAY'S SPECIAL: YOU."
+	item Muscle Band @22,15
+	item TM Sleep Talk @48,9
+	item TM Smart Strike @4,45
+	item Water Stone @54,45
+	hidden Nugget @13,9
+	person nurse#center-north @center-north+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center-north @center-north+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	person nurse#center-south @center-south+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center-south @center-south+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	room Gym   ground LAYOUT_PALDEA_GYM
+		door @field-door -> room Basin   closed until seaweed won "On the other side you hear waves and somebody mopping. NOT UNTIL THE CHEF IS BACK."
+		person AIDE aide-m @desk+2,1, faces down
+			before wallet carried: "The test? The test has run OUT. The CHEF has gone to PORTO MARINADA, to the auction, and THIS is lying here. His WALLET. He is about to bid for the biggest seaweed of the year!" "Could you... Yes? That is your test, then! I have just decided it. North gate, over the moor, over the cliffs, round the bay. RUN!" ; set wallet carried
+			before seaweed won: "PORTO MARINADA! North, then west! The hall in the middle! Look for the loudest man in it!"
+			before kofu bested: "He is back! With a crate as big as himself! He is outside by the water, next door, and he is already cooking!"
+			then: "He has hung the wallet round his neck, on a string. Now he leaves the string lying about."
+	room Basin   ground LAYOUT_PALDEA_CASCARRAFA_BASIN
+		trainer HUGO FAT_MAN @11,6, faces down, sees 3
+			SQUAWKABILLY, FLOATZEL
+			meet "I have mopped this floor! Twice! You have SHOES on!"
+			beaten "Now I have to mop it again."
+			talk "The CHEF lets us practise here in the water. He throws crabs. He calls that SERVING."
+		trainer ONDINA FISHER @8,11, faces right, sees 3
+			CLAUNCHER, WIMPOD
+			meet "I have caught something! It is a rubber duck! It is in a BAD MOOD!"
+			beaten "The duck was on your side."
+			talk "We used to have our battles here. Then the CHEF said, outside there is more room for the pans."
+		sign @rules "THE BASIN." "WHOEVER FALLS IN WASHES UP."
+	room Mart   ground LAYOUT_PALDEA_GOODS_SHOP
+		person MAN#p1 @2,3, faces down
+			"Nets, hooks, towels! Towels! You are going to need a towel!" ; sells Ultra Ball, Net Ball, Dive Ball, Hyper Potion, Full Heal, Revive, Max Repel, Mystic Water 1000, Water Stone 3000
+	room Deli   ground LAYOUT_PALDEA_FOOD_SHOP
+		person WOMAN_3#p1 @1,3, faces down
+			"We had wanted to have KOFU's fish salad. Then came a shout from outside: SEAWEED. And then we had no fish and no salad." ; sells Fresh Water, Lemonade, Berry Juice
+	room Boutique   ground LAYOUT_PALDEA_BOUTIQUE
+		person WOMAN_2#p1 @1,3, faces down
+			"White. It is all white. Yes, it does get dirty. That is when you come back."
+	room Tilers House   ground LAYOUT_PALDEA_HOME
+		person GENTLEMAN#p1 @3,6, faces down
+			"I have never laid a tile crooked. That one there was the house."
+	room Ribbon House   ground LAYOUT_PALDEA_HOME
+		person OLD_MAN_2#p1 @3,6, faces down
+			"I tie bows for the whole city. For the festival I made one for the fountain. It is still in there somewhere."

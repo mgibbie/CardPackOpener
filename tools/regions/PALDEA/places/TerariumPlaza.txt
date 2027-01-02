@@ -1,0 +1,49 @@
+place Terarium Plaza   kind route, ground LAYOUT_PALDEA_TERARIUM_PLAZA, title Central Plaza, music sinnoh_MUS_DPP_GALACTIC_HQ
+	west -> Polar South, offset 0
+	east -> Coastal South, offset 0
+	west-2 -> Canyon North, offset 30
+	east-2 -> Savanna North, offset 30
+	shut @choke-carmine3, back right, until carmine bested four times "The ramp down to the canyon. Two pupils with armbands stand on it, side by side, as if they had been printed."
+	shut @choke-amarys-ramp, back right, until amarys bested "The ramp down into the cold. It is white, right up to the edge. THREE SEALS, says the lamp, and its breath makes a cloud."
+	person CARMINE carmine#core @20,35, faces up, here if lacey bested twice and not carmine bested four times
+		"Two seals! Look at you! Come here. Keep your voice down."
+	scene Side by side   once, talk to CARMINE#core, if lacey bested twice and not carmine bested four times
+		CARMINE faces you
+		CARMINE "He has got watchmen now. WATCHMEN. Those two stand on the ramp to the CANYON and ask for reasons. He is afraid. He can add up. He sees you coming, one seal after the other."
+		ENZO enters from south to @19,36
+		LIV enters from south to @22,36
+		ENZO "You there! The ramp is closed! By order of the CHAMPION!"
+		LIV "We get EXTRA POINTS for this! Otherwise we should never... I mean, it is an HONOUR!"
+		CARMINE "Extra points. Right. {player}, stand next to me. You take the left one. I take the left one as well. Let us see who is FASTER."
+		battle ENZO (DUSCLOPS, CAMERUPT) with CARMINE (NINETALES, SINISTCHA)
+			beaten "No points! NO points! We are going home!"
+		black
+		ENZO vanishes
+		LIV vanishes
+		light
+		CARMINE "HA! That was the best ten minutes since SPRING! I had forgotten how... one moment. I have an idea. It is a bad one."
+		CARMINE "You and me. Now. Not because you have to get past me. For once simply because it is FUN. He is always watching the big screen from the club room. I want him to SEE that. Two people who battle, and laugh while they do it."
+		battle CARMINE#core (MIGHTYENA, TOUCANNON, SCRAFTY, SINISTCHA)
+			beaten "Ha ha! AGAIN! Ha! That makes FOUR times! I do not even MIND!"
+		"High up under the roof, beside the big crystal, a little red lamp goes on. Somebody is watching. It stays on for a long time."
+		CARMINE "Go on down. AMARYS is in the CANYON. Be PUNCTUAL. I mean it. Nobody knows what happens otherwise. Nobody has ever tried."
+		set carmine bested four times
+		black
+		CARMINE vanishes
+		light
+	person blue-f#n14-43 @14,43, faces left
+		"SYNCLAIRE. I have invented a machine with which one can walk about as one's own POKéMON. I have tested it. I ate a whole bush."
+	person blue-m#n36-54 @36,54, faces left
+		before kieran champion bested: "We used to have picnics up here. That is not training. So now we have picnics in the cupboard."
+		then: "PICNIC! On the blanket! In the LIGHT! Here, have a sausage!"
+	trainer XIMENA blue-f @12,4, faces left, sees 3
+		RAPIDASH, GARDEVOIR
+		meet "Under the big crystal everything that you have got begins to GLOW! Even the teeth!"
+		beaten "Dimmed."
+		talk "At night they turn it down. Then it hums a little. I think that it snores."
+	read @24,43 "CENTRAL PLAZA. FOUR RAMPS, FOUR CLIMATES. PLEASE WIPE YOUR FEET BETWEEN THEM."
+	read @19,28 "The core of the dome: a crystal as tall as a house, and in it something like a very slow heartbeat. IT CAME FROM AREA ZERO, says a plate. ON LOAN."
+	item TM Tera Blast @6,57
+	item TM Reflect @35,4
+	item TM Smart Strike @28,38
+	fly @fly-landing

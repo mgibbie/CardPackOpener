@@ -1,0 +1,115 @@
+place Stair Road   kind route, ground LAYOUT_PALDEA_STAIR_ROAD, title South Province Area One, music sinnoh_MUS_DPP_ROUTE201
+	south -> Los Platos, offset 15
+	north -> Mesagoza, offset -15
+	west -> Area Two South, offset 0
+	shut @choke-treasure-south, back right, until hunt begun by MARC "The land bridge is only for pupils with a hunt book. The assembly is at the ACADEMY. Up there. All the way up there."
+	shut @choke-nemona2, back down, until orb given by NEMONA "Not past me! Nobody gets into the city today without a battle! I asked the city. It said, NEMONA, do as you like."
+	person NEMONA nemona @nemona, faces down, until orb given
+		"The city gate! The best place in the world to lose something!"
+	scene At the south gate scarlet sprigatito   once, talk to NEMONA, if ride ridden and not orb given and scarlet chosen and sprigatito chosen
+		NEMONA faces you
+		NEMONA "You came on KORAIDON! I saw the dust! I thought that it was a small war!"
+		NEMONA "Last time you beat me when mine was two hours old. Now it has had a WEEK. We ran up this road together. Eleven times."
+		battle NEMONA#gate-sprigatito (PAWMI, ROCKRUFF, QUAXLY)
+			beaten "Oh, again! That was even BETTER!"
+		set nemona bested twice
+		NEMONA "Here. I asked for one for you, and they said, does a guest need one, and I said, this one DOES."
+		"It is a TERA ORB. It is heavy, and full of something that glitters and turns slowly. It gets warm when you hold it in both hands."
+		NEMONA "It eats the crystal light here. Nobody knows quite what it is for, far from PALDEA. Keep it to remember us by. And now UP!"
+		set orb given
+		NEMONA leaves north
+	scene At the south gate scarlet fuecoco   once, talk to NEMONA, if ride ridden and not orb given and scarlet chosen and fuecoco chosen
+		NEMONA faces you
+		NEMONA "You came on KORAIDON! I saw the dust! I thought that it was a small war!"
+		NEMONA "Last time you beat me when mine was two hours old. Now it has had a WEEK. We ran up this road together. Eleven times."
+		battle NEMONA#gate-fuecoco (PAWMI, ROCKRUFF, SPRIGATITO)
+			beaten "Oh, again! That was even BETTER!"
+		set nemona bested twice
+		NEMONA "Here. I asked for one for you, and they said, does a guest need one, and I said, this one DOES."
+		"It is a TERA ORB. It is heavy, and full of something that glitters and turns slowly. It gets warm when you hold it in both hands."
+		NEMONA "It eats the crystal light here. Nobody knows quite what it is for, far from PALDEA. Keep it to remember us by. And now UP!"
+		set orb given
+		NEMONA leaves north
+	scene At the south gate scarlet quaxly   once, talk to NEMONA, if ride ridden and not orb given and scarlet chosen and quaxly chosen
+		NEMONA faces you
+		NEMONA "You came on KORAIDON! I saw the dust! I thought that it was a small war!"
+		NEMONA "Last time you beat me when mine was two hours old. Now it has had a WEEK. We ran up this road together. Eleven times."
+		battle NEMONA#gate-quaxly (PAWMI, ROCKRUFF, FUECOCO)
+			beaten "Oh, again! That was even BETTER!"
+		set nemona bested twice
+		NEMONA "Here. I asked for one for you, and they said, does a guest need one, and I said, this one DOES."
+		"It is a TERA ORB. It is heavy, and full of something that glitters and turns slowly. It gets warm when you hold it in both hands."
+		NEMONA "It eats the crystal light here. Nobody knows quite what it is for, far from PALDEA. Keep it to remember us by. And now UP!"
+		set orb given
+		NEMONA leaves north
+	scene At the south gate violet sprigatito   once, talk to NEMONA, if ride ridden and not orb given and violet chosen and sprigatito chosen
+		NEMONA faces you
+		NEMONA "You came on MIRAIDON! I saw the dust! I thought that it was a small war!"
+		NEMONA "Last time you beat me when mine was two hours old. Now it has had a WEEK. We ran up this road together. Eleven times."
+		battle NEMONA#gate-sprigatito (PAWMI, ROCKRUFF, QUAXLY)
+			beaten "Oh, again! That was even BETTER!"
+		set nemona bested twice
+		NEMONA "Here. I asked for one for you, and they said, does a guest need one, and I said, this one DOES."
+		"It is a TERA ORB. It is heavy, and full of something that glitters and turns slowly. It gets warm when you hold it in both hands."
+		NEMONA "It eats the crystal light here. Nobody knows quite what it is for, far from PALDEA. Keep it to remember us by. And now UP!"
+		set orb given
+		NEMONA leaves north
+	scene At the south gate violet fuecoco   once, talk to NEMONA, if ride ridden and not orb given and violet chosen and fuecoco chosen
+		NEMONA faces you
+		NEMONA "You came on MIRAIDON! I saw the dust! I thought that it was a small war!"
+		NEMONA "Last time you beat me when mine was two hours old. Now it has had a WEEK. We ran up this road together. Eleven times."
+		battle NEMONA#gate-fuecoco (PAWMI, ROCKRUFF, SPRIGATITO)
+			beaten "Oh, again! That was even BETTER!"
+		set nemona bested twice
+		NEMONA "Here. I asked for one for you, and they said, does a guest need one, and I said, this one DOES."
+		"It is a TERA ORB. It is heavy, and full of something that glitters and turns slowly. It gets warm when you hold it in both hands."
+		NEMONA "It eats the crystal light here. Nobody knows quite what it is for, far from PALDEA. Keep it to remember us by. And now UP!"
+		set orb given
+		NEMONA leaves north
+	scene At the south gate violet quaxly   once, talk to NEMONA, if ride ridden and not orb given and violet chosen and quaxly chosen
+		NEMONA faces you
+		NEMONA "You came on MIRAIDON! I saw the dust! I thought that it was a small war!"
+		NEMONA "Last time you beat me when mine was two hours old. Now it has had a WEEK. We ran up this road together. Eleven times."
+		battle NEMONA#gate-quaxly (PAWMI, ROCKRUFF, FUECOCO)
+			beaten "Oh, again! That was even BETTER!"
+		set nemona bested twice
+		NEMONA "Here. I asked for one for you, and they said, does a guest need one, and I said, this one DOES."
+		"It is a TERA ORB. It is heavy, and full of something that glitters and turns slowly. It gets warm when you hold it in both hands."
+		NEMONA "It eats the crystal light here. Nobody knows quite what it is for, far from PALDEA. Keep it to remember us by. And now UP!"
+		set orb given
+		NEMONA leaves north
+	person MARC student-m2#guard @3,20, faces down, until hunt begun
+		"They put me here because I am in the council. I thought that one TALKS, in a council."
+	trainer ALEJANDRO BLACK_BELT_FRLG @30,28, faces left, sees 3
+		ROCKRUFF, LECHONK, MAKUHITA
+		meet "I go up this road with a stone under each arm! You shall be the third one!"
+		beaten "You are heavier than you look."
+		talk "Tomorrow I shall take three stones. Or two and a half."
+	trainer CLARA SINNOH_SCHOOL_KID_F @19,16, faces right, sees 3
+		LITLEO, PAWMI
+		meet "Three steps for a giant, they call this. I am not a giant. I want a REST!"
+		beaten "Good. Now I am resting."
+		talk "From up here you can see who comes late to school. It is me."
+	trainer IRIS PICNICKER @34,35, faces left, sees 3
+		MUDBRAY, PSYDUCK
+		meet "I am having a picnic, and you are standing on the cheese!"
+		beaten "The cheese is all right. I am not."
+		talk "MUDBRAY eats the earth under the blanket. In an hour we shall be sitting a little lower."
+	sign @city-sign "MESAGOZA, CITY OF THE GREAT STAIR." "THE OTHER STAIRS WERE ONLY TO WARM YOU UP."
+	sign @track-sign "WEST: THE LAND BRIDGE. SOUTH PROVINCE, AREA TWO."
+	sign @town-sign "SOUTH: LOS PLATOS."
+	item HP Up @46,7
+	item TM Stored Power @4,11
+	item Potion @46,30
+	item TM Taunt @41,11
+	hidden Great Ball @15,13
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: SCATTERBUG 24, PACHIRISU 18, STARLY 14, PAWMI 12, SQUAWKABILLY 10, HAPPINY 8, ORICORIO 6, YUNGOOS 5, SPARRUFF 4, CUBBUG 4
+	wild water: WOOPER 24, GOOMY 18, FLAMIGO 14, CHEWTLE 12, DREEPY 10, MARILL 8, FLOATOY 4
+	wild rods: WOOPER 24, GOOMY 18, FLAMIGO 14, CHEWTLE 12, DREEPY 10

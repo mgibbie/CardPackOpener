@@ -1,0 +1,24 @@
+place Wistful North   kind route, ground LAYOUT_PALDEA_WISTFUL_NORTH, title Wistful Fields, music sinnoh_MUS_DPP_ROUTE228
+	south -> Wistful South, offset 0
+	north -> Paradise Barrens, offset 0
+	east -> Infernal Pass, offset 0
+	shut @choke-festival, back left, until tale told "A red gate with a heavy bar. Behind it the path climbs, white as bone, and it smells of matches. ONLY WITH A REASON, somebody has painted on the bar."
+	trainer NOBUO HIKER @20,46, faces left, sees 3
+		SANDSLASH, NOSEPASS, GOLEM
+		meet "The mountain is over THERE, and I have been walking towards it for two days!"
+		beaten "I think that it is going backwards."
+		talk "My nose points north, and so does NOSEPASS. So we always agree."
+	trainer REIKO LASS @38,16, faces left, sees 3
+		ORICORIO, RIBOMBEE
+		meet "The grass is dancing! Can you see the beat? Now YOU!"
+		beaten "You were half a beat faster."
+		talk "In the evening the whole slope goes silver. You have to have seen it once. I have seen it two hundred times."
+	person OLD_WOMAN#n40-50 @40,50, faces left
+		"I have come here to remember something. I no longer know what. But it is so lovely that I simply come every day."
+	read @28,10 "NORTH: PARADISE BARRENS. The word PARADISE has a question mark behind it, in another hand."
+	read @29,43 "EAST: THE INFERNAL PASS. WARM CLOTHES ARE NOT NECESSARY."
+	item TM Thunder Punch @46,8
+	item TM Ice Punch @4,24
+	item TM Fire Punch @46,34
+	item TM Electro Ball @5,56
+	wild grass: GIBLE 24, CHARJABUG 18, GRUBBIN 14, NOSEPASS 12, VOLBEAT 10, JANGMOO 8, PICHU 6, SKWOVET 5, FAWNLORA 4, LUNAPUP 4

@@ -1,0 +1,71 @@
+place East Gully   kind route, ground LAYOUT_PALDEA_EAST_GULLY, title East Province Area One, music sinnoh_MUS_DPP_GALACTIC_HQ
+	east -> East Slopes, offset -10
+	shut @19,31..@21,31, back down, until schedar gate won "A red gate between the spikes. Behind it a drum is going, as slow as a big heart."
+	person CLIVE clive @27,34, faces left, from brassius bested, until schedar left
+		before schedar gate won: "Yo! It is I again, CLIVE. What a chance. I have tried a sausage of theirs. It was black on the outside and they were all so PROUD of it. I had a second one."
+		then: "Tea? It was hot before. Here everything is hot." ; heal "There. Yo, as we say."
+	person BRUNA star-schedar#gate @gate, faces down, until schedar gate won
+		"..."
+	scene The drum   once, talk to BRUNA, if brassius bested and not schedar gate won
+		BRUNA "This is the SCHEDAR SQUAD! Here it is HOT! Here we... could you take one step back? You are standing in the sausages."
+		battle BRUNA (HOUNDOUR, NUMEL)
+			beaten "You have trodden on one all the same."
+		"She beats on the drum, three times. Somebody inside shouts: WHAT? And somebody else: THE DRUM! And MELA, louder than both: I KNOW WHAT A DRUM IS!"
+		"CASSIOPEIA: That is MELA. She shouts. It does not mean that she is angry. ...I have been told. CASSIOPEIA out."
+		set schedar gate won
+		black
+		BRUNA vanishes
+		light
+	trainer NEREA star-schedar @16,25, faces down, sees 3
+		NUMEL, LITLEO
+		meet "Nobody gets past my barrel! I LIT it!"
+		beaten "It has gone out."
+		talk "I was always cold, at school. Nobody ever sat on my side of the room."
+	trainer GORKA star-schedar @24,25, faces down, sees 3
+		HOUNDOUR, SIZZLIPEDE
+		meet "The drum is for the steps! So they know that we are coming!"
+		beaten "So they know that we are going."
+		talk "They used to throw my bag down the stair. All the way. Here somebody CARRIES it."
+	trainer VERA star-schedar @11,18, faces down, sees 3
+		CHARCADET, TORKOAL
+		meet "I hold the wood, TORKOAL holds the fire! That is called working together!"
+		beaten "The wood is wet."
+		talk "MELA showed me how to shout. I had never done it before. It is like opening a window."
+	trainer SIMON star-schedar @28,21, faces left, sees 3
+		SALANDIT, FLETCHINDER
+		meet "Four of us, and then the BOSS! She has BOOTS! Have you seen the BOOTS?"
+		beaten "Mind your toes, up there."
+		talk "She gave me her gloves in the winter. She said that she was HOT ANYWAY."
+	person MAN_2#p5 @43,25, faces up
+		before schedar left: "I drive sausages to the fort. They pay in very small coins, and in the end there is always one too many. I give it back. They give it to me again."
+		then: "MELA wrote me a receipt for the whole year. In CAPITALS."
+	person MELA mela @mela, faces down, until schedar left
+		"FIRST THE CREW!"
+	scene MELA of the SCHEDAR SQUAD   once, talk to MELA, if NEREA beaten and GORKA beaten and VERA beaten and SIMON beaten
+		MELA faces you
+		MELA "Four! You have beaten all FOUR! And they held the barrel the whole time!"
+		MELA "I do not do speeches. GIACOMO does speeches. I do THIS."
+		shake
+		battle MELA (TORKOAL, HOUNDOOM, REVAVROOM)
+			beaten "...It is out."
+		"MELA looks into the barrel. There is only a little red in it. When she speaks she is so quiet that you have to take a step forward."
+		MELA "I ate in the stairwell, for a year. Every day. And then one day there was somebody else there already, with a book in violet and a stupid hat. He said: is this stair taken?"
+		MELA "That was GIACOMO. The next day there were four of us. That is all. That is the whole story of TEAM STAR. Somebody asked whether the stair was taken."
+		MELA "Here. TAKE it, before I shout."
+		give TM Flame Charge
+		set schedar raided
+		set mela bested
+		"CASSIOPEIA: ...Was it a violet book? I had always thought that it was a green one. ...Forget it. The carts will go. The reward is on its way."
+		set schedar left
+		black
+		MELA vanishes
+		light
+	person PENNY penny @gate+3,2, faces left, here if schedar left and not iono bested
+		once: "From... from her. CASSIOPEIA. I am just the postman. There was a sausage as well. I ate it. Sorry." ; give Burn Heal 3 ; give Nugget
+		then: "I never knew about the stairwell. ...Nobody can know everything. Not even somebody who is good with machines."
+	sign @gully-sign "THE GULLY. DEAD END. THAT IS MEANT KINDLY."
+	sign @fort-sign "SCHEDAR SQUAD. STAR FORTRESS TWO." "BEAT THE DRUM. HARD."
+	item TM Flame Charge @32,29
+	item Ether @8,29
+	item Fire Stone @46,8
+	wild grass: KOMALA 24, LITLEO 18, SQUAWKABILLY 14, FLETCHINDER 12, SHROODLE 10, TEDDIURSA 8, PINECO 6, ROOKIDEE 5, AGNITE 4, SCURLEY 4

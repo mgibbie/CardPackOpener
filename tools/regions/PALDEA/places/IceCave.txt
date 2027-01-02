@@ -1,0 +1,15 @@
+place Ice Cave   kind cave, ground LAYOUT_PALDEA_ICE_CAVE, title Ice Cave, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Glaseado West@ice-cave
+	door @north -> Glaseado Shore@ice-cave   closed until grusha bested "A wall of ice as clear as a window. Behind it you see a grey beach, and waves that make no sound. Somebody has scratched into it: G. HAS THE KEY."
+	trainer CRISTO HIKER @19,12, faces down, sees 3
+		CRABOMINABLE, CLOYSTER
+		meet "I slid in here on Monday! I am still SLIDING!"
+		beaten "At last I am standing still."
+		talk "One must choose one's wall in advance. Otherwise the wall chooses."
+	person OLD_MAN_1#p2 @28,24, faces down
+		"My pupils ask: master, when will I be able to stop? I say: when you no longer want to. Then they slide into the wall."
+	item TM Fire Spin @26,32
+	item TM Body Press @7,18
+	wild floor: BEARTIC 24, GREAVARD 18, CUBCHOO 14, CRYOGONAL 12, LYCANROC 10, GABITE 8, GALLADE 6, CETITAN 5, FAFURR 4, SNOPACH 4, ALPICO 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

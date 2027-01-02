@@ -1,0 +1,41 @@
+place Skyline Coast   kind route, ground LAYOUT_PALDEA_SKYLINE_COAST, title East Province Area Three, music sinnoh_MUS_DPP_ROUTE206
+	south -> Levincia, offset 0
+	west -> Quarry, offset 10
+	north -> Crater Lake, offset 0
+	east -> East Sea Cape, offset 0
+	shut @choke-ortega-east, back down, until ruchbah left "A barrier in pink and white. TOLL, says the board, and then a number, and the number has been crossed out and made larger. Eleven times."
+	shut @choke-dondozo-sea, back left, until dondozo bested "Under the cape the sea goes past in strips, blue and white and blue. A FINIZEN jumps, sees you, and is already out of sight."
+	trainer MERCEDES PICNICKER @18,28, faces left, sees 3
+		RELLOR, FLORGES
+		meet "One has to have picnicked here ONCE! And fought! Both at the same time!"
+		beaten "There is a fork in my hair."
+		talk "RELLOR rolls our rubbish home. It is very attached to it."
+	trainer ANDREA BEAUTY @24,33, faces down, sees 3
+		VIVILLON, BEAUTIFLY
+		meet "Every photographer says the same: not in front of the LIGHTS!"
+		beaten "It was blurred."
+		talk "A million lights. I have counted them. I always fall asleep at nine hundred."
+	trainer JORGE BUG_CATCHER @34,21, faces left, sees 3
+		SCATTERBUG, LOKIX, VENOMOTH
+		meet "A moth that flew all the way to LEVINCIA! It came back with SUNGLASSES!"
+		beaten "It has put them on. So as not to see."
+		talk "At night they all fly down there. In the morning I go and fetch them, one by one, from the lamps."
+	trainer OVIDIO SINNOH_PSYCHIC_M @35,13, faces left, sees 3
+		DROWZEE, FLITTLE
+		meet "I already knew that you were coming! And how it ends!"
+		beaten "That is what I meant. I knew it."
+		talk "You are going to go on now. ...You see?"
+	person WOMAN_1#p5 @8,41, faces right
+		before ruchbah left: "Up there they want money from you. I went there with all my pension. It was not enough. The boy gave me a cup of tea and carried my bag home."
+		then: "No more toll! They have given me all of it back. With interest. And a cake. Somebody rich must live there."
+	sign @north-sign "NORTH: THE CRATER LAKE."
+	sign @levincia-sign "SOUTH: LEVINCIA. YOU CAN SEE IT FROM HERE. YOU CAN SEE IT FROM EVERYWHERE."
+	sign @quarry-sign "WEST: THE QUARRY."
+	read @view "The green cape ends in air. Below it a million lights, and every one of them trembles a little in the water."
+	item TM Crunch @22,5
+	item Dawn Stone @4,33
+	item TM Sandstorm @36,45
+	hidden Pearl @39,30
+	wild grass: BRAMBLIN 24, DIGLETT 18, FLAMIGO 14, ORTHWORM 12, SABLEYE 10, MAKUHITA 8, PAWNIARD 6, GROWLITHE 5, SHUPPET 4, GASTLY 4, MOBIPUP 4, TERRABBIT 4
+	wild water: MAGIKARP 24, PSYDUCK 18, PROTOWATT 4
+	wild rods: MAGIKARP 24, PSYDUCK 18, PROTOWATT 4

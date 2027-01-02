@@ -1,0 +1,34 @@
+place Crater Lake   kind route, ground LAYOUT_PALDEA_CRATER_LAKE, title Crater Lake, music sinnoh_MUS_DPP_ROUTE225
+	south -> Skyline Coast, offset 0
+	west -> Bamboo Grove, offset -30
+	trainer BALDUR BLACKBELT @13,12, faces left, sees 3
+		TOXICROAK, LUCARIO
+		meet "I was with ERI in the ring! For ELEVEN seconds! It was the best time of my LIFE!"
+		beaten "That was nine."
+		talk "She asked me afterwards whether I had had anything to eat. That is what I shall tell my grandchildren."
+	person OLD_MAN_1#p2 @24,22, faces down
+		"Three spires. One for yesterday, one for today, one for tomorrow. Yesterday has got a crack in it."
+	trainer CONRADO student-m @17,47, faces down, sees 3
+		LOKIX, WEAVILE
+		meet "To the coast it is four hours! Or ONE, if one RUNS! Or NONE, if one stays and FIGHTS!"
+		beaten "Five hours, now."
+		talk "They say that the lake fell out of the sky, in one piece. And that the fish were not even surprised."
+	trainer ESMERALDINA BEAUTY @37,47, faces down, sees 3
+		MILOTIC, DELPHOX
+		meet "Your shadow is in my lake! Take it OUT!"
+		beaten "It can stay. It has a good figure."
+		talk "In the evening the spires are violet. I have bought a coat in that colour and now nobody can see me."
+	sign @grove-sign "WEST: THE GOLDEN BAMBOO."
+	sign @coast-sign "SOUTH: THE GREEN CAPE, LEVINCIA."
+	sign @lake-sign "THE CRATER LAKE. DEEPER THAN IT IS WIDE. WE LOST THE STRING."
+	sign @hill-sign "UP: VIEW."
+	item TM Bug Buzz @43,5
+	item TM Giga Impact @46,56
+	item TM Will-O-Wisp @4,48
+	item Nugget @46,33
+	item TM Hyper Beam @26,32
+	item TM Sludge Bomb @18,3
+	hidden Star Piece @38,36
+	wild grass: ARCANINE 24, HERACROSS 18, PUPITAR 14, SHELGON 12, DRAGONITE 10, BAMBOON 4, KITSUNOH 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

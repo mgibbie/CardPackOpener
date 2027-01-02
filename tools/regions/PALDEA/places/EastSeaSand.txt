@@ -1,0 +1,10 @@
+place East Sea Sand   kind route, ground LAYOUT_PALDEA_EAST_SEA_SAND, title East Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	north -> Secluded Beach, offset 0
+	person FISHER#p1 @36,25, faces down
+		"One tree, far out. I planted it. As a boy I had a cherry and no pocket."
+	read @isle "Into the bark of the one tree is carved: I WAS NOT HERE."
+	item Calcium @35,20
+	item TM Helping Hand @16,29
+	hidden Big Pearl @12,30
+	wild water: QWILFISH 24, ELETUX 18, MAREANIE 14, GYARADOS 12, TOXAPEX 10, VELUZA 8
+	wild rods: QWILFISH 24, ELETUX 18, MAREANIE 14, GYARADOS 12, TOXAPEX 10

@@ -661,6 +661,151 @@ oooo11222233oooo
 ...o3oo..oo4o...
 ...oo......oo...
 ................'''),
+    # PALDEA's eight: one cut stone with six corners for all of them, and in each the sign of whoever gives it
+    # KATY: a wing case, seen from above
+    'paldea_bug': ('98a820', 'f0f0a8', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1114114222oo.
+o11114744742223o
+o11114477442223o
+o11145577664233o
+o11455577666433o
+o11455877866433o
+o11455577666433o
+o11245877864334o
+o12224577643344o
+.oo2224444344oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
+    # BRASSIUS: the face of a SUNFLORA
+    'paldea_grass': ('48a848', 'f8d860', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1114114222oo.
+o11114544542223o
+o11145566554223o
+o11145677654233o
+o11455788766433o
+o11145788764333o
+o11145667764333o
+o11224566543334o
+o12224644643344o
+.oo2224334344oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
+    # IONO: a bolt out of a screen
+    'paldea_electric': ('d8a818', 'f8f8e0', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1111144422oo.
+o11111145564223o
+o11111455642223o
+o11114556442233o
+o11145555664233o
+o11114556674333o
+o11122466743333o
+o11224667433334o
+o12224674333344o
+.oo2224433344oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
+    # KOFU: a wave over the rim of a bowl
+    'paldea_water': ('3878d0', 'c8f0f8', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1111444222oo.
+o11111455542223o
+o11114556654223o
+o11145564465433o
+o11145642244233o
+o11145664464333o
+o11455666666433o
+o11246666774334o
+o12224677743344o
+.oo2224444344oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
+    # LARRY: two balls of rice on a plate
+    'paldea_normal': ('988878', 'f8f0e0', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1111442222oo.
+o11111455422223o
+o11114555542223o
+o11145555664233o
+o11145588664233o
+o11455588664333o
+o11455588666433o
+o11244444444334o
+o12467777776444o
+.oo2444444444oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
+    # TULIP: a tulip
+    'paldea_psychic': ('d85890', 'f8d0f0', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1411442242oo.
+o11454455446423o
+o11455455466423o
+o11455555666433o
+o11455555666433o
+o11145556664333o
+o11124566643333o
+o11222467433334o
+o12222467433344o
+.oo2223443344oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
+    # RYME: a microphone with two eyes
+    'paldea_ghost': ('6858a8', 'd8d0f8', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1114444222oo.
+o11114555542223o
+o11145555664223o
+o11145858664233o
+o11145556664233o
+o11114566642333o
+o11122477423333o
+o11222467433334o
+o12224677743344o
+.oo2224444344oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
+    # GRUSHA: a crystal of snow
+    'paldea_ice': ('58b0d8', 'ffffff', '''
+.......oo.......
+.....oo11oo.....
+...oo111122oo...
+.oo1111442222oo.
+o11114455442223o
+o11145455464223o
+o11144555644233o
+o11455566666433o
+o11455556666433o
+o11144566644333o
+o11245466464334o
+o12224466443344o
+.oo2223443344oo.
+...oo333344oo...
+.....oo34oo.....
+.......oo.......'''),
 }
 
 
@@ -793,7 +938,7 @@ def main():
              + [f'sinnoh_{b}' for b in SINNOH_ORDER]
              + [f'unova_{b}' for b in UNOVA_ORDER]
              + [f'kalos_{b}' for b in KALOS_ORDER]
-             + [f'alola_{b}' for b in ALOLA_ORDER] + [k for k in DRAWN if k.startswith(('galar_', 'hisui_'))])
+             + [f'alola_{b}' for b in ALOLA_ORDER] + [k for k in DRAWN if k.startswith(('galar_', 'hisui_', 'paldea_'))])
     assert set(order) == set(made), 'the contact sheet misses a badge'
     S, PAD = 64, 8
     sheet = Image.new('RGBA', (8 * (S + PAD) + PAD, -(-len(order) // 8) * (S + PAD) + PAD), (30, 54, 92, 255))

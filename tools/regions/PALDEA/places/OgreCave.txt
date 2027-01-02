@@ -1,0 +1,33 @@
+place Ogre Cave   kind cave, ground LAYOUT_PALDEA_OGRE_CAVE, title Dreaded Den, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Dreaded Den@ogre-cave
+	person OGERPON OGERPON#bed @10,8, faces down, here if kieran bested four times and not ogerpon won
+		"She has laid out the four masks on the straw in a row, and tries to decide."
+	scene Four faces   once, talk to OGERPON#bed, if kieran bested four times and not ogerpon won
+		"You put the three stolen masks down beside the green one. She counts them. One, two, three, four. She counts them again, with her finger. Then she presses them to her, all at once, so that one of them squeaks."
+		"She looks at you for a long time. She points at you, and at your BALLS, and then she puts the GREEN one on and takes a step back. She wants to know it exactly."
+		cry OGERPON
+		battle wild OGERPON, boss, no catching
+			gone: "She claps her hands. Off with the green one, on with the BLUE."
+			ran: "She tilts her head. She can wait. She has practice in it." ; end for now
+		"The blue mask weeps, and the water in the cave begins to ripple. Under it she is not weeping at all. She is hopping from one foot to the other."
+		heal "She holds out an apple to your team. Every one of them may have a bite."
+		battle wild OGERPON, boss, no catching
+			gone: "Off with the blue one. Now the RED one, back to front, and then the right way round."
+			ran: "She tilts her head. She can wait. She has practice in it." ; end for now
+		"The red mask burns, and it gets warm, and on the wall two shadows dance: a small one, and, for a heartbeat only, a big one."
+		heal "Another apple. She eats half of it herself."
+		battle wild OGERPON, boss, no catching
+			gone: "Off with the red one. Last of all the GREY one. That one she puts on very carefully, for it still has tooth marks."
+			ran: "She tilts her head. She can wait. She has practice in it." ; end for now
+		"The grey mask stands like a stone. That is how she stood, back then, when she was all alone. She wants to know whether you will stay standing as well."
+		heal "The last apple."
+		battle wild OGERPON, boss
+			gone: "She drops her club. She takes off the mask. You see her face, and it is quite small, and it is laughing." ; give pokemon OGERPON
+			caught: "The BALL gives one single jump and clicks. Inside somebody is already making herself at home. You can hear her rummaging."
+			ran: "She tilts her head. She can wait. She has practice in it." ; end for now
+		"On the wall hang two straw coats, a large one and a small one. She has left the large one there, and has put a flower into its collar."
+		set ogerpon won
+		black
+		OGERPON vanishes
+		light
+	read @8,6 "A bed of straw, just big enough for two. The left half is pressed flat. The right one has been shaken up afresh, every day, for three hundred years."

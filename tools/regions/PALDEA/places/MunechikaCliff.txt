@@ -1,0 +1,15 @@
+place Munechika Cliff   kind route, ground LAYOUT_PALDEA_MUNECHIKA_CLIFF, title Oni Mountain, music sinnoh_MUS_DPP_ROUTE216
+	door @steps -> Oni South@ring-gate, open ground
+	person MUNECHIKA ogre-a#munechika @master, faces down
+		before cut five: "Hmm? Is it morning? Is it evening? Is there something to eat?"
+		then: "HASEBE... yes... lives on the rock by the gorge. As dry as a biscuit, that one. Never washes. Yaaawn."
+	scene The fifth cut   once, talk to MUNECHIKA, if cut four and not cut five
+		MUNECHIKA faces you
+		MUNECHIKA "A ghost? I once walked in my sleep. ONCE. I came out at KOTETSU's. In a nightshirt. He has not got over it."
+		MUNECHIKA "MUNECHIKA. NORMAL. I am quite normal. I eat, I sleep, I win. Shall we do it lying down? ...No? Pity."
+		battle MUNECHIKA (AMBIPOM, MAUSHOLD, GREEDENT, SNORLAX)
+			beaten "Good. Then I can lie down again."
+		"The fifth notch. She falls asleep over it. You guide her hand."
+		give Choice Specs "I only see my pillow with them anyway."
+		set cut five
+		MUNECHIKA "NUMBER SIX. HASEBE. Down in FELLHORN GORGE, through the ring gate. Take something to drink with you. It is so... dry... zzz."

@@ -1,0 +1,13 @@
+place Medali Cave   kind cave, ground LAYOUT_PALDEA_MEDALI_CAVE, title Medali Cave, music sinnoh_MUS_DPP_MT_CORONET
+	door @east -> Dalizapa West@medali-cave
+	person HIKER#p1 @21,13, faces right
+		"My father mined the pink stones in here, and I show them to people. That one is called ANNA. So was my mother. He had no imagination, but he was very fond of her."
+	trainer DENIS student-m @31,17, faces up, sees 2
+		MORGREM, KILOWATTREL
+		meet "I came in to get out of the rain, and then the ROOF came down! I have been making the best of it!"
+		beaten "It was the best of it."
+		talk "There is a second way out. I have been told. By a WOOBAT."
+	item TM Scary Face @8,21
+	wild floor: CETODDLE 24, PYROAR 18, CYCLIZAR 14, BAGON 12, FRIGIBAX 10, GREAVARD 8, GABITE 6, COPPERAJAH 5, COMETEOR 4, SCRATCHET 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

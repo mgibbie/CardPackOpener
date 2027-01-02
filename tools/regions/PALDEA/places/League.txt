@@ -1,0 +1,166 @@
+place League   kind town, ground LAYOUT_PALDEA_LEAGUE, title Pokemon League, music sinnoh_MUS_DPP_LEAGUE_OUTSIDE
+	south -> Area Two, offset -15
+	door @league-door -> room Hall   closed until badges counted "The doors of the League are of glass and as high as a house. They do not open. A man with a list coughs, quite politely."
+	door @cave-mouth -> League Cave@top
+	person OFFICIAL league-m @official, faces down
+		before badges counted: "The POKéMON League of PALDEA. Good day. Your badges, please."
+		before geeta bested: "You may go in. Mind the doormat. It says WELCOME, and it is meant."
+		then: "CHAMPION. I have added you to the list. It was quite a short list."
+	scene Eight badges   once, talk to OFFICIAL, if dondozo bested and not badges counted
+		OFFICIAL faces you
+		OFFICIAL "One moment. I count them out loud. Those are the rules."
+		OFFICIAL "BUG. GRASS. ELECTRIC. WATER. NORMAL. PSYCHIC. GHOST. ICE. ...That one is upside down. Now it is right."
+		OFFICIAL "Eight. Since I have been here people have got this far eleven times. Nine of them turned round at this door, because they had forgotten something at home."
+		"The glass doors open without a sound."
+		set badges counted
+	person GENTLEMAN#p1 @20,31, faces down
+		"I come up here every Sunday and look at the door. I have got no badges. I simply like doors."
+	person OLD_MAN_2#p2 @15,24, faces right
+		before geeta bested: "They ask QUESTIONS in there! Nobody had told me! I had learnt everything about types and they asked me how I CAME here!"
+		then: "You are through? What did you say, at number nine? I always say FOUR."
+	person SINNOH_PSYCHIC_F#p3 @25,26, faces left
+		"Four of them, one after another. My POKéMON and I have been practising the one after another. We can do two."
+	person HIKER#p4 @10,29, faces up
+		"I climbed the wall. It took me two days. Then I saw that one of them has left the cave door open."
+	person SINNOH_POKEFAN_F#p5 @33,19, faces left
+		"GEETA goes up to the roof every evening and looks at the crater. I have waved. She was looking at the crater."
+	sign @league-sign "THE POKéMON LEAGUE OF PALDEA." "IT IS NOT A WALL. IT IS A DOOR. THE WALL WAS DOWN THERE."
+	item TM Baton Pass @37,10
+	item Full Restore @3,19
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @fly-landing
+	wild grass: BAGON 24, TOEDSCOOL 18, FLETCHINDER 14, NACLI 12, ROOKIDEE 10, LITLEO 8, LECHONK 6, SHINX 5, MURKROW 4, MISDREAVUS 4, BAREWL 4, CRAGOAT 4
+	room Hall   ground LAYOUT_PALDEA_LEAGUE_HALL, title Pokemon League Hall
+		door @interview-door -> room Interview Room   closed until badges counted "The door of the interview room. Somebody behind it is moving a chair, by a hand's breadth, and then moving it back."
+		door @battle-door -> room Battle Room   closed until interview passed "A lilac door with a gold BALL on it. INTERVIEW FIRST, says a small card."
+		person AIDE league-f @rika, faces down
+			before interview passed: "First the interview. Through that door there. RIKA is asking today. She asks every day. Just tell the truth. She notices when one does not."
+			before four bested: "Through the lilac door. There are four of them. You may come out in between and breathe. Nobody will write it down." ; heal "Sit down for a moment."
+			then: "Congratulations. I have put out the good biscuits."
+	room Interview Room   ground LAYOUT_PALDEA_LEAGUE_INTERVIEW_ROOM, title Pokemon League Interview Room
+		person RIKA rika#desk @6,5, faces down, until interview passed
+			"Sit down, sit down. It does not bite. It is a chair."
+		scene Nine questions   once, on enter, if badges counted and not interview passed
+			you walk to @chair
+			you face up
+			RIKA "Hello there. RIKA. Sit properly or sit badly, I do not mind, I am sitting on the DESK. I ask nine questions. Ready? That was not one of them."
+			choose "RIKA: One. How did you get here today?" Up the cliff, By taxi, I do not know
+				Up the cliff: RIKA "On that lizard? I saw it from the window. I spilt my coffee."
+				By taxi: RIKA "No taxi flies up here. We sent them all home. ...Go back down and come up again, and then tell me." ; end for now
+				I do not know: RIKA "Ha! Honest. That happens to me as well."
+				leave: RIKA "No hurry. Nobody runs away. Come in again when you know." ; end for now
+			choose "RIKA: Two. What is your school called?" The Academy, The Library, The League
+				The Academy: RIKA "I went there as well. My desk is still there. I have carved something into it. Do not tell CLAVELL."
+				The Library: RIKA "It does LOOK like one. But no. Out you go, have another look at the sign." ; end for now
+				The League: RIKA "You want to live here, do you? Out with you. Fresh air." ; end for now
+				leave: RIKA "Come in again when you know." ; end for now
+			choose "RIKA: Three. Why do you want to be a CHAMPION?" To be strong, For a friend, I am one
+				To be strong: RIKA "Short and good. Most people need ten minutes for that."
+				For a friend: RIKA "...Oh. I know which one. She runs on the spot while she is sitting down."
+				I am one: RIKA "From somewhere else, yes, it says so here. And still you sit on this little chair. I like that."
+				leave: RIKA "That is a hard one. Come in again when you know." ; end for now
+			choose "RIKA: Four. Who made you roll an OLIVE?" KATY, KOFU, LARRY
+				KATY: RIKA "And then she gave you a cake. She gives everybody a cake. I have been through that Gym four times."
+				KOFU: RIKA "KOFU would have cooked it. Out, and think again." ; end for now
+				LARRY: RIKA "LARRY does not roll anything. LARRY does not even roll his eyes. Out, and think again." ; end for now
+				leave: RIKA "Come in again when you know." ; end for now
+			choose "RIKA: Five. Which LEADER was the hardest?" The cold one, The loud one, The tired one
+				The cold one: RIKA "GRUSHA. He will be pleased. Nobody will be able to tell."
+				The loud one: RIKA "RYME or IONO? You need not say. They will both think that it was them."
+				The tired one: RIKA "LARRY! Ha! ...Be careful. That man has got more than one job."
+				leave: RIKA "You may think about it. Come in again." ; end for now
+			choose "RIKA: Six. And which badge did you get LAST?" ICE, GHOST, BUG
+				ICE: RIKA "Correct. There is still snow on it."
+				GHOST: RIKA "Nearly. One more came after that. It was cold. Out, and have a look." ; end for now
+				BUG: RIKA "That was the FIRST. You are holding your life the wrong way round. Out, and turn it." ; end for now
+				leave: RIKA "Come in again when you know." ; end for now
+			choose "RIKA: Seven. What do you do when you LOSE?" Try again, I eat something, I never lose
+				Try again: RIKA "At once, or the next day? ...The next day. That is the better answer, and you did not give it. I shall write it down for you."
+				I eat something: RIKA "HA! So do I! Noodles!"
+				I never lose: RIKA "Hm. We have got something for that, in the next room. Four times over."
+				leave: RIKA "Come in again when you know." ; end for now
+			choose "RIKA: Eight. Do you like POKéMON?" Yes, No
+				Yes: RIKA "Just like that, without thinking. Good. One ought not to have to think about that."
+				No: "RIKA looks at you for a very long time. Under the table one of your BALLS is rattling, quite hurt." ; RIKA "Out. Say sorry to it. Then come in again." ; end for now
+				leave: RIKA "You had to THINK about it? Out!" ; end for now
+			choose "RIKA: Nine. Last one. How many questions did I ask?" Eight, Nine, Ten
+				Eight: RIKA "And this one? Is this one nobody? Out, and count again." ; end for now
+				Nine: RIKA "NINE! Do you know how many people fall at that one? They are so glad that it is over."
+				Ten: RIKA "The one about being ready does not count. I SAID so. Out, and again." ; end for now
+				leave: RIKA "So near. Come in again." ; end for now
+			RIKA "Passed. I had passed you at number eight, to be quite honest. The ninth is only for me."
+			RIKA "Now give me a minute's start. I am also the FIRST one in the next room. We are short of staff."
+			set interview passed
+			black
+			RIKA vanishes
+			light
+		read @4,5 "On the desk lies your form. Under REMARKS there stands, in a quick hand: SITS BADLY. GOOD SIGN."
+	room Battle Room   ground LAYOUT_PALDEA_LEAGUE_BATTLE_ROOM, title Pokemon League Battle Room
+		door @stairs-up -> room Roof   closed until four bested "The stair to the roof. FOUR FIRST, it says, and the four is underlined four times."
+		person RIKA rika#four @master, faces down, here if interview passed and not RIKA beaten
+			"There you are. Sit down. Ha! There is no chair."
+		scene RIKA of the four   once, talk to RIKA#four, if interview passed and not RIKA beaten
+			RIKA "The one from the desk, yes. Now comes the practical part. I like it better. On the ground, and under it."
+			battle RIKA (WHISCASH, CAMERUPT, DONPHAN, DUGTRIO, CLODSIRE)
+				beaten "Well, I never. And you still sit badly."
+			RIKA "Next comes a very small person. Be careful. I mean it. I mean: YOU be careful."
+			black
+			RIKA vanishes
+			light
+		person POPPY poppy @master, faces down, here if RIKA beaten and not POPPY beaten
+			"Hello! I am POPPY! I am one of the FOUR! I can count to four!"
+		scene POPPY of the four   once, talk to POPPY, if RIKA beaten and not POPPY beaten
+			POPPY "Hello! I am POPPY! Are you the one who is going to battle against me? You are BIG! I had steel gloves made, so that I can pat them all!"
+			POPPY "First comes this one, he is heavy! Then this one, she is heavier! And then TINKATON, she hits things! You may cry. I do not mind."
+			battle POPPY (COPPERAJAH, MAGNEZONE, BRONZONG, CORVIKNIGHT, TINKATON)
+				beaten "Oh! You won! ...That is all right. I am going to have a little cry and then a juice."
+			POPPY "I did not cry for very long, did I? RIKA always counts. Now comes the uncle who is tired."
+			black
+			POPPY vanishes
+			light
+		person LARRY larry#four @master, faces down, here if RIKA beaten and POPPY beaten and not LARRY#four beaten
+			"...Good evening. Or is it still afternoon?"
+		scene LARRY on another shift   once, talk to LARRY, if RIKA beaten and POPPY beaten and not LARRY#four beaten
+			LARRY "...Good evening. Yes. It is me. I also work here. And at the Gym. And there is a third thing that I am not allowed to talk about."
+			LARRY "Here I am in charge of FLYING. I did not choose it. Somebody was off sick, and nobody has asked since whether they have got better."
+			battle LARRY#four (TROPIUS, ORICORIO, ALTARIA, STARAPTOR, FLAMIGO)
+				beaten "Right. I am allowed to clock off, then. Thank you."
+			LARRY "...That was quite good, just now. Do not tell anybody that I enjoyed it. They would give me more hours."
+			black
+			LARRY vanishes
+			light
+		person HASSEL hassel#four @master, faces down, here if RIKA beaten and POPPY beaten and LARRY#four beaten and not four bested
+			"Oh. Oh dear. It has begun. It always begins before it begins."
+		scene HASSEL of the four   once, talk to HASSEL, if RIKA beaten and POPPY beaten and LARRY#four beaten and not four bested
+			HASSEL "The child with the chair! From my class! Here! Oh, forgive me. I have not even started and I am already... one moment. A handkerchief."
+			HASSEL "I come from a family that has raised dragons for four hundred years. I became a teacher of ART. My father has not spoken to me since. But the dragons came with me. All of them. By themselves. ...There it goes again."
+			HASSEL "So! Chin up! Brushes down! Show me something that I have NEVER SEEN!"
+			battle HASSEL (NOIVERN, HAXORUS, DRAGALGE, FLAPPLE, BAXCALIBUR)
+				beaten "Full marks! FULL MARKS! Oh, I cannot see anything for tears!"
+			"Behind a pillar three people are standing who have been watching the whole time. One of them is on a second one's shoulders, and the third is eating."
+			HASSEL "Up you go. She is waiting for you. She has been waiting for somebody for a long time, and she would never say so."
+			set four bested
+			black
+			HASSEL vanishes
+			light
+	room Roof   ground LAYOUT_PALDEA_LEAGUE_ROOF, title Pokemon League Roof
+		person GEETA geeta#roof @geeta, faces down
+			before geeta bested: "You have taken your time. That was right."
+			then: "From here one sees the whole of the crater. I have always looked down into it. I have never asked anybody what they saw in it. That was a mistake. Look after yourself."
+		scene GEETA on the roof   once, talk to GEETA#roof, if four bested and not geeta bested
+			GEETA faces you
+			GEETA "We have met twice, and both times I talked about other things. Here I do not do that."
+			GEETA "I am at the head of this League. I have built it up so that somebody should come who is as good as I am. And then a girl came, and she was fifteen, and she was. Since that day she has been alone with it. I had not thought of that."
+			GEETA "So I have been waiting for you as well. Not for me. Come."
+			battle GEETA#roof (ESPATHRA, GOGOAT, VELUZA, AVALUGG, KINGAMBIT, GLIMMORA)
+				beaten "Magnificent. ...I had forgotten that it is supposed to be fun."
+			"The wind drops. Down in the city, quite small, all the bells start ringing, one after another. Somebody must have telephoned."
+			GEETA "{player}. From today you hold the rank of a CHAMPION in PALDEA as well. That is not a throne. It is a chair at a table. There is somebody already sitting at it."
+			GEETA "She is waiting at the court in the big square. She has been waiting since this morning. Since last year, really. Go. Run. I have had the ropes taken away."
+			set geeta bested
+		read @10,2 "The crater. A ring of red rock, and inside it cloud that turns, very slowly, like milk in tea. Once, for a moment, something glitters through it."

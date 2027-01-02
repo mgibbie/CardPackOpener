@@ -1,0 +1,88 @@
+place Crystal Pool   kind route, ground LAYOUT_PALDEA_CRYSTAL_POOL, title Crystal Pool, music sinnoh_MUS_DPP_LAKE
+	north -> Infernal Pass, offset -20
+	door @hole -> Under Pool@top
+	shut @choke-okidogi-hole, back down, until cornerstone held "Boards over a hole in the ground. Cold air comes up between them, and a long way down somebody is shouting HA! at regular intervals."
+	person CARMINE carmine#pool @14,5, faces down, here if tale told and not shard found
+		before carmine bested twice: "It is beautiful up here. I hate that. I cannot be angry here."
+		then: "There is something in there. It is as long as a BUS. You go. I hold your jacket."
+	scene Somebody who is ashamed   once, talk to CARMINE#pool, if tale told and not carmine bested twice
+		CARMINE faces you
+		CARMINE "We used to come up here, KIERAN and I. He always stood behind me, because of the edge. I always said, DO NOT BE SUCH A BABY. And he always held on to my jacket."
+		CARMINE "I have never kept a secret from him. Not ONE. I tell him everything. I even told him about his birthday present."
+		CARMINE "I feel sick. I have got to hit something. Not hit! BATTLE! Come on! Before I start CRYING up here in front of all this SCENERY!"
+		battle CARMINE#pool (MIGHTYENA, MORPEKO, LEAVANNY, SINISTCHA)
+			beaten "Better. Not good. But better."
+		"Under the water something begins to shine. First blue, then green, then all colours at once. A long shadow draws a circle."
+		CARMINE "...Did we do that?"
+		set carmine bested twice
+	scene The splinter   once, talk to CARMINE#pool, if carmine bested twice and not shard found
+		CARMINE "Right at the edge there, do you see it? A splinter. As if somebody had put it there. Reach in. I am holding you. I have got you."
+		MILOTIC appears at @14,7
+		"The water opens without a sound, and a MILOTIC looks at you. It is so beautiful that for a moment nobody remembers why one has come."
+		cry MILOTIC
+		battle wild MILOTIC, boss
+			gone: "The water closes. On the shore lies the splinter, and it is quite dry."
+			ran: "CARMINE pulls you back by the jacket. It only wanted to know who was throwing light about up here. So did you." ; MILOTIC vanishes ; end for now
+		black
+		MILOTIC vanishes
+		light
+		"A splinter of crystal as long as a finger. It is warm. It flickers, faintly, as if it were thinking of somebody."
+		CARMINE "That is it. That is enough for the mask. We take it to Grandpa, and then I shall tell KIERAN everything. I SWEAR it."
+		"Down in the valley, quite small, a light is moving. Somebody is running with a lantern, from the white house up to LOYALTY PLAZA."
+		CARMINE "...That is his lantern. He has got a frog on his lantern. What is he doing at the... {player}. The MASK. It was lying on the TABLE."
+		set shard found
+		black
+		CARMINE vanishes
+		light
+	read @12,6
+		before wonder pool: "ONE OF THE SIX WONDERS. CRYSTAL POOL. WHOEVER LOOKS IN SEES SOMEBODY WHOM THEY MISS. You look in. For a moment there is somebody there. It is only you, but older." ; set wonder pool
+		then: "CRYSTAL POOL. ONE OF THE SIX WONDERS."
+	person TERAPAGOS TERAPAGOS#pool @15,7, faces down, here if terapagos calm and not window opened
+		"It has climbed out of its BALL by itself. It is sitting at the edge of the water, and looks in, and the water looks back."
+	scene Somebody whom they miss SCARLET scarlet   once, talk to TERAPAGOS#pool, if terapagos calm and not window opened and scarlet chosen
+		"It lays its foot on the water. It does not sink in. A ring goes out from it, and then the whole pool is one single window."
+		shake
+		SADA appears at @14,6
+		"Somebody in a white coat is standing on the shore, with a notebook, looking round. You know the face. And you do not know it, for nobody has ever been at home in it like that."
+		SADA "Good evening. This is... one moment. That is not my pool. Mine has got no gate. I was just going to write down that the light was odd today. It IS odd."
+		SADA "SADA. I am a professor. Nearly. I have got a theory that nobody believes, and a little boy at home who wants to have a dog. Are you from here?"
+		"You say where you are from. SADA looks at your school book. It is the SCARLET one. She takes out her own, and it is the same one, only new."
+		SADA "How extraordinary. Would you swap? Only for a while. I should like to know what YOU have written in it. ...Oh. A whole page about SANDWICHES."
+		"You tell her about ARVEN. Not everything. You say that he cooks. That he laughs with his mouth open when MABOSSTIFF runs. You say that he always makes two plates."
+		SADA "...You know a great deal about him, for somebody whom I have never met."
+		"She is silent for a long time. Then she shuts the notebook."
+		SADA "Do you know what? I think that I shall go home now. It is only six o'clock. I can be there for supper, if I run. One can always write down a theory LATER."
+		black
+		SADA vanishes
+		light
+		"The pool is only a pool. In your hand there is a book that smells quite new. On the first page, in pencil: BUY DOG."
+		set window opened
+		black
+		TERAPAGOS vanishes
+		light
+	scene Somebody whom they miss VIOLET violet   once, talk to TERAPAGOS#pool, if terapagos calm and not window opened and violet chosen
+		"It lays its foot on the water. It does not sink in. A ring goes out from it, and then the whole pool is one single window."
+		shake
+		TURO appears at @14,6
+		"Somebody in a white coat is standing on the shore, with a notebook, looking round. You know the face. And you do not know it, for nobody has ever been at home in it like that."
+		TURO "Good evening. This is... one moment. That is not my pool. Mine has got no gate. I was just going to write down that the light was odd today. It IS odd."
+		TURO "TURO. I am a professor. Nearly. I have got a theory that nobody believes, and a little boy at home who wants to have a dog. Are you from here?"
+		"You say where you are from. TURO looks at your school book. It is the VIOLET one. He takes out his own, and it is the same one, only new."
+		TURO "How extraordinary. Would you swap? Only for a while. I should like to know what YOU have written in it. ...Oh. A whole page about SANDWICHES."
+		"You tell him about ARVEN. Not everything. You say that he cooks. That he laughs with his mouth open when MABOSSTIFF runs. You say that he always makes two plates."
+		TURO "...You know a great deal about him, for somebody whom I have never met."
+		"He is silent for a long time. Then he shuts the notebook."
+		TURO "Do you know what? I think that I shall go home now. It is only six o'clock. I can be there for supper, if I run. One can always write down a theory LATER."
+		black
+		TURO vanishes
+		light
+		"The pool is only a pool. In your hand there is a book that smells quite new. On the first page, in pencil: BUY DOG."
+		set window opened
+		black
+		TERAPAGOS vanishes
+		light
+	item TM Power Gem @3,25
+	item TM Skill Swap @26,13
+	wild grass: YANMA 24, HATENNA 18, TIMBURR 14, HOUNDOOM 12, GRAVELER 10, GLIMMORA 8, DUSKULL 6, NOIBAT 5, COMETEOR 4, LUXI 4
+	wild water: FEEBAS 24, BARBOACH 18, ARROKUDA 14
+	wild rods: FEEBAS 24, BARBOACH 18, ARROKUDA 14

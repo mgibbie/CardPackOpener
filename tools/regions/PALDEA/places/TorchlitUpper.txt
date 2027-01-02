@@ -1,0 +1,12 @@
+place Torchlit Upper   kind cave, ground LAYOUT_PALDEA_TORCHLIT_UPPER, title Torchlit Labyrinth, music sinnoh_MUS_DPP_OLD_CHATEAU
+	door @stair -> Torchlit Lower@stair
+	door @south -> Coastal South@labyrinth
+	trainer GIDEON blue-m @29,9, faces left, sees 3
+		MAROWAK, TORKOAL
+		meet "I have lit ALL of these! By HAND! Blow one out, and I shall SCREAM!"
+		beaten "One has gone out. AAAH."
+		talk "It is the school's maze. Nobody knows who built it. The school is younger."
+	read @25,21 "Carved into the rock: LEFT IS ALSO A DECISION."
+	item TM Fire Pledge @17,8
+	item TM Water Pledge @24,24
+	wild floor: NUMEL 24, SLAKOTH 18, PIKIPEK 14, TORKOAL 12, INKAY 10, ARAQUANID 8, HAPPINY 6, DIALITH 5, CHIKORITA 3

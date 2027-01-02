@@ -1,0 +1,17 @@
+place East Sea Beach   kind route, ground LAYOUT_PALDEA_EAST_SEA_BEACH, title East Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	west -> East Beach, offset 0
+	north -> East Sea Pier, offset 30
+	trainer YAGO SWIMMER_M_LAND @35,34, faces up, sees 3
+		VELUZA, FLOATZEL
+		meet "I am on HOLIDAY! For three weeks! I have been looking for somebody to TALK to!"
+		beaten "That was a good conversation."
+		talk "The office rang. I held the receiver into the sea."
+	person WOMAN_3#p2 @38,32, faces left
+		"I have only come along because of the three trees. Under the first one it is too hot, under the second one it is too windy. I am sitting under the third, and a bee lives there."
+	read @isle "Three trees. Somebody has hung a hammock between the first and the third, straight through the second."
+	item TM Fire Pledge @36,24
+	item TM Water Pledge @22,25
+	item Protein @13,42
+	hidden Zinc @29,24
+	wild water: VELUZA 24, MAREANIE 18, QWILFISH 14, SWIRLPOOL 12, TOXAPEX 10, GYARADOS 8
+	wild rods: VELUZA 24, MAREANIE 18, QWILFISH 14, SWIRLPOOL 12, TOXAPEX 10

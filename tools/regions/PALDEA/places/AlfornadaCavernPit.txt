@@ -1,0 +1,24 @@
+place Alfornada Cavern Pit   kind cave, ground LAYOUT_PALDEA_ALFORNADA_CAVERN_PIT, title Alfornada Cavern, music sinnoh_MUS_DPP_MT_CORONET
+	door @up -> Alfornada Cavern Top@down
+	door @down -> Alfornada Cavern@up
+	door @north -> West Road@cavern-north
+	trainer ELOY HIKER @35,30, faces left, sees 3
+		DRILBUR, MUK
+		meet "In here everything sounds twice! Twice! Good day! Good day!"
+		beaten "Lost. Lost."
+		talk "At the north mouth there is daylight. I have been told. I have been told."
+	trainer BEA student-m2 @13,22, faces left, sees 3
+		MAREANIE, WOOBAT
+		meet "I have brought this lamp for forty metres! Now I need it for YOU!"
+		beaten "It has gone out."
+		talk "Something large sleeps in this pool. I have drawn it. That is why the sheet is completely black."
+	person YOUNGSTER#p3 @20,29, faces up
+		"My mother says that there is a city up there made of coral and pots! I say there is only MORE CAVE! We have bet on it."
+	person SCIENTIST#p4 @42,27, faces up
+		"I measure the drops. One per second. Yesterday there was one that came late. I have written a paper about it."
+	item TM Rock Tomb @7,11
+	item Ultra Ball @30,30
+	item Revive @43,17
+	wild floor: DRIFBLIM 24, SABLEYE 18, MEDICHAM 14, DIGLETT 12, SHELGON 10, NACLSTACK 8, MISMAGIUS 6, BAGON 5, TACTITE 4, SWABONE 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

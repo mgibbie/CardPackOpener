@@ -1,0 +1,44 @@
+place Loyalty Yard   kind route, ground LAYOUT_PALDEA_LOYALTY_YARD, title Loyalty Plaza, music sinnoh_MUS_DPP_LAKE
+	south -> Loyalty Plaza, offset 0
+	person KIERAN kieran#shrine @11,8, faces up, here if shard found and not three awake
+		"..."
+	scene The mask   once, talk to KIERAN#shrine, if shard found and not three awake
+		"He is standing with his back to you. In his arms he is holding something, wrapped in his own jacket."
+		KIERAN "I stood behind the door."
+		KIERAN faces you
+		KIERAN "You saw her. At the festival. She was THERE, and I stood at the candied apples and waited for you two, for an HOUR, and when you came back Sis said: NOTHING HAPPENED. And you said nothing."
+		KIERAN "I thought that we were a pair."
+		KIERAN "I have taken the mask. I shall give it back to her. ME. And if you want it, then you must win. That is how it works with you. You want something, and then you win."
+		battle KIERAN#shrine (YANMEGA, GLISCOR, CRAMORANT, POLIWRATH, DIPPLIN)
+			beaten "Why? WHY do I never... I gave it EVERYTHING!"
+		CARMINE enters from south to @13,10
+		CARMINE "KIERAN! There you are! I have been looking all over the... what is that? Is that the MASK?"
+		KIERAN "You lied to me. BOTH of you. About the one thing... about the ONE thing that I..."
+		"He turns round and strikes the shrine with his fist. It is only a small fist. But something inside answers."
+		shake
+		"The stones on the plaza crack. From the top to the bottom. First one, then the second, then the third."
+		black
+		OKIDOGI appears at @9,9
+		MUNKIDORI appears at @13,9
+		FEZANDIPITI appears at @12,9
+		light
+		cry OKIDOGI
+		"A dog as fat as a barrel. A monkey with a cold little smile. A bird that shakes out its feathers, and it smells sweet, and one gets dizzy. They look at the mask. They look at each other. They REMEMBER."
+		CARMINE "They are ALIVE. They are alive, and they are AWFUL."
+		"They march out at the gate, side by side, down to the town. Nobody stops them. Why should anybody? One has been singing about them for three hundred years."
+		black
+		OKIDOGI vanishes
+		MUNKIDORI vanishes
+		FEZANDIPITI vanishes
+		light
+		CARMINE "I ran after them. I saw it. They are giving them the other three MASKS. Out of the hall! As a present! With FLOWERS! Everybody is CHEERING!"
+		"KIERAN has put the green mask down on the step, very carefully, on his jacket. When you look up, he is gone."
+		CARMINE "I have to... no. You are right. First HER things. Then him. Grandpa can mend this one. The other three are out there with that riff-raff."
+		CARMINE "The monkey went WEST, over the fields, to WISTERIA POND. I have seen it. It WAVED at me. I am running ahead!"
+		set kieran bested thrice
+		set three awake
+		black
+		CARMINE vanishes
+		KIERAN vanishes
+		light
+	read @15,13 "An offering box. Inside lie eleven coins, a button, and a bean."

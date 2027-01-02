@@ -1,0 +1,192 @@
+place Cabo Poco   kind town, ground LAYOUT_PALDEA_CABO_POCO, music sinnoh_MUS_DPP_TWINLEAF
+	north -> Poco Path, offset 12
+	north-2 -> Inlet Beach, offset -20
+	west -> South Sea Palms, offset 0
+	door @your-house-1f-door -> room Your House 1F
+	door @fishers-house-door -> room Fishers House
+	door @nemonas-house-door -> room Nemona's House
+	person MATE SAILOR#mate @38,30, faces left, here if trip drawn
+		before blueberry asked:
+			ask "MATE: The school trip? I row you over, and on the other side stands a coach. It is a very old coach. To KITAKAMI?"
+				yes: black ; warp to Kitakami Road@21,40
+				no: "MATE: The coach waits. It does not start very well, so it likes to wait."
+		then:
+			choose "MATE: Where to? I have got two flags now. I am very proud of them." Kitakami, Blueberry Academy
+				Kitakami: black ; warp to Kitakami Road@21,40
+				Blueberry Academy: black ; warp to Blueberry Deck@15,16
+				leave: "MATE: I shall be here. I am always here. It is a small boat."
+	person NEMONA nemona#letter @24,28, faces down, here if terapagos calm and not letter read
+		"There you ARE! We have been waiting for a whole HOUR! We have got POST!"
+	person ARVEN arven#letter @23,28, faces down, here if terapagos calm and not letter read
+		"I have made sandwiches for the journey. Eleven. It is a short journey. One never knows."
+	person PENNY penny#letter @25,28, faces down, here if terapagos calm and not letter read
+		"I do not like boats. I do not like coaches. I have packed. Do not ask."
+	scene A letter in a careful hand   once, talk to NEMONA#letter, if terapagos calm and not letter read
+		NEMONA faces you
+		NEMONA "It came this MORNING! It is from KIERAN! From KITAKAMI! It is for you, but it was OPEN! Well. It is open NOW! Read it! Read it OUT!"
+		"The writing is very careful, and every line has been begun three times."
+		"DEAR {player}. UH. ONE DOES NOT WRITE UH IN A LETTER. I AM AT HOME. I SLEEP A LOT. GRANDMA IS PLEASED. WOULD YOU LIKE TO COME AND VISIT? YOU CAN BRING YOUR FRIENDS. I SHOULD LIKE TO MEET THEM. I HAVE TIDIED UP. KIERAN."
+		"P.S. A PARCEL CAME, WITHOUT A NAME. THERE IS A PLUSH TOY IN IT THAT LOOKS LIKE A PEACH. IT IS VERY CUTE. DID YOU SEND THAT?"
+		PENNY "You did not send that. I can see it in your face. An anonymous parcel. Great. I shall just look at the metadata of a PEACH."
+		ARVEN "He writes that he sleeps a lot. He needs something proper to eat. I shall pack another pan."
+		NEMONA "And he is STRONG, you said! How strong? THAT strong? Oh, I am so EXCITED! Come ON! The boat! The BOAT!"
+		set letter read
+		black
+		NEMONA vanishes
+		ARVEN vanishes
+		PENNY vanishes
+		light
+	shut @choke-nemona1, back down, until nemona bested once by ROSA "Nobody goes up the lane before Miss NEMONA has had her battle. She made me promise. She made the GARDENER promise."
+	shut @choke-grotto-canyon, back down, until lane mended "Fallen rock, as high as your head. Salt wind blows through the cracks. Something very strong could break this. You have nobody that strong about you today."
+	shut @choke-dondozo-sea, back right, until dondozo bested "The water begins to run. A white line of breakers goes from reef to reef, and it turns you round as a cook turns a pancake."
+	scene Another beach   once, on enter, if not landlady met
+		"The S.S. ANNE stays far out. There is no harbour here, so a boat sets you on the sand, and your bag after you."
+		"White houses on a green ledge. Orange roofs. Far inland something red stands up in the sky, as long as the horizon. It looks like a wall."
+		"CABO POCO, says the captain. PALDEA. He will wait on the beach, he says. It is a good beach for waiting."
+	person LANDLADY landlady @landlady, faces down, until landlady met
+		"There you are!"
+	scene A place at the table   once, talk to LANDLADY, if not landlady met
+		LANDLADY faces you
+		LANDLADY "There you are! The Champion from over the sea! I have been out on this step since breakfast. The soup has been out here with me."
+		LANDLADY "The ACADEMY wrote to me. They have asked for a Champion from abroad, as an exchange pupil, and would I have a bed for one."
+		LANDLADY "I said, does a Champion eat? They said, very likely. So I said yes."
+		LANDLADY "Your room is upstairs, under the round window. Lie down whenever you like, and your POKéMON with you. That is all the rent I want."
+		LANDLADY "And this is lunch. It is for LATER. Two slices, ham, tomato, and something I do not tell anybody."
+		give Super Potion 5 "From the kitchen drawer. It was that or the corkscrew."
+		set landlady met
+		LANDLADY "Oh! Look who is coming up the lane! The DIRECTOR himself, and out of breath. I have to put an apron on. A better one."
+		black
+		LANDLADY vanishes
+		light
+	person CLAVELL clavell @23,21, faces left, here if landlady met and not starter chosen
+		"One moment. That lane is steeper than it was last year."
+	scene Two covers   once, talk to CLAVELL, if landlady met and not book chosen
+		CLAVELL faces you
+		CLAVELL "Good day. CLAVELL. I am the Director of the ACADEMY, and I have just climbed a hill. Forgive me. One moment."
+		CLAVELL "...There. We have had pupils from every town of PALDEA. We have never had one who was already finished. You will find that we do not believe in finished."
+		CLAVELL "First, the school book. Every pupil has the same one, and it comes in two covers. The inside is the same, they tell me. I have always wondered."
+		choose "Two books, one red and one violet. Which one is yours?" The SCARLET one, The VIOLET one
+			The SCARLET one:
+				ask "On its cover a beast runs through long grass, on two legs, with its throat blown up like a wheel. This one?"
+					yes: set scarlet chosen
+					no: ask again
+			The VIOLET one:
+				ask "On its cover a beast of iron sits in a light without a lamp. This one?"
+					yes: set violet chosen
+					no: ask again
+			leave: CLAVELL "Do take one. My arms are getting tired." ; ask again
+		CLAVELL "Ah. I would have guessed so. I would have said that about the other one too."
+		set book chosen
+		CLAVELL "The second thing is alive. Three things, in fact. They are sitting on my shoes. Speak to me again when you have a hand free."
+	scene Three in the Professor's name   once, talk to CLAVELL, if book chosen and not starter chosen
+		CLAVELL "Our Professor sends these. The Professor never comes in person. The Professor sends POKéMON, and very short letters."
+		CLAVELL "You have a team, and a good one. But a school year is for beginning something. So, begin something."
+		choose "Three small ones. One is washing, one is asleep on its feet, and one is arranging its hair." SPRIGATITO, FUECOCO, QUAXLY
+			SPRIGATITO:
+				ask "SPRIGATITO. It smells of cut grass. It pretends that it was going to come to you anyway. This one?"
+					yes: set sprigatito chosen ; give pokemon SPRIGATITO
+					no: ask again
+			FUECOCO:
+				ask "FUECOCO. It has seen the lunch. It has not seen anything else. This one?"
+					yes: set fuecoco chosen ; give pokemon FUECOCO
+					no: ask again
+			QUAXLY:
+				ask "QUAXLY. It wipes a drop of soup off your sleeve, and then off its own wing. This one?"
+					yes: set quaxly chosen ; give pokemon QUAXLY
+					no: ask again
+			leave: CLAVELL "They will not bite. That one may, a little." ; ask again
+		CLAVELL "Good. And now I must warn you. Next door there lives a pupil who is a Champion already. She has heard a boat this morning."
+		CLAVELL "I told her that you would be tired. I do not think that she knows the word. She has gone down to her court, by the sea, to warm up."
+		set starter chosen
+		CLAVELL "School is up the lane, past the lighthouse, and then always towards the red wall. I shall go ahead. Slowly."
+		black
+		CLAVELL vanishes
+		light
+	person NEMONA nemona#gate @nemona, faces down, until starter chosen
+		"A boat! A boat came in! Are you the boat? I mean, are you the CHAMPION?" "Go and get your book! Quick! I mean, take your time! I mean, QUICK!"
+	person NEMONA nemona#court @court, faces left, here if starter chosen and not nemona bested once
+		"Ready? I am ready! I have been ready since they told me the DATE!"
+	scene On the court sprigatito   once, talk to NEMONA#court, if starter chosen and not nemona bested once and sprigatito chosen
+		NEMONA faces you
+		NEMONA "I am NEMONA! Pupil council, and that gate up there is ours, and I am a CHAMPION! Like you! There are so FEW of us!"
+		NEMONA "Do you know what it is like? Everybody is so polite. They say, oh, NEMONA, you win again. Nobody ever says, NEMONA, again, AGAIN!"
+		NEMONA "I took the one that yours can beat. On purpose! I want to see it lose, and grow up, and then NOT lose!"
+		battle NEMONA#sprigatito (LECHONK, QUAXLY)
+			beaten "YES! That is it! That is exactly IT!"
+		NEMONA "I lost! On my own court! With the sea behind me! Oh, this is going to be the best year of my LIFE!"
+		set nemona bested once
+		NEMONA "Come on! I shall show you who lives along the lane. ROSA, open the gate! All of it!"
+		black
+		NEMONA vanishes
+		light
+	scene On the court fuecoco   once, talk to NEMONA#court, if starter chosen and not nemona bested once and fuecoco chosen
+		NEMONA faces you
+		NEMONA "I am NEMONA! Pupil council, and that gate up there is ours, and I am a CHAMPION! Like you! There are so FEW of us!"
+		NEMONA "Do you know what it is like? Everybody is so polite. They say, oh, NEMONA, you win again. Nobody ever says, NEMONA, again, AGAIN!"
+		NEMONA "I took the one that yours can beat. On purpose! I want to see it lose, and grow up, and then NOT lose!"
+		battle NEMONA#fuecoco (LECHONK, SPRIGATITO)
+			beaten "YES! That is it! That is exactly IT!"
+		NEMONA "I lost! On my own court! With the sea behind me! Oh, this is going to be the best year of my LIFE!"
+		set nemona bested once
+		NEMONA "Come on! I shall show you who lives along the lane. ROSA, open the gate! All of it!"
+		black
+		NEMONA vanishes
+		light
+	scene On the court quaxly   once, talk to NEMONA#court, if starter chosen and not nemona bested once and quaxly chosen
+		NEMONA faces you
+		NEMONA "I am NEMONA! Pupil council, and that gate up there is ours, and I am a CHAMPION! Like you! There are so FEW of us!"
+		NEMONA "Do you know what it is like? Everybody is so polite. They say, oh, NEMONA, you win again. Nobody ever says, NEMONA, again, AGAIN!"
+		NEMONA "I took the one that yours can beat. On purpose! I want to see it lose, and grow up, and then NOT lose!"
+		battle NEMONA#quaxly (LECHONK, FUECOCO)
+			beaten "YES! That is it! That is exactly IT!"
+		NEMONA "I lost! On my own court! With the sea behind me! Oh, this is going to be the best year of my LIFE!"
+		set nemona bested once
+		NEMONA "Come on! I shall show you who lives along the lane. ROSA, open the gate! All of it!"
+		black
+		NEMONA vanishes
+		light
+	person ROSA lass#staff @gate-staff, faces down
+		before nemona bested once: "I look after the gate. Miss NEMONA looks after everything else, at a run."
+		before geeta bested: "She runs up the lane at six. At half past six she runs up it again, because it was so nice."
+		then: "You beat GEETA. Miss NEMONA rang us up and shouted it into the telephone. The dog next door is still barking."
+	person TUBER_F#p3 @16,30, wanders 1
+		"I am making a castle. That is the gate, and that is the moat, and that is a WIGLETT. It was there before the castle."
+	person WOMAN_1#p4 @24,20, faces left
+		before lane mended: "This morning there was a bang up at the cliff, and then a cry. It was no POKéMON that I know, and I know the whole hedge."
+		then: "You came back along the lane with THAT beside you? It looked into my washing basket. Very politely."
+	person FISHER#p5 @7,24, faces down
+		before dondozo bested: "I fish from the sand. Out past the reefs the water runs like a river, round and round the whole coast. My father said that the sea has swallowed something."
+		then: "The sea has stood still since this morning. I caught eleven. I do not know what to DO with eleven."
+	sign @gate-sign "NO. 1, THE LANE." "BATTLES: ANY TIME. PLEASE RING. PLEASE DO RING."
+	item Great Ball @37,20
+	item Potion @12,6
+	item Antidote @5,21
+	item Rare Candy @31,36
+	fly @fly-landing
+	room Your House 1F   ground LAYOUT_PALDEA_CABO_POCO_YOUR_HOUSE_1F
+		door @stairs-up -> room Your House 2F@stairs
+		person LANDLADY landlady @landlady, faces down
+			before landlady met: "Oh! You have found the kitchen first. Sensible."
+			before hunt begun: "Sit down! No? Then at least stand still a moment." ; heal "There. Soup does that. They had some as well, under the table."
+			before geeta bested: "How thin you have become in the wide world. Here." ; heal "Better. And there is always a bed upstairs."
+			then: "The CHAMPION of PALDEA sleeps under MY roof. I have told the baker. I have told him twice." ; heal "Eat. Champions eat as well."
+		read @your-place "Two plates, two glasses, one candle. Yours is the chair with the cushion."
+	room Your House 2F   ground LAYOUT_PALDEA_CABO_POCO_YOUR_HOUSE_2F
+		read @bed
+			ask "Your bed, under the round window. Lie down for a while?"
+				yes: black ; wait 1 ; heal ; light ; "You have slept. The sea has gone on without you."
+				no: "The blanket has small LECHONK on it. They will wait."
+		read @telephone
+			before hunt begun: "The school's telephone. It is charging. It has a face, and the face is asleep."
+			then: "Three messages from NEMONA. All three say: NOW?"
+	room Fishers House   ground LAYOUT_PALDEA_CABO_POCO_FISHERS_HOUSE
+		person OLD_MAN_1#p1 @6,2, faces up
+			before dondozo bested: "I have been mending this net for two years. Something went through it that was as big as the house. It did not even notice." "It was not angry. It was HUNGRY. I saw one eye. There was something small sitting behind its teeth, and that one was looking at me too."
+			then: "So it was a DONDOZO. And a thing like a piece of sushi told it what to do? At my age one does not get a better story than that."
+	room Nemona's House   ground LAYOUT_PALDEA_CABO_POCO_NEMONAS_HOUSE
+		person GENTLEMAN#p1 @5,7, faces down
+			"Forty empty BALLs, one for each town where she would like to lose some day. She says that it is a wish list."
+		person WOMAN_3#p2 @17,4, faces right
+			before nemona bested thrice: "Her parents build telephones. They are never in. She rings them up and talks about battles until the thing is empty."
+			then: "Last night she came home and did not run. She WALKED. She said that she had somebody to think about, for the next time."
+		read @ball-case "FORTY BALLS, NEVER THROWN." "A card: SAVE THE LAST ONE."

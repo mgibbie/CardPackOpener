@@ -1,0 +1,37 @@
+place Coastal South   kind route, ground LAYOUT_PALDEA_COASTAL_SOUTH, title Coastal Biome, music sinnoh_MUS_DPP_ROUTE213
+	north -> Coastal North, offset -20
+	west -> Terarium Plaza, offset 0
+	south -> Savanna North, offset 0
+	door @labyrinth -> Torchlit Upper@south
+	shut @choke-lacey2, back right, until lacey bested twice "The ramp up to the middle. The shutter is down. TWO SEALS, says the lamp."
+	trainer TONY blue-m @56,6, faces left, sees 3
+		LUVDISC, RAICHU
+		meet "I am going to ask her to the school dance! I am practising on YOU first!"
+		beaten "That did not go well."
+		talk "I have asked her. She said: I HAVE BEEN STANDING BESIDE YOU THE WHOLE TIME."
+	trainer FELICIA blue-f @35,26, faces left, sees 3
+		POLTEAGEIST, SLOWBRO
+		meet "It is TEA time! It is always tea time! My cup says so!"
+		beaten "The cup is empty."
+		talk "SLOWBRO drinks with its tail. It took the whole break until I understood that."
+	trainer SETH blue-m @14,20, faces left, sees 3
+		MINIOR, LUNATONE, SOLROCK
+		meet "I collect everything that falls from the SKY! It is only a ceiling! Still things fall down!"
+		beaten "That one hit me."
+		talk "On Mondays it snows over there and the wind comes this way. Then there are a few flakes on the beach. Everybody runs outside."
+	trainer LILA blue-f @62,22, faces left, sees 3
+		DUGTRIO_ALOLA, CRABOMINABLE
+		meet "Have you seen their HAIR? One does not get it like that with SAND!"
+		beaten "Ruffled."
+		talk "I ask it for a tip every morning. It goes under the ground every morning."
+	person blue-f#n43-5 @43,5, faces left
+		"The sea is real. It comes in up there, goes out down there, and in between it is allowed to be a holiday."
+	read @35,7 "NORTH: THE BRIDGE, THE PLAZA. EAST: THE OLD CLASSROOM. IN THE ROCK: PLEASE TAKE A TORCH."
+	read @52,20 "OUTDOOR CLASSROOM. WHOEVER FALLS ASLEEP GETS SAND IN THEIR SHOES."
+	item TM Psychic Fangs @8,21
+	item TM Hydro Cannon @76,26
+	item TM Brick Break @34,23
+	item TM Solar Blade @76,4
+	wild grass: GOTHORITA 24, ORICORIO 18, ESPURR 14, FLETCHINDER 12, TRUMBEAK 10, GRANBULL 8, CRABRAWLER 6, MEOWSTIC 5, GROOKEY 3
+	wild water: CORSOREEF 4, LUVDISC 18, HORSEA 14, LUMINEON 12, CORIBALIS 4, ALOMOMOLA 8
+	wild rods: CORSOREEF 24, LUVDISC 18, HORSEA 14, LUMINEON 12, CORIBALIS 10

@@ -1,0 +1,15 @@
+place West Sea Islets   kind route, ground LAYOUT_PALDEA_WEST_SEA_ISLETS, title West Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	east -> Six Coast, offset 0
+	north -> West Sea Sand, offset -25
+	trainer CAROLINE BEAUTY @22,30, faces down, sees 2
+		TSAREENA, MILOTIC
+		meet "The biggest island of the west, and the best SPOT on it is mine!"
+		beaten "Then we share it. Until noon."
+		talk "There is supposed to be a treasure on this hill. I lay on it for a week, it turned out. It was terribly uncomfortable."
+	read @isle "From the hill, all the way in the west, there is only water. It does not look as though it were the end of anything."
+	item TM Will-O-Wisp @28,20
+	item Zinc @14,22
+	item Nugget @46,36
+	hidden Calcium @36,26
+	wild water: BARRASKEWDA 24, SHARFIN 18, VELUZA 14, GYARADOS 12, BRUXISH 10, LUMINEON 8
+	wild rods: BARRASKEWDA 24, SHARFIN 18, VELUZA 14, GYARADOS 12, BRUXISH 10

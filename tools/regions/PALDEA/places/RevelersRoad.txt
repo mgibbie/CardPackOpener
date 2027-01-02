@@ -1,0 +1,58 @@
+place Revelers Road   kind route, ground LAYOUT_PALDEA_REVELERS_ROAD, title Reveler's Road, music sinnoh_MUS_DPP_ROUTE210
+	west -> Mossui, offset 0
+	south -> Kitakami Road, offset -60
+	north -> Kitakami Hall, offset -20
+	north-2 -> Mossfell River, offset 30
+	door @canyon-cave -> Canyon Cave@south
+	shut @choke-kieran3, back down, until kieran bested twice "The long stair up to the shrine. Two men with ladders stand on it, hung all over with lanterns. NOT BEFORE DARK, they say, both at once."
+	shut @choke-ogerpon, back down, until ogerpon won "A straw rope, and two watchmen, who are playing cards on it. NOT WHILE THOSE THREE ARE ABOUT, says the one. YOUR TURN, says the other."
+	person KIERAN kieran#three @16,15, faces up, here if sign two read and not sign three read
+		"I have run the whole way. You too? We are so FAST!"
+	scene The third sign   once, talk to KIERAN#three, if sign two read and not sign three read
+		KIERAN faces you
+		KIERAN "The last one. I am going to read it quickly, because I do not like it. SINCE THEN WE HOLD A FESTIVAL EVERY YEAR, IN MASKS, SO THAT THE OGRE, IF IT COMES, THINKS THAT WE ARE ALL OGRES, AND IS AFRAID."
+		KIERAN "...That is so MEAN. Is it not? It comes down the mountain, and hears music, and perhaps it only wanted to... and then everybody has got its FACE on."
+		KIERAN "I had a plan. When I was small. I thought, when I am grown up, I shall go up there, and I shall say: COME AND LIVE WITH US. There is a room free, if Sis tidies up."
+		KIERAN "I want to show you the DEN. Nobody has ever... you would be the first one. The path starts on the mountain, above the MAW. I shall wait up there. At the top! Do not tell anybody!"
+		set sign three read
+		black
+		KIERAN vanishes
+		light
+	trainer RIO kita-f @21,19, faces left, sees 3
+		MAMOSWINE, CLEFABLE
+		meet "The festival is TONIGHT! I have got to get rid of all this EXCITEMENT!"
+		beaten "Oh. That was the wrong way round. Now I am even MORE excited."
+		talk "My mask is a MAGIKARP. Everybody has an ogre. I think that we need more fish."
+	trainer KENTA kita-m @39,10, faces left, sees 3
+		HOUNDOOM, BISHARP
+		meet "I carry lanterns! Forty at once! But for you I shall put them DOWN!"
+		beaten "And now they have all gone out."
+		talk "One does not light them with matches. One asks HOUNDOOM nicely. And then one counts one's eyebrows."
+	trainer KENSAKU HIKER @30,26, faces left, sees 3
+		SANDSLASH, DUGTRIO
+		meet "One goes up to the shrine by the STAIR! I am digging my own way!"
+		beaten "I have come out here. I wanted to come out THERE."
+		talk "Three years, and I am at the second step."
+	trainer SHIZUKA SINNOH_LADY @71,23, faces left, sees 3
+		NINETALES, DUSCLOPS
+		meet "I have come from the CITY, for the ATMOSPHERE!"
+		beaten "How VERY atmospheric."
+		talk "One of those lanterns has got EYES. I have asked it for a light."
+	trainer TOMO MAN_2 @33,42, faces left, sees 3
+		SQUAWKABILLY, STARAPTOR
+		meet "EXPRESS! Get out of the way! No, stop! You have to SIGN!"
+		beaten "Signed and delivered."
+		talk "I deliver to the whole mountain. There is one address where nobody ever opens. But the apples that I put there are always gone."
+	person kita-gran#n18-38 @18,38, faces left
+		"I come here to rest from the walk here."
+	person kita-child#n8-40 @8,40, faces right
+		before festival lit: "I am going as the OGRE tonight! Everybody is going as the ogre! How are they supposed to know that it is ME?"
+		then: "Somebody won the mask contest who had not even put their name down! They were as big as me! They had a coat made of STRAW!"
+	read @15,14
+		before town told: "THE THIRD SIGN. WEAR A MASK, SO THAT IT IS AFRAID OF YOU."
+		then: "THE THIRD SIGN. The last line has been painted over in green: WEAR A MASK, SO THAT SHE DOES NOT STAND OUT."
+	item TM Grass Knot @25,13
+	item TM Energy Ball @71,12
+	item TM Stomping Tantrum @74,46
+	item TM Poltergeist @16,46
+	wild grass: POLTCHAGEIST 24, FURRET 18, STANTLER 14, STARLY 12, NOIBAT 10, ROCKRUFF 8, GROWLITHE 6, VULPIX 5, COCARAN 4, BAASHAUN 4

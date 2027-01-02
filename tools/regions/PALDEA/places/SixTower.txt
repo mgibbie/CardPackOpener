@@ -1,0 +1,43 @@
+place Six Tower   kind route, ground LAYOUT_PALDEA_SIX_TOWER, title South Province Area Six, music sinnoh_MUS_DPP_ROUTE209
+	east -> Area Four Beach, offset 30
+	west -> Alfornada, offset 0
+	door @cavern-top -> Alfornada Cavern Top@top
+	trainer FERMIN HIKER @34,29, faces down, sees 3
+		GRUMPIG, TSAREENA
+		meet "It is leaning towards YOU! That is a very good sign! For ME!"
+		beaten "Then I have read it wrong."
+		talk "Water runs out of every window. Nobody has ever found the tap."
+	trainer ROCIO BLACK_BELT_FRLG @16,29, faces down, sees 3
+		HITMONCHAN, CLODSIRE
+		meet "I am going to push this tower straight! First I have to warm up!"
+		beaten "It can stay crooked."
+		talk "I push it every morning. It leans a hair more to the other side every evening. Somebody is pushing back."
+	trainer LORETO CAMPER @37,36, faces left, sees 3
+		WYRDEER, GIRAFARIG
+		meet "I have put up my tent at the same angle as the tower! So now everything else is crooked!"
+		beaten "I see you straight now."
+		talk "One gets used to it. At home I fall out of bed."
+	trainer PABLO-LUIS student-m2 @9,29, faces right, sees 3
+		LURANTIS, FROSMOTH
+		meet "ALFORNADA is over there! They have GOT somebody there who can see your feelings! In your EYEBROWS!"
+		beaten "And what do mine say? LOST."
+		talk "I have practised in front of the mirror. I can do GLAD, SAD, and BREAD."
+	trainer SERGIA SINNOH_CYCLIST_M @46,30, faces left, sees 3
+		CYCLIZAR, REVAVROOM
+		meet "Uphill, downhill, and now ACROSS you!"
+		beaten "That hill was steeper than it looked."
+		talk "The cavern saves you a day. The cliff saves you two, if you do not count the hospital."
+	person STAKE stake-yellow @14,34, faces down, until yellow three
+		before raifort told: "A post in the ground, older than everything round it. It hums. You have the feeling that you ought to ask somebody who knows about old things."
+		if yellow one and yellow two and yellow four: "Among the ruins stands a post with yellow rings. It is the only thing here that stands straight. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "That was the last one. Somewhere, a long way off, a stone door falls open." ; set yellow three ; set yellow open
+		then: "Among the ruins stands a post with yellow rings. It is the only thing here that stands straight. You pull. It comes out as if it had only been waiting. It crumbles to dust in your hand." "Somewhere, a long way off, a stone door groans. It is not open yet." ; set yellow three
+	sign @tower-sign "THE LEAKING TOWER OF ALFORNADA. IT IS SUPPOSED TO DO THAT."
+	sign @town-sign "WEST: ALFORNADA."
+	item TM Thunder @31,20
+	item TM Magical Leaf @46,24
+	item TM Icy Wind @3,46
+	item Full Heal @13,13
+	hidden Star Piece @8,23
+	wild grass: LOKIX 24, HATTREM 18, SCYTHER 14, SCOVILLAIN 12, ALTARIA 10, KLEFKI 8, HONCHKROW 6, DRATINI 5, GEOMOSS 4, SKOWL 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

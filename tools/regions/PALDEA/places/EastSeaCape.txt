@@ -1,0 +1,14 @@
+place East Sea Cape   kind route, ground LAYOUT_PALDEA_EAST_SEA_CAPE, title East Paldean Sea, music sinnoh_MUS_DPP_ROUTE213
+	west -> Skyline Coast, offset 0
+	south -> East Sea Pier, offset 10
+	trainer MARISOL SWIMMER_F_LAND @30,25, faces left, sees 3
+		TOXAPEX, AZUMARILL
+		meet "This beach is only there when the sea feels like it! So QUICK!"
+		beaten "Too quick."
+		talk "On the left island live the bees, on the right one the flowers. They meet in the middle."
+	read @isle "A row of footprints goes along the beach to the other island. There are none coming back. The sea has been here in between, that is all. Surely."
+	item TM Giga Impact @23,24
+	item TM Hyper Beam @40,24
+	hidden Carbos @47,42
+	wild water: QWILFISH 24, VELUZA 18, TOXAPEX 14, ELETUX 12, SWIRLPOOL 10, GYARADOS 8
+	wild rods: QWILFISH 24, VELUZA 18, TOXAPEX 14, ELETUX 12, SWIRLPOOL 10

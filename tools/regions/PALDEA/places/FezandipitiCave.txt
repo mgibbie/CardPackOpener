@@ -1,0 +1,34 @@
+place Fezandipiti Cave   kind cave, ground LAYOUT_PALDEA_FEZANDIPITI_CAVE, title Fellhorn Gorge, music sinnoh_MUS_DPP_MT_CORONET
+	door @south -> Fellhorn Gorge@fezandipiti-cave
+	person CARMINE carmine#cave @14,11, faces up, here if cornerstone held and not hearthflame held
+		"Do not breathe through your nose. I have breathed through my nose. I told a rock that I LIKED it."
+	person FEZANDIPITI FEZANDIPITI#thief @fezandipiti, faces down, here if cornerstone held and not hearthflame held
+		"It spreads its tail. It is so beautiful. It is so BEAUTIFUL. What did you actually want here?"
+	scene The one that is beautiful   once, talk to FEZANDIPITI#thief, if cornerstone held and not hearthflame held
+		"It smells of every good day that you have ever had. Your knees go soft. Your POKéMON smile. That is not right."
+		CARMINE "{player}! NOSE!"
+		cry FEZANDIPITI
+		battle wild FEZANDIPITI, boss, no catching
+			gone: "A whole heap of feathers, and a furious eye in the middle."
+			ran: "You find yourselves outside again, with flowers in your hair, and do not know how." ; end for now
+		shake
+		"It slips the red mask over its beak. Now it is as big as the cave, and every feather has an edge, and it does not smell sweet any more. It smells of fire."
+		heal "CARMINE: The LAST pickle! I have been keeping it! It has been in my pocket since TUESDAY!"
+		battle wild FEZANDIPITI, boss, no catching
+			gone: "The light goes out of its feathers. Underneath it is quite a plain bird. It knows that. It hides its head under its wing."
+			ran: "You find yourselves outside again, with flowers in your hair, and do not know how." ; end for now
+		black
+		FEZANDIPITI vanishes
+		light
+		"The HEARTHFLAME MASK. It is still warm. Now there are three, and the fourth one is mended, and lies at YUKITO's."
+		set hearthflame held
+		CARMINE "THREE! All THREE! ...I ought to be happy. He is not home yet. KIERAN. He was at the DEN, somebody has seen him. He sits there and talks."
+		CARMINE "You know what? I am not going to keep quiet any more. Keeping quiet is how it all STARTED. I am going to fetch the whole TOWN to the square, and Grandpa is going to tell them. Everything. Come back to MOSSUI!"
+		black
+		CARMINE vanishes
+		light
+	standing FEZANDIPITI#late @fezandipiti, here if hearthflame held and ogerpon won
+		"It is combing its feathers. It sees you, and turns so that its better side is towards you."
+		fight, boss
+			gone: "It trips away into the dark. A single feather stays behind. It does not smell of anything."
+			ran: "It has won. It bows to an audience that is not there."

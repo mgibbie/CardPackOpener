@@ -1,0 +1,27 @@
+place Kitakami Wilds   kind route, ground LAYOUT_PALDEA_KITAKAMI_WILDS, title Kitakami Wilds, music sinnoh_MUS_DPP_ROUTE228
+	west -> Paradise Barrens, offset 0
+	south -> Infernal Pass, offset -10
+	south-2 -> Oni North, offset 40
+	east -> Timeless Woods, offset -10
+	trainer NATSUKI PICNICKER @29,5, faces left, sees 3
+		STARAPTOR, LUXRAY, GALLADE
+		meet "Nobody has beaten me here for a YEAR! ...Nobody has BEEN here for a year!"
+		beaten "Oh, how lovely! A PERSON!"
+		talk "I am writing a book about the silence here. It has got forty blank pages so far."
+	trainer RYOTA SINNOH_BIRD_KEEPER @69,10, faces left, sees 3
+		SWANNA, CRAMORANT, BOMBIRDIER
+		meet "My birds can talk! They say: YOU WILL LOSE!"
+		beaten "They meant ME."
+		talk "You have to listen carefully. The one on the left only ever says FISH."
+	person kita-old#n25-47 @25,47, faces right
+		"I have been going round the GRACIOUS STONES since morning. Always to the left. To the right it brings bad luck. Or the other way round. That is why I have been going round since morning."
+	read @19,24
+		before wonder stones: "ONE OF THE SIX WONDERS. THE GRACIOUS STONES. IF YOU BOW, THEY BOW. You bow. For a long time nothing happens. Then you no longer want to have seen it." ; set wonder stones
+		then: "THE GRACIOUS STONES. ONE OF THE SIX WONDERS."
+	item TM Heavy Slam @54,23
+	item TM Trick Room @79,34
+	item TM Fire Blast @5,45
+	item TM Dragon Pulse @83,5
+	wild grass: TIMBURR 24, PRIMEAPE 18, EELEKTRIK 14, ANNIHILAPE 12, SPINARAK 10, RALTS 8, MIGHTYENA 6, IMPIDIMP 5, HYDRAPPLE 4, FELENG 4
+	wild water: DREDNAW 24, GYARADOS 18, SWANNA 14, QUAGSIRE 12, FORTOG 4, ARROKUDA 8
+	wild rods: DREDNAW 24, GYARADOS 18, SWANNA 14, QUAGSIRE 12, FORTOG 10

@@ -11,7 +11,7 @@ export const KINDS = { town: 'TOWN', city: 'CITY', route: 'ROUTE', sea: 'OCEAN_R
 
 class Unit {
 	constructor(ctx, place, room, node, kind) {
-		Object.assign(this, { ctx, place, room, node, kind, path: room ? `${place} ${room}` : place, lines: [], marks: {}, music: null, weather: 'NONE', dark: false, section: place, fly: null, groundName: null, looks: [] });
+		Object.assign(this, { ctx, place, room, node, kind, path: room ? `${place} ${room}` : place, lines: [], marks: {}, music: null, weather: 'NONE', dark: false, section: place, title: null, fly: null, groundName: null, looks: [] });
 		Object.assign(this, { rows: [], signs: [], hiddens: [], doors: [], edges: [], triggers: [], gates: [], wild: [], reaches: [], scenes: [], enters: [], setups: [], trades: [], scripts: {}, strings: {}, onFrame: [], warps: [], coords: [], trainers: [], badge: null });
 		if (!key(place) || (room && !key(room))) refuse(node, 'T2', `"${room || place}" has no letter from A to Z or digit in it`);
 		// a map that was renamed keeps its old id, and with it its file: both stand in saves
@@ -52,10 +52,11 @@ function head(ctx, u, c, stops) {
 		else if (c.eat('music')) { if (c.eat('same')) u.sameMusic = true; else u.music = c.of(T.music, 'W5'); }
 		else if (c.eat('weather')) { const w = c.words(...stops).toLowerCase(); if (!(w in WEATHER)) c.fail('W5', `no weather "${w}"`); u.weather = WEATHER[w]; }
 		else if (c.eat('section')) u.section = c.words();
+		else if (c.eat('title')) u.title = c.words();   // what the banner says, where the place's own name is only ours
 		else c.unknown();
 	}
 }
-const HEADS = ['kind', 'ground', 'music', 'weather', 'section', 'dark'];
+const HEADS = ['kind', 'ground', 'music', 'weather', 'section', 'title', 'dark'];
 const same = (text, node, ctx) => { const n = readText(text, node.file, ctx.rep); walkBlocks(n, b => { b.line = node.line; b.via = node.via; }); return n; };
 
 /** A room written by `use center @door`: its nurse and its door are made here. */

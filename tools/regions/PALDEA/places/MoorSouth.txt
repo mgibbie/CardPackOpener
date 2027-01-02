@@ -1,0 +1,52 @@
+place Moor South   kind route, ground LAYOUT_PALDEA_MOOR_SOUTH, title West Province Area Three, music sinnoh_MUS_DPP_ROUTE210
+	south -> Cascarrafa, offset -45
+	north -> River Moor, offset 0
+	east -> Terraces, offset 0
+	west -> Cliffs, offset -6
+	trainer ESTELA HIKER @31,19, faces left, sees 3
+		WHISCASH, GASTRODON
+		meet "The stone walls were put up by somebody who had a great many stones! And no plan!"
+		beaten "I have no plan either."
+		talk "These walls do not keep anything in or out. They only stand there so that the wind has something to do."
+	trainer SALMA PICNICKER @17,26, faces up, sees 3
+		ZORUA, DRIFBLIM
+		meet "I am having a picnic in the wind! I have already lost the cheese!"
+		beaten "And now I have lost the rest."
+		talk "It flew towards CASCARRAFA. If somebody there is hit by a cheese, it was not me."
+	trainer NIL CAMPER @42,25, faces up, sees 3
+		LEAFEON, FARIGIRAF
+		meet "One looks for the dry stone walls, they say, when one is lost! I have found ALL of them!"
+		beaten "I am still lost."
+		talk "They go in a circle. I thought that there was somebody ahead of me. It was my own tent."
+	trainer VIDAL student-m @58,20, faces up, sees 3
+		TOXICROAK, CLAWITZER
+		meet "I have a question for class: what does one find on a moor?"
+		beaten "Trouble. I shall write: trouble."
+		talk "MOSS would have been right too, it turns out."
+	person OLD_MAN_1#p5 @12,13, faces down
+		"I come here to look at the mere. It lies there, and I stand here. We have known each other for seventy years."
+	trainer ANDER BLACK_BELT_FRLG @17,36, faces left, sees 3
+		BERGMITE, ESCAVALIER
+		meet "You are coming from the pass! I can see the snow in your hair! It is an UNFAIR advantage!"
+		beaten "It has melted, all the same."
+		talk "Down there is CASCARRAFA. Water everywhere. And the man who is its GYM LEADER has gone off WITHOUT HIS WALLET."
+	sign @cross-sign "THE CROSSROADS OF THE MOOR. SOUTH: CASCARRAFA. WEST: THE CLIFFS. EAST: THE TERRACES. NORTH: THE RIVER."
+	sign @north-sign "NORTH: THE RIVER, MEDALI'S WEST GATE."
+	sign @west-sign "WEST: THE WINDY CLIFFS, PORTO MARINADA."
+	sign @cascarrafa-sign "SOUTH: CASCARRAFA, THE WHITE CITY."
+	sign @tower-sign "EAST: A TOWER. IT BELONGS TO NOBODY. PLEASE MOVE ON."
+	item TM Electro Ball @19,7
+	item TM Giga Drain @63,4
+	item TM Snowscape @61,37
+	item TM Pollen Puff @4,39
+	hidden Big Mushroom @38,31
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: SHROOMISH 24, KOMALA 18, CETODDLE 14, APPLIN 12, GREAVARD 10, VOLTORB 8, TROPIUS 6, PINECO 5, MONOHM 4, DIALITH 4
+	wild water: MAGIKARP 24, PSYDUCK 18
+	wild rods: MAGIKARP 24, PSYDUCK 18

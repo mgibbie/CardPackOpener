@@ -1,0 +1,124 @@
+place Kitakami Hall   kind route, ground LAYOUT_PALDEA_KITAKAMI_HALL, title Kitakami Hall, music sinnoh_MUS_DPP_ETERNA
+	west -> Oni South, offset -20
+	north -> Fellhorn Gorge, offset 0
+	south -> Revelers Road, offset 20
+	door @waterhead -> Chilling Waterhead@east
+	door @ring-gate -> Muramasa Landing@steps, open ground
+	door @drum-door -> room Drum House
+	shut @choke-okidogi-steps, back down, until cornerstone held "The steps down to the gorge have been washed out. The first one is still there. It looks a bit embarrassed."
+	shut @choke-okidogi-shrine, back down, until cornerstone held "Boards over a hole in the rock, behind the shrine. Water roars under there. PRIVATE, says one of the boards. It does not say whose."
+	shut @choke-masamune, back down, until cut seven "A red gate, a straw rope, and a black mask without a mouth. It says nothing. All the others have said something."
+	person CARMINE carmine#stair @28,30, faces left, here if kieran bested twice and not festival lit
+		"At LAST. Stand still. Arms out."
+	scene The same hill by night   once, talk to CARMINE#stair, if kieran bested twice and not festival lit
+		CARMINE faces you
+		CARMINE "You cannot go to the FESTIVAL like that. You look like somebody who WALKS a lot. Here. That belonged to my mother. Do not say anything. It suits you. I said, do not say anything."
+		CARMINE "And a mask. Everybody has to have one. There. Now you are an OGRE. Everybody is an ogre tonight, until the lanterns go out."
+		black
+		wait 1
+		light
+		"It gets dark. And then, one after another, all the way up the hill, the lanterns catch fire: red, gold, red, gold. The big drum on the tower strikes once, and you feel it in your teeth."
+		CARMINE "...Every year. And every year I get goose pimples. If you tell ANYBODY that, you are dead."
+		CARMINE "KIERAN is at the candied apples. Go and have a look round. I have to go to the west gate and see whether the torches are burning. Come and fetch me when you have eaten something!"
+		set festival lit
+		black
+		CARMINE vanishes
+		light
+	person KIERAN kieran#apples @32,16, faces down, here if festival lit and not ogre seen
+		"Here! One for you, one for me! They are so sticky! I have got one in my HAIR!" "Sis is over at the west gate. Go and get her! I shall keep our places! I shall not move from the spot!"
+	person CARMINE carmine#gate @5,13, faces left, here if festival lit and not ogre seen
+		"The torch here is burning crooked. Well? Was it good? Did he buy you two? He saved up since MARCH."
+	scene A small one   once, talk to CARMINE#gate, if festival lit and not ogre seen
+		OGERPON appears at @3,14
+		"At the gate, where the light ends, stands a child in a coat of straw. It has the most beautiful mask of all of them on, green, with a crystal in it. It is looking at the lanterns."
+		CARMINE "Oh, how SWEET. Are you lost? Where is your mummy? That is a GREAT mask. Did you make it yourself?"
+		"The child says nothing. It sways a little, in time with the drum. Left, left, turn. It knows the steps. It knows them better than anybody down there."
+		CARMINE "Do you want an apple? Come here. I do not bite. Everybody says that I do, but..."
+		"She takes a step. Only one step. The child starts back, and its foot catches on the root, and the mask falls on to the stones, and goes CRACK."
+		OGERPON !
+		"And under the mask there is no child."
+		CARMINE "...Th... that... that is..."
+		cry OGERPON
+		"It looks at the mask. It looks at you. It is more frightened than you are. And then it is away, up the mountain, so fast that the torches go out, and the mask lies there."
+		black
+		OGERPON vanishes
+		light
+		CARMINE "That was HER. That was the OGRE. {player}. She is as tall as my KNEE."
+		CARMINE "We do not tell KIERAN. Listen to me! He is standing over there and has got an apple in his hair, and he has been waiting for her his whole LIFE. And she comes, and he is NOT THERE. I cannot tell him that. Not tonight."
+		CARMINE "We take the mask to GRANDPA. He knows all about masks. Come to our house. The big one, in MOSSUI. And be QUIET."
+		set ogre seen
+		black
+		CARMINE vanishes
+		KIERAN vanishes
+		light
+	person PRIESTESS kita-gran#shrine @27,12, faces down
+		before festival lit: "We are hanging up three hundred lanterns. We always have one left over. Nobody knows where it belongs."
+		before three awake: "The fourth mask has been missing from the shrine for as long as I have been here. One prays a little round the gap."
+		before town told: "We gave them the masks out of the shrine. They tore them out of my hands. HEROES say THANK YOU."
+		then: "The lantern that was left over hangs at the west gate now. At knee height."
+	person DRUMMER kita-m#drum @27,20, faces down
+		before festival lit: "I strike the big drum. ONE beat. I have been practising it since last year."
+		then: "Did you hear it? That was me. BOOM. I am still trembling."
+	person kita-f#n18-13 @18,13, faces right
+		before festival lit: "Masks! Ogre masks! We have also got... no. Only ogres."
+		then: "I have carved a new one. It is smiling. It sells so well that I have run out of wood."
+	person kita-gran#n18-18 @18,18, faces right
+		"Candied apples! Red on the outside, white on the inside, and afterwards your teeth are red on the outside as well!"
+	person kita-old#n33-19 @33,19, faces left
+		"Masks, second hand. In this one there is still somebody's chewing gum. That one costs more."
+	person kita-child#n16-30 @16,30, faces left
+		before festival lit: "I am not allowed to go in yet! I have been standing here since BREAKFAST!"
+		then: "I have been on my father's shoulders. From up there you can see that EVERYBODY is going bald."
+	person YUKITO kita-old#drum @24,16, faces down, here if street held and not elders awake
+		"Mo-chi. Boom. Mo-chi. Boom."
+	person HIDEKO kita-gran#drum @27,16, faces down, here if street held and not elders awake
+		"Mo-chi! Mo-chi! Mo-chi!"
+	scene Two who can really dance   once, talk to YUKITO#drum, if street held and not elders awake
+		"They are dancing in the empty yard, under the dark lanterns, the two of them, and they are in time to the hair. They must have done that before, a very long time ago."
+		YUKITO "Mo-chi? No mo-chi? THEN MO-CHI!"
+		battle YUKITO#drum (ARBOK, WEEZING, CRAWDAUNT, TREVENANT)
+			beaten "Mo... oh. OH. My KNEE."
+		HIDEKO "MO-CHI!"
+		battle HIDEKO#drum (CHANDELURE, MAMOSWINE, FROSLASS, SINISTCHA)
+			beaten "Who has been using my good SLIPPERS?"
+		YUKITO "...HIDEKO? What are we doing up here? At THIS hour?"
+		HIDEKO "We were dancing, you old goat. You trod on my foot. TWICE."
+		YUKITO "There is an old tale. About the THREE. My father told it to me only once, and very quietly. They were not born as thieves. Somebody gave them something sweet to eat. Somebody small, whom everybody thought was CUTE."
+		YUKITO "It wanted presents for the two who had brought it up. It never knew what one may take and what not. Nobody had told it. Its name was PECHARUNT. If it is back... then it has gone to where the THREE stood. To LOYALTY PLAZA."
+		HIDEKO "But first wake up your FRIENDS, child. They are hopping about in front of my HOUSE."
+		set elders awake
+		black
+		YUKITO vanishes
+		HIDEKO vanishes
+		light
+	item TM Helping Hand @20,7
+	item TM Fake Tears @46,30
+	fly @fly-landing
+	wild grass: BRONZOR 24, GIBLE 18, MORPEKO 14, HERACROSS 12, GLIMMET 10, HAKAMOO 8, GEODUDE 6, MIENFOO 5, SKOWL 4, MOUNTAM 4
+	room Drum House   ground LAYOUT_PALDEA_KITAKAMI_HALL_DRUM_HOUSE, title Kitakami Hall Drum House
+		person KEEPER kita-old#oust @9,4, faces down
+			before berries set: "OGRE OUSTIN'! The game of the festival! Three rounds! You burst balloons, the berries fall, and the thieves come to the tables. You have to know WHO comes. Talk to me when you are ready!"
+			then: "That record hangs on the wall now. Under CARMINE's. Well. OVER CARMINE's. She has already been here and looked at it."
+		scene Ogre Oustin   every time, talk to KEEPER, if festival lit and not berries set
+			choose "KEEPER: FIRST ROUND! Sweet berries on the table! You hear a smacking sound. Who is it?" A MUNCHLAX, A RABSCA, The wind
+				A MUNCHLAX: "DRUM! You shoo it off. It takes a plate with it."
+				A RABSCA: "KEEPER: Smacking? A RABSCA? It took everything. Even the tablecloth. Again!" ; end for now
+				The wind: "KEEPER: The wind has eaten nine berries and burped. Again!" ; end for now
+				leave: "KEEPER: The drum is patient." ; end for now
+			choose "KEEPER: SECOND ROUND! Sour berries! Now it rustles UNDER the table. What do you do?" Look under it, Drum louder, Lift the table
+				Look under it: "KEEPER: Nose to nose. It screamed. You screamed. The berries were gone. Again!" ; end for now
+				Drum louder: "DRUM DRUM! Something with a tail shoots out and through the wall. There was no door there before."
+				Lift the table: "KEEPER: And all the berries roll down the hill. Very pretty. Again!" ; end for now
+				leave: "KEEPER: The drum is patient." ; end for now
+			choose "KEEPER: LAST ROUND! Three tables, three noises, two hands! Which table first?" The left one, The right one, The cake one
+				The left one: "KEEPER: While you were on the left, the cake went on the right. Again!" ; end for now
+				The right one: "KEEPER: While you were on the right, the cake went in the middle. Again!" ; end for now
+				The cake one: "DRUM DRUM DRUM! Berries one can pick again. But somebody's grandmother baked that CAKE."
+				leave: "KEEPER: The drum is patient." ; end for now
+			"KEEPER: SIX THOUSAND FOUR HUNDRED! That is ten more than CARMINE! Oh dear. OH DEAR. I am going to have to tell her."
+			give Air Balloon "The last balloon. It was hanging on the ceiling."
+			give Silver Powder "And a feather, from whoever went through the wall."
+			set berries set
+		person kita-m#n5-5 @5,5, faces right
+			"CARMINE has the record. She has had it since she was nine. She came by every day and looked whether it was still there."
+		read @3,2 "Three drums. The big one is called GRANDFATHER, the middle one GRANDMOTHER. The small one is called STOP THAT."

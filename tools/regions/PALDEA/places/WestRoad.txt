@@ -1,0 +1,32 @@
+place West Road   kind route, ground LAYOUT_PALDEA_WEST_ROAD, title West Province Area One, music sinnoh_MUS_DPP_ROUTE205
+	north -> West Mills, offset 0
+	west -> West Coast, offset 0
+	door @cavern-north -> Alfornada Cavern Pit@north
+	shut @choke-quaking, back down, until quaking bested "The north mouth of the cavern. Every few minutes the ground trembles, and a little more rubble comes down. Whatever is running round the desert, one feels it down to here."
+	trainer CANDIDA BLACK_BELT_FRLG @20,9, faces down, sees 3
+		OINKOLOGNE, LUXIO
+		meet "The road ends up there! I always end HERE!"
+		beaten "So do I."
+		talk "It is a very good road. It is only that it has no end. I mean, that it has nothing BUT an end."
+	trainer ISABEL SINNOH_SCHOOL_KID_F @40,13, faces up, sees 3
+		SINISTEA, MILCERY
+		meet "Tea? I have a cup! It FIGHTS!"
+		beaten "It is cold now."
+		talk "One ought not to drink out of it. It takes that personally."
+	person OLD_MAN_1#p3 @54,10, faces right
+		"They built up to here and then looked over the edge. Down there is ALFORNADA. They are still thinking about it."
+	sign @center-sign "WEST PROVINCE, AREA ONE. THE LAST CENTER BEFORE NOTHING."
+	sign @cavern-sign "ALFORNADA CAVERN, NORTH MOUTH."
+	sign @coast-sign "WEST: THE COAST. SAND, WIND, A DOOR."
+	read @road-end "ROAD ENDS." "Below it, in pencil: I CAN SEE THAT."
+	item TM Low Sweep @9,3
+	item TM Focus Blast @57,9
+	item Super Repel @3,14
+	person nurse#center @center+-1,0, faces down
+		"The CENTER is open day and night, and it has no walls. Shall I see to your team?" ; heal "There. Bright-eyed, all of them."
+	person CLERK#center @center+1,0, faces down
+		if grusha bested: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Quick Ball, Dusk Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if kofu beaten: "What will it be?" ; sells Poke Ball, Great Ball, Ultra Ball, Net Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "What will it be?" ; sells Poke Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+	fly @center
+	wild grass: SWABLU 24, CAPSAKID 18, GIBLE 14, MUDBRAY 12, NACLI 10, FALINKS 8, HAPPINY 6, CYCLIZAR 5, MODRILLE 4, VOLCHIK 4
