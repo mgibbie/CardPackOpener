@@ -254,7 +254,7 @@ try {
 			const ms = []; for (let i = 0; i < 300; i++) { const t0 = performance.now(); f.tick(1, i % 40 < 20 ? 'right' : 'right jump'); ms.push(performance.now() - t0); } ms.sort((p, q) => p - q);
 			return { still, dug, mined: s.stats.mined - mined0, tick: ms[150], k: f.scale() };
 		});
-		A(cost.k === 3 && cost.still === 0 && cost.mined === 1 && cost.dug >= 1 && cost.dug <= 6 && cost.tick < 4, `drawing is cached: a still view redraws no chunk, a mined tile redraws ${cost.dug}; a tick of the rules takes ${cost.tick.toFixed(2)} ms`, J(cost));
+		A(cost.k === 3.25 && cost.still === 0 && cost.mined === 1 && cost.dug >= 1 && cost.dug <= 6 && cost.tick < 4, `drawing is cached: a still view redraws no chunk, a mined tile redraws ${cost.dug}; a tick of the rules takes ${cost.tick.toFixed(2)} ms`, J(cost));
 		// ---------- 7b. liquid let go in view: it flows on the page, is drawn as it goes, and costs nothing once still
 		const wet = await t.F(() => {
 			const f = window.__flatlands, s = f.state(), E = f.E, v0 = E.volume(s)[1];

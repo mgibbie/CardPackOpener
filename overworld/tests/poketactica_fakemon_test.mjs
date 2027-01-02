@@ -29,7 +29,8 @@ const data = { species: J('overworld/data/species_battle.json'), abilities: J('o
 {
 	const G = { DEX: [], DEX_BY: {}, FAMILY: [], SPRITE_META: {} };
 	new Function('G', fs.readFileSync(path.join(ROOT, 'micasurvivor/js/data/fakemon.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'micasurvivor/js/data/fakemon-sheets.js'), 'utf8'))(G);
-	A(JSON.stringify(G.FAKEMON.filter((p) => !p.from).map((p) => p.ow)) === JSON.stringify(WILD_FAKEMON) && WILD_FAKEMON.every((id) => G.SPRITE_META[20000 - data.species[id].num]), 'the wild fakemon are the first stages of the lines MicaSurvivor has, each with a finished sheet');
+	const firsts = new Set(G.FAKEMON.filter((p) => !p.from).map((p) => p.ow));
+	A(WILD_FAKEMON.every((id) => firsts.has(id)) && WILD_FAKEMON.every((id) => G.SPRITE_META[20000 - data.species[id].num]), 'the wild fakemon are first stages of lines MicaSurvivor has, each with a finished sheet');
 	const seen = new Set(), bad = [];
 	for (let i = 0; i < 60; i++) {
 		const s = trainingSetup([], 12, data, 'fk' + i, 'fakemon'), ids = s.enemy.map((e) => e.fig.species);

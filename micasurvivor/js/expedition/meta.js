@@ -341,7 +341,7 @@ G.ExpMeta = (() => {
     // (D14: Mega Evolution, late too)
     ['mega1', 'Megaevolución', 'megas', 1, 300, null, null, 1], ['mega10', 'Megapoder', 'megas', 10, 800, null, null, 1],
     ['megakinds', 'Megacolección', 'megaKinds', 10, 1200, 'Megaentrenador', null, 1],
-    // (D19: the full League, every family: 571 members. Late, appended: the saved title index keeps its meaning)
+    // (D19: the full League, every family: 651 members. Late, appended: the saved title index keeps its meaning)
     ['league400', 'Liga de cuatrocientos', 'league', 400, 1200, null, null, 1],
     ['league553', 'Liga completa', 'league', 553, 1500, 'Maestro de la Liga', null, 1]
   ].map(([id, name, k, n, star, title, frame, late]) => ({ id, name, k, n, star, title: title || null, frame: frame || null, late: !!late }));

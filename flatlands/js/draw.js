@@ -14,6 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
+import * as X from './texture.js';
 import { bodies } from './seats.js';
 import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART, modName, PETS, weatherAt } from './engine.js';
 
@@ -46,38 +47,49 @@ const disc = (ctx, x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); c
 
 /** Paints tiles tx0..tx1-1, ty0..ty1-1 into a chunk's canvas ((0, 0) = tile (tx0, ty0)'s corner). */
 function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t) {
-	const u = t / 16;
+	const u = t / 16, soft = [];
+	// first every mass in its own colour, then the patches that run over them all, then what lies on each tile
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
-		const c = g.get(tx, ty), id = kindOf(c);
-		if (!id) continue;
-		const k = KINDS[id], x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty), sh = shapeOf(c);
+		const c = g.get(tx, ty), k = KINDS[kindOf(c)];
+		if (!k.solid) continue;
+		const x = (tx - tx0) * t, y = (ty - ty0) * t, sh = shapeOf(c), open = (dx, dy) => !isSolid(g.get(tx + dx, ty + dy)), r = 5 * u;
+		ctx.fillStyle = (C[k.key] || C.stone)[0];
+		if (sh === FULL) { const up = open(0, -1), dn = open(0, 1), lf = open(-1, 0), rt = open(1, 0); blob(ctx, x, y, t, t, up && lf ? r : 0, up && rt ? r : 0, dn && rt ? r : 0, dn && lf ? r : 0); }
+		else if (sh === HALF) blob(ctx, x, y + t / 2, t, t / 2, open(-1, 0) ? 3 * u : 0, open(1, 0) ? 3 * u : 0, 0, 0);
+		else { const hi = sh === SLOPE_R ? x + t : x, lo = sh === SLOPE_R ? x : x + t; ctx.beginPath(); ctx.moveTo(lo, y + t); ctx.lineTo(hi, y); ctx.lineTo(hi, y + t); ctx.closePath(); ctx.fill(); }
+		if (X.NATURAL.has(k.key)) soft.push([tx, ty, x, y, k.key]);
+	}
+	X.crown(ctx, tx0, ty0, tx1, ty1, t, u, (x, y) => kindOf(g.get(x, y)) === K.leaves, (x, y) => kindOf(g.get(x, y)) === K.log);
+	if (!g.icon) for (const [dark, keys] of [['rgba(38, 18, 40, 0.15)', null], ['rgba(168, 104, 52, 0.17)', 'sand'], ['rgba(104, 156, 208, 0.17)', 'snow']]) X.patches(ctx, soft.filter((q) => (q[4] === 'sand' || q[4] === 'snow' ? q[4] : null) === keys), t, dark);   // (an icon stands on its slot, and the patches would spill over it)
+	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
+		const c = g.get(tx, ty), id = kindOf(c), k = KINDS[id], x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty), sh = shapeOf(c);
+		const isLeaf = (dx, dy) => kindOf(g.get(tx + dx, ty + dy)) === K.leaves;
+		if (!id) {
+			const b = g.get(tx, ty + 1), bk = KINDS[kindOf(b)].key;
+			if (CAP[bk] && shapeOf(b) === FULL) X.tuft(ctx, bk, tx, ty, x, y, t, u);
+			X.leafEdge(ctx, tx, ty, x, y, t, u, isLeaf);
+			continue;
+		}
 		if (k.solid) {
 			const open = (dx, dy) => !isSolid(g.get(tx + dx, ty + dy)), up = open(0, -1), dn = open(0, 1), lf = open(-1, 0), rt = open(1, 0), r = 5 * u;
-			const col = C[k.key] || C.stone;
-			ctx.fillStyle = col[h & 1];
 			if (sh === FULL) {
-				blob(ctx, x, y, t, t, up && lf ? r : 0, up && rt ? r : 0, dn && rt ? r : 0, dn && lf ? r : 0);
-				if (CAP[k.key] && up) { ctx.fillStyle = CAP[k.key]; blob(ctx, x, y, t, 5 * u, lf ? r : 0, rt ? r : 0, 2 * u, 2 * u); if (h % 3 === 0) blob(ctx, x + (3 + h % 7) * u, y + 3 * u, 3 * u, 4 * u, 0, 0, 1.5 * u, 1.5 * u); }
+				X.marks(ctx, k.key, tx, ty, x, y, t, u, up);
+				X.rim(ctx, x, y, t, u, r, up && !CAP[k.key], rt, dn, lf);
+				if (CAP[k.key] && up) X.cap(ctx, k.key, tx, x, y, t, u, lf, rt);
 			} else if (sh === HALF) {
-				blob(ctx, x, y + t / 2, t, t / 2, lf ? 3 * u : 0, rt ? 3 * u : 0, 0, 0);
 				if (CAP[k.key]) { ctx.fillStyle = CAP[k.key]; blob(ctx, x, y + t / 2, t, 4 * u, lf ? 3 * u : 0, rt ? 3 * u : 0, 2 * u, 2 * u); }
-			} else {
-				const hi = sh === SLOPE_R ? x + t : x, lo = sh === SLOPE_R ? x : x + t;
-				ctx.beginPath(); ctx.moveTo(lo, y + t); ctx.lineTo(hi, y); ctx.lineTo(hi, y + t); ctx.closePath(); ctx.fill();
-				if (CAP[k.key]) { ctx.strokeStyle = CAP[k.key]; ctx.lineWidth = 4 * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lo + (sh === SLOPE_R ? 2 : -2) * u, y + t - 2 * u); ctx.lineTo(hi + (sh === SLOPE_R ? -2 : 2) * u, y + 2 * u); ctx.stroke(); }
-			}
+			} else if (CAP[k.key]) X.capSlope(ctx, k.key, sh === SLOPE_R ? x : x + t, sh === SLOPE_R ? x + t : x, y, t, u);
 			if (ORE[k.key]) { ctx.fillStyle = ORE[k.key]; disc(ctx, x + (4 + h % 4) * u, y + (5 + (h >> 3) % 3) * u, 2.4 * u); disc(ctx, x + (10 + (h >> 5) % 3) * u, y + (9 + (h >> 7) % 4) * u, 2 * u); disc(ctx, x + (6 + (h >> 9) % 5) * u, y + (12 + (h >> 11) % 2) * u, 1.5 * u); }
 			else if (k.key === 'crystal') { ctx.fillStyle = '#f0dcff'; ctx.beginPath(); ctx.moveTo(x + 8 * u, y + 2 * u); ctx.lineTo(x + 12 * u, y + 9 * u); ctx.lineTo(x + 8 * u, y + 14 * u); ctx.lineTo(x + 4 * u, y + 9 * u); ctx.closePath(); ctx.fill(); }
 			else if (k.key === 'glass') { ctx.fillStyle = 'rgba(255, 255, 255, 0.55)'; ctx.fillRect(x + 3 * u, y + 3 * u, 2 * u, 7 * u); ctx.fillRect(x + 6 * u, y + 3 * u, u, 3 * u); }
 			else if (k.key === 'door') { ctx.fillStyle = '#8a5f33'; ctx.fillRect(x + 2 * u, y, u, t); ctx.fillRect(x + 13 * u, y, u, t); if (kindOf(g.get(tx, ty + 1)) !== id) { ctx.fillStyle = '#f0d27a'; disc(ctx, x + 11 * u, y + 4 * u, 1.4 * u); } }
 			else if (k.key === 'copperblock' || k.key === 'ironblock') { ctx.fillStyle = 'rgba(255, 255, 255, 0.28)'; blob(ctx, x + 3 * u, y + 3 * u, 10 * u, 3 * u, u, u, u, u); }
 			else if (k.key.endsWith('brick')) { ctx.fillStyle = 'rgba(60, 35, 25, 0.25)'; ctx.fillRect(x, y + 7 * u, t, u); ctx.fillRect(x + ((ty & 1) ? 4 : 11) * u, y, u, 7 * u); ctx.fillRect(x + ((ty & 1) ? 11 : 4) * u, y + 8 * u, u, 8 * u); }
-			else if (sh === FULL && h % 6 === 0 && !CAP[k.key]) { ctx.fillStyle = 'rgba(255, 255, 255, 0.10)'; disc(ctx, x + (5 + h % 6) * u, y + (6 + (h >> 4) % 5) * u, 3 * u); }
 			continue;
 		}
 		switch (k.key) {
-			case 'log': ctx.fillStyle = '#8a5a36'; blob(ctx, x + 5 * u, y, 6 * u, t, 0, 0, 0, 0); ctx.fillStyle = '#9c6a42'; ctx.fillRect(x + 6 * u, y, 2 * u, t); break;
-			case 'leaves': { const same = (dx, dy) => kindOf(g.get(tx + dx, ty + dy)) === id, U = !same(0, -1), D = !same(0, 1), L = !same(-1, 0), Rr = !same(1, 0), r = 7 * u; ctx.fillStyle = (h & 1) ? '#58b560' : '#64c06b'; blob(ctx, x, y, t, t, U && L ? r : 0, U && Rr ? r : 0, D && Rr ? r : 0, D && L ? r : 0); if (h % 4 === 0) { ctx.fillStyle = '#7ad07f'; disc(ctx, x + (5 + h % 6) * u, y + (5 + (h >> 4) % 6) * u, 2.5 * u); } break; }
+			case 'log': X.trunk(ctx, tx, ty, x, y, t, u, isSolid(g.get(tx, ty + 1))); X.leafEdge(ctx, tx, ty, x, y, t, u, isLeaf); break;
+			case 'leaves': break;   // (all of a chunk's together, above)
 			case 'cactus': ctx.fillStyle = '#5fbf7a'; blob(ctx, x + 4 * u, y, 8 * u, t, kindOf(g.get(tx, ty - 1)) === id ? 0 : 4 * u, kindOf(g.get(tx, ty - 1)) === id ? 0 : 4 * u, 0, 0); ctx.fillStyle = '#4aa565'; ctx.fillRect(x + 7 * u, y + 2 * u, 2 * u, t - 2 * u); break;
 			case 'vine': ctx.strokeStyle = '#3f9a52'; ctx.lineWidth = 2.5 * u; ctx.beginPath(); ctx.moveTo(x + 8 * u, y); ctx.quadraticCurveTo(x + ((h & 1) ? 12 : 4) * u, y + 8 * u, x + 8 * u, y + t); ctx.stroke(); ctx.fillStyle = '#58b560'; disc(ctx, x + ((h & 1) ? 11 : 5) * u, y + 8 * u, 2.5 * u); break;
 			case 'platform': ctx.fillStyle = '#c49a62'; blob(ctx, x, y, t, 5 * u, 0, 0, 2 * u, 2 * u); ctx.fillStyle = '#a57e4b'; ctx.fillRect(x, y + 4 * u, t, u); break;
@@ -121,6 +133,7 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t) {
 	}
 }
 function drawWalls(ctx, g, tx0, ty0, tx1, ty1, t) {
+	const soft = [];
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
 		const v = g.get(tx, ty);
 		if (!v) continue;
@@ -128,7 +141,13 @@ function drawWalls(ctx, g, tx0, ty0, tx1, ty1, t) {
 		ctx.fillStyle = WALL[v] || WALL[2]; ctx.fillRect(x, y, t, t);
 		if (v === GLASSWALL) { ctx.fillStyle = 'rgba(255, 255, 255, 0.35)'; ctx.fillRect(x + t * 3 / 16, y + t * 3 / 16, t / 8, t * 7 / 16); ctx.fillRect(x, y, t, t / 16); ctx.fillRect(x, y, t / 16, t); continue; }
 		if (BRICKWALL.includes(v)) { ctx.fillStyle = 'rgba(0, 0, 0, 0.14)'; ctx.fillRect(x, y + t * 7 / 16, t, t / 16); ctx.fillRect(x, y + t * 15 / 16, t, t / 16); ctx.fillRect(x + t / 4, y, t / 16, t * 7 / 16); ctx.fillRect(x + t * 11 / 16, y + t / 2, t / 16, t * 7 / 16); continue; }
-		if (hash(tx, ty) % 9 === 0) { ctx.fillStyle = 'rgba(0, 0, 0, 0.10)'; disc(ctx, x + t / 2, y + t / 2, t * 0.3); }
+		soft.push([tx, ty, x, y]);
+	}
+	X.patches(ctx, soft, t, 'rgba(10, 4, 16, 0.20)', 'rgba(255, 240, 220, 0.07)');
+	for (const [tx, ty, x, y] of soft) {   // stones set in the wall, here and there
+		const h = hash(tx, ty); if (h % 7) continue;
+		const u = t / 16, w = (4 + (h >> 4) % 3) * u, cx = x + (5 + (h >> 7) % 5) * u, cy = y + (6 + (h >> 10) % 4) * u;
+		ctx.fillStyle = 'rgba(8, 4, 14, 0.24)'; blob(ctx, cx - w, cy - w * 0.55 + u, w * 2, w * 1.2, 2 * u, 2 * u, 2 * u, 2 * u); ctx.fillStyle = 'rgba(255, 240, 220, 0.09)'; blob(ctx, cx - w, cy - w * 0.55, w * 2, w * 1.2, 2 * u, 2 * u, 2 * u, 2 * u);
 	}
 }
 function drawLiquid(ctx, g, tx0, ty0, tx1, ty1, t) {
@@ -179,7 +198,7 @@ export function drawIcon(ctx, key, x, y, sz) {
 		ctx.fillStyle = WALL[it.wall] || WALL[2]; blob(ctx, x + 3 * u, y + 3 * u, 10 * u, 10 * u, u, u, u, u); ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)'; ctx.lineWidth = u; ctx.strokeRect(x + 4.5 * u, y + 4.5 * u, 7 * u, 7 * u);
 	} else if (it.place) {
 		// the tile itself, small, alone on an empty grid
-		const g = { get: (tx, ty) => (tx === 0 && ty === 0 ? it.place : 0) }, m = 2.5 * u;
+		const g = { icon: true, get: (tx, ty) => (tx === 0 && ty === 0 ? it.place : 0) }, m = 2.5 * u;
 		ctx.save(); ctx.translate(x + m, y + m); drawTiles(ctx, g, 0, 0, 1, 1, sz - 2 * m); ctx.restore();
 	} else if (key === 'coin') { ctx.fillStyle = '#f0c040'; disc(ctx, x + 8 * u, y + 8 * u, 4.5 * u); ctx.fillStyle = '#fff3c0'; disc(ctx, x + 7 * u, y + 7 * u, 1.4 * u); }
 	else if (key.endsWith('_bar')) { ctx.fillStyle = metalOf(key.replace('_bar', '')); ctx.beginPath(); ctx.moveTo(x + 3 * u, y + 11 * u); ctx.lineTo(x + 5 * u, y + 6 * u); ctx.lineTo(x + 13 * u, y + 6 * u); ctx.lineTo(x + 11 * u, y + 11 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(255, 255, 255, 0.35)'; ctx.fillRect(x + 6 * u, y + 7 * u, 5 * u, u); }
@@ -221,6 +240,9 @@ const SKY = [   // hour -> [top, bottom]
 ];
 const hex = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const mixHex = (a, b, f) => { const x = hex(a), y = hex(b); return `rgb(${Math.round(x[0] + (y[0] - x[0]) * f)}, ${Math.round(x[1] + (y[1] - x[1]) * f)}, ${Math.round(x[2] + (y[2] - x[2]) * f)})`; };
+// the far hills of each country, far to near (by the ground on top of it)
+const HILLS = { grass: ['#9fd0e6', '#86c39a', '#6fb27c'], sand: ['#e0d6bd', '#e3c692', '#d6b077'], snow: ['#bcd9ee', '#d3e5f1', '#c0d8e8'], miregrass: ['#94bfc4', '#6ba58a', '#4f8d70'], witherturf: ['#a9a6d2', '#9683b4', '#826ca0'], ash: ['#b3a7ae', '#8f8288', '#75686f'] };
+Object.assign(HILLS, { sandstone: HILLS.sand, ice: HILLS.snow, mud: HILLS.miregrass, witherstone: HILLS.witherturf, cinder: HILLS.ash });
 function skyAt(h) {
 	let i = 0; while (i < SKY.length - 2 && h >= SKY[i + 1][0]) i++;
 	const a = SKY[i], b = SKY[i + 1], f = (h - a[0]) / (b[0] - a[0]);
@@ -261,17 +283,31 @@ export function makeRenderer(canvas) {
 		ctx.fillStyle = g; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 		// the sun by day, the moon by night, on one arc
 		const day = h >= 6 && h < 19, f = day ? (h - 6) / 13 : ((h + 24 - 19) % 24) / 11, sx = 40 + f * (VIEW_W - 80), sy = 150 - Math.sin(f * Math.PI) * 120 - camY * 0.02;
+		const dim = daylight(h);
+		if (dim < 0.9) { ctx.fillStyle = '#ffffff'; for (let i = 0; i < 60; i++) { const a = hash(i, 5), b = hash(i, 9); ctx.globalAlpha = (1 - dim) * (0.35 + (b % 5) * 0.12); ctx.fillRect(a % VIEW_W, b % 210, 1 + (a >> 12) % 2 * 0.6, 1 + (a >> 12) % 2 * 0.6); } ctx.globalAlpha = 1; }
+		if (day) { ctx.fillStyle = 'rgba(255, 246, 200, 0.16)'; disc(ctx, sx, sy, 34); disc(ctx, sx, sy, 25); }
 		ctx.fillStyle = day ? '#fff6c8' : '#e8eefc'; disc(ctx, sx, sy, day ? 17 : 12);
 		if (!day) { ctx.fillStyle = top; disc(ctx, sx + 5, sy - 3, 10); }
 		// far hills: flat bands that slide slowly
 		const groundY = ((s.world ? s.world.surface[Math.min(s.w - 1, Math.max(0, Math.floor((camX + VIEW_W / 2) / T)))] : s.h - 4) * T) - camY;
-		const bands = [[0.12, 70, '#9fd0e6', 0.9], [0.25, 44, '#86c39a', 1], [0.45, 22, '#6fb27c', 1]];
-		const dim = daylight(h);
+		// the hills take the country you are in: an even blend of the ground under the view, so they turn as you walk
+		const sum = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; let dry = 0;
+		for (let i = 0; i < 24; i++) {
+			const tx = Math.max(0, Math.min(s.w - 1, Math.floor((camX + VIEW_W / 2) / T) + (i - 12) * 4)), top = s.world ? KINDS[kindOf(s.tiles.get(tx, s.world.surface[tx]))].key : 'grass', H = HILLS[top] || HILLS.grass;
+			if (H === HILLS.sand) dry++; H.forEach((c, b) => hex(c).forEach((v, q) => { sum[b][q] += v / 24; }));
+		}
+		const tint = sum.map((c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')), bands = [[0.12, 70, tint[0], 0.9], [0.25, 44, tint[1], 1], [0.45, 22, tint[2], 1]];
 		for (const [par, lift, col, a] of bands) {
+			const line = (wx) => Math.min(VIEW_H, groundY + 30 - lift - Math.sin(wx * 0.011) * 16 - Math.sin(wx * 0.027 + par * 9) * 9 + (camY * par * -0.05));
 			ctx.globalAlpha = a; ctx.fillStyle = mixHex('#141a33', col, dim);
 			ctx.beginPath(); ctx.moveTo(0, VIEW_H);
-			for (let x = 0; x <= VIEW_W; x += 8) { const wx = x + camX * par; ctx.lineTo(x, Math.min(VIEW_H, groundY + 30 - lift - Math.sin(wx * 0.011) * 16 - Math.sin(wx * 0.027 + par * 9) * 9 + (camY * par * -0.05))); }
+			for (let x = 0; x <= VIEW_W; x += 8) ctx.lineTo(x, line(x + camX * par));
 			ctx.lineTo(VIEW_W, VIEW_H); ctx.closePath(); ctx.fill();
+			if (par < 0.2 || dry > 8) continue;
+			// woods on the nearer hills, in groups: round crowns a step darker than the hill they stand on
+			const wood = mixHex('#141a33', '#' + hex(col).map((v, q) => Math.round(v * [0.84, 0.9, 0.9][q]).toString(16).padStart(2, '0')).join(''), dim), big = par > 0.4 ? 1 : 0.62, step = 13 * big, first = Math.floor(camX * par / step);
+			ctx.fillStyle = wood;
+			for (let i = first - 1; i < first + VIEW_W / step + 2; i++) { const q = hash(i, par * 100); if (hash(Math.floor(i / 7), par * 200) % 3 === 0 || q % 4 === 0) continue; const wx = i * step + (q >> 4) % 7, x = wx - camX * par, y = line(wx), rr = (4 + (q >> 8) % 4) * big; if (y >= VIEW_H) continue; ctx.fillRect(x - 0.8 * big, y - rr * 1.6, 1.6 * big, rr * 1.6 + 2); disc(ctx, x, y - rr * 1.9, rr); disc(ctx, x - rr * 0.7, y - rr * 1.3, rr * 0.7); disc(ctx, x + rr * 0.7, y - rr * 1.25, rr * 0.75); }
 		}
 		ctx.globalAlpha = 0.85 * dim + 0.1; ctx.fillStyle = '#ffffff';
 		for (let i = 0; i < 6; i++) { const cx = ((i * 173 + time * 0.004 * (1 + i % 3) - camX * 0.08) % (VIEW_W + 160) + VIEW_W + 160) % (VIEW_W + 160) - 80, cy = 30 + (i * 47) % 90 - camY * 0.03; disc(ctx, cx, cy, 13); disc(ctx, cx + 15, cy + 3, 10); disc(ctx, cx - 14, cy + 4, 9); ctx.fillRect(cx - 14, cy + 3, 29, 10); }
@@ -475,7 +511,8 @@ export function makeRenderer(canvas) {
 
 	return {
 		scale: () => k,
-		/** A whole-number scale that fits the 640 x 360 view into cssW x cssH at this pixel density. How a phone is held
+		/** The biggest scale that fits the 640 x 360 view into cssW x cssH at this pixel density. On a computer it steps by
+		 *  sixteenths, so a tile is always a whole number of pixels and the picture stays sharp. How a phone is held
 		 *  (`held`) gives the whole width or height to the view, and upright a strip under it for the slots and the words. */
 		resize(cssW, cssH, dpr, how = '') {
 			hold = how; HB = how === 'up' ? { x: 6, y: 8, size: 32, gap: 3 } : { x: 6, y: 6, size: 24, gap: 2 };
@@ -487,10 +524,10 @@ export function makeRenderer(canvas) {
 				canvas.style.width = VIEW_W * cssK + 'px'; canvas.style.height = (VIEW_H + tall) * cssK + 'px';
 				return;
 			}
-			const nk = Math.max(1, Math.floor(Math.min(cssW * dpr / VIEW_W, cssH * dpr / VIEW_H)));
+			const nk = Math.max(T / 2, Math.floor(T * Math.min(cssW * dpr / VIEW_W, cssH * dpr / VIEW_H) + 1e-6)) / T;
 			if (nk !== k) { k = nk; cachesFor = null; }
-			canvas.width = VIEW_W * k; canvas.height = VIEW_H * k;
-			canvas.style.width = (VIEW_W * k / dpr) + 'px'; canvas.style.height = (VIEW_H * k / dpr) + 'px';
+			canvas.width = Math.floor(VIEW_W * k); canvas.height = Math.floor(VIEW_H * k);
+			canvas.style.width = (canvas.width / dpr) + 'px'; canvas.style.height = (canvas.height / dpr) + 'px';
 		},
 		hotbarSlot(vx, vy) { const z = hudK(); vx /= z; vy = (hold === 'up' ? vy - VIEW_H : vy) / z; if (vy < HB.y || vy >= HB.y + HB.size) return -1; const i = Math.floor((vx - HB.x) / (HB.size + HB.gap)); return i >= 0 && i < HOTBAR && vx - HB.x - i * (HB.size + HB.gap) < HB.size ? i : -1; },
 		redraws: () => (caches ? caches.tiles.redraws + caches.walls.redraws + caches.liquid.redraws : 0),
@@ -501,8 +538,8 @@ export function makeRenderer(canvas) {
 			ctx.setTransform(k, 0, 0, k, 0, 0);
 			sky(s, camX, camY, time, h);
 			ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
-			caches.walls.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
-			caches.tiles.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
+			caches.walls.draw(ctx, Math.round(camX * k), Math.round(camY * k), canvas.width, Math.floor(VIEW_H * k));
+			caches.tiles.draw(ctx, Math.round(camX * k), Math.round(camY * k), canvas.width, Math.floor(VIEW_H * k));
 			ctx.setTransform(k, 0, 0, k, 0, 0);
 			// the others in this world (co-op): each in their colour, their name over them, their familiars beside them
 			if (s.seats) bodies(s).forEach((b, i) => {
@@ -520,7 +557,7 @@ export function makeRenderer(canvas) {
 			creatures(s, camX, camY, time);
 			for (const d of s.drops) { const x = d.x * T - camX, y = d.y * T - camY; ctx.fillStyle = '#f0c040'; disc(ctx, x + 5, y + 12, 3); disc(ctx, x + 10, y + 12.5, 3); disc(ctx, x + 7.5, y + 9, 3); ctx.fillStyle = '#fff3c0'; disc(ctx, x + 6.6, y + 8.2, 1); }
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
-			caches.liquid.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
+			caches.liquid.draw(ctx, Math.round(camX * k), Math.round(camY * k), canvas.width, Math.floor(VIEW_H * k));
 			ctx.setTransform(k, 0, 0, k, 0, 0);
 			lighting(s, camX, camY, h);
 			// the cursor's tile, and the work done on the tile being mined
