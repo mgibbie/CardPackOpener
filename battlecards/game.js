@@ -2,6 +2,7 @@
 // Rules live in engine.js; the AI in ai.js. This file only draws and routes input.
 import * as THREE from 'three';
 import * as E from './engine.js';
+import * as Table from './table.js';
 import * as AI from './ai.js';
 import * as Col from './collection.js';
 import * as Dungeon from './dungeon.js';
@@ -821,8 +822,8 @@ renderer.domElement.addEventListener('webglcontextrestored', () => {
 }, false);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#0d0a14');
-scene.fog = new THREE.Fog('#0d0a14', 18, 34);
+scene.background = new THREE.Color(Table.ROOM);
+scene.fog = new THREE.Fog(Table.ROOM, 18, 34);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 160);
 export function frameCamera() {
@@ -846,99 +847,10 @@ const rim = new THREE.PointLight(0x8f6fff, 30, 40);
 rim.position.set(-7, 4, -3);
 scene.add(rim);
 
-// round table cut into player slices; rebuilt whenever the player count changes
-let tableMesh = null;
+// round table cut into player slices (table.js draws it); rebuilt whenever the player count changes
 function buildTable() {
-	if (tableMesh) {
-		scene.remove(tableMesh);
-		tableMesh.material.map?.dispose();
-		tableMesh.geometry.dispose();
-	}
-	const S = 1024;
-	const tableCanvas = document.createElement('canvas');
-	tableCanvas.width = tableCanvas.height = S;
-	const tc = tableCanvas.getContext('2d');
-	// deep purple cloth with a warm center glow
-	const g = tc.createRadialGradient(S / 2, S / 2, S * 0.08, S / 2, S / 2, S * 0.5);
-	g.addColorStop(0, '#342747');
-	g.addColorStop(0.55, '#251c39');
-	g.addColorStop(0.85, '#1a1226');
-	g.addColorStop(1, '#130d1c');
-	tc.fillStyle = g;
-	tc.beginPath(); tc.arc(S / 2, S / 2, S / 2 - 4, 0, TAU); tc.fill();
-	// cloth speckle
-	tc.save();
-	tc.globalAlpha = 0.05;
-	for (let i = 0; i < 1500; i++) {
-		const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * (S / 2 - 10);
-		tc.fillStyle = Math.random() < 0.5 ? '#000' : '#b9a8ff';
-		tc.fillRect(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, 2, 2);
-	}
-	tc.restore();
-	// etched concentric rings
-	tc.strokeStyle = 'rgba(143,111,255,0.07)';
-	tc.lineWidth = 2;
-	for (const cr of [0.18, 0.3, 0.42]) { tc.beginPath(); tc.arc(S / 2, S / 2, S * cr, 0, TAU); tc.stroke(); }
-	// center sigil: the Magepunk gear, barely-there brass etching
-	tc.save();
-	tc.translate(S / 2, S / 2);
-	tc.strokeStyle = 'rgba(200,170,110,0.11)';
-	tc.lineWidth = 6;
-	tc.beginPath(); tc.arc(0, 0, S * 0.105, 0, TAU); tc.stroke();
-	for (let i = 0; i < 12; i++) {
-		const a = i / 12 * TAU;
-		tc.beginPath();
-		tc.moveTo(Math.cos(a) * S * 0.105, Math.sin(a) * S * 0.105);
-		tc.lineTo(Math.cos(a) * S * 0.132, Math.sin(a) * S * 0.132);
-		tc.stroke();
-	}
-	tc.restore();
-	// slice dividers, halfway between adjacent players (brass, fading short of center)
-	tc.strokeStyle = 'rgba(200,170,110,0.14)';
-	tc.lineWidth = 3;
-	for (let i = 0; i < GS.playerCount; i++) {
-		// canvas +y is world +z; player 0 sits at the bottom (world +z)
-		const a = angleOf(i) + TAU / (GS.playerCount * 2) + Math.PI / 2;
-		tc.beginPath();
-		tc.moveTo(S / 2 + Math.cos(a) * S * 0.15, S / 2 + Math.sin(a) * S * 0.15);
-		tc.lineTo(S / 2 + Math.cos(a) * (S / 2 - 34), S / 2 + Math.sin(a) * (S / 2 - 34));
-		tc.stroke();
-	}
-	// vignette inside the rim
-	const vg = tc.createRadialGradient(S / 2, S / 2, S * 0.34, S / 2, S / 2, S * 0.5);
-	vg.addColorStop(0, 'rgba(0,0,0,0)');
-	vg.addColorStop(1, 'rgba(0,0,0,0.35)');
-	tc.fillStyle = vg;
-	tc.beginPath(); tc.arc(S / 2, S / 2, S / 2 - 4, 0, TAU); tc.fill();
-	// brass rim: two-tone double ring with gear-tooth ticks
-	const rimG = tc.createLinearGradient(0, 0, S, S);
-	rimG.addColorStop(0, '#8a6f3a'); rimG.addColorStop(0.5, '#d9b866'); rimG.addColorStop(1, '#8a6f3a');
-	tc.strokeStyle = rimG;
-	tc.lineWidth = 10;
-	tc.beginPath(); tc.arc(S / 2, S / 2, S / 2 - 12, 0, TAU); tc.stroke();
-	tc.globalAlpha = 0.7;
-	tc.lineWidth = 3;
-	tc.beginPath(); tc.arc(S / 2, S / 2, S / 2 - 27, 0, TAU); tc.stroke();
-	tc.globalAlpha = 1;
-	tc.strokeStyle = 'rgba(217,184,102,0.5)';
-	tc.lineWidth = 5;
-	for (let i = 0; i < 48; i++) {
-		const a = i / 48 * TAU;
-		tc.beginPath();
-		tc.moveTo(S / 2 + Math.cos(a) * (S / 2 - 17), S / 2 + Math.sin(a) * (S / 2 - 17));
-		tc.lineTo(S / 2 + Math.cos(a) * (S / 2 - 27), S / 2 + Math.sin(a) * (S / 2 - 27));
-		tc.stroke();
-	}
-	const tex = new THREE.CanvasTexture(tableCanvas);
-	tex.colorSpace = THREE.SRGBColorSpace;
-	const radius = 9.5 + sliceOff() * 1.35;
-	tableMesh = new THREE.Mesh(
-		new THREE.CircleGeometry(radius, 64),
-		new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 })
-	);
-	tableMesh.rotation.x = -Math.PI / 2;
-	tableMesh.position.y = -0.06;
-	scene.add(tableMesh);
+	const seats = Array.from({ length: GS.playerCount }, (_, i) => angleOf(i)).sort((a, b) => a - b), off = sliceOff();
+	Table.buildTable(THREE, scene, { seats, off, radius: 9.5 + off * 1.35, small: Math.max(innerWidth, innerHeight) * DPR < 1300, aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 }
 
 const backTex = makeBackTexture();
@@ -1187,22 +1099,25 @@ const slotTex = (() => {
 	c.width = 128; c.height = 172;
 	const ctx = c.getContext('2d');
 	const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
-	rr(6, 6, 116, 160, 14); ctx.fillStyle = 'rgba(10,7,18,0.5)'; ctx.fill();
-	ctx.strokeStyle = 'rgba(200,170,110,0.32)'; ctx.lineWidth = 3;
+	rr(6, 6, 116, 160, 14); ctx.fillStyle = 'rgba(8,30,26,0.62)'; ctx.fill();
+	ctx.strokeStyle = 'rgba(4,16,13,0.8)'; ctx.lineWidth = 7;
 	rr(6, 6, 116, 160, 14); ctx.stroke();
-	ctx.strokeStyle = 'rgba(143,111,255,0.2)'; ctx.lineWidth = 2;
-	rr(11, 11, 106, 150, 11); ctx.stroke();
-	ctx.fillStyle = 'rgba(143,111,255,0.14)';
-	ctx.beginPath();
-	ctx.moveTo(64, 60); ctx.lineTo(85, 86); ctx.lineTo(64, 112); ctx.lineTo(43, 86);
-	ctx.closePath(); ctx.fill();
+	ctx.strokeStyle = '#c99a48'; ctx.lineWidth = 3;
+	rr(6, 6, 116, 160, 14); ctx.stroke();
+	ctx.strokeStyle = 'rgba(150,226,186,0.22)'; ctx.lineWidth = 2;
+	rr(13, 13, 102, 146, 10); ctx.stroke();
+	for (const [grow, fill] of [[5, 'rgba(4,16,13,0.6)'], [0, '#4f9a86'], [-9, '#8fd8bf']]) {
+		ctx.fillStyle = fill; ctx.beginPath();
+		ctx.moveTo(64, 60 - grow); ctx.lineTo(85 + grow * 0.8, 86); ctx.lineTo(64, 112 + grow); ctx.lineTo(43 - grow * 0.8, 86);
+		ctx.closePath(); ctx.fill();
+	}
 	const tex = new THREE.CanvasTexture(c);
 	tex.colorSpace = THREE.SRGBColorSpace;
 	return tex;
 })();
 const slotMat = new THREE.MeshBasicMaterial({ map: slotTex, transparent: true, depthWrite: false });
 // opponents' empty seats are context, not controls — keep them quieter
-const slotMatFoe = new THREE.MeshBasicMaterial({ map: slotTex, transparent: true, depthWrite: false, opacity: 0.45 });
+const slotMatFoe = new THREE.MeshBasicMaterial({ map: slotTex, transparent: true, depthWrite: false, opacity: 0.7 });
 const slotGeo = new THREE.PlaneGeometry(1.12, 1.5);
 
 export function buildSlotMarkers() {
@@ -5966,6 +5881,7 @@ window.__game = {
 	_replayButtonLabels() { const el = dungeonOverlay('TEST', ''); addReplayButtons(el); const out = [...el.querySelectorAll('button')].map(b => b.textContent); hideDungeonOverlay(); return out; }, // smoke: the Watch/Copy buttons render into a run/post-game overlay
 	get duelDebug() { return duelDebug; }, // relay harness asserts desyncs === 0
 	// perf harness (tools/perf-snap.cjs): live GPU-texture count + face-cache size
+	tableInfo: () => { const t = scene.children.filter(o => o.name === 'table'); return { tables: t.length, seats: t[0]?.userData.seats }; },
 	rendererInfo() { return { textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, faceCache: faceTexCache.size, entities: entities.size }; },
 	get duel() { return duel; },           // seat/size/aiSeats — the relay-fuzz harness reads these
 	applyGuestIntent,                      // relay-fuzz harness feeds this adversarial guest intents
