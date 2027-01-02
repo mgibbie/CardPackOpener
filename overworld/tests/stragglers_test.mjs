@@ -171,16 +171,17 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 				await wait(150);
 			}
 			o.formFallback = ow.followCache.get('arcanine_hisui') instanceof Image;
+			// (ANNIHILAPE was the example until Paldea opened and gave it a sheet)
 			// a fakemon with no sheet anywhere resolves to 'none' and draws its mini
-			ow.followSheet('annihilape');
-			for (let i = 0; i < 40 && ow.followCache.get('annihilape') !== 'none' && !(ow.followCache.get('annihilape') instanceof Image); i++) await wait(150);
-			o.exhausted = ow.followCache.get('annihilape') === 'none';
-			ow.followMini('annihilape');
-			for (let i = 0; i < 40 && !ow.followMini('annihilape'); i++) await wait(150);
-			o.mini = !!ow.followMini('annihilape');
+			ow.followSheet('glavinug');
+			for (let i = 0; i < 40 && ow.followCache.get('glavinug') !== 'none' && !(ow.followCache.get('glavinug') instanceof Image); i++) await wait(150);
+			o.exhausted = ow.followCache.get('glavinug') === 'none';
+			ow.followMini('glavinug');
+			for (let i = 0; i < 40 && !ow.followMini('glavinug'); i++) await wait(150);
+			o.mini = !!ow.followMini('glavinug');
 			// the draw path survives both shapes
 			try {
-				ow.party[0].speciesId = 'annihilape';
+				ow.party[0].speciesId = 'glavinug';
 				ow.refreshFollower();
 				ow.drawFollower(document.createElement('canvas').getContext('2d'), 0, 0);
 				o.drew = true;

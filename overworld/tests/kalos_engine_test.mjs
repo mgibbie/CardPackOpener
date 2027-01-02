@@ -136,18 +136,18 @@ async function sail(re, map) {
 }
 {   // seven regions on the list
 	const row = (n, i) => ({ region: n, after: 'SINNOH', label: `Harbor (${n})`, map: `MAP_${n}_HARBOR`, file: n + 'Harbor', x: 1, y: 1, captain: [2, 1], requires: () => true });
-	const more = ['PALDEA', 'RANSEI'].map(row), at = SAILINGS.length;
+	const more = ['RANSEI'].map(row), at = SAILINGS.length;
 	await visit('SSAnne_Exterior'); const was = ferryDests().length;
 	Badges.registerRegion && more.forEach(m => { SAILINGS.push(m); Extra.EXTRA_REGIONS.push({ region: m.region, open: true, stem: m.file, badges: [], arrive: { ...m }, after: 'SINNOH' }); });
 	const all = labels(), i = all.findIndex(l => /Kalos/.test(l)), end = all.findIndex(l => /RANSEI/.test(l));
-	A(all.length === was + 2 && end === i + 5 && /Seagallop/.test(all[end + 1]), 'with seven regions past SINNOH they stand together, before the islands', all);
+	A(all.length === was + 1 && end === i + 5 && /Seagallop/.test(all[end + 1]), 'with seven regions past SINNOH they stand together, before the islands', all);
 	ferryMenu.open = true; ferryMenu.idx = 0; const seen = new Set();
 	for (let k = 0; k < all.length; k++) { seen.add(ferryDests()[ferryMenu.idx].label); pressKey('ArrowDown'); }
 	A(seen.size === all.length && ferryMenu.idx === 0, 'and the keys come past every one of them', [...seen]);
 	pressKey('x');
 	const next = postgameObjective();
 	A(/New lands are open/.test(next) && /VANIVILLE TOWN in KALOS/.test(next) === !flag('KALOS_BEGUN') || /KALOS/.test(next), '(the NEXT line has room for them)', next);
-	SAILINGS.length = at; Extra.EXTRA_REGIONS.splice(-2);
+	SAILINGS.length = at; Extra.EXTRA_REGIONS.splice(-1);
 	const { FERRY_DESTS } = await import('../ow_menukeys.js'); for (const m of more) FERRY_DESTS.splice(FERRY_DESTS.findIndex(d => d.sailing === m), 1);
 }
 
@@ -157,7 +157,7 @@ async function sail(re, map) {
 	await visit('SSAnne_Exterior');
 	Story.clearFlag('KALOS_BEGUN');
 	const both = postgameObjective(); crown('UNOVA'); const alone = postgameObjective();
-	A(/New lands are open/.test(both) && /HUMILAU CITY in UNOVA, VANIVILLE TOWN in KALOS, HAU'OLI MARINA in ALOLA, HULBURY in GALAR and PRELUDE BEACH in HISUI\./.test(both), 'all open: the NEXT line names each', both);
+	A(/New lands are open/.test(both) && /HUMILAU CITY in UNOVA, VANIVILLE TOWN in KALOS, HAU'OLI MARINA in ALOLA, HULBURY in GALAR, PRELUDE BEACH in HISUI and CABO POCO in PALDEA\./.test(both), 'all open: the NEXT line names each', both);
 	A(/New lands are open/.test(alone) && /VANIVILLE TOWN in KALOS/.test(alone) && !/HUMILAU|sails to [^.]*UNOVA/.test(alone) && /legendary POKeMON are still out there/.test(alone), "with UNOVA won it names KALOS, and still says how the hunt stands", alone);
 	uncrown(); crown('KANTO', 'JOHTO', 'HOENN', 'SINNOH');
 	Story.setFlag('KALOS_BEGUN'); for (const f of FIRST) Story.clearFlag(f); earn(0);
@@ -176,7 +176,7 @@ async function sail(re, map) {
 	const log = () => postgameLog().filter(r => /^(KALOS|UNOVA)/.test(r.label)).map(r => `${r.label} [${r.state}]`);
 	const l1 = log(); crown('KALOS'); const l2 = log();
 	A(l1.join('; ') === 'UNOVA: S.S. ANNE, VERMILION HARBOR [current]; KALOS: 2/8 BADGES [current]' && /KALOS: CHAMPION \[done\]/.test(l2.join()), 'the quest log has a row for each', [l1, l2]);
-	const won = postgameObjective(); A(/HUMILAU CITY in UNOVA/.test(won) && !/VANIVILLE|KALOS awaits/.test(won) && /in UNOVA, in KALOS, in ALOLA, in GALAR and in HISUI \(/.test(won), "KALOS won first: it points on to UNOVA, and KALOS is named only for the legendaries that hide there", won);
+	const won = postgameObjective(); A(/HUMILAU CITY in UNOVA/.test(won) && !/VANIVILLE|KALOS awaits/.test(won) && /in UNOVA, in KALOS, in ALOLA, in GALAR, in HISUI and in PALDEA \(/.test(won), "KALOS won first: it points on to UNOVA, and KALOS is named only for the legendaries that hide there", won);
 	uncrown(); crown('KANTO', 'JOHTO', 'HOENN'); earn(0); Story.clearFlag('KALOS_BEGUN');
 	const shut = Extra.badgePages().map(r => r.region); crown('SINNOH'); const open = Extra.badgePages().map(r => r.region); earn(3);
 	A(!shut.includes('KALOS') && open.includes('KALOS') && Badges.list('KALOS').length === 8 && Badges.count('KALOS') === 3 && Badges.count('UNOVA') === 0, 'its page of badges: there once you may sail, eight on it, and its own only', [shut, open, Badges.count('KALOS'), Badges.count('UNOVA')]);
