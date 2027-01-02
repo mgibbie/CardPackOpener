@@ -14,7 +14,11 @@
 //   press(s, c)           A, facing the tile c.x, c.y
 //   refuse(s, from, to)   a step between two open tiles that cannot be taken: what is said, or nothing
 //   done(s)               is the lord's door open?      gate   the tile before it, shut till then
-//   pieces(s)             what to draw (ow_castles.js)
+//   pieces(s)             what to draw: { p: the picture, x, y, flat: on the ground, id: it glides from place to place, .. }
+//   cells(s)              [x, y, a, b]: the tile x, y wears the ground of the tile a, b for now
+//   hide, floor           what the map shows and the puzzle moves itself: those corners (x0, y0, x1, y1) wear the floor, or the
+//                         ground of the tile named after them, and can be walked
+//   wet(x, y)             water that is waded, or dry, whenever it does not stand in the way
 // c.free(x, y): can the ground itself be walked there; c.resists(type): does the POKéMON that walks first shrug that type off.
 // step, bump and press change `s` and return a list of what happens:
 //   { to: [x, y], how }   you are set down there    { sfx }    { say } a box    { hud } a line above the map
@@ -90,10 +94,11 @@ const greenleaf = {
 		return [{ sfx: 'item_get' }, { hud: s.flags === 7 ? 'Your flag flies on all three posts. The hedge before the door draws back.' : 'You raise your flag.' }];
 	},
 	done: s => s.flags === 7,
-	pieces: s => [...GREENLEAF.hedge.map(([x, y]) => stand('hedge', x, y)), ...[[6, 9], [21, 9]].map(([x, y]) => stand('heap', x, y)),   // (the other four are on the map)
+	pieces: s => [...GREENLEAF.hedge.map(([x, y]) => stand(y === 10 ? 'hedge_h' : 'hedge_v', x, y)), ...[[6, 9], [21, 9]].map(([x, y]) => stand('heap', x, y)),   // (the other four are on the map)
 		
-		...GREENLEAF.plates.map(([x, y]) => flat('plate', x, y)), ...(s.open ? GREENLEAF.folds.map(([x, y]) => flat('vines', x, y)) : GREENLEAF.folds.map(([x, y]) => flat('pit', x, y))),
-		...GREENLEAF.posts.flatMap(([x, y], i) => bit(s.flags, i) ? [stand('flag', x, y, { dy: 1 })] : [])],
+		...GREENLEAF.plates.map(([x, y]) => flat('plate', x, y)), ...(s.open ? GREENLEAF.folds.map(([x, y]) => flat('vines', x, y)) : []),
+		...GREENLEAF.posts.flatMap(([x, y], i) => bit(s.flags, i) ? [stand('flag', x, y)] : [])],
+	cells: s => s.open ? [] : GREENLEAF.folds.map(([x, y]) => [x, y, 8, 14]),
 };
 
 // ---------- FONTAINE: two dams, three heights of water ----------
@@ -124,8 +129,9 @@ const fontaine = {
 	},
 	refuse: (s, from, to) => fontaine.height(s) === 0 && wet(...from) && !wet(...to) && to[1] < from[1] ? 'The bank is too high to climb from the bare bed.' : null,
 	done: () => true,
-	pieces: s => [...(fontaine.height(s) < 2 ? RIVER.map(([x, y]) => flat(fontaine.height(s) ? 'shallow' : 'bed', x, y)) : []), ...FONTAINE.broken.map(([x, y]) => flat('gap', x, y)),
-		...FONTAINE.stakes.map(([x, y]) => stand('stakes', x, y)), ...FONTAINE.wheels.map(([x, y], i) => stand('wheel', x, y, { turn: bit(s.open, i) }))],
+	pieces: s => [...(fontaine.height(s) === 1 ? RIVER.map(([x, y]) => flat('shallow', x, y)) : []),
+		...FONTAINE.stakes.map(([x, y]) => stand('stakes', x, y)), ...FONTAINE.wheels.map(([x, y], i) => stand('wheel' + bit(s.open, i), x, y))],
+	cells: s => [...FONTAINE.broken.map(([x, y]) => [x, y, 8, 12]), ...(fontaine.height(s) ? [] : RIVER.map(([x, y]) => [x, y, 14, 17]))],
 };
 
 // ---------- VIOLIGHT: buttons and coloured current ----------
@@ -159,7 +165,7 @@ export const CHRYSALIA = {
 };
 const over = ([x, y], w, h, a, b) => a >= x && a < x + w && b >= y && b < y + h;
 const chrysalia = {
-	gate: CHRYSALIA.gate, hide: CHRYSALIA.hide,
+	gate: CHRYSALIA.gate, hide: CHRYSALIA.hide, floor: [5, 24],
 	start: () => ({ balls: CHRYSALIA.balls.map(b => [...b]), burst: 0 }),
 	solid: (s, x, y) => s.balls.some(b => over(b, 2, 2, x, y)) || CHRYSALIA.screens.some((p, i) => !bit(s.burst, i) && over(p, 4, 2, x, y)),
 	step: (s, c) => at(CHRYSALIA.cages, c.x, c.y) >= 0 ? [{ sfx: 'door' }, { to: CHRYSALIA.out, how: 'cage' }, { hud: 'A cage drops on you! They carry you back to the start.' }] : [],
@@ -185,8 +191,8 @@ const chrysalia = {
 	},
 	press: (s, c) => chrysalia.solid(s, c.x, c.y) ? chrysalia.bump(s, c) : null,
 	done: s => s.burst === 7,
-	pieces: s => [...CHRYSALIA.cages.map(([x, y]) => flat('trap', x, y)), ...s.balls.map(([x, y], i) => stand('ball', x, y + 1, { id: i })),
-		...CHRYSALIA.screens.flatMap(([x, y], i) => bit(s.burst, i) ? [flat('torn', x, y)] : [stand('screen', x, y + 1)])],
+	pieces: s => [...CHRYSALIA.cages.map(([x, y]) => flat('trap', x, y)), ...s.balls.map(([x, y], i) => stand('ball', x, y + 1, { id: i, up: 1 })),
+		...CHRYSALIA.screens.flatMap(([x, y], i) => bit(s.burst, i) ? [stand('torn', x, y + 1)] : [stand('screen', x, y + 1)])],
 };
 
 // ---------- PUGILIS: wrestlers on their lines, and a bell ----------
@@ -379,7 +385,7 @@ const viperia = {
 	},
 	bump: () => [{ hud: 'The palisade is whole here. There must be another way.' }], press: () => null,
 	done: () => true,
-	pieces: () => VIPERIA.gaps.flatMap((g, i) => VIPERIA.open.includes(i) ? [] : g.map(([x, y]) => stand('pales', x, y))),
+	pieces: () => VIPERIA.gaps.flatMap((g, i) => VIPERIA.open.includes(i) ? [] : g.map(([x, y]) => stand([6, 11, 16, 21].includes(y) ? 'pales_h' : 'pales_v', x, y))),
 };
 
 // ---------- AVIA: springboards and one lever ----------
@@ -413,7 +419,8 @@ const avia = {
 		return [{ sfx: 'door' }, { hud: 'Every arrow turns a quarter to the right.' }];
 	},
 	done: () => true,
-	pieces: s => [...AVIA.cut.flatMap(c => c.map(([x, y]) => flat('cloud', x, y))), ...Object.entries(AVIA.boards).map(([k, [x, y]]) => flat('arrow', x, y, { turn: (AVIA.arrows[k] + s.turn) % 4 }))],
+	pieces: s => Object.entries(AVIA.boards).map(([k, [x, y]]) => flat('arrow' + (AVIA.arrows[k] + s.turn) % 4, x, y)),
+	cells: () => AVIA.cut.flatMap(c => c.map(([x, y]) => [x, y, 0, 13])),
 };
 
 // ---------- VALORA: cogs and cameras ----------
@@ -439,7 +446,7 @@ const valora = {
 	},
 	bump: () => [{ hud: 'A pillar of steel. A cog of its colour moves it.' }], press: () => null,
 	done: () => true,
-	pieces: s => [...VALORA.pillars.flatMap((p, i) => p.map(([x, y]) => bit(s.up, i) ? stand('post', x, y, { tint: i }) : flat('socket', x, y, { tint: i }))),
+	pieces: s => [...VALORA.pillars.flatMap((p, i) => p.map(([x, y]) => bit(s.up, i) ? stand('post' + i, x, y) : flat('socket' + i, x, y))),
 		...VALORA.cams.flatMap(([[x, y]], i) => [stand('camera', x, y), ...beamOf(i, s.t).map(([a, b]) => flat('beam', a, b))])],
 };
 
@@ -447,10 +454,10 @@ const valora = {
 // Each statue comes a tile nearer with every step you take, unless you face it. One that reaches you takes you back to the
 // gate, and the flames go back to their places. Catch the four flames and the door opens.
 export const SPECTRA = { statues: [[8, 9], [17, 9], [7, 15], [18, 15]], flames: [[12, 15], [10, 18], [15, 19], [13, 21]], out: [12, 27], gate: [12, 6],
-	hide: [[8, 8, 9, 9], [16, 8, 17, 9], [7, 14, 8, 15], [17, 14, 18, 15]] };
+	hide: [[8, 7, 9, 7, 4, 11], [16, 7, 17, 7, 4, 11], [8, 8, 9, 9], [16, 8, 17, 9], [7, 13, 8, 15], [17, 13, 18, 15]] };
 const seen = (c, [x, y]) => { const [dx, dy] = DIR[c.dir], rx = x - c.x, ry = y - c.y, along = rx * dx + ry * dy; return along > 0 && Math.abs(dx ? ry : rx) <= along; };
 const spectra = {
-	gate: SPECTRA.gate, hide: SPECTRA.hide,
+	gate: SPECTRA.gate, hide: SPECTRA.hide, floor: [12, 11],
 	start: () => ({ at: SPECTRA.statues.map(p => [...p]), got: 0 }),
 	solid: (s, x, y) => at(s.at, x, y) >= 0,
 	step(s, c) {
@@ -476,7 +483,8 @@ const spectra = {
 		return [{ sfx: 'item_get' }, { hud: s.got === 15 ? 'The last flame is yours. A door opens in the dark.' : 'The flame goes into your lantern.' }];
 	},
 	done: s => s.got === 15,
-	pieces: s => [...s.at.map(([x, y], i) => stand('statue', x, y, { id: i })), ...SPECTRA.flames.flatMap(([x, y], i) => bit(s.got, i) ? [flat('doused', x, y)] : [])],
+	pieces: s => s.at.map(([x, y], i) => stand('statue', x, y, { id: i })),
+	cells: s => SPECTRA.flames.flatMap(([x, y], i) => bit(s.got, i) ? [[x, y, 12, 11], [x, y - 1, 12, 11]] : []),
 };
 
 // ---------- NIXTORM: ice, needles, cracked floes ----------
@@ -536,6 +544,11 @@ const dragnor = {
 	pieces: s => DRAGNOR.bands.flatMap(([y0]) => [0, 1, 2, 3].flatMap(r => row(y0 + r, 1, r === 2 ? 16 : 18).flatMap(([x, y]) => dragnorLights(s.t, x, y).map(k => flat('light', x, y, { tint: k }))))),
 };
 
+/** Where you stand when you come in, a tile from the way out. */
+const ENTRY = { Ignis: [14, 22], Greenleaf: [13, 26], Fontaine: [14, 22], Violight: [14, 28], Chrysalia: [12, 28], Pugilis: [11, 22], Terrera: [15, 26], Illusio: [15, 30], Cragspur: [14, 24], Yaksha: [14, 28], Viperia: [13, 26], Avia: [14, 32], Valora: [15, 26], Spectra: [12, 28], Nixtorm: [16, 26], Dragnor: [9, 34] };
+export const entryOf = map => ENTRY[map.slice(6, -12)];
+/** The story sets it when the lord has lost: the field is then as its map draws it, with nothing in the way. */
+export const wonFlag = map => `FLAG_RANSEI_${map.slice(6, -12).toUpperCase()}_FIELD_WON`;
 /** The fields, by the name of their map. */
 export const PUZZLES = Object.fromEntries(Object.entries({ Ignis: ignis, Greenleaf: greenleaf, Fontaine: fontaine, Violight: violight, Chrysalia: chrysalia, Pugilis: pugilis, Terrera: terrera, Illusio: illusio, Cragspur: cragspur,
 	Yaksha: yaksha, Viperia: viperia, Avia: avia, Valora: valora, Spectra: spectra, Nixtorm: nixtorm, Dragnor: dragnor }).map(([k, p]) => [`Ransei${k}Castle_Field`, p]));

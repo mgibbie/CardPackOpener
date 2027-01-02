@@ -44,6 +44,7 @@ import { oskOpen } from '../site/osk.js';
 import { actionForKey, isTyping } from '../site/input.js';
 import { offerCardMatch, offerRouteMatch } from './ow_screens.js';
 import { offerCardRequest } from './ow_cardrequest.js';
+import { castle } from './ow_castles.js';
 
 const MB_COUNTER = 0x80;   // metatile behavior: a shop/desk counter you talk across
 const MB_PC = 0x83;        // metatile behavior: the storage PC (FRLG + Emerald)
@@ -298,6 +299,7 @@ export function placeNow() {
 		// the height you stand at: over a bridge or under it. A place saved without one is older than HOENN's cliffs (engine.js asBefore)
 		h: world.asBefore() ? undefined : player.elev,
 		tiles: S.tilesAt || null,   // ...and who the rotating tiles have moved (ow_tiles.js)
+		castle: castle.kept() || undefined,   // ...and how a castle's battlefield stands, on one (ow_castles.js)
 	};
 }
 // the `msg` right after a script's first trainerbattle: what an already-beaten
@@ -466,6 +468,7 @@ export function interact() {
 	// checking items first made the first Z dig it up instead of claiming the
 	// puzzle reward (objects come before bg events on cartridge).
 	const personFaced = npcs.list.some(n => n.tx === fx && n.ty === fy);
+	if (!personFaced && castle.press(fx, fy)) return;   // a wheel, a jar, a bell of a castle's battlefield (ow_castles.js)
 	const found = items.interactAt(fx, fy, { skipHidden: personFaced }) || items.interactAt(player.tx, player.ty);
 	if (found) { sfx('item_get'); dialog.open(found); return; }
 	// field obstacles: point the player at the right HM (used from the party menu)

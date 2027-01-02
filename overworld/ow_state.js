@@ -24,6 +24,7 @@ export const S = {
 	hillLost: undefined,          // you lost upstairs in TRAINER HILL and the attendant hasn't said so yet; trainer_hill.js
 	hillRun: undefined,           // the Trainer Hill run in progress ({ start, beatenSet, guards }) or null; ow_minigames.js
 	tilesAt: undefined,           // where a rotating-tile room's people stand: { map, at: { 'x,y': [tx, ty, facing] } }; ow_tiles.js
+	castle: undefined,            // the castle battlefield you stand on and how it stands: { map, s }, null anywhere else; ow_castles.js
 	sky: undefined,               // the weather over this map, by its decomp name ('RAIN', 'ROUTE119_CYCLE'); ow_weather.js
 	scriptMenu: undefined,        // a menu of the game is up under a paused script and takes its keys; ow_unova.js
 	lastTalkedNpc: undefined,     // the NPC the current script was started from (VAR_LAST_TALKED)

@@ -789,7 +789,7 @@ export class World {
 	heightBlocked(tx, ty, dir, elev) {
 		if (this.asBefore()) return false;
 		const nx = tx + DIRS[dir][0], ny = ty + DIRS[dir][1];
-		return heightBlocks(elev, this.elevationAt(nx, ny)) && !this.isSurfable(tx, ty) && !this.isSurfable(nx, ny) && !this.warpAt(nx, ny);
+		return heightBlocks(elev, this.elevationAt(nx, ny)) && !this.isSurfable(tx, ty) && !this.isSurfable(nx, ny) && !this.warpAt(nx, ny) && !this.dry?.(tx, ty) && !this.dry?.(nx, ny);
 	}
 	/** A slope (HOENN's and SINNOH's) too slippery to climb on foot (MB_MUDDY_SLOPE): only the BIKE gets up it, anyone slides down (forced_moves.js) */
 	tooSteep(nx, ny, dir) { return dir === 'up' && this.behaviorAt(nx, ny) === 0xD0 && ['emerald', 'sinnoh'].includes(this.current?.layout?.game); }
@@ -966,6 +966,7 @@ export class World {
 	get underwater() { return this.current?.map?.map_type === 'MAP_TYPE_UNDERWATER'; }
 	isSurfable(tx, ty) {
 		if (this.gridAt(tx, ty) == null) return false;
+		if (this.dry?.(tx, ty)) return false;   // a river one wades, while its dams are open (castle_field.js)
 		// UNDERWATER the diver swims freely over every open cell: Emerald blocks a
 		// walker from water by ELEVATION, and an underwater map's cells all share the
 		// diver's. Underwater_SootopolisCity's whole floor is MB_DEEP_WATER (0x12), so

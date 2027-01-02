@@ -6,6 +6,7 @@ import { phoneMenu } from './phone.js';
 import { VIEW_H, VIEW_W, drawsAboveTop, getImage, netActivityAt } from './engine.js';
 import * as Story from './events.js';
 import { drawGates } from './rotating_gates.js';
+import { castleSprites, drawCastleGround } from './ow_castles.js';
 import { arcade, battle, blockers, cutscene, dialog, evolution, factorySpec, hud, items, npcs, player, portals, pvp, screen, sctx, services, trainers, world } from './ow_core.js';
 import { decoGhostAt, decorSprites, drawDecoGhost } from './ow_decor.js';
 import { decoMenu, drawBaseDeco, drawDecoMenu, drawRadio, drawSocial, radioMenu, socialMenu } from './ow_features.js';
@@ -362,6 +363,7 @@ export function tick(now) {
 		portals.draw(ctx, camX, camY); // ground pads render under blockers/entities
 		blockers.draw(ctx, camX, camY);
 		drawGates(ctx, camX, camY, Story, world.current?.name, getImage);   // Fortree Gym / Trick House 6 (rotating_gates.js)
+		if (!editView.on) drawCastleGround(ctx, camX, camY);   // RANSEI's castle battlefields (ow_castles.js)
 		// sprites in y order so overlaps stack correctly. In the editor the player
 		// and follower are never drawn — you're looking at the map itself.
 		const sprites = editView.on
@@ -369,6 +371,7 @@ export function tick(now) {
 			: [...npcs.list, ...trainers.list, player];
 		if (!editView.on && follower && !player.mounted) sprites.push({ py: follower.py, draw: drawFollower, follow: true });
 		sprites.push(...blockers.sprites());   // guards stand among the people too
+		if (!editView.on) sprites.push(...castleSprites());
 		sprites.push(...decorSprites());   // dolls and cushions stand among the people
 		sprites.sort((a, b) => a.py - b.py);
 		// GBA draw priority from ELEVATION (engine.js drawsAboveTop): an object up

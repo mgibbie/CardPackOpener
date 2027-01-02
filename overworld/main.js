@@ -79,6 +79,7 @@ import {
 } from './ow_follower.js';
 import { arriveSky, battleWeatherNow, mapWeatherNow, resumeSky, setSky } from './ow_weather.js';
 import { placeOnTiles, resumeTiles } from './ow_tiles.js';
+import { castle } from './ow_castles.js';
 // ow_gamecorner.js: ow_gamecorner.js — the Johto GAME CORNER: Voltorb Flip, coins and the prize counter.
 import {
 	buildMonForGift, gcKey, gcMenu, vfKey, vfMenu,
@@ -415,7 +416,7 @@ export const urlPinnedMap = new URLSearchParams(location.search).has('map');
 // instead of committing one more step into it. Same condition the tick uses to
 // decide whether input moves the player at all, so the two cannot disagree.
 player.canStep = () => !menuBlocking() && !trainers.engaging;
-player.blocked = (tx, ty) => doorBlocked(world, tx, ty) || npcs.npcBlocks(tx, ty, player.elev) || ruinsWallClosed(world.current?.name, world.warpAt(tx, ty)) || trainers.occupied(tx, ty, player.elev) || services.blocks(tx, ty) || arcade.blocks(tx, ty) || blockers.blocks(tx, ty) || portals.blocks(tx, ty) || items.occupied(tx, ty) || decorSolid(tx, ty) || homeLegendAt(tx, ty);
+player.blocked = (tx, ty) => doorBlocked(world, tx, ty) || npcs.npcBlocks(tx, ty, player.elev) || ruinsWallClosed(world.current?.name, world.warpAt(tx, ty)) || trainers.occupied(tx, ty, player.elev) || services.blocks(tx, ty) || arcade.blocks(tx, ty) || blockers.blocks(tx, ty) || portals.blocks(tx, ty) || items.occupied(tx, ty) || decorSolid(tx, ty) || homeLegendAt(tx, ty) || castle.blocks(tx, ty);
 
 // Strength: shove a boulder one tile ahead if a party mon can use Strength and
 // the destination is clear. Returns true when the boulder actually moved.
@@ -872,6 +873,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		player.setTile(sx, sy);
 		if (saved?.h && world.elevationAt(sx, sy) === 15) { player.elev = saved.h; if (player.underBridge()) player.surfing = true; }   // over a bridge, or on the water beneath it
 		resumeTiles(saved);
+		castle.resume(saved);   // a castle's battlefield goes on as it was (ow_castles.js)
 		// resuming a save that stood on water means we were surfing
 		if (world.isSurfable(sx, sy)) player.surfing = true;
 		arriveSky();

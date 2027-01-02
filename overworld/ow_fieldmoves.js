@@ -47,6 +47,7 @@ import { icefallIceStep } from './icefall_ice.js';
 import { gymIceStep, iceFloorBelow, icyStairShut, underIce } from './gym_ice.js';
 import { mirageTowerDoorClosed } from './mirage.js';
 import { checkGateCollision } from './rotating_gates.js';
+import { castle } from './ow_castles.js';
 import {
 	cutMoveOpenDottedHoleDoor, cutMoveRuinValleyCheck, doBrailleDigEffect, doBrailleRegiEffect,
 	shouldDoBrailleDigEffect, shouldDoBrailleRegicePuzzle, shouldDoBrailleRegirockEffect, shouldDoBrailleRegisteelEffect,
@@ -324,6 +325,7 @@ export const HM_FIELD = {
 	surf: { name: 'SURF', use() {
 		if (player.surfing) { dialog.open("You're already on the water."); return; }
 		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
+		if (castle.here()) { dialog.open('Not on the field of a lord! Here you walk.'); return; }
 		const [fx, fy] = facingTile();
 		if (tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
 		// a guard on the shore, or the boat that patrols it (blockers.js), turns a surfer back like anybody else
@@ -474,6 +476,7 @@ player.onBump = (tx, ty) => {
 	const now = performance.now();
 	if (now > bumpCooldown) { bumpCooldown = now + 350; sfx('bump'); }
 	if (dialog.blocking || !S.party) return;
+	if (castle.bump(tx, ty)) return;
 	// a door into JohKanto before the GRAND CHAMPION crown (johkanto_gate.js)
 	if (doorBlocked(world, tx, ty)) { dialog.open(GATE_TEXT); return; }
 	const m = blockers.messageAt(tx, ty);
@@ -509,6 +512,7 @@ function deepSnowShut(x, y) {
 	return at(x, y) && !at(player.tx, player.ty);
 }
 player.stepRefused = (x, y, dir) => {
+	if (castle.refuses(x, y)) return true;
 	if (deepSnowShut(x, y)) { hud.textContent = 'The snow is too deep to walk through.'; return true; }
 	if (!icyStairShut(world, x, y, dir)) return false;
 	hud.textContent = 'The stairs are slick with ice. Crack every square of the floor once to open them.';
@@ -536,6 +540,8 @@ player.onArrive = () => {
 	const snow = gymIceStep(world, player.tx, player.ty, Story);
 	if (snow === 'break') { fallThroughFloor(iceFloorBelow(world)); return; }
 	if (snow === 'crack') sfx('hit_weak');
+	// a castle's battlefield answers every step: currents, hatches, storms (ow_castles.js)
+	if (castle.step()) return;
 	// warp tile?
 	let w = world.warpAt(player.tx, player.ty);
 	// a Ruins of Alph chamber's floor is solid until its UNOWN PUZZLE is solved

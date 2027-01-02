@@ -33,6 +33,7 @@ import { setFlashLevel, showAreaBanner } from './ow_render.js';
 import { S } from './ow_state.js';
 import { arriveSky } from './ow_weather.js';
 import { arriveTiles } from './ow_tiles.js';
+import { castle } from './ow_castles.js';
 import { checkIntroTrigger, checkOnFrame, checkRivalTrigger, checkVillainTrigger, runMapSetupScripts } from './ow_story.js';
 import { seedUnova } from './ow_unova.js';
 import { rowOf } from './regions_extra.js';
@@ -146,6 +147,7 @@ export function applyMapFixups(label, { boot = false } = {}) {
 	if (firstAshore(label)) noteHealPoint();   // (before its people are placed: who is not there yet; and until a CENTER is found you wake up where you landed)
 	shoalFixup(label);
 	silphDoorsApply(label);
+	castle.arrive();      // a castle's battlefield starts over, unless a save goes on there (ow_castles.js)
 	stampDecor({ boot });   // the SECRET BASE's and the bedroom's decorations (ow_decor.js)
 	hillPrepFloor(label); // must precede npcs.loadForMap — it injects the guards
 	try { reconcileMirageFossils(); } catch (e) { console.warn('[mirage] fossil carry-over failed', e); }
