@@ -16,7 +16,7 @@ import { loadFont } from '/site/ui/canvas.js';
 import { clipStart, clipButton, copyClip } from '/site/clip.js';
 import { Tape, hashJSON } from '/site/plat/tape.js';
 import * as E from './engine.js';
-import { makeRenderer } from './draw.js';
+import { makeRenderer, held } from './draw.js';
 import { openReplay } from './replay.js';
 
 const TICK_MS = 1000 / 60, KEY_EVERY = 600;
@@ -26,7 +26,11 @@ const clock = (ticks) => { const sec = Math.floor(ticks / 60); return Math.floor
 
 export async function start(mode, params) {
 	const canvas = $('ds-canvas'), R = makeRenderer(canvas), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-	const fit = () => R.resize(innerWidth, innerHeight - 56, devicePixelRatio || 1);
+	const fit = () => {
+		const how = held(matchMedia('(pointer: coarse)').matches);
+		document.body.classList.toggle('ds-up', how === 'up'); document.body.classList.toggle('ds-side', how === 'side');
+		R.resize(innerWidth, innerHeight - (how === 'up' ? 112 : 56), devicePixelRatio || 1, how);
+	};
 	addEventListener('resize', fit); fit(); loadFont();
 	document.body.classList.add('ds-watching');
 	const bar = $('ds-bar'); bar.hidden = false;

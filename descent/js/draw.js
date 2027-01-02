@@ -452,9 +452,15 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	}
 }
 
+/** How a phone is held, for the layout: 'up' (what you have goes in a strip under the view), 'side' (it stays on the view,
+ *  clear of the buttons in the corner), or '' (a computer: as it always was). */
+export const held = (touch) => (!touch ? '' : innerHeight > innerWidth ? 'up' : innerHeight <= 500 ? 'side' : '');
+const STRIP = { w: 240, h: 56 };   // the strip, in its own units: as wide as the canvas
+const CORNER = 156;                // page px the pause button, the bell and the gear take (the bell only for someone signed in)
+
 export function makeRenderer(canvas) {
 	const ctx = canvas.getContext('2d');
-	let k = 1, caches = null, cacheOf = null;
+	let k = 1, caches = null, cacheOf = null, hold = '', cssK = 1, inset = 0;   // (inset: what a sideways phone's corner buttons take of the view's right edge)
 	// (stage B polish, the renderer's own memory, never the game's: the camera's lookahead, eased; a landing's shake)
 	const feel = { la: 0, lvl: -1, shake: 0, amp: 0, vy: new Map() };
 	const lights = new LightMap(Math.ceil(VIEW_W / T) + 5, Math.ceil(VIEW_H / T) + 5);
@@ -465,7 +471,18 @@ export function makeRenderer(canvas) {
 		/** Nothing to show (the camp, between runs). */
 		clear() { ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, canvas.width, canvas.height); },
 		/** A whole-number scale that fits the 400 x 225 view into cssW x cssH at this pixel density. */
-		resize(cssW, cssH, dpr) {
+		resize(cssW, cssH, dpr, how = '') {
+			hold = how; inset = 0;
+			if (how) {   // a phone: the whole width (or height) is the view's, and upright a strip under it for what you have
+				const tall = how === 'up' ? Math.round(STRIP.h * VIEW_W / STRIP.w) : 0;
+				cssK = Math.min(cssW / VIEW_W, cssH / (VIEW_H + tall));
+				const sharp = Math.max(1, Math.min(4, Math.ceil(cssK * (dpr || 1) - 0.2)));
+				if (sharp !== k) { k = sharp; caches = null; }
+				canvas.width = VIEW_W * k; canvas.height = (VIEW_H + tall) * k;
+				canvas.style.width = Math.floor(VIEW_W * cssK) + 'px'; canvas.style.height = Math.floor((VIEW_H + tall) * cssK) + 'px';
+				if (how === 'side') inset = Math.max(0, (CORNER - (cssW - VIEW_W * cssK) / 2) / cssK);
+				return;
+			}
 			const want = Math.max(1, Math.floor(Math.min(cssW / VIEW_W, cssH / VIEW_H) * (dpr || 1)));
 			if (want !== k || canvas.width !== VIEW_W * want) { k = want; canvas.width = VIEW_W * k; canvas.height = VIEW_H * k; caches = null; }
 			const fit = Math.min(cssW / VIEW_W, cssH / VIEW_H);
@@ -487,7 +504,7 @@ export function makeRenderer(canvas) {
 			}
 			const blast = o.calm ? null : s.fx.find((e) => e.k === 'boom' && e.layer === s.layer && e.t > 8) || s.fx.find((e) => e.k === 'thud' && e.layer === s.layer && e.t > 16);
 			const amp = Math.max(blast ? (blast.k === 'boom' ? 3 : 1) * k : 0, o.calm ? 0 : landShake(s, feel) * k);   // (and a heavy landing, by its weight)
-			const camX = s.cam.x * k + Math.round(Math.sin(time / 13) * amp), camY = s.cam.y * k + Math.round(Math.cos(time / 9) * amp), W = canvas.width, H = canvas.height;
+			const camX = s.cam.x * k + Math.round(Math.sin(time / 13) * amp), camY = s.cam.y * k + Math.round(Math.cos(time / 9) * amp), W = canvas.width, H = VIEW_H * k;
 			// ---- the backdrop: the area's far cave and what stands in it, slower than the level (backdrop())
 			drawBackdrop(ctx, s, k, time, W, H);
 			// ---- the level
@@ -526,8 +543,8 @@ export function makeRenderer(canvas) {
 				// (stage B: a pool is drawn as a body, from the drops counted in each tile: filled to its level, darker the deeper,
 				// a surface that shimmers (water) or bubbles (magma). Drops not in a pool -- falls, spray, a stream -- stay small
 				// hard squares.)
-				const pooled = liquidBodies(ctx, s, k, camX, camY, time, W, canvas.height);
-				const d = s.drops, sz = 4.6 * k, x0 = camX - sz, y0 = camY - sz, x1 = camX + W, y1 = camY + canvas.height, TS_ = T * 256, LW = s.lvl.w;
+				const pooled = liquidBodies(ctx, s, k, camX, camY, time, W, H);
+				const d = s.drops, sz = 4.6 * k, x0 = camX - sz, y0 = camY - sz, x1 = camX + W, y1 = camY + H, TS_ = T * 256, LW = s.lvl.w;
 				for (let pass = 0; pass < 2; pass++) {
 					ctx.fillStyle = pass ? (Math.floor(time / 140) % 2 ? '#ff8a2a' : '#ffa53a') : 'rgba(90,200,235,0.72)';
 					for (let i = 0; i < d.x.length; i++) {
@@ -543,7 +560,7 @@ export function makeRenderer(canvas) {
 				for (const c of s.lvl.currents) for (let ty = c.y0; ty <= c.y1; ty++) for (let tx = c.x0; tx <= c.x1; tx++) {
 					if (s.wetW[ty * s.lvl.w + tx] < 5) continue;
 					const px = tx * tk - camX, py = ty * tk - camY;
-					if (px < -tk || py < -tk || px > W || py > canvas.height) continue;
+					if (px < -tk || py < -tk || px > W || py > H) continue;
 					const off = ((c.dir > 0 ? slide : T - slide) + (ty % 2) * 8) % T, y = py + (5 + (tx % 2) * 6) * k, x = px + off * k, tip = c.dir * 3 * k;
 					poly(ctx, [x, y - 2 * k, x + tip, y, x, y + 2 * k, x - c.dir * k, y]);
 				}
@@ -655,14 +672,14 @@ export function makeRenderer(canvas) {
 			ctx.imageSmoothingEnabled = true;
 			ctx.drawImage(shade, (lx0 * T - s.cam.x - T / 2) * k, (ly0 * T - s.cam.y - T / 2) * k, lights.w * t, lights.h * t);
 			ctx.imageSmoothingEnabled = false;
-			glows(ctx, src, s, k, time, W, canvas.height);   // (coloured light, over the shade: stage B)
+			glows(ctx, src, s, k, time, W, H);   // (coloured light, over the shade: stage B)
 			motes(ctx, s, k, time, true);                     // (what glows in the air: embers, spores, motes)
 			// ---- the Hollowing: from 2:30 the edges of the view darken; from 3:00 the shade is here
 			if (s.t >= HARM.WARN && s.phase !== 'won') {
 				const a = Math.min(1, (s.t - HARM.WARN) / (HARM.HOLLOW - HARM.WARN)) * (0.75 + 0.15 * Math.sin(time / 300));
-				const gr = ctx.createRadialGradient(W / 2, canvas.height / 2, Math.min(W, canvas.height) * 0.28, W / 2, canvas.height / 2, Math.max(W, canvas.height) * 0.62);
+				const gr = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.max(W, H) * 0.62);
 				gr.addColorStop(0, 'rgba(20,6,34,0)'); gr.addColorStop(1, 'rgba(20,6,34,' + a.toFixed(3) + ')');
-				ctx.fillStyle = gr; ctx.fillRect(0, 0, W, canvas.height);
+				ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
 			}
 			if (s.shade) {
 				const sx = s.shade.x / 256 * k - camX, sy = s.shade.y / 256 * k - camY, r = s.shade.r * k, n = 14;
@@ -673,55 +690,62 @@ export function makeRenderer(canvas) {
 			// ---- stepping through a layer door: the view closes and opens
 			if (s.lock > 0) { const a = 1 - Math.abs(s.lock - DOOR_TICKS / 2) / (DOOR_TICKS / 2); ctx.fillStyle = `rgba(3,4,6,${Math.min(1, a * 1.25)})`; ctx.fillRect(0, 0, W, H); }
 			// ---- words: the level's title card, the prompt at a door, the end
-			const words = (str, x, y, size, col, align) => { ctx.font = font(size * k); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillText(str, x * k + k, y * k + k); ctx.fillStyle = col; ctx.fillText(str, x * k, y * k); };
-			words(place(s), 8, 10, 10, PAL.textDim, 'left');
-			if (s.boss && !s.boss.dead) {   // its health: 12 teeth
-				const b = s.things.find((t) => t.k === 'gearmaw'), n = 12, bw = 8;
-				if (b) for (let i = 0; i < n; i++) { const bx = (VIEW_W / 2 - n * bw / 2 + i * bw) * k, by = 10 * k; ctx.fillStyle = i < b.hp ? (b.hp <= 6 ? PAL.danger : PAL.brass) : PAL.heartEmpty; poly(ctx, [bx + k, by, bx + (bw - 1) * k, by, bx + (bw - 2) * k, by + 7 * k, bx + 2 * k, by + 7 * k]); }
-			}
+			let least = hold ? 11 / cssK : 0;   // (on a phone no words are under 11 px on the page)
+			const words = (str, x, y, size, col, align) => { size = Math.max(size, least); ctx.font = font(size * k); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillText(str, x * k + k, y * k + k); ctx.fillStyle = col; ctx.fillText(str, x * k, y * k); };
 			for (const tg of TAGS) words(tg.text, tg.x, tg.y, 8, tg.ok ? PAL.gold : PAL.textDim);
 			for (const e of s.fx) if (e.layer === s.layer && FX_TEXT[e.k]) { const a = Math.min(1, e.t / 20); ctx.globalAlpha = a; words(FX_TEXT[e.k](e), e.x / 256 + 5 - s.cam.x, e.y / 256 - 14 - (1 - a) * 8 - s.cam.y, e.k === 'alarm' ? 13 : 9, e.k === 'alarm' || e.k === 'cant' ? PAL.danger : PAL.gold); ctx.globalAlpha = 1; }
+			// what you have, and the clock: on the view (a computer, a phone held sideways), or in the strip under an upright one
+			const strip = hold === 'up', right = VIEW_W - inset, at = strip ? { place: 47, hearts: 5, time: 11, air: 17, gold: 29, back: [110, 47], right: 240, bombs: 29, walk: 47 }
+				: { place: 10, hearts: 20, time: 24, air: 50, gold: 40, back: [8, 54], right, bombs: 12, walk: 36 };
+			at.teeth = strip ? VIEW_W / 2 : Math.min(VIEW_W / 2, right - 136);
+			if (s.boss && !s.boss.dead) {   // its health: 12 teeth
+				const b = s.things.find((t) => t.k === 'gearmaw'), n = 12, bw = 8;
+				if (b) for (let i = 0; i < n; i++) { const bx = (at.teeth - n * bw / 2 + i * bw) * k, by = 10 * k; ctx.fillStyle = i < b.hp ? (b.hp <= 6 ? PAL.danger : PAL.brass) : PAL.heartEmpty; poly(ctx, [bx + k, by, bx + (bw - 1) * k, by, bx + (bw - 2) * k, by + 7 * k, bx + 2 * k, by + 7 * k]); }
+			}
+			if (strip) { ctx.fillStyle = '#1d242c'; ctx.fillRect(0, H, W, canvas.height - H); ctx.save(); ctx.translate(0, H); ctx.scale(VIEW_W / STRIP.w, VIEW_W / STRIP.w); least = 0; }
+			words(place(s), 8, at.place, 10, PAL.textDim, 'left');
 			for (let i = 0; i < Math.max(HARM.HEARTS, p.hp); i++) {   // hearts: angular, like everything else
-				const hx = (9 + i * 13) * k, hy = 20 * k; ctx.fillStyle = i < p.hp ? PAL.heart : PAL.heartEmpty;
+				const hx = (9 + i * 13) * k, hy = at.hearts * k; ctx.fillStyle = i < p.hp ? PAL.heart : PAL.heartEmpty;
 				poly(ctx, [hx, hy + 3 * k, hx + 3 * k, hy, hx + 5.5 * k, hy + 2.5 * k, hx + 8 * k, hy, hx + 11 * k, hy + 3 * k, hx + 5.5 * k, hy + 10 * k]);
 			}
 			if (p.ward) {   // the Seal's ward (secret.js): a violet diamond after the hearts
-				const hx = (9 + Math.max(HARM.HEARTS, p.hp) * 13 + 5) * k, hy = 20 * k; ctx.fillStyle = '#b48cff';
+				const hx = (9 + Math.max(HARM.HEARTS, p.hp) * 13 + 5) * k, hy = at.hearts * k; ctx.fillStyle = '#b48cff';
 				poly(ctx, [hx, hy, hx + 5 * k, hy + 5 * k, hx, hy + 10 * k, hx - 5 * k, hy + 5 * k]);
 			}
 			{
 				const sec = Math.floor(s.t / 60), late = s.t >= HARM.WARN;
-				words(Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), VIEW_W - 8, 24, 9, late ? PAL.danger : PAL.textDim, 'right');
-				if (late && s.t < HARM.WARN + 240 && s.phase === 'play') words('Something is coming.', VIEW_W / 2, 52, 13, PAL.shadeRim);
+				words(Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), at.right - 8, at.time, strip ? 11 : 9, late ? PAL.danger : strip ? PAL.text : PAL.textDim, 'right');
 			}
 			if (p.air < 600) {   // breath, while it is not full
-				ctx.fillStyle = PAL.heartEmpty; ctx.fillRect(9 * k, 50 * k, 50 * k, 4 * k);
-				ctx.fillStyle = p.air < 150 ? PAL.danger : '#5ac8eb'; ctx.fillRect(9 * k, 50 * k, Math.round(50 * p.air / 600) * k, 4 * k);
+				ctx.fillStyle = PAL.heartEmpty; ctx.fillRect(9 * k, at.air * k, 50 * k, 4 * k);
+				ctx.fillStyle = p.air < 150 ? PAL.danger : '#5ac8eb'; ctx.fillRect(9 * k, at.air * k, Math.round(50 * p.air / 600) * k, 4 * k);
 			}
 			{   // gold (the score), and what ails you
-				const gx = 9 * k, gy = 35 * k;
+				const gx = 9 * k, gy = (at.gold - 5) * k;
 				ctx.fillStyle = PAL.gold; poly(ctx, [gx, gy + 4 * k, gx + 4 * k, gy, gx + 8 * k, gy + 4 * k, gx + 4 * k, gy + 8 * k]);
-				words(p.gold.toLocaleString('en'), 21, 40, 10, PAL.gold, 'left');
+				words(p.gold.toLocaleString('en'), 21, at.gold, 10, PAL.gold, 'left');
 				let ix = 9 + Math.max(HARM.HEARTS, p.hp) * 13 + 4;
-				if (p.curse) { ctx.fillStyle = PAL.curse; const cx0 = ix * k, cy0 = 20 * k; poly(ctx, [cx0 + 4 * k, cy0, cx0 + 8 * k, cy0 + 5 * k, cx0 + 4 * k, cy0 + 10 * k, cx0, cy0 + 5 * k]); if (p.curse === 2) poly(ctx, [cx0 + 10 * k, cy0, cx0 + 14 * k, cy0 + 5 * k, cx0 + 10 * k, cy0 + 10 * k, cx0 + 6 * k, cy0 + 5 * k]); ix += p.curse === 2 ? 18 : 12; }
-				if (p.poison) { ctx.fillStyle = PAL.poison; const cx0 = ix * k, cy0 = 20 * k; poly(ctx, [cx0 + 4 * k, cy0, cx0 + 8 * k, cy0 + 6 * k, cx0 + 4 * k, cy0 + 10 * k, cx0, cy0 + 6 * k]); }
+				if (p.curse) { ctx.fillStyle = PAL.curse; const cx0 = ix * k, cy0 = at.hearts * k; poly(ctx, [cx0 + 4 * k, cy0, cx0 + 8 * k, cy0 + 5 * k, cx0 + 4 * k, cy0 + 10 * k, cx0, cy0 + 5 * k]); if (p.curse === 2) poly(ctx, [cx0 + 10 * k, cy0, cx0 + 14 * k, cy0 + 5 * k, cx0 + 10 * k, cy0 + 10 * k, cx0 + 6 * k, cy0 + 5 * k]); ix += p.curse === 2 ? 18 : 12; }
+				if (p.poison) { ctx.fillStyle = PAL.poison; const cx0 = ix * k, cy0 = at.hearts * k; poly(ctx, [cx0 + 4 * k, cy0, cx0 + 8 * k, cy0 + 6 * k, cx0 + 4 * k, cy0 + 10 * k, cx0, cy0 + 6 * k]); }
 			}
-			if (s.layer === 1) words('behind the level', 8, 54, 9, PAL.door, 'left');
+			if (s.layer === 1) words('behind the level', at.back[0], at.back[1], 9, PAL.door, 'left');
+			{
+				const hx = (at.right - 78) * k, hy = (at.bombs - 6) * k;
+				ctx.fillStyle = hold ? '#8b95a5' : PAL.iron; poly(ctx, [hx + 5 * k, hy, hx + 10 * k, hy + 5 * k, hx + 5 * k, hy + 10 * k, hx, hy + 5 * k]);
+				ctx.fillStyle = PAL.spark; ctx.fillRect(hx + 6 * k, hy - 2 * k, 2 * k, 2 * k);
+				words('x' + p.bombs, at.right - 65, at.bombs, 10, p.bombs ? PAL.text : PAL.textDim, 'left');
+				ctx.strokeStyle = PAL.rope; ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.moveTo(hx + 38 * k, hy); ctx.lineTo(hx + 42 * k, hy + 4 * k); ctx.lineTo(hx + 38 * k, hy + 7 * k); ctx.lineTo(hx + 42 * k, hy + 11 * k); ctx.stroke();
+				words('x' + p.ropes, at.right - 30, at.bombs, 10, p.ropes ? PAL.text : PAL.textDim, 'left');
+			}
+			if (!p.run) words('walking', at.right - 8, at.walk, 9, PAL.textDim, 'right');
+			if (strip) { ctx.restore(); least = hold ? 11 / cssK : 0; }
+			if (s.t >= HARM.WARN && s.t < HARM.WARN + 240 && s.phase === 'play') words('Something is coming.', VIEW_W / 2, 52, 13, PAL.shadeRim);
 			if (s.mates) {   // the others: a name over each one here, and how each fares down the left side
 				const name = (m) => (o.names && o.names[m.seat]) || 'P' + (m.seat + 1);
 				for (const m of s.mates) if (!m.out && m.layer === s.layer) words(name(m), m.p.x / 256 + 5 - s.cam.x, m.p.y / 256 - 7 - s.cam.y, 7, PAL.textDim);
-				s.mates.forEach((m, i) => words(name(m) + '  ' + (m.out ? 'out' : m.p.hp + (m.p.hp === 1 ? ' heart' : ' hearts')) + (m.out || m.layer === s.layer ? '' : '  (behind)'), 8, 66 + i * 10, 8, m.out ? PAL.danger : PAL.textDim, 'left'));
+				s.mates.forEach((m, i) => words(name(m) + '  ' + (m.out ? 'out' : m.p.hp + (m.p.hp === 1 ? ' heart' : ' hearts')) + (m.out || m.layer === s.layer ? '' : '  (behind)'), 8, strip ? 10 + i * 14 : 66 + i * (hold ? 12 : 10), 8, m.out ? PAL.danger : PAL.textDim, 'left'));
 				if (o.banner) words(o.banner, VIEW_W / 2, 40, 11, PAL.text || PAL.textDim);
 			}
-			{
-				const hx = (VIEW_W - 78) * k, hy = 6 * k;
-				ctx.fillStyle = PAL.iron; poly(ctx, [hx + 5 * k, hy, hx + 10 * k, hy + 5 * k, hx + 5 * k, hy + 10 * k, hx, hy + 5 * k]);
-				ctx.fillStyle = PAL.spark; ctx.fillRect(hx + 6 * k, hy - 2 * k, 2 * k, 2 * k);
-				words('x' + p.bombs, VIEW_W - 65, 12, 10, p.bombs ? PAL.text : PAL.textDim, 'left');
-				ctx.strokeStyle = PAL.rope; ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.moveTo(hx + 38 * k, hy); ctx.lineTo(hx + 42 * k, hy + 4 * k); ctx.lineTo(hx + 38 * k, hy + 7 * k); ctx.lineTo(hx + 42 * k, hy + 11 * k); ctx.stroke();
-				words('x' + p.ropes, VIEW_W - 30, 12, 10, p.ropes ? PAL.text : PAL.textDim, 'left');
-			}
-			if (!p.run) words('walking', VIEW_W - 8, 36, 9, PAL.textDim, 'right');
 			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); const wh = whereIs(s), look = AREA_LOOK[wh.area] || AREA_LOOK.roots; words(s.train ? 'Training' : areaName(s), VIEW_W / 2, 70, 22, PAL.text); words(s.train ? 'nothing here counts' : wh.area === 'boss' ? 'It opens when it hits the wall.' : 'level ' + wh.n + ' of ' + wh.of + (s.lvl.feature ? ' · ' + s.lvl.feature : ''), VIEW_W / 2, 92, 11, look.top); ctx.globalAlpha = 1; }
 			if (o.prompt) words(o.prompt, VIEW_W / 2, VIEW_H - 22, 11, PAL.text);
 			if (s.confirm) {
