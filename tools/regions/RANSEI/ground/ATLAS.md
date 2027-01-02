@@ -2,7 +2,7 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-81 maps, 32 under the sky and 49 inside, on 73 plans; 24 joins, 59 doors, 14 necks for 6 chokes, 32 sets.
+81 maps, 32 under the sky and 49 inside, on 73 plans; 24 joins, 59 doors, 14 necks for 6 chokes, 33 sets.
 
 ## Ways that wait for land without maps
 
@@ -30,10 +30,10 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiPaddyRoad`: the road from AURORA to IGNIS: rice and dykes, a bridge of red posts, ash and warm rock. On it: PaddyRoad.
 - `RanseiHedgerowRoad`: NOT DRAWN YET. On it: HedgerowRoad.
 - `RanseiWeirRoad`: NOT DRAWN YET. On it: WeirRoad.
-- `RanseiInAurora`: NOT DRAWN YET. On it: AuroraCastle_Hall, AuroraCastle_Lord.
+- `RanseiInAurora`: the castle of AURORA inside: white plaster, pale boards, red and gold. On it: AuroraCastle_Hall, AuroraCastle_Lord.
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
-- `RanseiInHomes`: NOT DRAWN YET. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower, Greenleaf_Lodge, Greenleaf_GardenersHouse, Greenleaf_Bookbinder, Greenleaf_Stump, GreenleafFarm_SeedHouse, OrchardRoad_KeepersHouse, OrchardRoad_TollHouse, OldCoastEast_NetLoft, OldCoastEast_CooksHut, OldCoastEast_OldLadysHut, Fontaine_Lodge, Fontaine_Boatbuilder, Fontaine_InstrumentMaker, FontaineFarm_SluiceHouse.
-- `RanseiInShops`: NOT DRAWN YET. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank.
+- `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
+- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank.
 - `RanseiMine`: NOT DRAWN YET. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave.
 - `RanseiIgnis`: NOT DRAWN YET. On it: Ignis, IgnisCastle_Court.
 - `RanseiCinderCauseway`: NOT DRAWN YET. On it: CinderCauseway.
@@ -49,6 +49,7 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiGreenleafRavine`: NOT DRAWN YET. On it: GreenleafRavine.
 - `RanseiInGreenleaf`: NOT DRAWN YET. On it: GreenleafCastle_Hall, GreenleafCastle_Lord.
 - `RanseiGreenleafField`: NOT DRAWN YET. On it: GreenleafCastle_Field.
+- `RanseiInGardens`: homes of GREENLEAF, FONTAINE and the coast between: flowers, pages, nets, a ship. On it: Greenleaf_Lodge, Greenleaf_GardenersHouse, Greenleaf_Bookbinder, Greenleaf_Stump, GreenleafFarm_SeedHouse, OrchardRoad_KeepersHouse, OrchardRoad_TollHouse, OldCoastEast_NetLoft, OldCoastEast_CooksHut, OldCoastEast_OldLadysHut, Fontaine_Lodge, Fontaine_Boatbuilder, Fontaine_InstrumentMaker, FontaineFarm_SluiceHouse.
 - `RanseiFontaine`: NOT DRAWN YET. On it: Fontaine, FontaineCastle_Court.
 - `RanseiFallsRoad`: NOT DRAWN YET. On it: FallsRoadNorth, FallsRoadSouth.
 - `RanseiReedRoad`: NOT DRAWN YET. On it: ReedRoadNorth, ReedRoadSouth.
@@ -124,9 +125,6 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiAurora_Bank** (house, 11 x 9, `RanseiInShops`). Remember: a strongbox behind bars, and two scales that never quite agree.
   - doors: `mat` to AURORA `bank-door`
   - holds: counter, scales, strongbox
-- **RanseiGreenleaf_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 2). Remember: rails that end before three cracked walls.
-  - doors: `mat` to GREENLEAF `gold-mine-door`
-  - holds: rails, three walls for ROCK SMASH, one NUGGET a day
 
 ### A2. the farm, the ravine and the first road
 
@@ -286,37 +284,40 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `mat` to GREENLEAF_CASTLE_FIELD `lord-door`
   - holds: books, a dais with a desk
   - spots: `lord`
-- **RanseiGreenleaf_Lodge** (house, 15 x 10, `RanseiInHomes`, opens after step 2). Remember: a botanist with a cloth over his nose among forty flower pots.
+- **RanseiGreenleaf_Lodge** (house, 15 x 10, `RanseiInGardens`, opens after step 2). Remember: a botanist with a cloth over his nose among forty flower pots.
   - doors: `mat` to GREENLEAF `lodge-door`
   - holds: counter, flower pots, PC
-- **RanseiGreenleaf_GardenersHouse** (house, 11 x 9, `RanseiInHomes`, opens after step 2). Remember: the whole maze drawn on one wall, with a mark at every wrong turn.
+- **RanseiGreenleaf_GardenersHouse** (house, 11 x 9, `RanseiInGardens`, opens after step 2). Remember: the whole maze drawn on one wall, with a mark at every wrong turn.
   - doors: `mat` to GREENLEAF `gardeners-house-door`
   - holds: the map of the maze
-- **RanseiGreenleaf_Bookbinder** (house, 11 x 9, `RanseiInHomes`, opens after step 2). Remember: pages hung up to dry on strings like washing.
+- **RanseiGreenleaf_Bookbinder** (house, 11 x 9, `RanseiInGardens`, opens after step 2). Remember: pages hung up to dry on strings like washing.
   - doors: `mat` to GREENLEAF `bookbinder-door`
   - holds: a press, strings of pages
-- **RanseiGreenleaf_Stump** (house, 9 x 9, `RanseiInHomes`, opens after step 2). Remember: a stair cut round the inside of a tree.
+- **RanseiGreenleaf_Stump** (house, 9 x 9, `RanseiInGardens`, opens after step 2). Remember: a stair cut round the inside of a tree.
   - doors: `mat` to GREENLEAF `stump-door`
   - holds: the stair, a window, MIRACLE SEED
-- **RanseiGreenleafFarm_SeedHouse** (house, 11 x 9, `RanseiInHomes`, opens after step 2). Remember: a thousand seedlings under glass, each with a name.
+- **RanseiGreenleafFarm_SeedHouse** (house, 11 x 9, `RanseiInGardens`, opens after step 2). Remember: a thousand seedlings under glass, each with a name.
   - doors: `mat` to GREENLEAF_FARM `seed-house-door`
   - holds: tables of seedlings
 
-### C5. huts by the road
+### C5. huts by the road, and the mine
 
-- **RanseiOrchardRoad_KeepersHouse** (house, 11 x 9, `RanseiInHomes`, opens after step 2). Remember: a bowl of pears on a table with four different chairs.
+- **RanseiGreenleaf_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 2). Remember: rails that end before three cracked walls.
+  - doors: `mat` to GREENLEAF `gold-mine-door`
+  - holds: rails, three walls for ROCK SMASH, one NUGGET a day
+- **RanseiOrchardRoad_KeepersHouse** (house, 11 x 9, `RanseiInGardens`, opens after step 2). Remember: a bowl of pears on a table with four different chairs.
   - doors: `mat` to ORCHARD_ROAD `keeper-door`
   - holds: a table, four chairs, pears
-- **RanseiOrchardRoad_TollHouse** (house, 9 x 8, `RanseiInHomes`, opens after step 2). Remember: a tall pile of stamped tickets that nobody came to fetch.
+- **RanseiOrchardRoad_TollHouse** (house, 9 x 8, `RanseiInGardens`, opens after step 2). Remember: a tall pile of stamped tickets that nobody came to fetch.
   - doors: `mat` to ORCHARD_ROAD `toll-door`
   - holds: a desk, the tickets
-- **RanseiOldCoastEast_NetLoft** (house, 9 x 8, `RanseiInHomes`, opens after step 3). Remember: a net so long that it goes three times round the room.
+- **RanseiOldCoastEast_NetLoft** (house, 9 x 8, `RanseiInGardens`, opens after step 3). Remember: a net so long that it goes three times round the room.
   - doors: `mat` to OLD_COAST_EAST `net-loft-door`
   - holds: the net
-- **RanseiOldCoastEast_CooksHut** (house, 9 x 8, `RanseiInHomes`, opens after step 3). Remember: a pan wide enough for a MAGIKARP.
+- **RanseiOldCoastEast_CooksHut** (house, 9 x 8, `RanseiInGardens`, opens after step 3). Remember: a pan wide enough for a MAGIKARP.
   - doors: `mat` to OLD_COAST_EAST `cook-door`
   - holds: the pan
-- **RanseiOldCoastEast_OldLadysHut** (house, 9 x 8, `RanseiInHomes`, opens after step 3). Remember: cotton in every corner, and two eyes in one heap of it.
+- **RanseiOldCoastEast_OldLadysHut** (house, 9 x 8, `RanseiInGardens`, opens after step 3). Remember: cotton in every corner, and two eyes in one heap of it.
   - doors: `mat` to OLD_COAST_EAST `old-lady-door`
   - holds: cotton, COTTONEE
 
@@ -375,16 +376,16 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `mat` to FONTAINE_CASTLE_FIELD `lord-door`
   - holds: the dais, the instrument
   - spots: `lord`
-- **RanseiFontaine_Lodge** (house, 15 x 10, `RanseiInHomes`, opens after step 3). Remember: a floor of glass, and MAGIKARP under it.
+- **RanseiFontaine_Lodge** (house, 15 x 10, `RanseiInGardens`, opens after step 3). Remember: a floor of glass, and MAGIKARP under it.
   - doors: `mat` to FONTAINE `lodge-door`
   - holds: the glass floor, counter, PC
-- **RanseiFontaine_Boatbuilder** (hall, 15 x 12, `RanseiInHomes`, opens after step 3). Remember: a ship that fills the room it was built in.
+- **RanseiFontaine_Boatbuilder** (hall, 15 x 12, `RanseiInGardens`, opens after step 3). Remember: a ship that fills the room it was built in.
   - doors: `mat` to FONTAINE `boatbuilder-door`
   - holds: the ship on its stocks
-- **RanseiFontaine_InstrumentMaker** (house, 11 x 9, `RanseiInHomes`, opens after step 3). Remember: a WOOPER that holds one note.
+- **RanseiFontaine_InstrumentMaker** (house, 11 x 9, `RanseiInGardens`, opens after step 3). Remember: a WOOPER that holds one note.
   - doors: `mat` to FONTAINE `instrument-maker-door`
   - holds: strings, WOOPER
-- **RanseiFontaineFarm_SluiceHouse** (house, 9 x 8, `RanseiInHomes`, opens after step 3). Remember: one great wheel, and a chart of every dyke.
+- **RanseiFontaineFarm_SluiceHouse** (house, 9 x 8, `RanseiInGardens`, opens after step 3). Remember: one great wheel, and a chart of every dyke.
   - doors: `mat` to FONTAINE_FARM `sluice-door`
   - holds: the wheel, the chart
 

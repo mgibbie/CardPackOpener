@@ -1,0 +1,71 @@
+{
+ "name": "RanseiAurora_Bank",
+ "about": "the bank: a strongbox behind bars, two scales",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInShops",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "....mmm....",
+  "....mmm....",
+  "....mmm....",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "strongbox",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "scales",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "scales",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,0 +1,61 @@
+{
+ "name": "RanseiAuroraFarm_Hayloft",
+ "about": "the hayloft over the barn",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "ladder",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "heap of hay",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "heap of hay",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "heap of hay",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "heap of hay",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "sacks",
+   "x": 9,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

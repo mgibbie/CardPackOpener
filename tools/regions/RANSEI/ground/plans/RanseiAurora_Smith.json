@@ -1,0 +1,66 @@
+{
+ "name": "RanseiAurora_Smith",
+ "about": "the smith: a furnace with a mouth like a beast",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInShops",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "furnace",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "anvil",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "sacks",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "low table",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "stool",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

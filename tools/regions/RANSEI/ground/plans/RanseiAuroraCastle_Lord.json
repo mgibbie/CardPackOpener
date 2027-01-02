@@ -1,0 +1,112 @@
+{
+ "name": "RanseiAuroraCastle_Lord",
+ "about": "the lord's room of AURORA: an empty seat before a screen with pines",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInAurora",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "painted screen on carpet",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "seat on carpet",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "banner on the wall",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "cushion",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "cushion",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "cushion",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "cushion",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "what": "spears",
+   "x": 12,
+   "y": 0
+  }
+ ],
+ "exits": [],
+ "marks": {
+  "lord": [
+   7,
+   7
+  ],
+  "seat": [
+   6,
+   6
+  ],
+  "page": [
+   9,
+   7
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "name": "RanseiAurora_Mill",
+ "about": "the mill: cogs on the wall, sacks of flour",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "cogs",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "sacks",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "sacks",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "sacks",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "rice pots",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "low table",
+   "x": 7,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,0 +1,86 @@
+{
+ "name": "RanseiAurora_Farmhouse",
+ "about": "a farmhouse: five bowls round one hearth, and a sixth",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "hearth with bowls",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "blue cushion",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "rice pots",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "red futon",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "blue futon",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "what": "red futon",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "sacks",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

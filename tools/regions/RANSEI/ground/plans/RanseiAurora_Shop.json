@@ -1,0 +1,71 @@
+{
+ "name": "RanseiAurora_Shop",
+ "about": "a shop: boxes to the roof, a sack bigger than the clerk",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInShops",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "shelves of boxes",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "more boxes",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "shelves of boxes",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "more boxes",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "great sack",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "counter",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "case of BALLs",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
