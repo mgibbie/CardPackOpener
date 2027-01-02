@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-213 maps, 102 under the sky and 111 inside, on 151 plans; 133 joins, 124 doors, 73 necks for 27 chokes, 59 sets.
+229 maps, 106 under the sky and 123 inside, on 164 plans; 135 joins, 137 doors, 80 necks for 34 chokes, 66 sets.
 
 ## Chokes
 
@@ -32,7 +32,14 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 - 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
+- 27 `penny`: Terraces `choke-penny` (1 wide, door): the steel door of the lift tower: no handle, no bell
+- 28 `station1`: AreaZeroTop `choke-station1` (3 wide, border): a wall of light over the path
+- 29 `station2`: AreaZeroMiddle `choke-station2` (3 wide, border): the second wall of light
+- 30 `station3`: AreaZeroLow `choke-station3` (1 wide, door): the third wall of light, in the mouth of the cave
+- 31 `station4`: CrystalCavern `choke-station4` (1 wide, door): the last wall of light
+- 32 `door`: ZeroHall `choke-door` (1 wide, door): the yellow door with six sides
 - 33 `copy`: Academy_Hall `choke-copy` (2 wide, door): ropes and book tables before the middle hall
+- 61 `kieran5`: ZeroLab_Machine `choke-kieran5` (2 wide, door): the lift goes no deeper without the disk
 
 ## The sets
 
@@ -97,6 +104,13 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaWestsea`: the W sea: windy islands with umbrella pines, tall stacks of rock. On it: WestSeaStrait, WestSeaBay, WestSeaPort, WestSeaSand, WestSeaIslets.
 - `PaldeaEastsea`: the E sea: palms, and columns of something that sank. On it: EastSeaCape, EastSeaPier, EastSeaBeach, EastSeaSand.
 - `PaldeaIcesea`: the N sea: bare islands under snow, blocks of ice that ran aground. On it: NorthSeaWest, NorthSeaFloes, NorthSeaEast.
+- `PaldeaInZero`: the white rooms of AREA ZERO: steel, instruments, plates of light, crystal that comes through the floor. On it: ZeroGate_Lift, ZeroGate_Hall, ZeroLab, ZeroLab_Study, ZeroLab_Machine, AreaZeroTop_StationOne, AreaZeroMiddle_StationTwo, AreaZeroLow_StationThree, CrystalCavern_StationFour.
+- `PaldeaZerorim`: the crater rim at the ZERO GATE: pale grass, a wall of grey-violet rock, a hall of blue glass. On it: ZeroGate.
+- `PaldeaZerotop`: AREA ZERO, the upper meadows: bright lawns, white cliffs, thin falls, violet crystals. On it: AreaZeroTop, AreaZeroMiddle.
+- `PaldeaZerolow`: AREA ZERO, the low meadow: dark green in the shade of the wall, crystals as high as trees. On it: AreaZeroLow.
+- `PaldeaZerocave`: the caves of AREA ZERO: blue-violet rock, trees of crystal, a glow on a floor like glass. On it: CrystalCavern.
+- `PaldeaZerohall`: the deep hall of AREA ZERO: blue-violet rock, and the laboratory that the crystal eats. On it: ZeroHall.
+- `PaldeaZerodeep`: the UNDERDEPTHS: night-blue rock under the laboratory, black hollows, crystal that no lamp ever reached. On it: Underdepths.
 
 ## Choices that are the owner's, and what stands here
 
@@ -779,8 +793,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 
 - **PaldeaTerraces** (field, 50 x 50, `PaldeaMoor`, opens after step 14). Remember: a smooth white tower with a shut steel door, all alone on the moor. Shape: three steps of rock down from the NE, the tower on a flat place S.
   - joins: right to DALIZAPA_WEST, 7 to 12, offset -20, grass; left to MOOR_SOUTH, 12 to 17, offset 0, grass
+  - doors: `lift-door` to ZERO_GATE_LIFT `mat`
   - holds: three steps of rock; the lift tower, its door shut; TM009, TM066; wild: ESPEON, FOONGUS, DEDENNE, MIMIKYU, CETODDLE, ROCKRUFF, ALTARIA, LYCANROC; rare DIALITH, MONOHM
-  - spots: `lift`
+  - spots: `choke-penny`, `lift`
   - seams: MEDALI: the edge of the plateau, trees on it; ACADEMY: the crater wall behind the Academy
 - **PaldeaMedali** (city, 60 x 40, `PaldeaMedali`, opens after step 15). Remember: the smell of a grill in every street, gold trees, red awnings. Shape: a grid of two long streets and three short ones, the eatery in the middle, a park W.
   - joins: right to DALIZAPA_WEST, 31 to 33, offset 20, trodden earth; left to RIVER_MOOR, 20 to 22, offset -10, trodden earth; up to GLASEADO_WEST, 46 to 48, offset 0, trodden earth
@@ -1216,3 +1231,75 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: a block of ice; TM130, TM093; wild: ALOMOMOLA, DRAGALGE, AVALUGG, EISCUE, VELUZA, CLOYSTER, PELIPPER; rare NARPOON, GLASLUG
   - spots: `isle`
   - seams: GLASEADO_SHORE: a reef
+
+### H1. the ZERO GATE and the top meadow
+
+- **PaldeaZeroGate** (roof, 30 x 40, `PaldeaZerorim`, opens after step 27). Remember: a hall of blue glass on the edge of the cloud. Shape: three steps of rock, a stair now E, now W, the hall on the highest.
+  - doors: `gate-door` to ZERO_GATE_HALL `mat`; `lift-house` to ZERO_GATE_LIFT `upper-door`
+  - holds: the lift house S; two stairs; the hall of blue glass N
+  - spots: `rim`
+- **PaldeaZeroGate_Lift** (hall, 11 x 9, `PaldeaInZero`, opens after step 27). Remember: a round floor that rises without a sound.
+  - doors: `upper-door` to ZERO_GATE `lift-house`; `mat` to TERRACES `lift-door`
+  - holds: a round lift; a door to the rim
+- **PaldeaZeroGate_Hall** (hall, 21 x 15, `PaldeaInZero`, opens after step 27). Remember: four plates of light and a floor that opens.
+  - doors: `mat` to ZERO_GATE `gate-door`
+  - holds: four plates of light; the floor that opens
+  - spots: `floor`, `plate`
+- **PaldeaAreaZeroTop** (field, 43 x 49, `PaldeaZerotop`, opens after step 27). Remember: green, so green, and a fall that comes out of the cloud. Shape: the road up the middle between a fall E and a terrace W, a white hut at its N end.
+  - joins: up to AREA_ZERO_MIDDLE, 8 to 10, offset -4, trodden earth
+  - doors: `station-one-door` to AREA_ZERO_TOP_STATION_ONE `mat`
+  - holds: the place of the landing; STATION No. 1; a fall and a pool; TM142, TM027, TM171, TM114; wild: DUNSPARCE, RAICHU, ESPEON, UMBREON, GIRAFARIG, ALTARIA, GABITE, BRAVIARY, HAWLUCHA, LYCANROC; rare PROTAURI, LUMINAY
+  - spots: `choke-station1`, `landing`
+- **PaldeaAreaZeroTop_StationOne** (hall, 11 x 9, `PaldeaInZero`, opens after step 27). Remember: a bed, a machine that hums, a plate of light.
+  - doors: `mat` to AREA_ZERO_TOP `station-one-door`
+  - holds: the shared room of the stations: a bed, a computer, a plate of light
+
+### H2. the middle and the low meadow
+
+- **PaldeaAreaZeroMiddle** (field, 48 x 48, `PaldeaZerotop`, opens after step 28). Remember: two falls into one lake, and something that is no POKeMON one knows. Shape: a round lake under two falls, the road round its S and E side.
+  - joins: down to AREA_ZERO_TOP, 12 to 14, offset 4, trodden earth; right to AREA_ZERO_LOW, 15 to 17, offset 0, trodden earth
+  - doors: `station-two-door` to AREA_ZERO_MIDDLE_STATION_TWO `mat`
+  - holds: two falls, a lake; STATION No. 2; a dish aerial; TM169, TM097, TM170, TM138; wild: DONPHAN, CAMERUPT, MEDICHAM, VOLCARONA, TALONFLAME, CORVIKNIGHT, GOLDUCK, the ancient or the iron ones; rare LUMINAY
+  - spots: `choke-station2`, `lake`
+- **PaldeaAreaZeroLow** (field, 48 x 48, `PaldeaZerolow`, opens after step 29). Remember: the shade of the wall, and the first tree that is no tree. Shape: a long dark lake, the road round its S end to a hole in the wall NE.
+  - joins: left to AREA_ZERO_MIDDLE, 15 to 17, offset 0, trodden earth
+  - doors: `station-three-door` to AREA_ZERO_LOW_STATION_THREE `mat`; `cavern-mouth` to CRYSTAL_CAVERN `mouth`
+  - holds: a dark lake; STATION No. 3; the mouth of the cavern; TM159, TM165, TM079, TM158; wild: COPPERAJAH, GARGANACL, HOUNDSTONE, ZWEILOUS, FROSMOTH, ESPATHRA, the ancient or the iron ones; rare PROTAURI
+  - spots: `choke-station3`, `wall`
+- **PaldeaAreaZeroMiddle_StationTwo** (hall, 11 x 9, `PaldeaInZero`, opens after step 28). Remember: a bed, a machine that hums, a plate of light.
+  - doors: `mat` to AREA_ZERO_MIDDLE `station-two-door`
+  - holds: the shared room of the stations: a bed, a computer, a plate of light
+- **PaldeaAreaZeroLow_StationThree** (hall, 11 x 9, `PaldeaInZero`, opens after step 29). Remember: a bed, a machine that hums, a plate of light.
+  - doors: `mat` to AREA_ZERO_LOW `station-three-door`
+  - holds: the shared room of the stations: a bed, a computer, a plate of light
+
+### H3. the caves and the laboratory
+
+- **PaldeaCrystalCavern** (cave, 60 x 40, `PaldeaZerocave`, opens after step 30). Remember: a wood of crystal on a floor like glass. Shape: a hall like an S on its side, two pools, the hut in its middle.
+  - doors: `station-four-door` to CRYSTAL_CAVERN_STATION_FOUR `mat`; `tunnel` to ZERO_HALL `mouth`; `mouth` to AREA_ZERO_LOW `cavern-mouth`
+  - holds: STATION No. 4; crystal trees; two pools; TM111, TM152, TM163; wild: DUGTRIO, WEAVILE, HONCHKROW, BISHARP, SALAZZLE, DRAKLOAK, GLIMMORA; rare ORBITALON, COMETILE
+  - spots: `choke-station4`, `trees`
+- **PaldeaZeroHall** (cave, 50 x 40, `PaldeaZerohall`, opens after step 31). Remember: a laboratory that the crystal eats. Shape: one round hall, the laboratory N, a ring of pools.
+  - doors: `lab-door` to ZERO_LAB `mat`; `mouth` to CRYSTAL_CAVERN `tunnel`
+  - holds: the ZERO LAB; room for three waves; TM100, TM133; wild: GLIMMORA, GARGANACL, DRAKLOAK, SALAZZLE; rare COMETILE
+  - spots: `choke-door`, `middle`
+- **PaldeaCrystalCavern_StationFour** (hall, 11 x 9, `PaldeaInZero`, opens after step 30). Remember: a bed, a machine that hums, a plate of light.
+  - doors: `mat` to CRYSTAL_CAVERN `station-four-door`
+  - holds: the shared room of the stations: a bed, a computer, a plate of light
+- **PaldeaZeroLab** (hall, 17 x 12, `PaldeaInZero`, opens after step 32). Remember: a pipe as thick as a man, cut through by crystal.
+  - doors: `study-door` to ZERO_LAB_STUDY `mat`; `machine-door` to ZERO_LAB_MACHINE `mat`; `mat` to ZERO_HALL `lab-door`
+  - holds: the pipe; two doors
+- **PaldeaZeroLab_Study** (hall, 13 x 10, `PaldeaInZero`, opens after step 32). Remember: two cups on the desk, and one of them was never used.
+  - doors: `mat` to ZERO_LAB `study-door`
+  - holds: a desk, a bed, shelves
+- **PaldeaZeroLab_Machine** (hall, 21 x 16, `PaldeaInZero`, opens after step 32). Remember: a ring of plates round a crystal heart.
+  - doors: `shaft` to UNDERDEPTHS `shaft`; `mat` to ZERO_LAB `machine-door`
+  - holds: the time machine; the lift that goes deeper
+  - spots: `choke-kieran5`, `professor`, `you`
+
+### H4. the UNDERDEPTHS
+
+- **PaldeaUnderdepths** (cave, 50 x 60, `PaldeaZerodeep`, opens after step 61). Remember: a light at the bottom that has every colour. Shape: a path over black water, a big hall, a spiral down to a round floor.
+  - doors: `shaft` to ZERO_LAB_MACHINE `shaft`
+  - holds: a path over black water; the big hall; the crystal tree at the bottom; four TMs; wild: GLIMMORA, NOIVERN, GARGANACL, WEAVILE; rare ORBITALON, COMETILE
+  - spots: `bottom`

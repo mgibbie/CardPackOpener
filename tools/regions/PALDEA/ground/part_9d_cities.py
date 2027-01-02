@@ -36,8 +36,6 @@ wait('lake-shore', 'RiverMoor', 'Casseroya South shore', 'eri', 'left', 14, 3, E
 neck('eri', 'RiverMoor', 'lake-shore', 'CAPH SQUAD\'s barricade', more='moor', width=3)
 wait('medali-north', 'Medali', 'Glaseado West slope', 'tulip', 'up', 46, 3, EARTH, 'the snow gate')
 neck('tulip', 'Medali', 'medali-north', 'the stewards of RYME\'s concert ask for a pass', width=3)
-later('Terraces', 'Zero Gate', 'penny', 'the lift tower, drawn with the ZERO GATE')
-later('Medali', 'Zero Gate', 'penny', 'by the moor and the lift tower')
 
 shared('Cascarrafa', K, 'Gym', 'GYM')
 MAPS[full('Cascarrafa_Gym')]['places'] = ['Cascarrafa']

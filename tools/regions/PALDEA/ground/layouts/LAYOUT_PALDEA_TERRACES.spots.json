@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_TERRACES","spots":{"lift":[20,45],"lift-sign":[30,40],"moor-sign":[5,11],"pass-sign":[45,13]},"doors":{},"areas":{},"edges":{"east":{"from":7,"to":12},"west":{"from":12,"to":17}}}
+{"layout":"LAYOUT_PALDEA_TERRACES","spots":{"lift":[20,45],"lift-sign":[30,40],"moor-sign":[5,11],"pass-sign":[45,13]},"doors":{"lift-door":{"at":[[20,43]],"from":"up"}},"areas":{"choke-penny":[20,44,20,44]},"edges":{"east":{"from":7,"to":12},"west":{"from":12,"to":17}}}

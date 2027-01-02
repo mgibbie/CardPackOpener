@@ -1,0 +1,137 @@
+{
+ "name": "PaldeaZeroLab_Machine",
+ "about": "the time machine: a ring of plates round a crystal heart, a lift that goes deeper",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInZero",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWW",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  "....................."
+ ],
+ "stamps": [
+  {
+   "what": "pipe along the wall",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "door",
+   "x": 17,
+   "y": 0,
+   "name": "shaft"
+  },
+  {
+   "what": "instruments",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "what": "time machine",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "what": "console",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "console",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "what": "crystals",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "what": "small crystals",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "what": "crystals",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "what": "small crystals",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "what": "small crystals",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "computer",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "standing lamp",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "what": "standing lamp",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "what": "wide mat",
+   "x": 9,
+   "y": 15,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "professor": [
+   10,
+   9
+  ],
+  "you": [
+   10,
+   12
+  ]
+ },
+ "areas": {
+  "choke-kieran5": [
+   17,
+   2,
+   18,
+   2
+  ]
+ }
+}

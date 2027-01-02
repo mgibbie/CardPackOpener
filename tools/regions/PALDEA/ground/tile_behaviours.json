@@ -33,6 +33,7 @@
   "emerald secondary gTileset_PaldeaInSchool": {"tiles":208,"0x64":"32-33 197-198 203-204","0x65":"205-207"},
   "emerald secondary gTileset_PaldeaInShop": {"tiles":127,"0x65":"124-126"},
   "emerald secondary gTileset_PaldeaInVilla": {"tiles":112,"0x65":"109-111"},
+  "emerald secondary gTileset_PaldeaInZero": {"tiles":168,"0x64":"159-160","0x65":"165-167"},
   "emerald secondary gTileset_PaldeaInlet": {"tiles":306,"0x10":"63-82","0x65":"147-149","0x69":"154 160"},
   "emerald secondary gTileset_PaldeaLakefalls": {"tiles":286,"0x02":"3-4 50-51","0x10":"30-49 147-166","0x13":"205-210","0x15":"146","0x21":"124-145 167-204","0x38":"94-95","0x39":"92-93","0x3B":"87-91"},
   "emerald secondary gTileset_PaldeaLeague": {"tiles":461,"0x02":"3-4 50-51","0x10":"30-49","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x65":"294-296","0x69":"265 273 301"},
@@ -61,6 +62,12 @@
   "emerald secondary gTileset_PaldeaTagtree": {"tiles":512,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
   "emerald secondary gTileset_PaldeaValley": {"tiles":323,"0x02":"3-4 50-51","0x10":"30-49","0x13":"167-174","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
   "emerald secondary gTileset_PaldeaWestsea": {"tiles":326,"0x02":"3-4 30-31","0x10":"93-112","0x15":"92","0x21":"70-91 113-150","0x38":"68-69","0x39":"66-67","0x3B":"61-65"},
-  "emerald secondary gTileset_PaldeaWindcliff": {"tiles":407,"0x02":"3-4 50-51","0x10":"30-49 147-166","0x13":"239-244","0x15":"146","0x21":"124-145 167-204","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"209 228 231"}
+  "emerald secondary gTileset_PaldeaWindcliff": {"tiles":407,"0x02":"3-4 50-51","0x10":"30-49 147-166","0x13":"239-244","0x15":"146","0x21":"124-145 167-204","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"209 228 231"},
+  "emerald secondary gTileset_PaldeaZerocave": {"tiles":332,"0x10":"63-82","0x65":"147-149","0x69":"154 160 177 274 329"},
+  "emerald secondary gTileset_PaldeaZerodeep": {"tiles":284,"0x10":"63-82","0x65":"147-149","0x69":"154 160"},
+  "emerald secondary gTileset_PaldeaZerohall": {"tiles":368,"0x10":"63-82","0x65":"86-88","0x69":"93 99 191"},
+  "emerald secondary gTileset_PaldeaZerolow": {"tiles":405,"0x02":"3-4 50-51","0x10":"30-49","0x13":"186-191","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"121 156 175 178 247 297 347"},
+  "emerald secondary gTileset_PaldeaZerorim": {"tiles":407,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"152 166"},
+  "emerald secondary gTileset_PaldeaZerotop": {"tiles":265,"0x02":"3-4 50-51","0x10":"30-49","0x13":"133-138","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"121 175 206 237"}
  }
 }

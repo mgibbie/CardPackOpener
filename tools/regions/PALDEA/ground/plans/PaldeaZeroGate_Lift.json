@@ -1,0 +1,63 @@
+{
+ "name": "PaldeaZeroGate_Lift",
+ "about": "the lift to the rim: a round floor, a door up",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInZero",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "door",
+   "x": 2,
+   "y": 0,
+   "name": "upper-door"
+  },
+  {
+   "what": "instruments",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "instruments",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "round lift",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "standing lamp",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "standing lamp",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

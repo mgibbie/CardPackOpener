@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-213 maps, 102 under the sky and 111 inside, on 151 plans; 73 necks for 27 chokes. Sizes in tiles, a screen is 15 x 10.
+229 maps, 106 under the sky and 123 inside, on 164 plans; 80 necks for 34 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -458,7 +458,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
 | MoorSouth | 70 x 44 | a grey moor with walls that nobody mends, and wind; a cross of roads between dry walls, a mere SW, a low hill NE | S Cascarrafa, N RiverMoor, E Terraces, W Cliffs | 14 | - |
 | RiverMoor | 60 x 50 | a broad river that turns under ruins, mist on the far bank; a river along the N, ruins W, one road S to E | S MoorSouth, E Medali, W CasseroyaShore | 14 | 15 `kofu` to Medali; 22 `eri` to CasseroyaShore |
-| Terraces | 50 x 50 | a smooth white tower with a shut steel door, all alone on the moor; three steps of rock down from the NE, the tower on a flat place S | E DalizapaWest, W MoorSouth | 14 | - |
+| Terraces | 50 x 50 | a smooth white tower with a shut steel door, all alone on the moor; three steps of rock down from the NE, the tower on a flat place S | E DalizapaWest, W MoorSouth, door ZeroGate_Lift | 14 | 27 `penny` to lift-door |
 | Cliffs | 60 x 50 | wind that never stops, and a ringed hill with a hole in it; a ringed hill E of the middle with a mouth in its S face, the road round its foot | E MoorSouth, W RoundBay, S AsadoEast, N CasseroyaShore, door ColonnadeHollow | 14 | 16 `larry` to AsadoEast; 22 `eri` to CasseroyaShore |
 | RoundBay | 40 x 50 | a bay as round as a plate, a fall at its back; a round bay in the NW with sand round it, a shelf with a fall E of it, the road S | E Cliffs, W PortoMarinada, W WestSeaBay | 14 | 23 `dondozo` to WestSeaBay |
 | ColonnadeHollow | 40 x 40 | pillars of rock that hold up nothing but the sky; a round hall with a ring of pillars, sun in the middle, a pool behind | door Cliffs | 14 | - |
@@ -689,6 +689,36 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | NorthSeaWest | 60 x 40 | a block of ice as long as a ship; a fir island in the middle, a sand NE | S BloomBay, E NorthSeaFloes | 23 | - |
 | NorthSeaFloes | 100 x 40 | ice that ran aground and stayed; two bare islands, two sands | S GlaseadoShore, W NorthSeaWest, E NorthSeaEast | 23 | - |
 | NorthSeaEast | 80 x 40 | the last rock before nothing; two islands, the E one bare | S NorthLedge, W NorthSeaFloes | 23 | - |
+
+### ZERO GATE
+
+3 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| ZeroGate_Lift | 11 x 9 | a round floor that rises without a sound | door ZeroGate, door Terraces | 27 | - |
+| ZeroGate | 30 x 40 | a hall of blue glass on the edge of the cloud; three steps of rock, a stair now E, now W, the hall on the highest | door ZeroGate_Hall, door ZeroGate_Lift | 27 | - |
+| ZeroGate_Hall | 21 x 15 | four plates of light and a floor that opens | door ZeroGate | 27 | - |
+
+### AREA ZERO
+
+13 maps, 3 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| AreaZeroTop | 43 x 49 | green, so green, and a fall that comes out of the cloud; the road up the middle between a fall E and a terrace W, a white hut at its N end | N AreaZeroMiddle, door AreaZeroTop_StationOne | 27 | 28 `station1` to AreaZeroMiddle |
+| AreaZeroMiddle | 48 x 48 | two falls into one lake, and something that is no POKeMON one knows; a round lake under two falls, the road round its S and E side | S AreaZeroTop, E AreaZeroLow, door AreaZeroMiddle_StationTwo | 28 | 29 `station2` to AreaZeroLow |
+| AreaZeroLow | 48 x 48 | the shade of the wall, and the first tree that is no tree; a long dark lake, the road round its S end to a hole in the wall NE | W AreaZeroMiddle, door AreaZeroLow_StationThree, door CrystalCavern | 29 | 30 `station3` to cavern-mouth |
+| CrystalCavern | 60 x 40 | a wood of crystal on a floor like glass; a hall like an S on its side, two pools, the hut in its middle | door CrystalCavern_StationFour, door ZeroHall, door AreaZeroLow | 30 | 31 `station4` to tunnel |
+| ZeroHall | 50 x 40 | a laboratory that the crystal eats; one round hall, the laboratory N, a ring of pools | door ZeroLab, door CrystalCavern | 31 | 32 `door` to lab-door |
+| ZeroLab | 17 x 12 | a pipe as thick as a man, cut through by crystal | door ZeroLab_Study, door ZeroLab_Machine, door ZeroHall | 32 | - |
+| ZeroLab_Study | 13 x 10 | two cups on the desk, and one of them was never used | door ZeroLab | 32 | - |
+| ZeroLab_Machine | 21 x 16 | a ring of plates round a crystal heart | door Underdepths, door ZeroLab | 32 | 61 `kieran5` to shaft |
+| Underdepths | 50 x 60 | a light at the bottom that has every colour; a path over black water, a big hall, a spiral down to a round floor | door ZeroLab_Machine | 61 | - |
+| AreaZeroTop_StationOne | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroTop | 27 | - |
+| AreaZeroMiddle_StationTwo | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroMiddle | 28 | - |
+| AreaZeroLow_StationThree | 11 x 9 | a bed, a machine that hums, a plate of light | door AreaZeroLow | 29 | - |
+| CrystalCavern_StationFour | 11 x 9 | a bed, a machine that hums, a plate of light | door CrystalCavern | 30 | - |
 
 ### Choices that are the owner's
 
