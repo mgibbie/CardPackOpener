@@ -92,7 +92,10 @@ try {
 	};
 	const startWild = p => p.evaluate(async () => {
 		const O = window.__ow, b = O.battle;
-		O.startWildBattle({ id: 'zigzagoon', level: 15 });
+		// one foe, never a horde: part 3's catch makes the party two, and from then on one wild battle in ten is a double, whose second
+		// foe is still standing when part 4 writes the first one down (that battle is rightly resumed, and parts 4 and 5 failed by chance)
+		const roll = Math.random; Math.random = () => 0.99;
+		try { O.startWildBattle({ id: 'zigzagoon', level: 15 }); } finally { Math.random = roll; }
 		for (let i = 0; i < 300 && !(b.active && b.active.phase === 'menu'); i++) await new Promise(r => setTimeout(r, 60));
 		b.active.foeBoosts.atk = -2; b.active.foeBoosts.acc = 2;   // the tester's tell: the old stat stages
 		await new Promise(r => setTimeout(r, 2000));   // the snapshot tick
