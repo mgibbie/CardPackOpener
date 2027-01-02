@@ -2312,7 +2312,7 @@ After the story [S]: enemies attack even kingdoms that are well guarded.
 - *Second half, in the Backbone Cave*: the missing pieces. The bright light is a dawn; under it the sea is not empty but full of boats. The seventeen need not have one master, only one mind. NOBUNAGA has read only the first half. A player who shows OICHI the second before the end hears two more lines from him on the roof.
 
 ### 5.2 The seventeen castles in one table
-Puzzles, teams and prizes in full are in section 3. Teams are [INV] and all are from the source's 200 kinds; the first to fight in the source are listed there too.
+Puzzles, teams and prizes in full are in section 3. The puzzles as they are built, and the flag the story sets when a lord has lost: `tools/regions/RANSEI/ground/PUZZLES.md`. Teams are [INV] and all are from the source's 200 kinds; the first to fight in the source are listed there too.
 
 | Step | Castle | Before the lord | Lord and last POKéMON | The puzzle in short | Prize |
 |---|---|---|---|---|---|
