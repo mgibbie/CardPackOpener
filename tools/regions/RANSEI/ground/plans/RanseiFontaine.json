@@ -54,7 +54,7 @@
   {"x": 21, "y": 20, "item": "BIG PEARL"},
   {"x": 13, "y": 32, "item": "SEA INCENSE"}
  ],
- "marks": {"lodge": [14, 10], "fly-landing": [14, 10]},
+ "marks": {"lodge": [14, 10], "ferry": [36, 29], "fly-landing": [14, 10]},
  "areas": {"choke-fontaine-arch": [39, 8, 39, 10]},
  "plan": [
   "TTTTTTTTkkkTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

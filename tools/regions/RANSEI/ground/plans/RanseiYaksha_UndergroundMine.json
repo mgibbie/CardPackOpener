@@ -1,0 +1,62 @@
+{
+ "name": "RanseiYaksha_UndergroundMine",
+ "about": "the mine of YAKSHA: rails under a ridge and a cart with a cushion to ride in",
+ "kind": "cave",
+ "sheet": ["hoenn", "RanseiOreCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [12, 14], "name": "way-out"},
+  {"what": "mouth to the daylight", "x": 18, "y": 3, "name": "far-stop"},
+  {"what": "rails", "x": 4, "y": 8},
+  {"what": "rails", "x": 8, "y": 8},
+  {"what": "rails", "x": 12, "y": 8},
+  {"what": "rails", "x": 16, "y": 8},
+  {"what": "cart with a cushion", "x": 6, "y": 7},
+  {"what": "truck of ore", "x": 14, "y": 7},
+  {"what": "pit props", "x": 9, "y": 4},
+  {"what": "spoil heap", "x": 4, "y": 10},
+  {"what": "lit lantern", "x": 15, "y": 10},
+  {"what": "lit lantern", "x": 9, "y": 10},
+  {"what": "stone fox", "x": 16, "y": 5},
+  {"what": "small boulder", "x": 18, "y": 10},
+  {"what": "pebbles", "x": 7, "y": 11}
+ ],
+ "exits": [],
+ "hidden": [
+  {"x": 3, "y": 7, "item": "NUGGET"}
+ ],
+ "height": [
+  "                        ",
+  "                        ",
+  "                        ",
+  "         000000         ",
+  "     00000000000000     ",
+  "     000000000000000    ",
+  "   000000000000000000   ",
+  " 00000000000000000000000",
+  " 00000000000000000000000",
+  " 00000000000000000000000",
+  " 00000000000000000000000",
+  "  000000000000000000000 ",
+  "     0000000000000000   ",
+  "           000          ",
+  "           000          "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCWWWWWWCCCCCCCCC",
+  "CCCCCWWWWWWWWWWWWWWCCCCC",
+  "CCCCCWWWW......WWWWWCCCC",
+  "CCCWW..............WWCCC",
+  "CWWWW...............WWWW",
+  "CWW..................WWW",
+  "C.......................",
+  "C.......................",
+  "C.......................",
+  "C.......................",
+  "CC.....................C",
+  "CCCCC................CCC",
+  "CCCCCCCCCCC...CCCCCCCCCC",
+  "CCCCCCCCCCC...CCCCCCCCCC"
+ ]
+}

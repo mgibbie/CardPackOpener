@@ -125,6 +125,15 @@ class Land(Base):
                     x, y = (k, i) if side in ('left', 'right') else (i, k)
                     if side in ('left', 'up'): x, y = (m - 1 - k, i) if side == 'left' else (i, m - 1 - k)
                     if s.cells(x, y) and (on is None or s.g[y][x] in on): s.g[y][x] = land if k < at else foam if k < at + shallow else sea
+    def thicket(s, c='T', on='.'):
+        """a wood that was carved as a mask of c: whole trees two by two in slid rows take its place, what is too narrow for a tree becomes ground"""
+        mask = {(x, y) for y in range(s.h) for x in range(s.w) if s.g[y][x] == c}
+        for x, y in mask: s.g[y][x] = on[0]
+        for k, y in enumerate(range(0, s.h, 2)):
+            x = -(k % 2)
+            while x < s.w:
+                if all(not s.cells(a, b) or (a, b) in mask for a in (x, x + 1) for b in (y, y + 1)): s.trees(c, {y: [x]}, on); x += 2
+                else: x += 1
     def limb(s, c, pts, on=None, seed=1):
         """a bar, a spit, a finger: discs along [(x, y, half width)], the rim a little uneven"""
         r = random.Random(seed)

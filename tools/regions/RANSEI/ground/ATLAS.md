@@ -2,17 +2,18 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-213 maps, 94 under the sky and 119 inside, on 189 plans; 74 joins, 147 doors, 28 necks for 11 chokes, 81 sets.
+268 maps, 119 under the sky and 149 inside, on 238 plans; 95 joins, 185 doors, 36 necks for 14 chokes, 102 sets.
 
 ## Ways that wait for land without maps
 
 - `shoals`: RanseiReedRoadSouth, right 9 to 11, water; after `cragspur` to R49 Rainbow Shoals. the boat stage, the one gap in the reef
-- `quarry-gate`: RanseiStrandRoadEast, right 6 to 10, pale sand; after `None` to R26 Quarry Gate. the first cut blocks of CRAGSPUR
-- `southsand`: RanseiStrandRoadEast, down 41 to 45, pale sand; after `None` to R27 Southsand. sand that darkens
 - `cloudfoot-south`: RanseiFourWindsCross, up 2 to 6, trodden earth; after `None` to R20 Cloudfoot Road. the road N under AVIA's wall
-- `deepwood`: RanseiFourWindsCross, right 74 to 78, trodden earth; after `None` to R34 Deepwood Road. the tan rocks of the E
 - `cloudfoot-west`: RanseiMirageShoreEast, right 10 to 14, trodden earth; after `None` to R20 Cloudfoot Road. a green wall with cloud pouring down it
 - `hollow-strait`: RanseiMirageShoreWest, up 34 to 36, water; after `valora` to R48 Hollow Strait. the one gap in the reef
+- `basket`: RanseiFangPassWest, right 9 to 11, logs and planks; after `viperia` to R33 Fang Pass (east of the gap). the gap: a cable, and the basket on the far side
+- `rope-ladder`: RanseiSummitRoadSouth, up 14 to 16, wooden steps; after `avia` to R35 Summit Road (above the rope ladder). an overhang, and a ladder that is drawn up
+- `rainbow-landing`: RanseiSouthsandMiddle, left 22 to 26, water; after `None` to R49 Rainbow Shoals. the sea, and far out a stripe of colours on it
+- `bogfoot`: RanseiMoonlessBridge, up 70 to 74, firm mud; after `None` to R32 Bogfoot Road. yellow-green bog
 
 ## Chokes
 
@@ -25,7 +26,10 @@ Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and p
 - 7 `pugilis`: Ignis `choke-pugilis-north` (3 wide, border): the north gate, barred until the PUGILIS CREST; ReedRoadSouth `choke-pugilis-toll` (3 wide, border): the toll gate on the boardwalk, stakes through the water to both banks; Violight `choke-pugilis-pylon` (3 wide, border): a pylon fallen across the cut, until YOSHIHIRO's wrestlers lift it; BannerRoadWest `choke-pugilis-gate` (3 wide, border): SHINGEN's red gate, with his men on it
 - 8 `terrera`: Terrera `choke-terrera` (3 wide, border): SHINGEN's cavalry in the caravan yard, nose to tail
 - 9 `illusio`: Chrysalia `choke-illusio-stage` (3 wide, border): a chain, and KENSHIN's boats on patrol behind it; ThornwallWest `choke-illusio-palisade` (3 wide, border): the palisade, half SHINGEN's and half KENSHIN's; Terrera `choke-illusio-sand` (3 wide, border): the upper east gate, shut against the black banners; Illusio `choke-illusio-north` (3 wide, border): the north gate of white paper and iron; Illusio `choke-illusio` (3 wide, border): the gate by the lake: black banners stand outside
-- 10 `cragspur`: ReedRoadSouth `choke-cragspur-stage` (3 wide, border): a chain across the boat stage, the one gap in the reef; Terrera `choke-cragspur-strand` (3 wide, border): the lower east gate, shut until UJIYASU's crest
+- 10 `cragspur`: ReedRoadSouth `choke-cragspur-stage` (3 wide, border): a chain across the boat stage, the one gap in the reef; Terrera `choke-cragspur-strand` (3 wide, border): the lower east gate, shut until UJIYASU's crest; Cragspur `choke-cragspur-quarry` (3 wide, border): a gate of boulders, W; Cragspur `choke-cragspur` (3 wide, border): a gate of boulders at the head of the descent, worked from the castle; Cragspur `choke-cragspur-fang` (3 wide, border): a gate of boulders, E; Cragspur `choke-cragspur-summit` (3 wide, border): a gate of boulders, N
+- 11 `yaksha`: UmbralWoodsEast `choke-yaksha` (3 wide, border): the west doors of the bridge, and a painted ZORUA on them that laughs; Yaksha `choke-yaksha-rock` (1 wide, door): the iron gate on the ridge
+- 12 `viperia`: FangPassWest `choke-viperia-basket` (3 wide, border): the cable basket hangs on the far side of the gap
+- 13 `avia`: SummitRoadSouth `choke-avia-ladder` (3 wide, border): the rope ladder is drawn up
 - 15 `valora`: MirageShoreWest `choke-valora-strait` (3 wide, border): a chain of patrol boats across the gap in the reef
 
 ## The sets
@@ -46,8 +50,8 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInAurora`: the castle of AURORA inside: white plaster, pale boards, red and gold. On it: AuroraCastle_Hall, AuroraCastle_Lord.
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
 - `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
-- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank, Terrera_Shop, Terrera_Ponigiri, Terrera_Bank, Illusio_Ponigiri, Illusio_Bank.
-- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine, Terrera_GoldMine, Illusio_GoldMine.
+- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank, Terrera_Shop, Terrera_Ponigiri, Terrera_Bank, Illusio_Ponigiri, Illusio_Bank, Cragspur_Shop, Cragspur_Bank, Yaksha_Shop, Yaksha_Ponigiri, Yaksha_Bank.
+- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine, Terrera_GoldMine, Illusio_GoldMine, Cragspur_GoldMine.
 - `RanseiIgnis`: IGNIS: the keep of black wood and gold, the stair with the red carpet, a cone that runs over, the black bridge, olives. On it: Ignis.
 - `RanseiInIgnis`: the castle of IGNIS inside. On it: IgnisCastle_Hall, IgnisCastle_Lord.
 - `RanseiIgnisField`: the battlefield of IGNIS: a cross of black rock in a lake of lava. On it: IgnisCastle_Court, IgnisCastle_Field.
@@ -113,6 +117,27 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiDreamRock`: the dream rock: slabs in a violet mist, pink crystals, ways of light. On it: IllusioFloatingRock.
 - `RanseiSnowSlope`: the snowy mountain of ILLUSIO: a zigzag under the peak, a frozen stream, crystals under the snow, a bell. On it: IllusioSnowyMountain, IllusioSnowyMountain_Summit.
 - `RanseiTideCave`: the cave in the stack: tide pools with a light in each. On it: MirageShore_StackCave.
+- `RanseiCragspur`: CRAGSPUR: dark roofs among domes of rock, a giant asleep, a signpost with six arms, a stream with bridges of stone. On it: Cragspur.
+- `RanseiCragspurPark`: the park of CRAGSPUR: a seesaw of one slab, a slide, domes, a sandpit. On it: CragspurPark.
+- `RanseiQuarryGate`: the quarry: cut blocks, sledges, cranes, a lord carved down to the belt. On it: QuarryGate.
+- `RanseiDeepwood`: the deep wood: cedars with straw ropes, the oldest with a door in it, domes of rock among the trees. On it: DeepwoodRoadWest, DeepwoodRoadEast.
+- `RanseiBoulderDescent`: the boulder descent: domes, gullies, a balanced rock, one big bridge of stone. On it: BoulderDescentNorth, BoulderDescentMiddle, BoulderDescentSouth.
+- `RanseiFangPass`: the fang pass: two rows of rocks like teeth, a carpet of red moss, a cable over the gap. On it: FangPassWest.
+- `RanseiSummitRoad`: the summit road: hairpins on bare rock, a hut half way, holes in the wall. On it: SummitRoadSouth.
+- `RanseiInCragspur`: the castle of CRAGSPUR inside. On it: CragspurCastle_Hall, CragspurCastle_Lord.
+- `RanseiCragspurField`: the court and the terraces of CRAGSPUR castle: helmets of stone, domes, boulders. On it: CragspurCastle_Court, CragspurCastle_Field.
+- `RanseiInCrags`: homes in the rock: a wall of ropes, a split wall, a fossil on the bench, a castle of blocks, the rings of a tree. On it: Cragspur_Lodge, Cragspur_Hermitage, Cragspur_Stonemason, Cragspur_ManyChildren, DeepwoodRoadEast_CedarRoom, SummitRoadSouth_HalfwayHut.
+- `RanseiStoneCave`: the caves of CRAGSPUR: pale stone, teeth of rock, lamps. On it: SummitRoadSouth_Cave, CragspurCave_1F, CragspurCave_B1F, CragspurCave_B2F, CragspurCave_UnderTheHole.
+- `RanseiYaksha`: YAKSHA: a mansion with red beams, houses cut in the ridges, a red gate with lanterns, stone foxes, a dark garden. On it: Yaksha.
+- `RanseiSouthsand`: the south sand: yellow in the north, black in the south, a sea wall, a lighthouse without a light, dead reeds. On it: SouthsandNorth, SouthsandMiddle, SouthsandSouth.
+- `RanseiGloamingRoad`: the gloaming road: black planks over mud and water, paper lanterns that go out, dark grass. On it: GloamingRoadWest, GloamingRoadEast.
+- `RanseiUmbralWoods`: the umbral woods: black firs, ferns that glow, lanterns at the turns, a felled giant one walks through, masks. On it: UmbralWoodsWest, UmbralWoodsEast, UmbralWoods_MaskClearing.
+- `RanseiMoonlessBridge`: the bridge with no moon: a roof, windows on one side, planks, a black strait, bog at its E end. On it: MoonlessBridge.
+- `RanseiInYaksha`: the castle of YAKSHA inside. On it: YakshaCastle_Hall, YakshaCastle_Lord.
+- `RanseiYakshaField`: the court and the dark hall of YAKSHA castle: black pools, a cell full of presents, dead trees. On it: YakshaCastle_Court, YakshaCastle_Field.
+- `RanseiInNight`: homes of the evening: alcoves with curtains, masks, a bell, the lighthouse, the stores under the bridge. On it: Yaksha_Lodge, Yaksha_MaskHouse, SouthsandMiddle_Lighthouse1F, SouthsandMiddle_Lighthouse2F, SouthsandMiddle_Lighthouse3F, MoonlessBridge_Stores.
+- `RanseiOreCave`: the caves of YAKSHA: dark blue rock, rails, lamps, a cart with a cushion. On it: Yaksha_UndergroundMine, YakshaCave_1F, YakshaCave_B1F.
+- `RanseiNightRock`: slabs under the stars, a dead tree on each, ways of light. On it: YakshaFloatingRock.
 
 ## Choices that are the owner's, and what stands here
 
@@ -420,7 +445,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: up to WEIR_ROAD, 8 to 10, offset 0, worn stone slabs; left to OLD_COAST_POINT, 7 to 9, offset -45, trodden earth; right to FALLS_ROAD_SOUTH, 8 to 10, offset -40, worn stone slabs; left to FONTAINE_FARM, 28 to 30, offset 20, trodden earth; down to FONTAINE_RAVINE, 9 to 11, offset 0, trodden earth
   - doors: `castle-door` to FONTAINE_CASTLE_HALL `mat`; `lodge-door` to FONTAINE_LODGE `mat`; `shop-door` to FONTAINE_SHOP `mat`; `ponigiri-door` to FONTAINE_PONIGIRI `mat`; `bank-door` to FONTAINE_BANK `mat`; `boatbuilder-door` to FONTAINE_BOATBUILDER `mat`; `instrument-maker-door` to FONTAINE_INSTRUMENT_MAKER `mat`
   - holds: the round place (12-24, 14-24) with the fountain of eight jets; the keep in the SE with water down its front into a moat; the arch of water in the E; red bridges; two OSHAWOTT of stone; lodge, two shops on stilts, the panning shallows, bank, boatbuilder, instrument maker; WATER STONE; hidden BIG PEARL, SEA INCENSE
-  - spots: `choke-fontaine-arch`, `fly-landing`, `lodge`
+  - spots: `choke-fontaine-arch`, `ferry`, `fly-landing`, `lodge`
 - **RanseiFontaineCastle_Court** (roof, 30 x 24, `RanseiFontaineField`, opens after step 3). Remember: eight spouts into one long basin, and a red bridge over it. Shape: a long basin, a walk along either side.
   - doors: `field-door` to FONTAINE_CASTLE_FIELD `way-in`; `hall-door` to FONTAINE_CASTLE_HALL `court-door`
   - holds: the basin, spouts, a red bridge
@@ -1022,9 +1047,99 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### I7. the cross
 
 - **RanseiFourWindsCross** (field, 44 x 90, `RanseiFourWinds`, opens after step 9). Remember: four wind towers that hum four notes. Shape: a round place with a signpost, four roads that curl into it like spokes.
-  - joins: left to DREAMERS_ROAD, 41 to 45, offset 31, trodden earth; down to GREAT_SAND_EAST, 8 to 12, offset -12, pale sand
+  - joins: left to DREAMERS_ROAD, 41 to 45, offset 31, trodden earth; down to GREAT_SAND_EAST, 8 to 12, offset -12, pale sand; right to DEEPWOOD_ROAD_WEST, 74 to 78, offset 66, trodden earth
   - doors: `inn-door` to FOUR_WINDS_CROSS_INN `mat`
   - holds: the round place, the signpost, four wind towers; the inn; FULL HEAL, RARE CANDY; hidden EVERSTONE; wild: grass in four quarters
+
+### J1. CRAGSPUR
+
+- **RanseiCragspur** (village, 40 x 40, `RanseiCragspur`, opens after step 9). Remember: a dome of rock that is a giant asleep, and a signpost with six arms. Shape: a round market in the middle with roads to all sides, the castle two shelves up in the NW, a stream from N to S.
+  - joins: up to DEEPWOOD_ROAD_EAST, 9 to 11, offset -29, trodden earth; left to QUARRY_GATE, 29 to 31, offset 20, trodden earth; down to BOULDER_DESCENT_NORTH, 18 to 20, offset -26, trodden earth; right to CRAGSPUR_PARK, 30 to 34, offset 26, trodden earth; right to FANG_PASS_WEST, 9 to 11, offset 6, trodden earth; up to SUMMIT_ROAD_SOUTH, 30 to 32, offset 20, trodden earth
+  - doors: `castle-door` to CRAGSPUR_CASTLE_HALL `mat`; `lodge-door` to CRAGSPUR_LODGE `mat`; `shop-door` to CRAGSPUR_SHOP `mat`; `bank-door` to CRAGSPUR_BANK `mat`; `gold-mine-door` to CRAGSPUR_GOLD_MINE `mat`; `hermitage-door` to CRAGSPUR_HERMITAGE `mat`; `stonemason-door` to CRAGSPUR_STONEMASON `mat`; `children-door` to CRAGSPUR_MANY_CHILDREN `mat`; `cave-door` to CRAGSPUR_CAVE_1F `way-out`
+  - holds: the round market with the signpost of six arms; the castle two shelves up in the NW, the ramp with gold lamps; the stream with three stone bridges; the sleeping giant with the cave under his arm; lodge, shop, bank, hermitage, stonemason, the many children, the gold mine; HARD STONE; hidden EVERSTONE, RARE STONE
+  - spots: `choke-cragspur`, `choke-cragspur-fang`, `choke-cragspur-quarry`, `choke-cragspur-summit`, `fly-landing`, `lodge`
+- **RanseiCragspurCastle_Court** (roof, 30 x 24, `RanseiCragspurField`, opens after step 9). Remember: helmets of stone in a row, one for each child of the house. Shape: a yard cut out of the rock in two steps, a dome left standing in its middle.
+  - doors: `field-door` to CRAGSPUR_CASTLE_FIELD `way-in`; `hall-door` to CRAGSPUR_CASTLE_HALL `court-door`
+  - holds: the dome, stone helmets
+- **RanseiCragspurCastle_Field** (roof, 30 x 26, `RanseiCragspurField`, opens after step 9). Remember: a boulder that has rolled down so often that it has a road of its own. Shape: a hill of four terraces with a groove down either side, gates of boulders between them.
+  - doors: `lord-door` to CRAGSPUR_CASTLE_LORD `mat`; `way-in` to CRAGSPUR_CASTLE_COURT `field-door`
+  - holds: four terraces, two grooves, boulders
+- **RanseiCragspurPark** (field, 40 x 40, `RanseiCragspurPark`, opens after step 9). Remember: a seesaw made of one slab of stone. Shape: a playground on bare rock, two domes, a sandpit between them.
+  - joins: left to CRAGSPUR, 4 to 8, offset -26, trodden earth
+  - holds: stone slides, the slab seesaw, balls of stone, the sandpit; two LEPPA BERRY, IRON; hidden ARMOR FOSSIL; wild: grass between the rocks
+  - seams: FANG_PASS_WEST: the last of the teeth
+
+### J3. the deep wood, W
+
+- **RanseiDeepwoodRoadWest** (field, 49 x 80, `RanseiDeepwood`, opens after step 9). Remember: straw ropes round trunks as thick as houses. Shape: loops round four sacred trees, a stream from N to S with stones in it.
+  - joins: left to FOUR_WINDS_CROSS, 8 to 12, offset -66, trodden earth; right to DEEPWOOD_ROAD_EAST, 44 to 48, offset 0, trodden earth
+  - holds: four sacred trees with ropes, the stream with stones; LEAF STONE; hidden HONEY; wild: grass, stream
+
+### J4. the deep wood, E
+
+- **RanseiDeepwoodRoadEast** (field, 49 x 80, `RanseiDeepwood`, opens after step 9). Remember: the oldest cedar of all, with a door in it. Shape: loops round three more trees, domes of rock among them, the way down to the town in the S.
+  - joins: left to DEEPWOOD_ROAD_WEST, 44 to 48, offset 0, trodden earth; down to CRAGSPUR, 38 to 40, offset 29, trodden earth
+  - doors: `cedar-door` to DEEPWOOD_ROAD_EAST_CEDAR_ROOM `mat`
+  - holds: three sacred trees, the cedar with a door; SITRUS BERRY; hidden BIG ROOT; wild: grass
+  - seams: SUMMIT_ROAD_SOUTH: the mountain wall
+
+### J8. the caves of CRAGSPUR
+
+- **RanseiCragspurCave_1F** (cave, 40 x 30, `RanseiStoneCave`, opens after step 9). Remember: a cart track that ends in the air.
+  - doors: `down` to CRAGSPUR_CAVE_B1F `up`; `way-out` to CRAGSPUR `cave-door`
+  - holds: three halls, the cart track that ends in the air; hidden HEART SCALE; wild: the floor
+- **RanseiCragspurCave_B1F** (cave, 30 x 30, `RanseiStoneCave`, opens after step 9). Remember: a hole with no bottom, and a wind that comes up out of it.
+  - doors: `down` to CRAGSPUR_CAVE_B2F `up`; `hole` to CRAGSPUR_CAVE_UNDER_THE_HOLE `way-out`; `up` to CRAGSPUR_CAVE_1F `down`
+  - holds: the hole; hidden RARE STONE; wild: the floor
+- **RanseiCragspurCave_B2F** (cave, 20 x 20, `RanseiStoneCave`, opens after step 9). Remember: a round floor with the print of four hooves in it.
+  - doors: `up` to CRAGSPUR_CAVE_B1F `down`
+  - holds: TERRAKION's round; hidden RARE STONE; wild: the floor
+- **RanseiCragspurCave_UnderTheHole** (cave, 15 x 12, `RanseiStoneCave`, opens after step 9). Remember: daylight on a heap of everything that ever fell in.
+  - doors: `way-out` to CRAGSPUR_CAVE_B1F `hole`
+  - holds: METAL COAT
+- **RanseiSummitRoadSouth_Cave** (cave, 15 x 15, `RanseiStoneCave`, opens after step 10). Remember: a draught from nowhere that smells of snow.
+  - doors: `way-out` to SUMMIT_ROAD_SOUTH `lower-hole`; `way-up` to SUMMIT_ROAD_SOUTH `upper-hole`
+  - holds: two ways out; wild: the floor
+
+### J9. the rooms of CRAGSPUR
+
+- **RanseiCragspurCastle_Hall** (hall, 15 x 14, `RanseiInCragspur`, opens after step 9). Remember: a gate hall with the colours of CRAGSPUR hung from its beams, a statue at either hand.
+  - doors: `court-door` to CRAGSPUR_CASTLE_COURT `hall-door`; `mat` to CRAGSPUR `castle-door`
+  - holds: guards, helmets of stone
+- **RanseiCragspurCastle_Lord** (hall, 15 x 12, `RanseiInCragspur`, opens after step 9). Remember: a seat hewn out of the living rock, and a small one beside it for KAI.
+  - doors: `mat` to CRAGSPUR_CASTLE_FIELD `lord-door`
+  - holds: the seat in the rock
+  - spots: `lord`
+- **RanseiCragspur_Lodge** (house, 15 x 10, `RanseiInCrags`, opens after step 9). Remember: a wall of climbing ropes beside the beds.
+  - doors: `mat` to CRAGSPUR `lodge-door`
+  - holds: counter, ropes, beds, PC
+- **RanseiCragspur_Hermitage** (house, 9 x 8, `RanseiInCrags`, opens after step 9). Remember: one mat, one kettle, and a wall split by somebody's head.
+  - doors: `mat` to CRAGSPUR `hermitage-door`
+  - holds: a mat, a kettle
+- **RanseiCragspur_Stonemason** (house, 11 x 9, `RanseiInCrags`, opens after step 9). Remember: a fossil half out of its stone on the bench.
+  - doors: `mat` to CRAGSPUR `stonemason-door`
+  - holds: the bench, a fossil
+- **RanseiCragspur_ManyChildren** (house, 13 x 9, `RanseiInCrags`, opens after step 9). Remember: eleven small beds and a castle built of blocks.
+  - doors: `mat` to CRAGSPUR `children-door`
+  - holds: eleven beds, a castle of blocks
+
+### J10. rooms in the rock
+
+- **RanseiDeepwoodRoadEast_CedarRoom** (house, 9 x 9, `RanseiInCrags`, opens after step 9). Remember: a round room inside a tree, its rings all over the wall.
+  - doors: `mat` to DEEPWOOD_ROAD_EAST `cedar-door`
+  - holds: rings of the tree, a mat
+- **RanseiSummitRoadSouth_HalfwayHut** (house, 11 x 8, `RanseiInCrags`, opens after step 10). Remember: a pot of soup that has never been empty.
+  - doors: `mat` to SUMMIT_ROAD_SOUTH `hut-door`
+  - holds: the pot, beds, PC
+- **RanseiCragspur_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 9). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to CRAGSPUR `shop-door`
+  - holds: counter
+- **RanseiCragspur_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 9). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to CRAGSPUR `bank-door`
+  - holds: counter
+- **RanseiCragspur_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 9). Remember: rails that end before three cracked walls.
+  - doors: `mat` to CRAGSPUR `gold-mine-door`
+  - holds: rails, three walls
 
 ### H6. the strand
 
@@ -1033,6 +1148,165 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: palms, the beach, rock stacks; HEAT ROCK; hidden PEARL; wild: grass behind the dune, water
   - seams: TERRERA_FARM: the town wall, and palms
 - **RanseiStrandRoadEast** (field, 50 x 50, `RanseiStrandRoad`, opens after step 10). Remember: an oasis with three tents, and a singer in the middle one. Shape: the way round an oasis, then a fork: E to the quarry, S to the black sands.
-  - joins: left to STRAND_ROAD_WEST, 10 to 14, offset 0, pale sand
+  - joins: left to STRAND_ROAD_WEST, 10 to 14, offset 0, pale sand; right to QUARRY_GATE, 6 to 10, offset 0, pale sand; down to SOUTHSAND_NORTH, 41 to 45, offset 39, pale sand
   - doors: `tent-door` to STRAND_ROAD_EAST_SINGERS_TENT `mat`
   - holds: the oasis with three tents, the fork; FULL RESTORE; hidden PEARL; wild: sand, water
+
+### J2. the quarry and the teeth
+
+- **RanseiQuarryGate** (field, 90 x 20, `RanseiQuarryGate`, opens after step 10). Remember: a statue of a lord carved down to the waist, and nobody may finish it. Shape: the floor of a quarry from W to E, cut steps N and S of it, three sledge tracks.
+  - joins: left to STRAND_ROAD_EAST, 6 to 10, offset 0, pale sand; right to CRAGSPUR, 9 to 11, offset -20, trodden earth
+  - holds: cut blocks, sledges, a crane; the half-carved statue; HARD STONE; hidden RARE STONE; wild: loose stones
+  - seams: BOULDER_DESCENT_NORTH: the back wall of the quarry
+- **RanseiFangPassWest** (field, 45 x 20, `RanseiFangPass`, opens after step 10). Remember: two rows of pointed rocks like teeth. Shape: in and out between the teeth to the edge of a gap.
+  - joins: left to CRAGSPUR, 3 to 5, offset -6, trodden earth
+  - holds: two rows of teeth, the Tongue with a bench; HYPER POTION; wild: grass
+  - spots: `choke-viperia-basket`
+  - seams: CRAGSPUR_PARK: the last of the teeth
+- **RanseiSummitRoadSouth** (field, 30 x 75, `RanseiSummitRoad`, opens after step 10). Remember: a hut exactly half way, and its soup. Shape: five hairpins up bare rock, a hut on the third, a wall with no ladder at the top.
+  - joins: down to CRAGSPUR, 10 to 12, offset -20, trodden earth
+  - doors: `hut-door` to SUMMIT_ROAD_SOUTH_HALFWAY_HUT `mat`; `lower-hole` to SUMMIT_ROAD_SOUTH_CAVE `way-out`; `upper-hole` to SUMMIT_ROAD_SOUTH_CAVE `way-up`
+  - holds: five hairpins, the hut, two holes; CARBOS; hidden NUGGET; wild: grass
+  - spots: `choke-avia-ladder`
+  - seams: DEEPWOOD_ROAD_EAST: the mountain wall
+
+### J5. the descent, N
+
+- **RanseiBoulderDescentNorth** (field, 50 x 80, `RanseiBoulderDescent`, opens after step 10). Remember: a balanced rock, and a page who holds it up with his back. Shape: two terraces with ledges to jump down, a gully beside them.
+  - joins: up to CRAGSPUR, 44 to 46, offset 26, trodden earth; down to BOULDER_DESCENT_MIDDLE, 12 to 16, offset 0, trodden earth
+  - holds: two terraces with ledges; the balanced rock and the page; HARD STONE; wild: grass
+  - seams: QUARRY_GATE: the back wall of the quarry
+
+### J6. the descent, middle
+
+- **RanseiBoulderDescentMiddle** (field, 50 x 80, `RanseiBoulderDescent`, opens after step 10). Remember: a gully down which a boulder comes every six seconds. Shape: two lower terraces between three domes, a dry river bed.
+  - joins: up to BOULDER_DESCENT_NORTH, 12 to 16, offset 0, trodden earth; down to BOULDER_DESCENT_SOUTH, 32 to 36, offset 0, trodden earth
+  - holds: the gully, three domes; REVIVE; hidden HEART SCALE; wild: grass
+
+### J7. the descent, S
+
+- **RanseiBoulderDescentSouth** (field, 50 x 79, `RanseiBoulderDescent`, opens after step 10). Remember: one big bridge of stone over nothing but fog. Shape: a slope of scree, a gorge from W to E with one bridge, the first black trees.
+  - joins: up to BOULDER_DESCENT_MIDDLE, 32 to 36, offset 0, trodden earth; down to UMBRAL_WOODS_WEST, 20 to 24, offset -7, trodden earth
+  - holds: the stone bridge over the gorge; IRON; hidden RARE STONE; wild: grass
+  - seams: UMBRAL_WOODS_EAST: black trees on scree
+
+### K1. YAKSHA
+
+- **RanseiYaksha** (village, 40 x 40, `RanseiYaksha`, opens after step 10). Remember: statues of foxes that do not stand where they stood before. Shape: a stair between two sharp ridges to a red gate, a dark garden with a violet pond behind it, the mansion across the S.
+  - joins: up to UMBRAL_WOODS_EAST, 24 to 26, offset 20, trodden earth
+  - doors: `castle-door` to YAKSHA_CASTLE_HALL `mat`; `lodge-door` to YAKSHA_LODGE `mat`; `shop-door` to YAKSHA_SHOP `mat`; `ponigiri-door` to YAKSHA_PONIGIRI `mat`; `bank-door` to YAKSHA_BANK `mat`; `masks-door` to YAKSHA_MASK_HOUSE `mat`; `gold-mine-door` to YAKSHA_UNDERGROUND_MINE `way-out`; `iron-gate` to YAKSHA_FLOATING_ROCK `way-out`
+  - holds: the red gate, two sharp ridges with lit windows in them; the violet pond, stepping stones, fox statues, lamps; the mansion across the S, the iron gate; lodge, shop, rice-ball shop, bank, masks, the mine; DUSK STONE; hidden NUGGET
+  - spots: `choke-yaksha-rock`, `fly-landing`, `lodge`
+  - seams: UMBRAL_WOODS_WEST: the W ridge, thick with black trees
+- **RanseiYakshaCastle_Court** (roof, 30 x 24, `RanseiYakshaField`, opens after step 10). Remember: lamps of which only the true ones throw a shadow. Shape: a black garden with stepping stones that branch, three dead trees.
+  - doors: `field-door` to YAKSHA_CASTLE_FIELD `way-in`; `hall-door` to YAKSHA_CASTLE_HALL `court-door`
+  - holds: lamps, stepping stones, dead trees
+- **RanseiYakshaCastle_Field** (roof, 30 x 30, `RanseiYakshaField`, opens after step 10). Remember: a barred cell full of presents. Shape: dark flagstones between black pools, a cell in the NW, dead trees.
+  - doors: `lord-door` to YAKSHA_CASTLE_LORD `mat`; `way-in` to YAKSHA_CASTLE_COURT `field-door`
+  - holds: black pools, the cell, dead trees
+- **RanseiYakshaFloatingRock** (roof, 30 x 30, `RanseiNightRock`, opens after step 11). Remember: one dead tree on each slab, and stars under them as well as over. Shape: six slabs in two rows under the stars, the last one apart.
+  - doors: `way-out` to YAKSHA `iron-gate`
+  - holds: six slabs, dead trees; RAZOR FANG; hidden STAR PIECE; wild: the slabs
+
+### K2. the yellow sand
+
+- **RanseiSouthsandNorth** (field, 50 x 82, `RanseiSouthsand`, opens after step 10). Remember: sand that is yellow at one end and black at the other. Shape: one long beach down the W side, yellow sand that runs out into black in ragged tongues.
+  - joins: up to STRAND_ROAD_EAST, 2 to 6, offset -39, pale sand; down to SOUTHSAND_MIDDLE, 30 to 34, offset 0, trodden earth
+  - holds: the beach, yellow to black, dead lanterns; BLUE SHARD, ULTRA BALL; wild: sand, water
+
+### K3. the lighthouse
+
+- **RanseiSouthsandMiddle** (field, 50 x 82, `RanseiSouthsand`, opens after step 10). Remember: a lighthouse without a light. Shape: the beach narrows between two waters, a headland with a tower on it in the E.
+  - joins: up to SOUTHSAND_NORTH, 30 to 34, offset 0, trodden earth; down to SOUTHSAND_SOUTH, 20 to 24, offset 0, trodden earth
+  - doors: `lighthouse-door` to SOUTHSAND_MIDDLE_LIGHTHOUSE_1F `mat`
+  - holds: the lighthouse on its headland, the landing; ULTRA BALL; hidden STAR PIECE; wild: sand, water
+  - spots: `ferry`
+- **RanseiSouthsandMiddle_Lighthouse1F** (hall, 9 x 9, `RanseiInNight`, opens after step 10). Remember: a keeper who plays draughts against himself and loses.
+  - doors: `up` to SOUTHSAND_MIDDLE_LIGHTHOUSE_2F `down`; `mat` to SOUTHSAND_MIDDLE `lighthouse-door`
+  - holds: the keeper's table
+- **RanseiSouthsandMiddle_Lighthouse2F** (hall, 9 x 9, `RanseiInNight`, opens after step 10). Remember: a log of ships in which nothing has come for nine years.
+  - doors: `up` to SOUTHSAND_MIDDLE_LIGHTHOUSE_3F `down`; `down` to SOUTHSAND_MIDDLE_LIGHTHOUSE_1F `up`
+  - holds: the log
+- **RanseiSouthsandMiddle_Lighthouse3F** (hall, 9 x 9, `RanseiInNight`, opens after step 10). Remember: a great lens with a cold lamp in it.
+  - doors: `down` to SOUTHSAND_MIDDLE_LIGHTHOUSE_2F `up`
+  - holds: the lens
+
+### K4. the black sand
+
+- **RanseiSouthsandSouth** (field, 50 x 81, `RanseiSouthsand`, opens after step 10). Remember: dead reeds as far as one can see, and all of them lean away from the south. Shape: a black beach that bends with the shore, a field of dead reeds over all of it.
+  - joins: up to SOUTHSAND_MIDDLE, 20 to 24, offset 0, trodden earth; down to GLOAMING_ROAD_WEST, 2 to 6, offset -78, trodden earth
+  - holds: black dunes, dead reeds; ULTRA BALL; wild: black sand, water
+  - seams: GLOAMING_ROAD_EAST: dead reeds
+
+### K5. the gloaming
+
+- **RanseiGloamingRoadWest** (field, 86 x 44, `RanseiGloamingRoad`, opens after step 10). Remember: paper lanterns that go out behind one. Shape: a hairpin of planks over tidal flats, from island to island.
+  - joins: up to SOUTHSAND_SOUTH, 80 to 84, offset 78, trodden earth; right to GLOAMING_ROAD_EAST, 34 to 38, offset 0, trodden earth
+  - holds: black planks over mud, lanterns; MAX REPEL; wild: mud, water
+- **RanseiGloamingRoadEast** (field, 60 x 44, `RanseiGloamingRoad`, opens after step 10). Remember: the one lantern that stays lit. Shape: the last planks, then dark grass that rises to the edge of a wood.
+  - joins: left to GLOAMING_ROAD_WEST, 34 to 38, offset 0, trodden earth; right to UMBRAL_WOODS_WEST, 9 to 13, offset -36, trodden earth
+  - holds: planks, dark grass, the lit lantern; BLACKGLASSES; hidden DUSK STONE; wild: grass
+  - seams: SOUTHSAND_SOUTH: dead reeds
+
+### K6. the umbral wood
+
+- **RanseiUmbralWoodsWest** (field, 45 x 60, `RanseiUmbralWoods`, opens after step 10). Remember: ferns that glow where nobody has trodden on them. Shape: the W half of a maze of black trees, a way in from the N and one from the W.
+  - joins: left to GLOAMING_ROAD_EAST, 45 to 49, offset 36, trodden earth; up to BOULDER_DESCENT_SOUTH, 27 to 31, offset 7, trodden earth; right to UMBRAL_WOODS_EAST, 30 to 34, offset 0, trodden earth
+  - holds: black trees, glowing ferns, fox statues, lanterns; FULL HEAL, BIG MUSHROOM; hidden RED SHARD; wild: ferns
+  - seams: YAKSHA: the W ridge, thick with black trees
+- **RanseiUmbralWoodsEast** (field, 45 x 60, `RanseiUmbralWoods`, opens after step 10). Remember: a felled tree so thick that one walks through it. Shape: the E half of the maze, the hollow trunk across its middle, the way out S.
+  - joins: left to UMBRAL_WOODS_WEST, 30 to 34, offset 0, trodden earth; down to YAKSHA, 4 to 6, offset -20, trodden earth; right to MOONLESS_BRIDGE, 31 to 33, offset 15, trodden earth
+  - doors: `hollow-way` to UMBRAL_WOODS_MASK_CLEARING `way-out`
+  - holds: the hollow trunk; RAZOR CLAW; hidden SMOKE BALL; wild: ferns
+  - spots: `choke-yaksha`
+  - seams: BOULDER_DESCENT_SOUTH: black trees on scree
+- **RanseiUmbralWoods_MaskClearing** (roof, 15 x 12, `RanseiUmbralWoods`, opens after step 10). Remember: a mask on every trunk, and every one looks at the same spot. Shape: one clearing, seven trunks round it.
+  - doors: `way-out` to UMBRAL_WOODS_EAST `hollow-way`
+  - holds: seven trunks with masks; TWICE LUCKY
+
+### K8. the caves of YAKSHA
+
+- **RanseiYaksha_UndergroundMine** (cave, 24 x 15, `RanseiOreCave`, opens after step 10). Remember: an ore cart with a cushion in it.
+  - doors: `far-stop` to YAKSHA_CAVE_1F `way-out`; `way-out` to YAKSHA `gold-mine-door`
+  - holds: rails, the cart, NUGGET
+- **RanseiYakshaCave_1F** (cave, 30 x 25, `RanseiOreCave`, opens after step 10). Remember: three lamps that stay lit once somebody has lit them.
+  - doors: `down` to YAKSHA_CAVE_B1F `up`; `way-out` to YAKSHA_UNDERGROUND_MINE `far-stop`
+  - holds: rails, three lamps; DUSK STONE; wild: the floor
+- **RanseiYakshaCave_B1F** (cave, 30 x 25, `RanseiOreCave`, opens after step 10). Remember: a sign with the lower half bitten off.
+  - doors: `up` to YAKSHA_CAVE_1F `down`
+  - holds: the den, the chewed sign; RAZOR CLAW; hidden FRAGMENT; wild: the floor
+
+### K9. the rooms of YAKSHA
+
+- **RanseiYakshaCastle_Hall** (hall, 15 x 14, `RanseiInYaksha`, opens after step 10). Remember: a gate hall with the colours of YAKSHA hung from its beams, a statue at either hand.
+  - doors: `court-door` to YAKSHA_CASTLE_COURT `hall-door`; `mat` to YAKSHA `castle-door`
+  - holds: guards, grey curtains
+- **RanseiYakshaCastle_Lord** (hall, 15 x 12, `RanseiInYaksha`, opens after step 10). Remember: no seat at all, only a mask on a stand where a lord should be.
+  - doors: `mat` to YAKSHA_CASTLE_FIELD `lord-door`
+  - holds: the mask on its stand
+  - spots: `lord`
+- **RanseiYaksha_Lodge** (house, 15 x 10, `RanseiInNight`, opens after step 10). Remember: beds in alcoves, and a bell that rings when one is well.
+  - doors: `mat` to YAKSHA `lodge-door`
+  - holds: alcoves, the bell, PC
+- **RanseiYaksha_MaskHouse** (house, 11 x 9, `RanseiInNight`, opens after step 10). Remember: fox masks from floor to ceiling, and one of them blinks.
+  - doors: `mat` to YAKSHA `masks-door`
+  - holds: masks, BLACKGLASSES
+- **RanseiYaksha_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 10). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to YAKSHA `shop-door`
+  - holds: counter
+- **RanseiYaksha_Ponigiri** (house, 11 x 9, `RanseiInShops`, opens after step 10). Remember: a rice ball as big as a child under a glass bell.
+  - doors: `mat` to YAKSHA `ponigiri-door`
+  - holds: counter
+- **RanseiYaksha_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 10). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to YAKSHA `bank-door`
+  - holds: counter
+
+### K7. the bridge with no moon
+
+- **RanseiMoonlessBridge** (field, 91 x 35, `RanseiMoonlessBridge`, opens after step 11). Remember: a roofed bridge as long as a village, with windows on one side only. Shape: one straight bridge over a black strait, bog and mist at its E end.
+  - joins: left to UMBRAL_WOODS_EAST, 16 to 18, offset -15, trodden earth
+  - doors: `west-hatch` to MOONLESS_BRIDGE_STORES `west-ladder`; `east-hatch` to MOONLESS_BRIDGE_STORES `east-ladder`
+  - holds: the roofed bridge, two hatches, bog in the E; wild: mist at the E end
+- **RanseiMoonlessBridge_Stores** (hall, 30 x 10, `RanseiInNight`, opens after step 11). Remember: the names of the builders cut in the beams.
+  - doors: `west-ladder` to MOONLESS_BRIDGE `west-hatch`; `east-ladder` to MOONLESS_BRIDGE `east-hatch`
+  - holds: barrels, beams with names; hidden DUSK BALL x3

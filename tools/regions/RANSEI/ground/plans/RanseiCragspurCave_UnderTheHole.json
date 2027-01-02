@@ -1,0 +1,47 @@
+{
+ "name": "RanseiCragspurCave_UnderTheHole",
+ "about": "under the bottomless hole, which has a bottom after all: a heap of all that ever fell in",
+ "kind": "cave",
+ "sheet": ["hoenn", "RanseiStoneCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [7, 11], "name": "way-out"},
+  {"what": "heap of boulders", "x": 2, "y": 5},
+  {"what": "light on the floor, large", "x": 6, "y": 5},
+  {"what": "boulder", "x": 10, "y": 6},
+  {"what": "pebbles", "x": 9, "y": 8},
+  {"what": "small boulder", "x": 4, "y": 8}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 5, "y": 5, "item": "METAL COAT"}
+ ],
+ "height": [
+  "               ",
+  "               ",
+  "               ",
+  "               ",
+  "   0000000     ",
+  "  0000000000   ",
+  "  0000000000   ",
+  "  0000000000   ",
+  " 0000000000000 ",
+  " 0000000000000 ",
+  "  00000000000  ",
+  "      000      "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCC",
+  "CCCWWWWWWWCCCCC",
+  "CCWWWWWWWWWWCCC",
+  "CCW.......WWCCC",
+  "CC..........CCC",
+  "CW..........WWC",
+  "CW..........WWC",
+  "C.............C",
+  "C.............C",
+  "CC...........CC",
+  "CCCCCC...CCCCCC"
+ ]
+}

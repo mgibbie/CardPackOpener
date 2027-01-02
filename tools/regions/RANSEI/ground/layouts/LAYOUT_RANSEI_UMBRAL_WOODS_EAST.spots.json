@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_UMBRAL_WOODS_EAST","spots":{},"doors":{"hollow-way":{"at":[[20,25]],"from":"up"}},"areas":{"choke-yaksha":[44,31,44,33]},"edges":{"west":{"from":30,"to":34},"south":{"from":4,"to":6},"east":{"from":31,"to":33}}}

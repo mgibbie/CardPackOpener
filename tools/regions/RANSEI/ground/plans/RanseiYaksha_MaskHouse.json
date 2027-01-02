@@ -1,0 +1,76 @@
+{
+ "name": "RanseiYaksha_MaskHouse",
+ "about": "the house of masks: fox masks from floor to ceiling, and one of them blinks",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInNight",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "masks on the wall",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "masks on the wall",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "masks on the wall",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "mask on a stand",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "mask on a stand",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "low table",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

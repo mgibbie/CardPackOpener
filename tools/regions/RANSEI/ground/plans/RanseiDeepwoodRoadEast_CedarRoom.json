@@ -1,0 +1,76 @@
+{
+ "name": "RanseiDeepwoodRoadEast_CedarRoom",
+ "about": "a hermit's room inside the oldest cedar: its rings all over the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInCrags",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "rings of a tree",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "rings of a tree",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "rings of a tree",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "blue futon",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,0 +1,67 @@
+{
+ "name": "RanseiSouthsandMiddle_Lighthouse1F",
+ "about": "the foot of the lighthouse: a keeper who plays draughts against themself",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInNight",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "stair up",
+   "x": 6,
+   "y": 2,
+   "name": "up"
+  },
+  {
+   "what": "board for draughts",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 4,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_SUMMIT_ROAD_SOUTH","spots":{},"doors":{"hut-door":{"at":[[11,45]],"from":"up"},"lower-hole":{"at":[[25,53]],"from":"up"},"upper-hole":{"at":[[4,40]],"from":"up"}},"areas":{"choke-avia-ladder":[14,0,16,0]},"edges":{"south":{"from":10,"to":12}}}

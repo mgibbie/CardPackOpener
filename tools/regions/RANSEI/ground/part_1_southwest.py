@@ -208,7 +208,6 @@ wait('pugilis-south', 'ChampionsMile', 'Pugilis', None, 'up', 11, 3, STONE, 'the
 wait('shoals', 'ReedRoadSouth', 'R49 Rainbow Shoals', 'cragspur', 'right', 9, 3, WATER, 'the boat stage, the one gap in the reef')
 neck('cragspur', 'ReedRoadSouth', 'shoals', 'a chain across the boat stage, the one gap in the reef', more='stage', width=3)
 wait('violight-south', 'EveningOrchard', 'Violight', None, 'up', 8, 3, EARTH, 'asphalt with yellow studs, the first lamps of VIOLIGHT')
-later('Fontaine', 'R27 Southsand', 'cragspur', 'the boatbuilder\'s ferry to the southern sands')
 later('AuroraRavine_FallCave', 'Mysterious Ruins', 'tower', 'the wall behind the fall opens')
 later('IgnisCave_B1F', 'Shrine of Truth', 'tower', 'the bronze door opens')
 

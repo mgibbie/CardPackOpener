@@ -1,0 +1,46 @@
+{
+ "name": "RanseiSouthsandMiddle_Lighthouse3F",
+ "about": "a great lens with a cold lamp in it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInNight",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "stair down",
+   "x": 1,
+   "y": 2,
+   "name": "down"
+  },
+  {
+   "what": "great lens",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

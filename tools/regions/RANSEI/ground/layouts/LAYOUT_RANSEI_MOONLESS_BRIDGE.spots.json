@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_MOONLESS_BRIDGE","spots":{},"doors":{"west-hatch":{"at":[[17,17]],"from":"up"},"east-hatch":{"at":[[61,17]],"from":"up"}},"areas":{},"edges":{"west":{"from":16,"to":18}}}

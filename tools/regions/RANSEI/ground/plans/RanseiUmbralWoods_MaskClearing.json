@@ -1,0 +1,38 @@
+{
+ "name": "RanseiUmbralWoods_MaskClearing",
+ "about": "the MASK CLEARING: a mask on every trunk, and every one looks at the same spot",
+ "kind": "wild place",
+ "sheet": ["hoenn", "RanseiUmbralWoods"],
+ "stamps": [
+  {"what": "hollow trunk with a hole", "x": 5, "y": 6, "name": "way-out"},
+  {"what": "trunk with a mask", "x": 2, "y": 0},
+  {"what": "trunk with a pale mask", "x": 5, "y": 0},
+  {"what": "trunk with a mask", "x": 8, "y": 0},
+  {"what": "trunk with a pale mask", "x": 11, "y": 0},
+  {"what": "trunk with a mask", "x": 1, "y": 5},
+  {"what": "trunk with a pale mask", "x": 12, "y": 5},
+  {"what": "trunk with a mask", "x": 10, "y": 7},
+  {"what": "glowing fern", "x": 4, "y": 5},
+  {"what": "glowing fern", "x": 3, "y": 10},
+  {"what": "glowing fern", "x": 11, "y": 5},
+  {"what": "lit lantern", "x": 3, "y": 7}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 7, "y": 5, "item": "TWICE LUCKY"}
+ ],
+ "plan": [
+  "TT............T",
+  "TT............T",
+  "TT...........TT",
+  "TT...........TT",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "TT...........TT",
+  "TT...........TT"
+ ]
+}

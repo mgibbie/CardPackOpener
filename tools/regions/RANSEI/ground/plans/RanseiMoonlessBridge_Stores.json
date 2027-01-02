@@ -1,0 +1,128 @@
+{
+ "name": "RanseiMoonlessBridge_Stores",
+ "about": "the stores under the bridge: barrels, and the names of its builders in the beams",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInNight",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............................",
+  ".............................."
+ ],
+ "stamps": [
+  {
+   "what": "stair up",
+   "x": 2,
+   "y": 3,
+   "name": "west-ladder"
+  },
+  {
+   "what": "stair up",
+   "x": 26,
+   "y": 3,
+   "name": "east-ladder"
+  },
+  {
+   "what": "beam with names",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "beam with names",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "beam with names",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "beam with names",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "beam with names",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "beam with names",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "what": "barrels",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "what": "barrels",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "barrels",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "what": "barrels",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "what": "barrels",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "bookcase with things",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "what": "blue cushion",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "what": "board for draughts",
+   "x": 2,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

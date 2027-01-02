@@ -1,0 +1,76 @@
+{
+ "name": "RanseiCragspur_ManyChildren",
+ "about": "the house of many children: small beds in rows, a castle of blocks",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInCrags",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "three small beds",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "three small beds",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "three small beds",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "castle of blocks",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "low table",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "bookcase with things",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

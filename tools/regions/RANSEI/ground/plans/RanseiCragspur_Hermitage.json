@@ -1,0 +1,55 @@
+{
+ "name": "RanseiCragspur_Hermitage",
+ "about": "the hermitage: one mat, one kettle, a wall split by a head",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInCrags",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "split wall",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

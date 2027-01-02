@@ -1,0 +1,50 @@
+{
+ "name": "RanseiSummitRoadSouth_Cave",
+ "about": "the cave behind the wall of Summit Road: in at the foot of one terrace, out at the head of the next",
+ "kind": "cave",
+ "sheet": ["hoenn", "RanseiStoneCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [7, 14], "name": "way-out"},
+  {"what": "mouth to the daylight", "x": 9, "y": 1, "name": "way-up"},
+  {"what": "small tooth", "x": 2, "y": 7},
+  {"what": "pebbles", "x": 9, "y": 8},
+  {"what": "small boulder", "x": 6, "y": 5},
+  {"what": "gold lamp", "x": 12, "y": 6}
+ ],
+ "exits": [],
+ "height": [
+  "               ",
+  "               ",
+  "        0      ",
+  "      00000    ",
+  "      00000    ",
+  "    000000000  ",
+  "  000000000000 ",
+  "  000000000000 ",
+  " 0000000000000 ",
+  "  00000000000  ",
+  "  00000000     ",
+  "   0000000     ",
+  "    000000     ",
+  "     00000     ",
+  "      000      "
+ ],
+ "plan": [
+  "CCCCCCCCWCCCCCC",
+  "CCCCCCWWWWWCCCC",
+  "CCCCCCWW.WWCCCC",
+  "CCCCWW.....WWCC",
+  "CCWWWW.....WWWC",
+  "CCWW.........WC",
+  "CW............C",
+  "CW............C",
+  "C.............C",
+  "CC...........CC",
+  "CC........CCCCC",
+  "CCC.......CCCCC",
+  "CCCC......CCCCC",
+  "CCCCC.....CCCCC",
+  "CCCCCC...CCCCCC"
+ ]
+}

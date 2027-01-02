@@ -80,7 +80,7 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 <!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-213 maps, 94 under the sky and 119 inside, on 189 plans; 28 necks for 11 chokes. Sizes in tiles, a screen is 15 x 10.
+268 maps, 119 under the sky and 149 inside, on 238 plans; 36 necks for 14 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
 
@@ -299,7 +299,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | GreatSandWest | 56 x 70 | a line of clay jars, and the top floor of a tower; from jar to jar round two dunes, the buried tower in the N | W Terrera, E GreatSandEast, door GreatSand_Tower4F | 9 | - |
 | GreatSandEast | 55 x 70 | the bones of something long beside a jar with a cork in it; from jar to jar round two more dunes and up a stair of rock in the NE | W GreatSandWest, N FourWindsCross | 9 | - |
 | StrandRoadWest | 50 x 50 | palms that all lean the same way; a shore road between a low dune and the open sea, rock stacks in the S | W Terrera, E StrandRoadEast | 10 | - |
-| StrandRoadEast | 50 x 50 | an oasis with three tents, and a singer in the middle one; the way round an oasis, then a fork: E to the quarry, S to the black sands | W StrandRoadWest, door StrandRoadEast_SingersTent | 10 | - |
+| StrandRoadEast | 50 x 50 | an oasis with three tents, and a singer in the middle one; the way round an oasis, then a fork: E to the quarry, S to the black sands | W StrandRoadWest, E QuarryGate, S SouthsandNorth, door StrandRoadEast_SingersTent | 10 | - |
 | TerreraCastle_Hall | 15 x 14 | a gate hall with the colours of TERRERA hung from its beams, a statue at either hand | door TerreraCastle_Court, door Terrera | 7 | - |
 | TerreraCastle_Court | 30 x 24 | clipped hedges round a white square, and a lion drawn in black on the wall; a white square in four parts between clipped hedges, a cross of ways | door TerreraCastle_Field, door TerreraCastle_Hall | 7 | - |
 | TerreraCastle_Field | 32 x 28 | three towers with banners, and lifts that go up while the others go down; sand from wall to wall, three towers in a triangle, two oases | door TerreraCastle_Lord, door TerreraCastle_Court | 7 | - |
@@ -335,7 +335,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | DreamersRoad | 90 x 24 | stones with sleeping faces, and the last of them is awake; along a lake, over two footbridges, through three glades that look the same | W Illusio, E FourWindsCross | 9 | - |
 | MirageShoreWest | 72 x 40 | a far city that hangs over the bay and is not there; a beach way and a dune way side by side, a sandbar out to a stack | S Illusio, E MirageShoreEast, door MirageShore_StackCave | 9 | 15 `valora` to hollow-strait |
 | MirageShoreEast | 72 x 40 | an easel in the sand, and every painting of the same city; the two ways cross once among teal cones and climb to a green rise in the E | W MirageShoreWest, door MirageShoreEast_PaintersHut | 9 | - |
-| FourWindsCross | 44 x 90 | four wind towers that hum four notes; a round place with a signpost, four roads that curl into it like spokes | W DreamersRoad, S GreatSandEast, door FourWindsCross_Inn | 9 | - |
+| FourWindsCross | 44 x 90 | four wind towers that hum four notes; a round place with a signpost, four roads that curl into it like spokes | W DreamersRoad, S GreatSandEast, E DeepwoodRoadWest, door FourWindsCross_Inn | 9 | - |
 | StackSoundWest | 74 x 50 | a red gate on top of a rock in the sea; open shallows, seven stacks, one long bar of sand | W Chrysalia, E StackSoundEast, door StackSound_RedGate | 8 | - |
 | StackSoundEast | 74 x 50 | a row of stacks like the back of something asleep; two lanes N and S of a row of seven stacks, two bars of sand | W StackSoundWest, E MirrorBendWest | 8 | - |
 | IllusioCastle_Hall | 15 x 14 | a gate hall with the colours of ILLUSIO hung from its beams, a statue at either hand | door IllusioCastle_Court, door Illusio | 8 | - |
@@ -359,6 +359,75 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | StackSound_RedGate | 10 x 10 | both shores at once, through one red gate; the flat top of one rock | door StackSoundWest | 8 | - |
 | FourWindsCross_Inn | 15 x 10 | four clocks over the desk, all of them wrong | door FourWindsCross_DiningHall, door FourWindsCross | 9 | - |
 | FourWindsCross_DiningHall | 17 x 12 | one long table with a guest from every side of the sky | door FourWindsCross_Inn | 9 | - |
+
+### CRAGSPUR
+
+28 maps, 12 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Cragspur | 40 x 40 | a dome of rock that is a giant asleep, and a signpost with six arms; a round market in the middle with roads to all sides, the castle two shelves up in the NW, a stream from N to S | N DeepwoodRoadEast, W QuarryGate, S BoulderDescentNorth, E CragspurPark, E FangPassWest, N SummitRoadSouth, door CragspurCastle_Hall, door Cragspur_Lodge, door Cragspur_Shop, door Cragspur_Bank, door Cragspur_GoldMine, door Cragspur_Hermitage, door Cragspur_Stonemason, door Cragspur_ManyChildren, door CragspurCave_1F | 9 | 10 `cragspur` to QuarryGate; 10 `cragspur` to BoulderDescentNorth; 10 `cragspur` to FangPassWest; 10 `cragspur` to SummitRoadSouth |
+| CragspurPark | 40 x 40 | a seesaw made of one slab of stone; a playground on bare rock, two domes, a sandpit between them | W Cragspur | 9 | - |
+| QuarryGate | 90 x 20 | a statue of a lord carved down to the waist, and nobody may finish it; the floor of a quarry from W to E, cut steps N and S of it, three sledge tracks | W StrandRoadEast, E Cragspur | 10 | - |
+| DeepwoodRoadWest | 49 x 80 | straw ropes round trunks as thick as houses; loops round four sacred trees, a stream from N to S with stones in it | W FourWindsCross, E DeepwoodRoadEast | 9 | - |
+| DeepwoodRoadEast | 49 x 80 | the oldest cedar of all, with a door in it; loops round three more trees, domes of rock among them, the way down to the town in the S | W DeepwoodRoadWest, S Cragspur, door DeepwoodRoadEast_CedarRoom | 9 | - |
+| BoulderDescentNorth | 50 x 80 | a balanced rock, and a page who holds it up with his back; two terraces with ledges to jump down, a gully beside them | N Cragspur, S BoulderDescentMiddle | 10 | - |
+| BoulderDescentMiddle | 50 x 80 | a gully down which a boulder comes every six seconds; two lower terraces between three domes, a dry river bed | N BoulderDescentNorth, S BoulderDescentSouth | 10 | - |
+| BoulderDescentSouth | 50 x 79 | one big bridge of stone over nothing but fog; a slope of scree, a gorge from W to E with one bridge, the first black trees | N BoulderDescentMiddle, S UmbralWoodsWest | 10 | - |
+| FangPassWest | 45 x 20 | two rows of pointed rocks like teeth; in and out between the teeth to the edge of a gap | W Cragspur | 10 | 12 `viperia` to basket |
+| SummitRoadSouth | 30 x 75 | a hut exactly half way, and its soup; five hairpins up bare rock, a hut on the third, a wall with no ladder at the top | S Cragspur, door SummitRoadSouth_HalfwayHut, door SummitRoadSouth_Cave | 10 | 13 `avia` to rope-ladder |
+| CragspurCastle_Hall | 15 x 14 | a gate hall with the colours of CRAGSPUR hung from its beams, a statue at either hand | door CragspurCastle_Court, door Cragspur | 9 | - |
+| CragspurCastle_Court | 30 x 24 | helmets of stone in a row, one for each child of the house; a yard cut out of the rock in two steps, a dome left standing in its middle | door CragspurCastle_Field, door CragspurCastle_Hall | 9 | - |
+| CragspurCastle_Field | 30 x 26 | a boulder that has rolled down so often that it has a road of its own; a hill of four terraces with a groove down either side, gates of boulders between them | door CragspurCastle_Lord, door CragspurCastle_Court | 9 | - |
+| CragspurCastle_Lord | 15 x 12 | a seat hewn out of the living rock, and a small one beside it for KAI | door CragspurCastle_Field | 9 | - |
+| Cragspur_Lodge | 15 x 10 | a wall of climbing ropes beside the beds | door Cragspur | 9 | - |
+| Cragspur_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Cragspur | 9 | - |
+| Cragspur_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Cragspur | 9 | - |
+| Cragspur_GoldMine | 20 x 15 | rails that end before three cracked walls | door Cragspur | 9 | - |
+| Cragspur_Hermitage | 9 x 8 | one mat, one kettle, and a wall split by somebody's head | door Cragspur | 9 | - |
+| Cragspur_Stonemason | 11 x 9 | a fossil half out of its stone on the bench | door Cragspur | 9 | - |
+| Cragspur_ManyChildren | 13 x 9 | eleven small beds and a castle built of blocks | door Cragspur | 9 | - |
+| DeepwoodRoadEast_CedarRoom | 9 x 9 | a round room inside a tree, its rings all over the wall | door DeepwoodRoadEast | 9 | - |
+| SummitRoadSouth_HalfwayHut | 11 x 8 | a pot of soup that has never been empty | door SummitRoadSouth | 10 | - |
+| SummitRoadSouth_Cave | 15 x 15 | a draught from nowhere that smells of snow | door SummitRoadSouth | 10 | - |
+| CragspurCave_1F | 40 x 30 | a cart track that ends in the air | door CragspurCave_B1F, door Cragspur | 9 | - |
+| CragspurCave_B1F | 30 x 30 | a hole with no bottom, and a wind that comes up out of it | door CragspurCave_B2F, door CragspurCave_UnderTheHole, door CragspurCave_1F | 9 | - |
+| CragspurCave_B2F | 20 x 20 | a round floor with the print of four hooves in it | door CragspurCave_B1F | 9 | - |
+| CragspurCave_UnderTheHole | 15 x 12 | daylight on a heap of everything that ever fell in | door CragspurCave_B1F | 9 | - |
+
+### YAKSHA
+
+27 maps, 13 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Yaksha | 40 x 40 | statues of foxes that do not stand where they stood before; a stair between two sharp ridges to a red gate, a dark garden with a violet pond behind it, the mansion across the S | N UmbralWoodsEast, door YakshaCastle_Hall, door Yaksha_Lodge, door Yaksha_Shop, door Yaksha_Ponigiri, door Yaksha_Bank, door Yaksha_MaskHouse, door Yaksha_UndergroundMine, door YakshaFloatingRock | 10 | 11 `yaksha` to iron-gate |
+| SouthsandNorth | 50 x 82 | sand that is yellow at one end and black at the other; one long beach down the W side, yellow sand that runs out into black in ragged tongues | N StrandRoadEast, S SouthsandMiddle | 10 | - |
+| SouthsandMiddle | 50 x 82 | a lighthouse without a light; the beach narrows between two waters, a headland with a tower on it in the E | N SouthsandNorth, S SouthsandSouth, door SouthsandMiddle_Lighthouse1F | 10 | - |
+| SouthsandSouth | 50 x 81 | dead reeds as far as one can see, and all of them lean away from the south; a black beach that bends with the shore, a field of dead reeds over all of it | N SouthsandMiddle, S GloamingRoadWest | 10 | - |
+| GloamingRoadWest | 86 x 44 | paper lanterns that go out behind one; a hairpin of planks over tidal flats, from island to island | N SouthsandSouth, E GloamingRoadEast | 10 | - |
+| GloamingRoadEast | 60 x 44 | the one lantern that stays lit; the last planks, then dark grass that rises to the edge of a wood | W GloamingRoadWest, E UmbralWoodsWest | 10 | - |
+| UmbralWoodsWest | 45 x 60 | ferns that glow where nobody has trodden on them; the W half of a maze of black trees, a way in from the N and one from the W | W GloamingRoadEast, N BoulderDescentSouth, E UmbralWoodsEast | 10 | - |
+| UmbralWoodsEast | 45 x 60 | a felled tree so thick that one walks through it; the E half of the maze, the hollow trunk across its middle, the way out S | W UmbralWoodsWest, S Yaksha, E MoonlessBridge, door UmbralWoods_MaskClearing | 10 | 11 `yaksha` to MoonlessBridge |
+| MoonlessBridge | 91 x 35 | a roofed bridge as long as a village, with windows on one side only; one straight bridge over a black strait, bog and mist at its E end | W UmbralWoodsEast, door MoonlessBridge_Stores | 11 | - |
+| YakshaCastle_Hall | 15 x 14 | a gate hall with the colours of YAKSHA hung from its beams, a statue at either hand | door YakshaCastle_Court, door Yaksha | 10 | - |
+| YakshaCastle_Court | 30 x 24 | lamps of which only the true ones throw a shadow; a black garden with stepping stones that branch, three dead trees | door YakshaCastle_Field, door YakshaCastle_Hall | 10 | - |
+| YakshaCastle_Field | 30 x 30 | a barred cell full of presents; dark flagstones between black pools, a cell in the NW, dead trees | door YakshaCastle_Lord, door YakshaCastle_Court | 10 | - |
+| YakshaCastle_Lord | 15 x 12 | no seat at all, only a mask on a stand where a lord should be | door YakshaCastle_Field | 10 | - |
+| Yaksha_Lodge | 15 x 10 | beds in alcoves, and a bell that rings when one is well | door Yaksha | 10 | - |
+| Yaksha_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Yaksha | 10 | - |
+| Yaksha_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Yaksha | 10 | - |
+| Yaksha_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Yaksha | 10 | - |
+| Yaksha_MaskHouse | 11 x 9 | fox masks from floor to ceiling, and one of them blinks | door Yaksha | 10 | - |
+| Yaksha_UndergroundMine | 24 x 15 | an ore cart with a cushion in it | door YakshaCave_1F, door Yaksha | 10 | - |
+| YakshaCave_1F | 30 x 25 | three lamps that stay lit once somebody has lit them | door YakshaCave_B1F, door Yaksha_UndergroundMine | 10 | - |
+| YakshaCave_B1F | 30 x 25 | a sign with the lower half bitten off | door YakshaCave_1F | 10 | - |
+| YakshaFloatingRock | 30 x 30 | one dead tree on each slab, and stars under them as well as over; six slabs in two rows under the stars, the last one apart | door Yaksha | 11 | - |
+| SouthsandMiddle_Lighthouse1F | 9 x 9 | a keeper who plays draughts against himself and loses | door SouthsandMiddle_Lighthouse2F, door SouthsandMiddle | 10 | - |
+| SouthsandMiddle_Lighthouse2F | 9 x 9 | a log of ships in which nothing has come for nine years | door SouthsandMiddle_Lighthouse3F, door SouthsandMiddle_Lighthouse1F | 10 | - |
+| SouthsandMiddle_Lighthouse3F | 9 x 9 | a great lens with a cold lamp in it | door SouthsandMiddle_Lighthouse2F | 10 | - |
+| UmbralWoods_MaskClearing | 15 x 12 | a mask on every trunk, and every one looks at the same spot; one clearing, seven trunks round it | door UmbralWoodsEast | 10 | - |
+| MoonlessBridge_Stores | 30 x 10 | the names of the builders cut in the beams | door MoonlessBridge | 11 | - |
 
 ### Choices that are the owner's
 

@@ -1,0 +1,62 @@
+{
+ "name": "RanseiSouthsandMiddle_Lighthouse2F",
+ "about": "the log of ships, in which nothing has come for nine years",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInNight",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "stair down",
+   "x": 6,
+   "y": 2,
+   "name": "down"
+  },
+  {
+   "what": "stair up",
+   "x": 1,
+   "y": 2,
+   "name": "up"
+  },
+  {
+   "what": "low table",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "bookcase with things",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "barrels",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
