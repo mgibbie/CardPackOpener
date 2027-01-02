@@ -109,3 +109,4 @@ for (const e of COME) {
 }
 A(!odd.length, 'nothing went wrong on the way', odd.slice(0, 4));
 console.log(`paldea_legends: ${count.pass} passed, ${count.fail} failed`);
+process.exit(count.fail ? 1 : 0);
