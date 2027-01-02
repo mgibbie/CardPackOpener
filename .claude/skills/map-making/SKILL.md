@@ -168,7 +168,13 @@ Smaller ones, all made more than once:
 - **A person on the one tile a later scene needs**, such as before a captain or in a neck one tile wide. Walk the map with the people as walls.
 - **A plain boulder on bare rock** brings its square of lawn. Take the one `on rock`, or the letter `o`.
 - **A small thing on the worn rim of sand or paving** brings a square of lawn, if its tile was never drawn over that rim. Run
-  `tools/regions/PALDEA/ground/kit/feet_on.py --check`: it lists them, and its list makes the tile builder draw them (731 in Paldea).
+  `tools/regions/<REGION>/ground/kit/feet_on.py --check`: it lists them, and its list makes the tile builder draw them (731 in Paldea).
+  New tiles shift the numbers of the whole set: **lay every map of that set again**, or its doors stand on other tiles.
+- **A house on a road or a plaza** brings its strip of lawn along. Give it a yard one tile wide, and sand or paving round a great building's roofs too.
+  Keep the map's outermost row as it was, or the neighbour no longer matches it.
+- **A border shut with large boulders.** One can walk behind the top half of a 2 x 2 boulder: only its foot is solid. Close the last gap with small ones.
+- **A map drawn before its neighbour.** Its border is a guess. Once the neighbour exists, compare both sides, water and road as well as walls, and draw the older one again.
+- **A waterfall whose foot stands on rock.** Its columns lead into water below, or whoever comes down it is stuck there.
 - **Lawn against the shallow sea**, or a strip of sand one tile wide between them: both give a ruled line. Two tiles of sand everywhere.
 - **Light from above over water or rock, or right beside water**, cuts a straight edge. Keep one tile of plain floor round it.
 - **A person the game has no picture of.** GUITARIST, SCHOOL_KID_F, PSYCHIC_F and PARASOL_LADY exist only as SINNOH_..; an invisible person still blocks the way.

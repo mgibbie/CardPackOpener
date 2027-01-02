@@ -51,6 +51,10 @@ itself: a field that a hundred creatures cross may be calmer than a route, if it
   never near each other. On a grid they are a pattern; one a pixel they are static.
 - **For a tile that repeats**: clusters cross its edge and come back on the other side; weight is even, so no corner calls; 2 to 4 variants,
   and at most one of them has something you would notice. `python tools/pixel_art.py repeat <out.png> <tile.png> [variants]` lays them mixed.
+- **One set of drawings, many looks**: seventeen towns of Ransei share their houses and keeps. What tells them apart is the palette of ground and roof, one thing
+  that only this town has, and what hangs on the houses. Look at all of them side by side: two that could be swapped need another ground colour.
+- **Things that move** (`tools/mapkit/moving.py`): look at the film strip before believing the table. Seen there and mended: a post that swayed with its ribbons (leave its
+  colours out), a gleam aslant that broke into teeth on a tall crystal (run it across), a lamp that flashed plain white (let a light pass over it instead of lifting every shade).
 - Two busy textures never touch. Busy path, calm lawn, or the other way.
 
 ## Backgrounds

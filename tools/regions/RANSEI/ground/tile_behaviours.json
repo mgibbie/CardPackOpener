@@ -157,7 +157,7 @@
   "emerald secondary gTileset_RanseiValora": {"tiles":494,"0x02":"3-4 50-51","0x10":"30-49","0x21":"106-127","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"238 265 282 300"},
   "emerald secondary gTileset_RanseiValoraField": {"tiles":512,"0x02":"3-4 30-31","0x21":"46-67","0x65":"279-281","0x69":"207 249 330"},
   "emerald secondary gTileset_RanseiValoraPark": {"tiles":402,"0x02":"3-4 30-31","0x21":"80-101","0x38":"64-65","0x39":"62-63","0x3B":"57-61"},
-  "emerald secondary gTileset_RanseiViolight": {"tiles":497,"0x02":"3-4 50-51","0x10":"30-49","0x21":"66-87","0x69":"168 195 245 262 274 334 348 390 421 435 477"},
+  "emerald secondary gTileset_RanseiViolight": {"tiles":490,"0x02":"3-4 50-51","0x10":"30-49","0x21":"66-87","0x69":"168 195 245 262 274 334 348 390 421 435 477"},
   "emerald secondary gTileset_RanseiViolightField": {"tiles":467,"0x02":"3-4 50-51","0x10":"30-49","0x21":"66-87","0x65":"257-259","0x69":"184 225"},
   "emerald secondary gTileset_RanseiViperia": {"tiles":511,"0x02":"3-4 50-51","0x10":"30-49","0x21":"106-127","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"235 260 280 333 342 372 416 460 504"},
   "emerald secondary gTileset_RanseiViperiaField": {"tiles":385,"0x02":"3-4 50-51","0x10":"30-49","0x21":"66-87","0x65":"267-269","0x69":"195 235"},
@@ -166,7 +166,7 @@
   "emerald secondary gTileset_RanseiWhiteShrine": {"tiles":215,"0x65":"93-95","0x69":"100 106"},
   "emerald secondary gTileset_RanseiWindmillRoad": {"tiles":508,"0x02":"3-4 30-31","0x21":"80-101","0x38":"64-65","0x39":"62-63","0x3B":"57-61","0x69":"161 258 336 414 492"},
   "emerald secondary gTileset_RanseiWrestlersMeadow": {"tiles":363,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
-  "emerald secondary gTileset_RanseiYaksha": {"tiles":496,"0x02":"3-4 50-51","0x10":"30-49","0x21":"106-127","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"213 230 276 294 319 378 437"},
+  "emerald secondary gTileset_RanseiYaksha": {"tiles":495,"0x02":"3-4 50-51","0x10":"30-49","0x21":"106-127","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"213 230 276 294 319 378 437"},
   "emerald secondary gTileset_RanseiYakshaField": {"tiles":351,"0x02":"3-4 50-51","0x10":"30-49","0x21":"66-87","0x65":"262-264","0x69":"189 230"}
  }
 }

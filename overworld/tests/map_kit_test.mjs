@@ -117,7 +117,7 @@ for (const game of [...Object.keys(PREFIX), 'emerald_building', 'sinnoh_building
 }
 
 // ---------- the sheets' tables ----------
-const RULES = new Set(['name', 'solid', 'level', 'on', 'like', 'more', 'also', 'fill', 'blob', 'inner', 'thin', 'joins', 'against', 'rock', 'ledge', 'ends', 'corners', 'holds', 'over', 'top', 'below',
+const RULES = new Set(['name', 'solid', 'level', 'on', 'like', 'more', 'also', 'fill', 'blob', 'inner', 'thin', 'joins', 'runs on', 'against', 'rock', 'ledge', 'ends', 'corners', 'holds', 'over', 'top', 'below',
 	'coast', 'pair', 'trees', 'narrow', 'mask', 'carpet', 'loose', 'rare', 'strict', 'edges', 'stands', 'mist']);
 const DRAWN = ['fill', 'blob', 'rock', 'trees', 'narrow', 'mask', 'pair', 'thin', 'more', 'like', 'carpet'];
 const rect = (rows, ok) => Array.isArray(rows) && rows.length > 0 && rows.every(r => Array.isArray(r) && r.length === rows[0].length && r.every(ok));

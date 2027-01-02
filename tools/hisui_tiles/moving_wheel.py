@@ -1,7 +1,7 @@
 """The water wheel of JUBILIFE VILLAGE goes round. Run it after the kit, which cannot do this:
 
   python -B -m tools.mapkit.moving HISUI --data <tilesets> --out <folder>
-  python -B tools/hisui_tiles/moving_wheel.py --data <tilesets> --out <folder>
+  python -B tools/hisui_tiles/moving_wheel.py --data <tilesets> --out <folder>      (--region RANSEI: the same wheel at Aurora)
 
 The wheel is drawn from mirrored quarters, so one picture a tile would turn its sides against each other. But the copies of a
 tile always stand in different quarters of their blocks, and a film may hold a picture for each quarter ("places", see
@@ -19,8 +19,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 from tools.mapkit import moving as kit  # noqa: E402
 
-SET, THING, NAME = 'gTileset_HisuiVillage', 'water wheel', 'wheel'
+SETS, THING, NAME = {'HISUI': 'gTileset_HisuiVillage', 'RANSEI': 'gTileset_RanseiAurora'}, 'water wheel', 'wheel'
 DARK, PADDLE, WOOD = 0x2a2830, 0x6a4832, 0x966c4a
+LINES = {'RANSEI': 0x302428}           # the outline's colour where a region has its own
 TURNS, MS = 12, 133.936               # an eighth of the way round in 1.6 seconds
 SPOKES, PADDLES = 8, 16
 HUB, INNER, RING, RIM = 3.7, 11.9, 13.9, 19.6     # from the middle: hub, spokes, inner ring, paddles, rim
@@ -48,8 +49,11 @@ def main(argv=None):
     ap.add_argument('--data', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--tree', default=ROOT)
+    ap.add_argument('--region', default='HISUI', choices=list(SETS))
     a = ap.parse_args(argv)
-    sheet = next(d for d in kit.sheets_of(a.tree, 'HISUI').values() if d['set'] == SET)
+    global DARK
+    DARK = LINES.get(a.region, DARK)
+    sheet = next(d for d in kit.sheets_of(a.tree, a.region).values() if d['set'] == SETS[a.region])
     pair = kit.Pair(sheet, [a.data])
     layers = kit.Scene(pair, sheet['things'][THING]['ids']).layers
     still = np.full_like(layers[1][0], kit.EMPTY)

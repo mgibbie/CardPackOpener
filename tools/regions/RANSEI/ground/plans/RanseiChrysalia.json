@@ -81,9 +81,9 @@
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT........ffff......................TTTT",
-  "TT........fff.......................TTTT",
-  "TT........fffff.....................TTTT",
+  "TT........ffff.b..bb....bbbbb.......TTTT",
+  "TT........fff..b..bb....bbbbb.......TTTT",
+  "TT........fffffbbbbbbbbbbbbbb.......TTTT",
   "TT...........bbbbbbbbbbbbbbbb.......TTTT",
   "TT...........bbbbbbbbbbbbbbbb.....fff.TT",
   "TT..dd.......bbbbbbbbbbbbbbbb.....ffffTT",

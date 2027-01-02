@@ -1900,6 +1900,10 @@ PokéWiki has it otherwise: at level 2 DRATINI.
 
 ## 4. The routes [all INV]
 
+**As drawn** (owner, 2027-01-02: the roads between the cities are about twice as long as the other regions' average): each road is two or three maps, and **1c has the true names and sizes**.
+What stands below is the plan they were drawn from: its order of sights holds, its sizes and columns do not. Checked by `node overworld/tests/ransei_ground_test.mjs`;
+what the ground still asks of the engine is in `ENGINE_NEEDS.md` beside the tile data.
+
 The source has only bridges, passes and faint lines on a painted map. "On the map" says what is drawn there [S]. The names, ground plans, where trainers stand, wild
 lists and items are ours. Each wild list is made from what the source has in the wild places of the kingdoms on either side, so a kind is met near where it belongs.
 

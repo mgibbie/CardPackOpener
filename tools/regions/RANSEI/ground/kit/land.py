@@ -306,6 +306,12 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                 road = [(u, v) for u, v in side if M.cells(u, v) and M.g[v][u] == 'd']          # a road beside it gives way along the whole side or not at all, and stays two wide
                 if len(road) == len(side) and all(M.cells(u + dx * k, v + dy * k) and M.g[v + dy * k][u + dx * k] == 'd' for u, v in road for k in (1, 2)):
                     for u, v in road: M.g[v][u] = '.'
+    for q in s:               # and a keep stands on sand: what of its court is lawn gets sand beside its roofs
+        if q['what'] == 'castle' and 'x' in q:
+            w, h, _ = big['castle']
+            for v in range(q['y'] - 1, q['y'] + h):
+                for u in range(q['x'] - 1, q['x'] + w + 1):
+                    if 0 < u < M.w - 1 and 0 < v < M.h - 1 and M.g[v][u] in '.,f': M.g[v][u] = 'b'
     cover, flat = set(), set()
     for q in list(s):         # what stands in the open sea stands in nothing else: not in shallows, not in the deep
         if 'reef in the surf' in q['what'] or 'needle of rock in the sea' in q['what']:

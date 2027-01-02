@@ -97,8 +97,8 @@
  "marks": {"lodge": [16, 28], "fly-landing": [16, 28]},
  "areas": {"choke-avia-mountain": [30, 7, 30, 7]},
  "plan": [
-  "OOOOOOOOOOOOOOOOO..ddd...OOOOOOOOOOOOOOO",
-  "OOOOOOOOOOOOOOO....ddd..........OOOOOOOO",
+  "OOOOOOOOOOOOOOOOO..dddbbbOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOO....dddbbbbbbbbbbOOOOOOOO",
   "OOOOOOOOOOOOOO.....ddbbbbbbbbbbb.OOOOOOO",
   "OO.......OOOOO.....ddbbbbbbbbbbb.OOO....",
   "O.........OOOO.....ddbbbbbbbbbbb.OO.....",
