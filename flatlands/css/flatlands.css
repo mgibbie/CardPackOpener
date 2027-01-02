@@ -48,7 +48,7 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 .fl-tb-prev { right: 110px; bottom: 84px; width: 48px; height: 44px; }
 .fl-tb-next { right: 54px; bottom: 96px; width: 48px; height: 44px; }
 .fl-tb-heal { right: 0; bottom: 100px; width: 46px; height: 44px; color: #ff8a8a; }
-.fl-tb-hook { right: 160px; bottom: 30px; width: 44px; height: 44px; }
+.fl-tb-hook { right: 150px; bottom: 30px; width: 44px; height: 44px; }
 /* (the site's own gear, the Games switcher, is in the corner: this sits beside it) */
 #fl-menu-btn { right: calc(max(10px, env(safe-area-inset-right)) + 52px); top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; font-size: 13px; letter-spacing: 1px; }
 
@@ -110,6 +110,7 @@ body { --corner: 48px; }
 body:has(#tb-bell) { --corner: 93px; }
 body.fl-touch-on #fl-menu-btn { right: calc(max(10px, env(safe-area-inset-right)) + var(--corner) + 4px); }
 body.fl-touch-on #fl-pack-btn { right: calc(max(10px, env(safe-area-inset-right)) + var(--corner) + 56px); }
+:is(.fl-up, .fl-side) .fl-tb-hook { right: 160px; }   /* (clear of Use) */
 body.fl-up #fl-view { align-items: flex-start; padding-top: max(56px, calc(env(safe-area-inset-top) + 50px)); }
 body.fl-up .fl-overlay { padding-top: max(58px, calc(env(safe-area-inset-top) + 50px)); }
 body.fl-side .fl-overlay { padding: 8px calc(max(10px, env(safe-area-inset-right)) + var(--corner)) 8px max(10px, env(safe-area-inset-left)); }
