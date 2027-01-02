@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_BLOOM_BAY","spots":{"center":[39,36],"light":[45,9],"gorge-sign":[27,52],"light-sign":[50,15],"camp-sign":[4,24],"cross-sign":[31,25]},"doors":{},"areas":{"choke-dondozo-bay-north":[18,0,20,0]},"edges":{"south":{"from":22,"to":24},"east":{"from":6,"to":11},"west":{"from":18,"to":23},"north":{"from":18,"to":20}}}

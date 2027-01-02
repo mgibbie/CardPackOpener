@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_MESAGOZA_STAIR","spots":{"recruits":[24,29],"penny":[25,30],"tunnel-sign":[9,8]},"doors":{"league-tunnel":{"at":[[6,6]],"from":"up"}},"areas":{},"edges":{"south":{"from":22,"to":27},"north":{"from":21,"to":28}}}

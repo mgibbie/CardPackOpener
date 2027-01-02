@@ -1,0 +1,112 @@
+{
+ "name": "PaldeaLeague_Hall",
+ "about": "the hall of the LEAGUE: a ball of gold in a lilac floor, a desk, two doors",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInLeague",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".......mmm.......",
+  ".......mmm.......",
+  ".......mmm.......",
+  ".......mmm......."
+ ],
+ "stamps": [
+  {
+   "what": "door",
+   "x": 3,
+   "y": 0,
+   "name": "interview-door"
+  },
+  {
+   "what": "door",
+   "x": 12,
+   "y": 0,
+   "name": "battle-door"
+  },
+  {
+   "what": "counter",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "what": "gold BALL in the floor",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "window to the hills",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "pillar",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "pillar",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "what": "sofa",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "what": "sofa",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "what": "standing lamp",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "standing lamp",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "what": "wide mat",
+   "x": 7,
+   "y": 11,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "rika": [
+   8,
+   3
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "name": "PaldeaSeaclass",
+ "about": "a classroom of the BLUEBERRY ACADEMY: a board, rows of desks, squid at the window",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInBlueberry",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 7,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "green board",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "school desk",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "school desk",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "school desk",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "school desk",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "what": "school desk",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "school desk",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "what": "school desk",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "school desk",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 9
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

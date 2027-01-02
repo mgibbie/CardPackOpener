@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_AREA_TWO_ORCHARD","spots":{"view":[44,13],"bridge-sign":[9,18],"orchard-sign":[15,3]},"doors":{},"areas":{"choke-katy":[2,20,2,22]},"edges":{"east":{"from":20,"to":25},"north":{"from":17,"to":20},"west":{"from":20,"to":22}}}

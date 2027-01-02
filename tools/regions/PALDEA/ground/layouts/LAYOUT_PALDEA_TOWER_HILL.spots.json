@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_TOWER_HILL","spots":{"center":[28,43],"tower":[9,18],"cross-sign":[25,23],"wood-sign":[21,55],"ledge-sign":[18,4],"hill-sign":[13,33]},"doors":{},"areas":{},"edges":{"south":{"from":16,"to":18},"north":{"from":11,"to":16},"east":{"from":24,"to":29}}}

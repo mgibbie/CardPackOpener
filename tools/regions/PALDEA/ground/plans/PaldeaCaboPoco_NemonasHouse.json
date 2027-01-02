@@ -1,0 +1,205 @@
+{
+ "name": "PaldeaCaboPoco_NemonasHouse",
+ "about": "the hall of the villa: a stair for a queen with a rope across it, forty empty BALLs under glass, a long sofa",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInVilla",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "........................",
+  "........................",
+  "..........mmmm..........",
+  "..........mmmm..........",
+  "..........mmmm..........",
+  "..mmmmmm..mmmm..mmmmmm..",
+  "..mmmmmm..mmmm..mmmmmm..",
+  "..mmmmmm..mmmm..mmmmmm..",
+  "..mmmmmm..mmmm..mmmmmm..",
+  "..mmmmmm..mmmm..mmmmmm..",
+  "..........mmmm..........",
+  "..........mmmm..........",
+  "..........mmmm..........",
+  "........................"
+ ],
+ "stamps": [
+  {
+   "what": "grand stairs",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "red rope",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "red rope",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "red rope",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "what": "window to the sea",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "picture of the sea",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "window to the sea",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "window to the sea",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "what": "case of BALLs on carpet",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "sofa on carpet",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "what": "sofa on carpet",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "what": "round table on carpet",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "what": "standing lamp",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "what": "standing lamp",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "what": "standing lamp",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "standing lamp",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "what": "plant",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "what": "plant",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "what": "chair on carpet",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "what": "chair on carpet",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "what": "mat",
+   "x": 11,
+   "y": 15,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 5,
+   "y": 7,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 17,
+   "y": 4,
+   "who": "WOMAN_3",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "nemona": [
+   12,
+   6
+  ],
+  "steward": [
+   5,
+   7
+  ],
+  "ball-case": [
+   5,
+   10
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "name": "PaldeaCascarrafa_Basin",
+ "about": "the basin behind the GYM of CASCARRAFA: a floor of white blocks with water on three sides",
+ "kind": "town",
+ "sheet": ["hoenn", "PaldeaCascarrafa"],
+ "stamps": [
+  {"what": "picture of blue tiles", "x": 10, "y": 9},
+  {"what": "blue banner", "x": 7, "y": 5},
+  {"what": "blue banner", "x": 16, "y": 5},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"},
+  {"what": "sign", "x": 8, "y": 15},
+  {"what": "bench", "x": 14, "y": 15},
+  {"what": "lamp", "x": 7, "y": 12},
+  {"what": "lamp", "x": 16, "y": 12},
+  {"what": "flower pot", "x": 9, "y": 18},
+  {"what": "flower pot", "x": 14, "y": 18},
+  {"what": "lily pads", "x": 2, "y": 8},
+  {"what": "lily pads", "x": 21, "y": 12}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 11, "y": 6, "who": "FAT_MAN", "faces": "down"},
+  {"x": 8, "y": 11, "who": "FISHERMAN", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 8, "y": 15, "name": "rules"}
+ ],
+ "marks": {"middle": [11, 10]},
+ "plan": [
+  "pppppppppppppppppppppppp",
+  "pppppppppppppppppppppppp",
+  "pppppppppppppppppppppppp",
+  "pppppppppppppppppppppppp",
+  "pppppBBBBBBBBBBBBBBppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "pppppB############Bppppp",
+  "########################",
+  "########################",
+  "########################"
+ ]
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_VALLEY","spots":{"cramorant-view":[33,29],"spring":[13,21],"lakes-sign":[40,16],"ruins-sign":[41,34],"valley-sign":[48,56]},"doors":{},"areas":{"choke-katy-south":[1,31,1,33]},"edges":{"south":{"from":45,"to":47},"north":{"from":32,"to":35},"east":{"from":14,"to":19},"east-2":{"from":41,"to":46},"west":{"from":31,"to":33}}}

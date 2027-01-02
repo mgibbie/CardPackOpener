@@ -1,0 +1,115 @@
+{
+ "name": "PaldeaLosPlatos_StudyHouse",
+ "about": "a study: maps of the crater on the wall, a telescope at the window, heaps of books",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWW",
+  "WWWWWWWWWWWW",
+  "............",
+  "............",
+  "............",
+  "...mmmmmm...",
+  "...mmmmmm...",
+  "...mmmmmm...",
+  "...mmmmmm...",
+  "............"
+ ],
+ "stamps": [
+  {
+   "what": "map of the crater",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "map of the crater",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "telescope",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "what": "table with books on carpet",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "chair on carpet",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "table with books",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "red bed",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "stool",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "standing lamp",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 3,
+   "y": 2,
+   "who": "SCIENTIST_1",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "scholar": [
+   3,
+   2
+  ]
+ }
+}

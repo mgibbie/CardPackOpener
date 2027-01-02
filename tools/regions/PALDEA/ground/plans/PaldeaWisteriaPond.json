@@ -1,0 +1,39 @@
+{
+ "name": "PaldeaWisteriaPond",
+ "about": "WISTERIA POND: a round pond in a ring of violet trees",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "PaldeaWistful"],
+ "stamps": [
+  {"what": "sign", "x": 14, "y": 6},
+  {"what": "reeds", "x": 9, "y": 14},
+  {"what": "reeds", "x": 15, "y": 11},
+  {"what": "pebbles", "x": 16, "y": 7}
+ ],
+ "exits": [
+  {"side": "up", "from": 10, "to": 12}
+ ],
+ "marks": {"munkidori": [12, 7]},
+ "plan": [
+  "TTTTTTTTTTdddTTTTTTTTTTT",
+  "TTTTTTTTTTdddTTTTTTTTTTT",
+  "TT...PPPP.ddd..PPPP...TT",
+  "TT...PPPP..ddd.PPPP...TT",
+  "TT.........ddd........TT",
+  "TT.PPffff..ddd.....PP.TT",
+  "TT.PP.ffff.........PP.TT",
+  "TT....fff.............TT",
+  "TT.PP.....pppp.....PP.TT",
+  "TT.PP...ppppppppp..PP.TT",
+  "TT......pppppppppp....TT",
+  "TT.PP...pppppppppppPP.TT",
+  "TT.PP...pppppppppppPP.TT",
+  "TT......ppppppppppp...TT",
+  "TT.PP..ppppppppppppPP.TT",
+  "TT.PP..ppppppppppp.PP.TT",
+  "TT....PP.PP.PP.PP.....TT",
+  "TT....PP.PP.PP.PP.....TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

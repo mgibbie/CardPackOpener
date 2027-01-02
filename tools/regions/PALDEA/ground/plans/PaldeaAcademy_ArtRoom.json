@@ -1,0 +1,110 @@
+{
+ "name": "PaldeaAcademy_ArtRoom",
+ "about": "the art room: easels round a chair",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "window to the hills",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "chair on carpet",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "easel",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "easel with a view",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "easel with a view",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "easel",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "table with books",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 8,
+   "y": 8,
+   "who": "GIRL_2",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "hassel": [
+   6,
+   3
+  ]
+ }
+}

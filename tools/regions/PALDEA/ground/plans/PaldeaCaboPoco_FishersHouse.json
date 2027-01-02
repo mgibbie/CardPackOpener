@@ -1,0 +1,94 @@
+{
+ "name": "PaldeaCaboPoco_FishersHouse",
+ "about": "an old fisher's one room: a net hung over the whole wall, half mended",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "....mmmmm..",
+  "....mmmmm..",
+  "....mmmmm..",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "fishing net",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "window to the sea",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "picture of the sea",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "table laid for two on carpet",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "chair on carpet",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "red bed",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "standing lamp",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 6,
+   "y": 2,
+   "who": "OLD_MAN",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "fisher": [
+   6,
+   2
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_CRYSTAL_CAVERN","spots":{"trees":[11,26]},"doors":{"mouth":{"at":[[9,39],[10,39],[11,39]],"from":"down"},"tunnel":{"at":[[51,6]],"from":"up"},"station-four-door":{"at":[[33,22]],"from":"up"}},"areas":{"choke-station4":[51,7,51,7]},"edges":{}}

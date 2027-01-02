@@ -1,0 +1,88 @@
+{
+ "name": "PaldeaMossui_GuestRoom",
+ "about": "the guest room: six beds laid out on straw mats",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInKita",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "paper screen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "paper screen",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "paper screen",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "blue futon",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "red futon",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "red futon",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "paper lamp",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 11,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

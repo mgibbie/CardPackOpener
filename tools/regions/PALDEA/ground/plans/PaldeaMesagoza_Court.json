@@ -1,0 +1,52 @@
+{
+ "name": "PaldeaMesagoza_Court",
+ "about": "the battle court of MESAGOZA: clay under the open sky, a balustrade round it, banners",
+ "kind": "city",
+ "sheet": ["hoenn", "PaldeaMesagoza"],
+ "stamps": [
+  {"what": "battle court", "x": 7, "y": 6},
+  {"what": "lamp", "x": 5, "y": 5},
+  {"what": "lamp", "x": 18, "y": 5},
+  {"what": "red banner", "x": 6, "y": 1},
+  {"what": "red banner", "x": 17, "y": 1},
+  {"what": "blue banner", "x": 9, "y": 1},
+  {"what": "blue banner", "x": 14, "y": 1},
+  {"what": "orange tree in a tub", "x": 9, "y": 15},
+  {"what": "orange tree in a tub", "x": 14, "y": 15},
+  {"what": "bench", "x": 4, "y": 16},
+  {"what": "bench", "x": 18, "y": 16},
+  {"what": "flower pot", "x": 5, "y": 13},
+  {"what": "flower pot", "x": 18, "y": 13},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 3, "y": 9, "who": "SINNOH_SCHOOL_KID_F", "faces": "right"},
+  {"x": 20, "y": 8, "who": "SCHOOL_KID_M", "faces": "left"},
+  {"x": 20, "y": 11, "who": "GIRL_2", "faces": "left"},
+  {"x": 3, "y": 12, "who": "YOUNGSTER", "faces": "right"}
+ ],
+ "marks": {"nemona": [15, 9], "court": [8, 9]},
+ "plan": [
+  "TTTTTT....TTTT....TTTTTT",
+  "TTTTTT....TTTT....TTTTTT",
+  "TT....................TT",
+  "TT.##################.TT",
+  "TT.#BBBBBBBBBBBBBBBB#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#B##############B#.TT",
+  "TT.#BBBBBB####BBBBBB#.TT",
+  "TT.##################.TT",
+  "TT.##################.TT",
+  "TT.......######.......TT",
+  "TTTTTTTT.######.TTTTTTTT",
+  "TTTTTTTT.######.TTTTTTTT"
+ ]
+}

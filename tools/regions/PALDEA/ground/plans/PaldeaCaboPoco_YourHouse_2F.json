@@ -1,0 +1,96 @@
+{
+ "name": "PaldeaCaboPoco_YourHouse_2F",
+ "about": "your room: a bed under a window to the sea, a desk with the telephone",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "window to the sea",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "picture of the sea",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "desk with a telephone",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "what": "window to the sea",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "stairs down",
+   "x": 8,
+   "y": 0,
+   "name": "stairs"
+  },
+  {
+   "what": "picture of flowers",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "bed",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "standing lamp",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "what": "table with books",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "telescope",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "chair on carpet",
+   "x": 4,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "bed": [
+   2,
+   4
+  ],
+  "telephone": [
+   4,
+   3
+  ]
+ }
+}

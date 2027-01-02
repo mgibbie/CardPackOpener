@@ -1,0 +1,82 @@
+{
+ "name": "PaldeaAcademy_Store",
+ "about": "the school store",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "table with books",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "keeper": [
+   2,
+   3
+  ]
+ }
+}

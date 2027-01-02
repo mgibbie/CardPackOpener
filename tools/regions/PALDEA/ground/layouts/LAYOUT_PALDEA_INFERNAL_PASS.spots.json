@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_INFERNAL_PASS","spots":{"sign":[8,46]},"doors":{},"areas":{"choke-okidogi-pass":[34,0,36,0]},"edges":{"west":{"from":46,"to":48},"north":{"from":4,"to":6},"north-2":{"from":34,"to":36},"east":{"from":20,"to":25},"south":{"from":32,"to":37}}}

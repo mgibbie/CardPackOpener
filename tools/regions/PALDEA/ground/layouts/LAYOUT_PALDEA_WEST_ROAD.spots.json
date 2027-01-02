@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_WEST_ROAD","spots":{"center":[30,11],"road-end":[53,12],"center-sign":[34,9],"cavern-sign":[49,9],"coast-sign":[11,9]},"doors":{"cavern-north":{"at":[[46,7]],"from":"up"}},"areas":{"choke-quaking":[46,8,46,8]},"edges":{"north":{"from":13,"to":18},"west":{"from":9,"to":14}}}

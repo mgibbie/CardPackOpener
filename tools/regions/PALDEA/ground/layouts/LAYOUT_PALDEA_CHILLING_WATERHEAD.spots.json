@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_CHILLING_WATERHEAD","spots":{"fall":[25,18]},"doors":{"south":{"at":[[20,49],[21,49],[22,49]],"from":"down"},"east":{"at":[[42,49],[43,49],[44,49]],"from":"down"},"north":{"at":[[23,9]],"from":"up"},"gorge":{"at":[[44,11]],"from":"up"},"deep":{"at":[[12,12]],"from":"up"}},"areas":{},"edges":{}}

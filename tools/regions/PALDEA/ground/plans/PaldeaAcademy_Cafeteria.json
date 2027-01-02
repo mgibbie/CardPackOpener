@@ -1,0 +1,152 @@
+{
+ "name": "PaldeaAcademy_Cafeteria",
+ "about": "the cafeteria: round tables, a kitchen, the board of meals",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "kitchen",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "board with the meals",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "counter",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "round table",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "round table",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "what": "round table",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "round table",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "chair",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "chair",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "chair",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "what": "chair",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "what": "chair",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "chair",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "chair",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "what": "chair",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 10,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 3,
+   "y": 3,
+   "who": "WOMAN_3",
+   "faces": "down"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "who": "SCHOOL_KID_M",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "arven": [
+   6,
+   7
+  ]
+ }
+}

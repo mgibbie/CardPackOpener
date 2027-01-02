@@ -70,6 +70,9 @@ itself: a field that a hundred creatures cross may be calmer than a route, if it
   single slanting seam; many little teeth look like dripping paint.
 - Look at it with the boxes on. What lies under a box all the time is not worth drawing; the landmark goes where there is a view.
 - **If it scrolls**: 3 to 5 calm layers, each joined left to right, moving whole art pixels, the nearer the faster.
+- **If a tile of it moves** (crystals, banners, fountains): tiles used twice or mirrored move twice or mirrored too. A slanted gleam breaks into teeth on
+  a tall thing that repeats its tiles downward, so send it straight across; on a mirrored thing move only the small lights. A cloth beside its pole lifts at the hem, for swung
+  aside it thickens the pole. Look at every film as a strip before it goes in.
 
 ## Effects
 - **Biggest almost at once.** A hit: a solid pop (33 ms), all spikes out (50 ms), hollow (50 ms), loose pieces flying (67 ms), chips (83 ms).

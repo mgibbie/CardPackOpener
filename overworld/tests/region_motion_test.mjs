@@ -61,6 +61,11 @@ const FOUND = {
 		[/_village$/, /^water wheel/, /^wheel$/, 'the water wheel in the river (moving_wheel.py, after the table)'],
 		[/_(heartwood|fieldshore)$/, /^fire ore/, /^ore$/, 'the ores, whose lights sparkle and whose stone keeps still', 3.5],
 	],
+	PALDEA: [
+		[/_teraplaza$/, /^TERA CORE/, /^sparks$/, 'the TERA CORE, whose mirrored halves broke into squares when a gleam went over them'],
+		[/_(chargestone|zerocave|zerodeep)$/, /^great crystals/, /^crystal$/, 'the great crystals, whose gleam broke into teeth'],
+		[/_mossui$/, /^paper lantern/, /^lantern$/, 'the paper lantern, which hung still'],
+	],
 };
 const tilesOf = v => typeof v === 'number' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(tilesOf) : [];
 

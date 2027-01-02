@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_AREA_ZERO_MIDDLE","spots":{"lake":[35,20]},"doors":{"station-two-door":{"at":[[39,11]],"from":"up"}},"areas":{"choke-station2":[46,15,46,17]},"edges":{"south":{"from":12,"to":14},"east":{"from":15,"to":17}}}

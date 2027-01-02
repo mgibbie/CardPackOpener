@@ -1,0 +1,87 @@
+{
+ "name": "PaldeaAcademy_NurseOffice",
+ "about": "the room of the nurse: two white beds",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "....mmm....",
+  "....mmm....",
+  "....mmm....",
+  "....mmm....",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "bed of the nurse",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "bed of the nurse",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "window to the hills",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "desk with papers",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "round table",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "chair",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "standing lamp",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "miriam": [
+   8,
+   4
+  ]
+ }
+}

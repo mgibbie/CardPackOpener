@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_COASTAL_SOUTH","spots":{"classroom":[71,16]},"doors":{"labyrinth":{"at":[[65,12]],"from":"up"}},"areas":{"choke-lacey2":[0,12,0,14]},"edges":{"north":{"from":30,"to":35},"west":{"from":12,"to":14},"south":{"from":50,"to":52}}}

@@ -1,0 +1,35 @@
+{
+"set": "gTileset_PaldeaInVilla",
+"game": "emerald",
+"notes": "NEMONA's villa: white slabs, dark panels, a red carpet",
+"primary": "gTileset_Building",
+"border": [[1, 1], [1, 1]],
+"letters": {
+  "W": {"name": "light wall, 2 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  ".": {"name": "slabs", "edges": true, "joins": "m", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "i": {"name": "half a wall, seen from above, 1 wide; begin it in the first row of the back wall", "solid": true, "fill": [517]},
+  "j": {"name": "its end, 2 rows, right under i", "solid": true, "blob": [518, 518, 518, 519, 519, 519, 519, 519, 519], "thin": {"v": [518, 519, 519], "h": [519, 519, 519], "one": 519}},
+  "m": {"name": "carpet", "blob": [520, 521, 522, 523, 524, 525, 526, 527, 528], "inner": {"tl": 529, "tr": 530, "bl": 531, "br": 532}, "thin": {"h": [533, 534, 535], "v": [536, 537, 538], "one": 539}, "joins": ""}
+},
+"things": {
+  "window to the sea": {"ids": [[540, 541], [542, 543]], "solid": [[1, 1], [1, 1]]},
+  "picture of the sea": {"ids": [[544], [545]], "solid": [[1], [1]]},
+  "picture of flowers": {"ids": [[546], [547]], "solid": [[1], [1]]},
+  "bookcase": {"ids": [[548, 549], [550, 551], [552, 553]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "sofa": {"ids": [[554, 555, 556], [557, 558, 559]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "sofa on carpet": {"ids": [[560, 561, 562], [563, 564, 565]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "round table": {"ids": [[566, 567], [568, 569]], "solid": [[1, 1], [1, 1]]},
+  "round table on carpet": {"ids": [[570, 571], [572, 573]], "solid": [[1, 1], [1, 1]]},
+  "chair": {"ids": [[574]], "solid": [[1]]},
+  "chair on carpet": {"ids": [[575]], "solid": [[1]]},
+  "case of BALLs": {"ids": [[576, 577, 578, 579], [580, 581, 582, 583]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "case of BALLs on carpet": {"ids": [[584, 585, 586, 587], [588, 589, 590, 591]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "red rope": {"ids": [[592, 593]], "solid": [[1, 1]]},
+  "grand stairs": {"ids": [[594, 595, 596, 597, 598, 599], [600, 601, 602, 603, 604, 605], [606, 607, 608, 608, 609, 610]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "standing lamp": {"ids": [[611], [612]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "plant": {"ids": [[613], [614]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "desk with papers": {"ids": [[615, 616, 617], [618, 619, 620]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "mat": {"ids": [[621, 622]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[621, 623, 622]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]}
+}
+}

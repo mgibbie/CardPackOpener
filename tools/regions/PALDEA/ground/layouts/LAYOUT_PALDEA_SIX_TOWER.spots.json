@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_SIX_TOWER","spots":{"tower":[22,27],"tower-sign":[38,29],"town-sign":[4,33]},"doors":{"cavern-top":{"at":[[43,12]],"from":"up"}},"areas":{},"edges":{"east":{"from":32,"to":36},"west":{"from":26,"to":31}}}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_LIGHTHOUSE_HILL","spots":{"arven":[17,2],"arven-door":[27,15],"tower-ladder":[28,15],"valley-sign":[18,2]},"doors":{"lighthouse-door":{"at":[[26,14]],"from":"up"},"grotto-top":{"at":[[6,15]],"from":"up"}},"areas":{"choke-arven1":[15,1,17,1],"choke-nemona6":[26,15,26,15]},"edges":{"south":{"from":14,"to":16},"north":{"from":15,"to":17}}}

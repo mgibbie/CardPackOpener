@@ -1,0 +1,58 @@
+{
+ "name": "PaldeaPortoMarinada_Auction",
+ "about": "the auction: a stone floor, stalls of fish on both sides, benches before the block",
+ "kind": "town",
+ "sheet": ["hoenn", "PaldeaMarinada"],
+ "stamps": [
+  {"what": "fish stall", "x": 4, "y": 7},
+  {"what": "fish stall", "x": 4, "y": 11},
+  {"what": "fish stall", "x": 17, "y": 7},
+  {"what": "fish stall", "x": 17, "y": 11},
+  {"what": "boxes of fish", "x": 7, "y": 3},
+  {"what": "boxes of fish", "x": 15, "y": 3},
+  {"what": "bench", "x": 10, "y": 8},
+  {"what": "bench", "x": 12, "y": 8},
+  {"what": "bench", "x": 10, "y": 10},
+  {"what": "bench", "x": 12, "y": 10},
+  {"what": "lamp", "x": 5, "y": 3},
+  {"what": "lamp", "x": 18, "y": 3},
+  {"what": "sign", "x": 13, "y": 4},
+  {"what": "boxes of fish", "x": 4, "y": 15},
+  {"what": "net", "x": 16, "y": 15},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 11, "y": 4, "who": "GENTLEMAN", "faces": "down"},
+  {"x": 9, "y": 9, "who": "FAT_MAN", "faces": "right"},
+  {"x": 14, "y": 9, "who": "BEAUTY", "faces": "left"},
+  {"x": 8, "y": 8, "who": "OLD_WOMAN", "faces": "left"},
+  {"x": 16, "y": 12, "who": "SAILOR", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 13, "y": 4, "name": "board"}
+ ],
+ "marks": {"block": [11, 6]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTBBBBBBBBBBBBBBBBBBBBTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT",
+  "TTB##################BTT"
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "name": "PaldeaBlueberry_Cafeteria",
+ "about": "the cafeteria: a kitchen behind a counter, six round tables",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInBlueberry",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWW",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  "....................."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 10,
+   "y": 14,
+   "name": "mat"
+  },
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "round window to the sea",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "round window to the sea",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "round table",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "chair",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "chair",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "round table",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "what": "chair",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "what": "chair",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "what": "round table",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "chair",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "chair",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "round table",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "what": "chair",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "what": "chair",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "what": "round table",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "what": "chair",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "what": "chair",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "what": "round table",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "what": "chair",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "what": "chair",
+   "x": 17,
+   "y": 10
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

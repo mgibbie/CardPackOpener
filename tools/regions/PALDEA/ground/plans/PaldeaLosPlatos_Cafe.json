@@ -1,0 +1,146 @@
+{
+ "name": "PaldeaLosPlatos_Cafe",
+ "about": "the cafe of LOS PLATOS: a long counter, a coffee machine like an engine, round tables",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".......mmmmm.",
+  ".......mmmmm.",
+  ".......mmmmm.",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "coffee engine",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "board with the meals",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "picture of the sea",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "counter",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "round table",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "stool",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "round table",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "stool",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "round table on carpet",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "chair on carpet",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "chair on carpet",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "round table",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "what": "stool",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 2,
+   "y": 3,
+   "who": "WOMAN_4",
+   "faces": "down"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "who": "OLD_MAN",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "keeper": [
+   2,
+   3
+  ]
+ }
+}

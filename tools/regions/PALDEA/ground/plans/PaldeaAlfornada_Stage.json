@@ -1,0 +1,49 @@
+{
+ "name": "PaldeaAlfornada_Stage",
+ "about": "the white floor behind the GYM, where one learns to show what one feels",
+ "kind": "town",
+ "sheet": ["hoenn", "PaldeaAlfornada"],
+ "stamps": [
+  {"what": "red jars", "x": 5, "y": 3},
+  {"what": "red jars", "x": 18, "y": 3},
+  {"what": "blue jars", "x": 5, "y": 12},
+  {"what": "blue jars", "x": 18, "y": 12},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"},
+  {"what": "sign", "x": 9, "y": 14},
+  {"what": "bench", "x": 15, "y": 14},
+  {"what": "lamp", "x": 8, "y": 17},
+  {"what": "lamp", "x": 15, "y": 17}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 11, "y": 4, "who": "WOMAN_3", "faces": "down"},
+  {"x": 5, "y": 7, "who": "GIRL_2", "faces": "right"},
+  {"x": 18, "y": 7, "who": "MAN_4", "faces": "left"}
+ ],
+ "signs": [
+  {"x": 9, "y": 14, "name": "rules"}
+ ],
+ "marks": {"middle": [11, 8]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "....||||||||||||||||....",
+  "..e.|..............|.e..",
+  "..e.|.############.|.e..",
+  "..e.|.############.|.e..",
+  "..e.|.############.|.e..",
+  "..e.|.############.|.e..",
+  "..e.|.############.|.e..",
+  "..e.|.############.|.e..",
+  "..e.|.############.|.e..",
+  "..e.|.############.|.e..",
+  "....|.....####.....|....",
+  "....||||||####||||||....",
+  "..........####..........",
+  "..eeeeeee.####.eeeeeee..",
+  "..eeeeeee.####.eeeeeee..",
+  "..........####..........",
+  "TTTTTTTT..####..TTTTTTTT",
+  "TTTTTTTT..####..TTTTTTTT"
+ ]
+}

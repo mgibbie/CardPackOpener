@@ -1,0 +1,137 @@
+{
+ "name": "PaldeaMossui_CommunityCenter",
+ "about": "the COMMUNITY CENTER of MOSSUI TOWN: a desk, low tables with cushions, a door to the beds",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInKita",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWW",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".....................",
+  ".........mmm.........",
+  ".........mmm.........",
+  ".........mmm.........",
+  ".........mmm.........",
+  ".........mmm........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 10,
+   "y": 12,
+   "name": "mat"
+  },
+  {
+   "what": "paper screen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "door",
+   "x": 16,
+   "y": 0,
+   "name": "guest-door"
+  },
+  {
+   "what": "mask on the wall",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "low table",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "low table",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "what": "red cushion",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "low table",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "what": "low table",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "what": "red cushion",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "red cushion",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 20,
+   "y": 11
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

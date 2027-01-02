@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_CHARGESTONE_UPPER","spots":{"stone":[22,30]},"doors":{"south":{"at":[[25,39],[26,39],[27,39]],"from":"down"},"cold-end":{"at":[[25,5]],"from":"up"},"stair":{"at":[[39,9]],"from":"up"}},"areas":{"choke-amarys":[25,6,25,6]},"edges":{}}

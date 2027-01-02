@@ -1,0 +1,42 @@
+{
+ "name": "PaldeaLeague_Roof",
+ "about": "the roof of the LEAGUE: a battle floor under nothing but the sky, a balustrade, beds of flowers",
+ "kind": "city",
+ "sheet": ["hoenn", "PaldeaAcademy"],
+ "stamps": [
+  {"what": "battle court", "x": 5, "y": 6},
+  {"what": "red banner", "x": 5, "y": 2},
+  {"what": "red banner", "x": 14, "y": 2},
+  {"what": "blue banner", "x": 8, "y": 2},
+  {"what": "blue banner", "x": 11, "y": 2},
+  {"what": "lamp", "x": 4, "y": 13},
+  {"what": "lamp", "x": 15, "y": 13},
+  {"what": "bench", "x": 5, "y": 15},
+  {"what": "bench", "x": 13, "y": 15},
+  {"what": "orange tree in a tub", "x": 2, "y": 2},
+  {"what": "orange tree in a tub", "x": 17, "y": 2},
+  {"what": "steps out", "x": 8, "y": 17, "name": "mat"}
+ ],
+ "exits": [],
+ "marks": {"geeta": [10, 7]},
+ "plan": [
+  "####################",
+  "#BBBBBBBBBBBBBBBBBB#",
+  "#B################B#",
+  "#B################B#",
+  "#Bhh############hhB#",
+  "#B..############..B#",
+  "#B.f############f.B#",
+  "#B.f############f.B#",
+  "#B..############..B#",
+  "#B..############..B#",
+  "#B..############..B#",
+  "#B.f############f.B#",
+  "#B.f############f.B#",
+  "#B..############..B#",
+  "#Bhh############hhB#",
+  "#B################B#",
+  "#B################B#",
+  "#BBBBBBB####BBBBBBB#"
+ ]
+}

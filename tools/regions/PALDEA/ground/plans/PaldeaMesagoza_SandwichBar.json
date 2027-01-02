@@ -1,0 +1,120 @@
+{
+ "name": "PaldeaMesagoza_SandwichBar",
+ "about": "a bar with a sandwich as long as its counter",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "larder",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "board with the meals",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "larder",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "long sandwich",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "counter",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "stool",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "what": "round table",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "round table",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "chair",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 11,
+   "y": 6,
+   "who": "MAN_5",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "cook": [
+   3,
+   3
+  ]
+ }
+}
