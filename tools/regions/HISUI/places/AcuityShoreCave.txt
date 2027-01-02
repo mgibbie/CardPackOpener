@@ -1,0 +1,3 @@
+place Acuity Shore Cave   kind cave, ground LAYOUT_HISUI_ACUITY_SHORE_CAVE, music sinnoh_MUS_DPP_ROUTE216
+	door @mat -> Lake Acuity@shore-mouth
+	use wisp-ices(acuity-shore-cave-one, @wisp-1)

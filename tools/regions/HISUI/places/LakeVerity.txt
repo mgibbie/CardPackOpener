@@ -1,0 +1,34 @@
+place Lake Verity   kind route, ground LAYOUT_HISUI_LAKE_VERITY, music sinnoh_MUS_DPP_LAKE, weather sunny
+	south -> Sandgem Flats, offset 0
+	door @cavern-mouth -> Verity Cavern@mat   closed until cogita heard "A smooth wall of rock. Behind it something is breathing, very quietly. It is not waiting for you. Not yet."
+	item Net Ball @35,34
+	item PP Up @49,16
+	item Pearl @13,32
+	item Mystic Water @46,19
+	item Rare Candy @8,18
+	item Dive Ball @23,20
+	hidden Heart Scale @26,27
+	hidden Sitrus Berry @9,30
+	standing GYARADOS#alpha @13,21
+		"The lake rises in the middle, and goes on rising, and has teeth."
+		fight, boss
+	standing LUXIO#luxio @luxio
+		"A LUXIO crackles. All the hair on your arms stands up politely."
+		fight
+	standing LUXRAY#luxray @luxray
+		"A LUXRAY has just had its nap and is full to the brim."
+		fight
+	standing DRIFBLIM#drifblim @drifblim
+		"A DRIFBLIM tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing TOGEKISS#togekiss @togekiss
+		"A TOGEKISS tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing WORMADAM#wormadam @wormadam
+		"A WORMADAM has turned its leaves to the light. You are standing in the light."
+		fight
+	use unown(i, an I, @unown-i)
+	use wisp-fields(lake-verity-one, @wisp-1)
+	wild grass: LUXIO 20, LUXRAY 19, DRIFBLIM 6, TOGEKISS 3, WORMADAM 8, MERJESTIC 4
+	wild water: MAGIKARP 20, GYARADOS 20, MERJESTIC 8, BUIZEL 20, PSYDUCK 10
+	wild rods: MAGIKARP 20, GYARADOS 20, MERJESTIC 8, BUIZEL 20, PSYDUCK 10

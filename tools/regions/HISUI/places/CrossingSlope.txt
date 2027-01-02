@@ -1,0 +1,36 @@
+place Crossing Slope   kind route, ground LAYOUT_HISUI_CROSSING_SLOPE, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Coastlands Camp, offset 0
+	east -> Ginkgo Landing, offset -16
+	east-2 -> Aipom Hill, offset 24
+	sign @slope-post "CROSSING SLOPE." "THE SEA BEGINS WHERE YOU START TO RUN."
+	trainer ICHIKA town-f @9,24, faces up, sees 4
+		PURUGLY, MURKROW
+		meet "I am moving to the coast with my whole household. My household is a PURUGLY. She is not in the mood."
+		beaten "She is NEVER in the mood."
+		talk "We walk a bit, then she lies down, then we walk a bit. We set off in spring."
+	trainer TAKI pearl-m @26,18, faces right, sees 4
+		BUIZEL, GLAMEOW
+		meet "Who reaches the water first? No, wait. Who wins FIRST, and then reaches the water first?"
+		beaten "You get a head start."
+		talk "I run down here every day, and every day I have to walk up again. Nobody had mentioned that part."
+	item Leaf Stone @19,7
+	item Super Potion @7,30
+	item Poke Ball @33,5
+	hidden Honey @15,19
+	hidden Stardust @30,35
+	use wisp-coasts(crossing-slope-one, @wisp-1)
+	standing GLAMEOW#glameow @glameow
+		"A GLAMEOW is chewing. It stops chewing. It has seen you."
+		fight
+	standing PURUGLY#purugly @purugly
+		"A PURUGLY stands up on its hind legs to see you better."
+		fight
+	standing MURKROW#murkrow @murkrow
+		"A MURKROW has something shiny in its mouth. Is that yours?"
+		fight
+	standing STARLY#starly @starly
+		"A STARLY stands up on its hind legs to see you better."
+		fight
+	wild grass: GLAMEOW 20, PURUGLY 19, MURKROW 6, TANGELA 4, STARLY 10, STARAVIA 10, DRIFLOON 8, DRIFBLIM 8, BONAFANT 6
+	wild water: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3
+	wild rods: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3

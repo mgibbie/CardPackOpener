@@ -139,6 +139,24 @@ async function nodePart() {
 	const here = await compile(lay({ F: '\n\tperson lass @5,6\n\t\tonce: "Here." ; give Potion\n\t\tthen: "Bye."\n' }), {});
 	A(here.ok, 'a speech beginning "Here." is a speech, not the word', print(here));
 
+	// HISUI: somebody on the water is turned back too, and stays on the water (the river of HORSESHOE PLAINS). Six squares of the route are a pond here
+	const route = JSON.parse(fs.readFileSync(path.join(GROUNDS, 'LAYOUT_SAMPLE_ROUTE_1.json'), 'utf8')), attr = JSON.parse(fs.readFileSync(path.join(DATA, 'tilesets', tilesetFile(route.primary_tileset, true, route.game)), 'utf8')).attributes;
+	const water = attr.findIndex(t => (t & 0x1FF) === 0x10), pond = structuredClone(route); pond.id = 'LAYOUT_TRIAL_POND';
+	for (const y of [4, 5, 6]) for (const x of [4, 5]) pond.map[y][x] = water | 0x1000;
+	const wet = at => compile(lay({ sub: { F: ['LAYOUT_SAMPLE_ROUTE_1', 'LAYOUT_TRIAL_POND'] }, files: { 'ground/layouts/LAYOUT_TRIAL_POND.json': JSON.stringify(pond) }, F: `\tshut ${at}, back down, until bell rung "The current is too strong."\n` + 'person BOB man @13,12\n\t\tbefore bell rung: "Ding." ; set bell rung\n\t\tthen: "Rung."\n'.replace(/^/, '\t') }), {});
+	const swim = await wet('@4,5..@5,5'), ashore = await wet('@0,5');
+	A(water > 0 && swim.ok, 'a closed tile may be water: whoever swims up to it is sent back on the water', print(swim));
+	A(ashore.report.errors.some(e => e.code === 'D8'), 'a wall still stops nobody', print(ashore));
+
+	// HISUI: the cliffs for ROCK CLIMB. Between climb-X-foot and climb-X-top lie hand-holds: along them with the move, never on foot, never sideways
+	{
+		const g = new Ground(route, { spots: { 'climb-one-foot': [10, 10], 'climb-one-top': [10, 7] }, doors: {}, areas: {}, edges: {} }, [DATA], elevCompatible), can = { moves: new Set(['ROCK CLIMB']) };
+		const up = (x, y, d, o) => { const r = g.step(x, y, g.height(x, y), d, o); return r ? [r.x, r.y].join() : null; };
+		A(JSON.stringify(g.climb) === '[[10,9],[10,8]]', 'the squares between the two spots are its hand-holds', g.climb);
+		A(up(10, 10, 'up', can) === '10,9' && up(10, 9, 'up', can) === '10,8' && up(10, 8, 'up', can) === '10,7' && up(10, 7, 'down', can) === '10,8', 'with ROCK CLIMB one goes up and down them');
+		A(!up(10, 10, 'up', { moves: new Set() }) && !up(10, 10, 'up', { plain: true }) && !up(11, 9, 'left', can), 'without it nobody does, and nobody gets on from the side');
+	}
+
 	await outputs(one);
 
 	// 4. the guide

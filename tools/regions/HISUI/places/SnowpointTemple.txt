@@ -1,0 +1,160 @@
+place Snowpoint Temple   kind route, ground LAYOUT_HISUI_SNOWPOINT_TEMPLE, music emerald_MUS_SEALED_CHAMBER, weather sunny
+	west -> Lake Acuity, offset 0
+	south -> Pearl Settlement, offset 16
+	door @gate -> room Hall
+	sign @temple-post "SNOWPOINT TEMPLE." "THEY LOOK AT YOU. LOOK BACK."
+	person GAERIC gaeric#gate @gaeric, faces down, here if valley open and not braviary won
+		"I have been carrying my log round the temple for an hour. I do not go IN. Those statues look at a man, and then they look at the next one, and nobody SAYS anything!" "You have got to begin with the one that NOBODY is looking at. And then follow the eyes. SABI can do it in her sleep. Literally."
+	person ZEKE team-m#snow @zeke, faces right, here if wanda four and sky healed
+		before wanda home: "I have followed her. ME! I have never been further than the bridge. I have got the soup with me. It has gone cold nine times."
+		then: "Left is warm. Right is soup. That is all the map I need."
+	person WANDA team-f#snow @36,22, faces left, here if wanda four and sky healed
+		before wanda home: "ZEKE? That IS ZEKE. But ZEKE is at home. So this is home. Then I have put it on the map in completely the wrong place."
+		then: "We are drawing it together now. He does the edges, and I do the middle. He says the edges are where one turns round."
+	scene At the end of the map   once, talk to ZEKE#snow, if wanda four and sky healed and not wanda home
+		you walk to @35,23
+		ZEKE "There she IS! {player}! There she is! She is standing THERE! I daren't go any nearer, or else she will go off AGAIN!"
+		WANDA "I do not go off. I always only go to where there is nothing on the map yet. And now there is something everywhere. Look, {player}. All of it. It is full."
+		"She unrolls it. It is as long as the forecourt. Every path, every puddle. And in the margin, all along it, in tiny writing: WARM ENOUGH. WARM ENOUGH. WARM ENOUGH."
+		ZEKE "I have brought soup."
+		WANDA "...It is cold."
+		ZEKE "Yes."
+		"They sit down in the snow and eat it. It is not your turn to say anything."
+		give Star Piece 3 ; give Rare Candy 3
+		set wanda home
+	person town-m#nballoon-man @balloon-man, faces left
+		daily: "It is so COLD that my balloons SHRINK! I tied on thirty, and all that came back was this. It was heavier than the balloons." ; give one of Nugget, Never Melt Ice, Dusk Stone, Max Revive, Star Piece
+		then: "I am blowing up new ones. My breath freezes inside. They tinkle when one shakes them."
+	trainer ERLING guard @15,22, faces right, sees 4
+		BRONZONG, MACHAMP
+		meet "No windows! A house without WINDOWS! Somebody has got something to hide, and I am going to start with YOU!"
+		beaten "I hide nothing. I have only got sore feet."
+		talk "There is something underneath the temple. I felt it with my feet. It turned over."
+	item Ice Heal @8,11
+	item Revive @30,4
+	item Dusk Stone @46,17
+	hidden Nugget @16,5
+	standing SNOVER#snover @snover
+		"A SNOVER looks at your warm coat with pity."
+		fight
+	standing SNEASEL_HISUI#sneasel @sneasel
+		"A SNEASEL cracks its knuckles, one after the other. It has many."
+		fight
+	use wisp-ices(snowpoint-temple-one, @wisp-1)
+	wild grass: GRAVELER 20, BRONZOR 19, BRONZONG 18, RALTS 17, KIRLIA 16, GLALIE 15, FROSLASS 4, ZUBAT 10, GOLBAT 10, LINKITE 6
+	room Hall   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_HALL
+		door @stairs-up -> room 1F@stairs-down
+		door @stairs-down -> room Cellar@stairs-up
+		read @great-statue
+			before regigigas calm: "A giant of stone, seven dents in its chest. It looks straight ahead. A draught comes from the corridor on the right, very slow. In, and out."
+			then: "A giant of stone. Somebody has tied a scarf round one of its fingers. It is SABI's second best one."
+		read @10,20 "Cut into the floor: ONE LOOKS AT THE NEXT. BEGIN WITH THE ONE WHOM NOBODY SEES."
+		standing GRAVELER#graveler @graveler
+			"A GRAVELER looks like the other stones. The other stones do not look back."
+			fight
+		standing BRONZOR#bronzor @bronzor
+			"A BRONZOR looks at you with its eyes shut."
+			fight
+	room 1F   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_1F
+		door @stairs-up -> room 2F@stairs-down   closed until door one "A slab before the stairs. Three signs are cut into the wall beside it: ROCK, STEEL, ICE."
+		quiz @sign-door "Three statues turn their heads. STEEL looks at ICE. ROCK looks at STEEL. Nobody looks at ROCK. In which order do you press the signs?" *ROCK STEEL ICE, ICE STEEL ROCK, STEEL ICE ROCK
+			right: "Click. Click. Click. Somewhere above you a stone slides aside, with a groan, like an old man getting up." ; set door one
+			wrong: "The signs pop out again. You could swear that one of the statues is grinning."
+		standing BRONZOR#bronzor @bronzor
+			"A BRONZOR looks at you with its eyes shut."
+			fight
+		standing RALTS#ralts @ralts
+			"A RALTS is dancing by itself. It holds out a hand."
+			fight
+	room 2F   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_2F
+		door @stairs-up -> room 3F@stairs-down   closed until door two "A slab before the stairs. The five statues look at it, or at one another."
+		quiz @sign-door "Five statues, and two of them only pretend. The one nobody looks at is ICE. It looks at ROCK. Which two signs come first?" *ICE then ROCK, ROCK then ICE, STEEL then STEEL
+			right: "The other three go by themselves: STEEL, ROCK, ICE. Stone slides on stone, and cold air comes down the stairs." ; set door two
+			wrong: "A puff of frost blows into your face. That means NO."
+		trainer HAAKON diamond-m @15,11, faces down, sees 1
+			GLALIE, GOLBAT
+			meet "I have been walking round these five for an hour, and they have started to look at ME!"
+			beaten "Now they are looking at YOU."
+			talk "It is always the one whom nobody looks at. I have thought about that a good deal. I have written to my brother."
+		standing GLALIE#glalie @glalie
+			"A GLALIE looks at your warm coat with pity."
+			fight
+		standing ZUBAT#zubat @zubat
+			"A ZUBAT has sat down on the only dry spot, and now it is not a good spot any more."
+			fight
+	room 3F   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_3F
+		door @stairs-up -> room Roof@stairs-down
+		read @hole "A hole in the frost. Under it you see the floor you have just come from. It is further down than you remember."
+		quiz @sign-door "Six of them, behind walls and bars. You follow the eyes from window to window. The last one looks at the floor, tired. What is it?" *ROCK, STEEL, ICE
+			right: "You begin at STEEL and end with ROCK. The whole wall sinks into the floor without a sound." ; set door three
+			wrong: "All six shut their eyes. When they open them again they are looking somewhere else."
+		shut @12,17..@14,17, back down, until door three "A wall of stone with a slit in it. Through the slit you can see six heads."
+		person SABI sabi#passage @7,4, faces down, here if not sabi lost
+			"There you are! SABI had counted on tea time. It IS tea time."
+		scene You have found her   once, talk to SABI#passage, if valley open and not sabi lost
+			you walk to @9,4
+			SABI "FOUND! That is the first time somebody has found SABI! Usually they give up at the second floor and then they shout."
+			SABI "SABI is the youngest warden there has ever been. SABI dreamed it, and then it was so. GAERIC lifted SABI up on his shoulders, and then SABI was the TALLEST."
+			SABI "Now comes the part where you win. SABI has seen it. But SABI is going to try very hard all the same, because otherwise it does not COUNT."
+			battle SABI#passage (MAGMORTAR, ELECTIVIRE, RHYPERIOR)
+				beaten "See? SABI told you."
+			SABI "Up the stairs is BRAVIARY. He does not know it yet. He does not dream. He only looks."
+			set sabi lost
+			black
+			SABI vanishes
+			light
+		standing GLALIE#glalie @glalie
+			"A GLALIE looks at your warm coat with pity."
+			fight
+		standing BRONZOR#bronzor @bronzor
+			"A BRONZOR looks at you with its eyes shut."
+			fight
+	room Roof   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_ROOF, kind route, weather sunny
+		person SABI sabi#roof @13,9, faces left, here if sabi lost and not braviary won
+			"Do not run. Do not wave. Say good day. And then hold on to something."
+		person BRAVIARY BRAVIARY_HISUI#roof @braviary, faces down, here if not braviary won
+			"A nest of whole trees, and on it BRAVIARY. The wind comes FROM him."
+		scene The one who looks down on everybody   once, talk to BRAVIARY#roof, if sabi lost and not braviary won
+			"He looks at you. Nobody has ever looked at you like that. You feel how you look from above."
+			cry BRAVIARY
+			battle wild BRAVIARY_HISUI, boss, no catching
+				gone: SABI "He has SHUT his eyes! He only does that when he trusts somebody! Or when it dazzles!"
+				ran: SABI "You have to hold on to something! SABI said so!" ; end for now
+			"He climbs out of his nest, strides across the roof and stands in front of you. Then he turns round and bends his knees."
+			SABI "You have to get on now. He does not like waiting. You just hold on to the feathers, not too tight, and SHUT your mouth, because of the flies."
+			"From now on BRAVIARY comes when you call. And up AVALUGG'S LEGACY, where the wall leans out, he carries you as well."
+			give Sky Plate
+			SABI "{player}? SABI has dreamed something else as well. Everything was red, and you went out through a gate, quite alone. But it was not the END. SABI would just like you to know that."
+			set braviary won
+			black
+			SABI vanishes
+			BRAVIARY vanishes
+			light
+	room Cellar   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_CELLAR
+		door @end-wall -> room Chamber   closed until cresselia calm "The end wall of the corridor. It has three hollows, each as large as a plate. Not one of them wants to be filled yet."
+		read @plate-wall
+			before heatran calm: "A wall with three hollows, each as large as a plate. Something behind it snores, about once an hour."
+			before regigigas calm: "Three hollows: one for STONE, one for IRON, one for ICE."
+			then: "STONE, IRON, ICE. The three plates fit as if they had never lain anywhere else. You have taken them back. It did not mind."
+		person SABI sabi#wall @sabi, faces up, here if cresselia calm and not regigigas calm
+			"He is dreaming. He is dreaming that he pulls and pulls, and nothing moves. SABI would like him to dream of something else."
+		person ADAMAN adaman#wall @adaman, faces up, here if cresselia calm and not regigigas calm
+			"I have been standing here since yesterday. ME. He gets up so slowly, {player}. It is almost unbearable. It is WONDERFUL."
+	room Chamber   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_CHAMBER
+		person REGIGIGAS REGIGIGAS#sleeper @regigigas, faces down, here if cresselia calm and not regigigas calm
+			"A giant of stone and moss. Seven stones on its body, and none of them is lit."
+		scene The one who moved the land   once, talk to REGIGIGAS#sleeper, if cresselia calm and not regigigas calm
+			"Nothing."
+			"Nothing."
+			"One stone lights up. Then, after you have had a biscuit, a second one."
+			cry REGIGIGAS
+			"It gets up. It takes so long that you have time to get frightened, and to get over it, and to get frightened again."
+			battle wild REGIGIGAS, boss, no catching
+				gone: "It sits down again, slowly, slowly. The stones go out one by one. The last one winks."
+				ran: "It has not even finished getting up." ; end for now
+			"In its open hand lies a plate with nothing on it. No picture, no writing. You have got the BLANK PLATE. It is the heaviest of them all."
+			give Rare Candy 3 ; give Hard Stone
+			set regigigas calm
+			black
+			REGIGIGAS vanishes
+			light

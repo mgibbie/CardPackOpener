@@ -42,6 +42,16 @@ export class Ground {
 		this.spots = {}; this.doors = {}; this.areas = {}; this.edges = {};
 		this.findOut();
 		if (spots) { Object.assign(this.spots, spots.spots); Object.assign(this.doors, spots.doors); Object.assign(this.areas, spots.areas); Object.assign(this.edges, spots.edges); }
+		this.climb = this.faces();
+	}
+	/** The hand-holds of ROCK CLIMB: what lies between the spots `climb-X-foot` and `climb-X-top` (one above the other). */
+	faces() {
+		const out = [];
+		for (const [n, a] of Object.entries(this.spots)) {
+			const b = /^climb-.*-foot$/.test(n) && this.spots[n.replace(/foot$/, 'top')]; if (!b || a[0] !== b[0]) continue;
+			for (let y = Math.max(a[1], b[1]) - 1; y > Math.min(a[1], b[1]); y--) out.push([a[0], y]);
+		}
+		return out;
 	}
 	in(x, y) { return x >= 0 && y >= 0 && x < this.w && y < this.h; }
 	raw(x, y) { return this.layout.map[y][x]; }
@@ -97,6 +107,9 @@ export class Ground {
 			return this.open(lx, ly) && !o.shut?.has(k(lx, ly)) ? { x: lx, y: ly, e: this.level(lx, ly, e) } : null;
 		}
 		const door = o.doors?.has(k(nx, ny));
+		// a face with hand-holds: along it and off at its ends, whatever the heights
+		const holds = (a, c) => this.climb.some(([p, q]) => p === a && q === c);
+		if (this.climb.length && (holds(nx, ny) || holds(x, y))) return !o.plain && dx === 0 && o.moves?.has('ROCK CLIMB') ? { x: nx, y: ny, e: this.level(nx, ny, e) } : null;
 		if (door) return { x: nx, y: ny, e: this.level(nx, ny, e) };
 		if (this.closed(nx, ny)) return null;
 		const wet = this.wet(nx, ny), wasWet = this.in(x, y) && this.wet(x, y);

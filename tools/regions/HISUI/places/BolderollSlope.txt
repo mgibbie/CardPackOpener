@@ -1,0 +1,45 @@
+place Bolderoll Slope   kind route, ground LAYOUT_HISUI_BOLDEROLL_SLOPE, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	north -> Diamond Settlement, offset 0
+	north-2 -> Lake Valor, offset 36
+	west -> Scarlet Bog, offset 12
+	east -> Cottonsedge Prairie, offset 0
+	sign @slope-post "BOLDEROLL SLOPE." "THEY WILL STOP. STAND SOMEWHERE ELSE UNTIL THEY DO."
+	trainer GORO builder @16,16, faces right, sees 4
+		GEODUDE, RHYHORN
+		meet "WATCH OUT! ...Oh, that was only you. I thought you were a stone."
+		beaten "Stone beats GORO."
+		talk "I roll them up, they roll down. It sounds foolish. But have you ever seen my ARMS?"
+	trainer SEPT diamond-m @29,23, faces left, sees 2
+		TEDDIURSA, GRAVELER
+		meet "I am SEPT, of the DIAMOND CLAN. I am expected in seven minutes. It is enough for you."
+		beaten "And four minutes left over. I shall be EARLY. How embarrassing."
+		talk "Our settlement lies to the north, up the slope. If you are not expected, wait outside until you are."
+	trainer ERA diamond-f @35,18, faces left, sees 3
+		TOGETIC, ROSELIA
+		meet "Happiness flies round up here. White, with little wings. Have you come to catch it or to keep it company?"
+		beaten "It flew over to you."
+		talk "A TOGETIC only comes to those who are kind. I have been kind for three weeks now. It is exhausting."
+	person boy#n6-24 @6,24, faces right
+		"I counted the boulders, and then one rolled away, and now I have to start again. One."
+	item Hard Stone @12,15
+	item Super Potion @33,31
+	item Revive @40,15
+	item Potion @1,29
+	hidden Nugget @28,16
+	hidden Stardust @19,4
+	use wisp-mires(bolderoll-slope-one, @wisp-1)
+	standing RHYHORN#rhyhorn @rhyhorn
+		"A RHYHORN has sand in its eyes and does not mind."
+		fight
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing GRAVELER#graveler @graveler
+		"A GRAVELER stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing TOGETIC#togetic @togetic
+		"A TOGETIC spreads its wings so that you can see how big it nearly is."
+		fight
+	wild grass: RHYHORN 20, GEODUDE 19, GRAVELER 18, ZUBAT 5, GOLBAT 4, ONIX 4, TOGETIC 10, BURMY 8, MOUNTAM 6
+	wild water: BARBOACH 40, PSYDUCK 20, WHISCASH 10
+	wild rods: BARBOACH 40, PSYDUCK 20, WHISCASH 10

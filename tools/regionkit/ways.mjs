@@ -84,8 +84,8 @@ export const WAYS = {
 		if (!c.sym(',') || !c.eat('back')) c.unknown(); g.back = c.oneOf(...Object.keys(STEP)); if (!g.back) c.unknown();
 		if (!c.sym(',') || !c.eat('until')) c.unknown(); g.cond = readCondUpTo(ctx, u, c); says(c, g, true); c.done();
 		for (const [x, y] of at) {
-			if (!ground.open(x, y)) refuse(node, 'D8', `nobody can be stopped on the closed tile (${x},${y})`);
-			if (!ground.step(x, y, ground.height(x, y), g.back, { plain: true })) refuse(node, 'D8', `nobody can be sent back ${g.back} from (${x},${y})`);
+			if (!ground.open(x, y) && !ground.wet(x, y)) refuse(node, 'D8', `nobody can be stopped on the closed tile (${x},${y})`);
+			if (!ground.step(x, y, ground.height(x, y), g.back, ground.wet(x, y) ? { moves: new Set(['SURF']) } : { plain: true })) refuse(node, 'D8', `nobody can be sent back ${g.back} from (${x},${y})`);
 		}
 		u.gates.push(g);
 	},

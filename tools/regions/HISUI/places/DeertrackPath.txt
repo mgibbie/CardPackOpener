@@ -1,0 +1,89 @@
+place Deertrack Path   kind route, ground LAYOUT_HISUI_DEERTRACK_PATH, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Aspiration Hill, offset -20
+	east -> Deertrack Heights, offset 0
+	south -> Windswept Run, offset 0
+	door @mais-tent-door -> room Mai's Tent
+	trainer KUMA diamond-m @27,10, faces left, sees 4
+		KRICKETOT, STARLY
+		meet "This is DIAMOND CLAN wood! Every tree has a number and every number has a time!"
+		beaten "I had not planned on that until Thursday."
+		talk "MAI lives in the round tent. Knock. If the MUNCHLAX opens, you have already lost your lunch."
+	trainer GIN boy @15,26, faces left, sees 4
+		ABRA, SHINX
+		meet "Three paths, and I know all of them! I have got lost on every single one!"
+		beaten "Lost again!"
+		talk "The left path is the longest. The right one is the prettiest. In the middle there are torches. I am a middle person."
+	person WYRDEER WYRDEER#lord @29,25, faces down, here if clans agreed and not wyrdeer won
+		"It stands between two birches, and you had taken its antlers for two more."
+	person MAI mai#deer @27,25, faces right, here if clans agreed and not wyrdeer won
+		"Slowly. He is four hundred years old. He does not like to be hurried."
+	scene The one who carried heroes   once, talk to MAI#deer, if clans agreed and not wyrdeer won
+		you walk to @27,26
+		MAI faces you
+		MAI "ADAMAN says he may carry you. ADAMAN says a lot. He only carries those he likes."
+		MAI "Once there were ten who followed a hero through this land. Their children are our lords. This one is the child of the first. WYRDEER."
+		WYRDEER !
+		MAI "He wants to see what sort of step you have. Do not let him down. I have ironed my coat."
+		battle wild WYRDEER, boss, no catching
+			gone: MAI "Well, look at that. He has knelt. He has not knelt for anybody since my grandmother."
+			ran: MAI "He has all the time there is. Come back when you have got your breath." ; end for now
+		MAI "This flute belongs to him, not to us. CELESTICA people made it. Blow it, and the lord it means will hear you. It sounds like a goose. That is how it should be."
+		"You have got the CELESTICA FLUTE."
+		give Mind Plate
+		MAI "Now go over the dam, or through the OREBURROW TUNNEL. IRIDA has had the ropes taken down. In the HEARTWOOD a boy will stand in your way. Be kind to him. He is frightened, and he will not say so."
+		set wyrdeer won
+		black
+		MAI vanishes
+		WYRDEER vanishes
+		light
+	item Potion @20,16
+	item Poke Ball @8,1
+	item Super Potion @36,25
+	hidden Oran Berry @8,26
+	hidden Repel @19,29
+	standing BURMY#burmy @burmy
+		"A BURMY rubs its feet together. It has a plan, or an itch."
+		fight
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE rolls half a turn towards you and waits."
+		fight
+	standing SNORLAX#alpha @alpha-snorlax
+		"It lies there like a hill. The hill breathes in. The hill has red eyes."
+		fight, boss
+	use wisp-fields(deertrack-path-one, @wisp-1)
+	standing KRICKETOT#kricketot @kricketot
+		"A KRICKETOT is climbing a stalk, and the stalk is losing."
+		fight
+	standing STARLY#starly @starly
+		"A STARLY spreads its wings so that you can see how big it nearly is."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT watches you with its mouth open. Something drips."
+		fight
+	standing DRIFLOON#drifloon @drifloon
+		"A DRIFLOON was not there a moment ago. It would like you to think about that."
+		fight
+	room Mai's Tent   ground LAYOUT_HISUI_DEERTRACK_PATH_MAIS_TENT
+		person MAI mai#tent @4,6, faces right, here if not (mai met and not kricketune calm) and not (clans agreed and not wyrdeer won)
+			before mai met: "The flap was shut. That means KNOCK."
+			before clans agreed: "You sent the big singer home. I have made tea. It is the good tea. Say nothing about it to ADAMAN."
+			before avalugg calm: "You smell of KLEAVOR. And of worry. Sit."
+			before sky healed: "I am not allowed to take you in. The COMMANDER has written us a letter. So I am going out for an hour. The tent is open. The tea is on the stove. I know nothing." ; black ; heal ; light
+			before dawn one: "I have got a MUNCHLAX that will not stay at home any more. It sits up on the HEIGHTS by the spire every night and looks EAST."
+			then: "The tea is on. It is always on, for you."
+		scene Knock first   once, talk to MAI#tent, if bridge free and not mai met
+			you walk to @4,7
+			MAI faces you
+			MAI "So you are the one who is not afraid. AKARI wrote that down about you. She reads her notes aloud while she walks."
+			MAI "I am MAI, warden to the DIAMOND CLAN. I look after a lord with antlers, and after THAT one there, who has just eaten my breakfast. And yours."
+			MAI "Somebody has to see whether you are any good. I have put it off long enough."
+			battle MAI (MUNCHLAX)
+				beaten "He has sat down. He does that when he is impressed. Or full."
+			MAI "All right. Then you can help me. On the HEIGHTS something has started to sing that is far too big. Since the lightning. The small ones have all gone quiet with fright."
+			MAI "A KRICKETUNE, as tall as a tree. I go ahead. Follow the noise. You cannot miss it. I wish one could."
+			set mai met
+			black
+			MAI vanishes
+			light
+		person MUNCHLAX MUNCHLAX#bowl @munchlax, faces down, until dawn one
+			"The bowl is as big as a bath. The MUNCHLAX sits IN the bowl. It saves time."

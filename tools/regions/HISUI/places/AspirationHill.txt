@@ -1,0 +1,47 @@
+place Aspiration Hill   kind route, ground LAYOUT_HISUI_ASPIRATION_HILL, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Fieldlands Camp, offset 0
+	west -> Floaro Gardens, offset -14
+	east -> Horseshoe Plains, offset -26
+	south -> Deertrack Path, offset 20
+	shut @choke-rival1, back up, until bridge free by DENZO "Nobody crosses this bridge who cannot look after himself. Not my rule. The bridge's. Win a match in the village square and I shall hear of it. One hears everything up here."
+	person DENZO guard#gate @43,18, faces up, until bridge free
+		"Nobody crosses this bridge who cannot look after himself. Not my rule. The bridge's. Win a match in the village square and I shall hear of it. One hears everything up here."
+	person guard#n46-17 @46,17, faces left, from bridge free
+		before kleavor calm: "So you beat AKARI! I have put the pole away. It is a good pole. I miss it."
+		then: "Five people crossed today, and two came back SINGING. I have a new list, for singing."
+	trainer MUTSU team-m @34,7, faces left, sees 4
+		STARLY, SHINX
+		meet "Halt! I am drawing this hill, and you are standing on it!"
+		beaten "You have stepped on the contour line!"
+		talk "The hill has sixty-two steps. I have counted them. I have also fallen down them."
+	trainer RIKA team-f @40,16, faces up, sees 4
+		WURMPLE, BUIZEL
+		meet "I have been told to practise on whoever comes by. You come by!"
+		beaten "I have practised enough."
+		talk "My BUIZEL has been looking at the river all day. It has better plans than I."
+	person boy#n20-15 @20,15, faces down
+		"I roll down from up there every day. There is nothing else to do. There does not HAVE to be anything else to do."
+	item Poke Ball @4,3
+	item Potion @50,16
+	item Oran Berry @35,22
+	hidden Potion @18,21
+	hidden Poke Ball @37,4
+	standing BIDOOF#bidoof @bidoof
+		"A BIDOOF is chewing. It stops chewing. It has seen you."
+		fight
+	standing STARLY#starly @starly
+		"A STARLY tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing SHINX#shinx @shinx
+		"A SHINX crackles. All the hair on your arms stands up politely."
+		fight
+	standing DRIFLOON#drifloon @drifloon
+		"A DRIFLOON giggles. It is not a giggle that wants company."
+		fight
+	standing ROWLET#rowlet @rowlet
+		"A ROWLET has turned its leaves to the light. You are standing in the light."
+		fight
+	use wisp-fields(aspiration-hill-one, @wisp-1)
+	wild grass: BIDOOF 20, DRIFLOON 7, SHINX 4, STARLY 10, ROWLET 4, SPARRUFF 6
+	wild water: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6
+	wild rods: MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 6

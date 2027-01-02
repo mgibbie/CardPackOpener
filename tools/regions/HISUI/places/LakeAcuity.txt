@@ -1,0 +1,45 @@
+place Lake Acuity   kind route, ground LAYOUT_HISUI_LAKE_ACUITY, music sinnoh_MUS_DPP_LAKE, weather sunny
+	south -> Avalugg's Legacy, offset 28
+	east -> Snowpoint Temple, offset 0
+	south-2 -> Glacier Terrace, offset -8
+	door @shore-mouth -> Acuity Shore Cave@mat
+	door @cavern-mouth -> Acuity Cavern@mat   closed until fang held "A smooth wall of rock. Something behind it has already thought about you, and has come to no conclusion."
+	sign @acuity-post "LAKE ACUITY." "THE ICE HOLDS. THE OTHER HALF DOES NOT."
+	read @great-fall "The lake runs over the edge here, and is not in any hurry."
+	trainer VIDAR town-old @17,26, faces right, sees 4
+		KADABRA, BRONZONG
+		meet "I know what you are going to say. You are going to say: GOOD DAY. And then you are going to WIN. I should like to see whether I can prevent it."
+		beaten "Good day."
+		talk "I have been coming here for so long that I know everything. Only not where I have put my glasses."
+	trainer SELMA pearl-f @44,30, faces left, sees 4
+		CHIMECHO, BRONZONG, GLACEON
+		meet "I am learning to think of nothing. I have nearly... DRAT! Now I have thought of YOU!"
+		beaten "Nothing. At last."
+		talk "They say whoever looks into the eyes of the one on the isle forgets everything. Then one could read all one's books AGAIN."
+	item Dusk Stone @56,25
+	item Revive @4,28
+	hidden Nugget @38,16
+	hidden Stardust @19,37
+	read @old-verse-7 "An old verse, under a skin of ice:" "SHE WHO KNOWS SHUTS HER EYES. SHE WHO FEELS OPENS THEM. HE WHO WANTS TO GETS UP."
+	standing CHIMECHO#alpha @alpha-chimecho
+		"It chimes, and far away the whole mountain chimes back. It has been lonely."
+		fight, boss
+	standing ABRA#abra @abra
+		"An ABRA floats a hand above the ground and finds that quite normal."
+		fight
+	standing CHINGLING#chingling @chingling
+		"A CHINGLING already knows your name. It is trying out how it sounds."
+		fight
+	standing BRONZOR#bronzor @bronzor
+		"A BRONZOR floats a hand above the ground and finds that quite normal."
+		fight
+	standing RUFFLET#rufflet @rufflet
+		"A RUFFLET tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	use wisp-ices(lake-acuity-one, @wisp-1)
+	standing PORYGON#porygon-home @porygon-home, from sky healed
+		"A PORYGON is chewing. It stops chewing. It has seen you."
+		fight
+	wild grass: ABRA 20, KADABRA 19, CHINGLING 18, CHIMECHO 17, BRONZOR 16, BRONZONG 15, ZOROARK_HISUI 4, RUFFLET 10, PORYGON 4, PORYGON2 4, PORYGONZ 4, MESMARINE 6
+	wild water: BASCULIN 20, SPHEAL 20, SEALEO 8
+	wild rods: BASCULIN 20, SPHEAL 20, SEALEO 8

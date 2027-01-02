@@ -1,0 +1,57 @@
+place Spring Path   kind route, ground LAYOUT_HISUI_SPRING_PATH, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	south -> Windbreak Stand, offset 0
+	east -> Islespy Shore, offset 2
+	door @turnback-mouth -> Turnback Cave@mat   closed until flute woken "Between the two broken pillars stands a wall of fog. You walk into it, and you come out again on the same side."
+	sign @spring-post "SPRING PATH. ROUND THE HILL AND BACK." "WHO MEETS HIMSELF: GOOD DAY."
+	read @crater-spring "A spring, clear down to the bottom. Your reflection waves. You are fairly sure that you did not."
+	read @choke-volo-turnback
+		before flute woken: "Two broken pillars, and fog between them, still as a wall. Steps lead in. Steps lead out. They are the same steps."
+		before steps taken: "The fog has gone. Behind the pillars it goes down, into a dark without an echo. There is a footprint, with three claws, as long as you are tall." ; set steps taken
+		then: "The mouth of the cave. Cool air comes out of it, quite regularly. In, and out."
+	person PIPLUP PIPLUP#proud @piplup, faces down, here if coast open and not piplup fed
+		"A PIPLUP, thin and very upright. It looks past you, as if you were a servant."
+	scene A prince in the grass   once, talk to PIPLUP#proud, if coast open and not piplup fed
+		choose "MARIS's bean cake is in your pocket. The PIPLUP's stomach growls. It pretends that was YOU." Hold it out, Lose it, Eat it yourself
+			Hold it out: "It turns its head away. It takes NOTHING from strangers. Its stomach growls again." ; ask again
+			Lose it: "Oops, you say, and look at the sky. When you look down again, the cake is gone, and the PIPLUP has crumbs on its chin."
+			Eat it yourself: "You take one bite. The look on its face! You put it away again quickly." ; ask again
+			leave: "You walk on. It looks after you. Well, after the pocket." ; end for now
+		"It bows, by about a finger's breadth. Then it pushes something over to you with its foot. It must have LOST it."
+		give Hyper Potion 3 ; give Mystic Water
+		set piplup fed
+		black
+		PIPLUP vanishes
+		light
+	trainer KEW pearl-m @30,16, faces left, sees 3
+		TOXICROAK, MOTHIM
+		meet "You come from the left, so you must be on your way back. Or you have only just begun. FIGHT, then we shall know!"
+		beaten "You were on your way through."
+		talk "I have been round this hill four hundred times. I have met myself ONCE. We did not get on."
+	trainer TOBEI town-old @24,37, faces right, sees 4
+		BIBAREL, MACHOKE, PIPLUP
+		meet "This hill is a cup, my boy, and we are the tea! Stir!"
+		beaten "Stirred."
+		talk "I drink of the spring every morning. I am a hundred and six. Or sixteen. I have stopped counting, and it has done me good."
+	item Super Potion @35,24
+	item Rare Candy @22,30
+	item Poke Ball @5,37
+	hidden Dusk Stone @11,8
+	hidden Nugget @9,21
+	read @old-verse-5 "An old verse, with a drawing of a bowl:" "TEN BOWLS STOOD ON THE STONE. HE ATE LAST. THAT IS HOW THEY KNEW."
+	standing MOTHIM#alpha @alpha-mothim
+		"A MOTHIM with wings like two sails. The dust from them makes you sneeze."
+		fight, boss
+	use wisp-coasts(spring-path-one, @wisp-1)
+	use unown(q, a Q, @unown-q)
+	standing BIBAREL#bibarel @bibarel
+		"A BIBAREL stands up on its hind legs to see you better."
+		fight
+	standing TOXICROAK#toxicroak @toxicroak
+		"A TOXICROAK cracks its knuckles, one after the other. It has many."
+		fight
+	standing MOTHIM#mothim @mothim
+		"A MOTHIM tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	wild grass: BIBAREL 20, TOXICROAK 19, GOLDUCK 4, PIPLUP 4, PRINPLUP 4, MOTHIM 10, GRAVELER 8, BOTANEER 6
+	wild water: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3
+	wild rods: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3

@@ -1,0 +1,54 @@
+place Tidewater Dam   kind route, ground LAYOUT_HISUI_TIDEWATER_DAM, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Nature's Pantry, offset 0
+	east -> The Heartwood, offset 0
+	west -> Ramanas Island, offset 0
+	shut @choke-clans, back left, until clans agreed by SUZU "Here the PEARL CLAN's wood begins. The lord in it does not know his own people any more. Nobody goes over until IRIDA says so."
+	person SUZU pearl-f#gate @33,14, faces right, until clans agreed
+		"Here the PEARL CLAN's wood begins. The lord in it does not know his own people any more. Nobody goes over until IRIDA says so."
+	person pearl-m#n33-10 @33,10, faces left, until clans agreed
+		"I hold the other end of the rope. It is not a very exciting end. But without it there would be no rope, only string."
+	person pearl-f#n31-16 @31,16, faces left, from clans agreed
+		before kleavor calm: "The ropes are down, because IRIDA says so. I am still holding my end. I do not know what else to do with my hands."
+		then: "He walked past here this morning. KLEAVOR. He looked at the dam, and he STRAIGHTENED one of the logs."
+	trainer GENTA farmer @5,7, faces down, sees 2
+		BIDOOF, MAGIKARP, BIBAREL
+		meet "I fish on top of somebody's roof. They live underneath. It makes for good neighbours."
+		beaten "They are laughing down there."
+		talk "They build day and night. It is not that they need it bigger. It is that one of the logs is always a little bit wrong."
+	person builder#n16-2 @16,2, faces down
+		"SANQUA has sent me to learn from the BIBAREL. I have been here for a week. I am allowed to carry the small sticks."
+	item Super Potion @33,24
+	item Mystic Water @24,9
+	hidden Net Ball @16,17
+	standing BIBAREL#alpha @alpha-bibarel
+		"The master builder. It looks at you as one looks at a log of the wrong length."
+		fight, boss
+	standing KRICKETUNE#alpha @alpha-kricketune
+		"It plays one note, very deep. Your teeth hum along."
+		fight, boss
+	use wisp-fields(tidewater-dam-one, @wisp-1)
+	use unown(s, an S, @unown-s)
+	standing BIDOOF#bidoof @bidoof
+		"A BIDOOF scratches its ear and keeps one eye on your bag."
+		fight
+	standing BIBAREL#bibarel @bibarel
+		"A BIBAREL stands up on its hind legs to see you better."
+		fight
+	standing KRICKETOT#kricketot @kricketot
+		"A KRICKETOT rubs its feet together. It has a plan, or an itch."
+		fight
+	standing STARAVIA#staravia @staravia
+		"A STARAVIA scratches its ear and keeps one eye on your bag."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT bubbles quietly. Best not to ask with what."
+		fight
+	standing BURMY#burmy @burmy
+		"A BURMY is climbing a stalk, and the stalk is losing."
+		fight
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE looks like the other stones. The other stones do not look back."
+		fight
+	wild grass: BIDOOF 20, BIBAREL 19, KRICKETOT 18, KRICKETUNE 17, ZUBAT 4, STARLY 10, STARAVIA 10, BURMY 8, GEODUDE 8, GOBBLIN 4
+	wild water: GOBBLIN 8, MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 3
+	wild rods: GOBBLIN 8, MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 3

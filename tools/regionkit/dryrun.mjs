@@ -7,7 +7,7 @@ import path from 'node:path';
 import { STEP, k } from './ground.mjs';
 import { dnf, both, flagIs } from './states.mjs';
 
-const CAP = 400, DEEP = 400;
+const CAP = 4000, DEEP = 400;
 if (!globalThis.localStorage) { const m = new Map(); globalThis.localStorage = { getItem: x => m.get(x) ?? null, setItem: (x, v) => m.set(x, String(v)), removeItem: x => m.delete(x), clear: () => m.clear(), key: i => [...m.keys()][i] ?? null, get length() { return m.size; } }; }
 const E = await import('../../overworld/events.js');
 class Cut extends Error {}
@@ -131,10 +131,11 @@ function once(ctx, u, e, at, start, plan, seen, twice) {
 	if (cs.cur) return out('stuck', ['S12', 'this script does not end']);
 	if (e.setup || c.gone) return out('end');
 	const { tx: x, ty: y } = player, on = [...moved].find(a => !a.hidden && a.tx === x && a.ty === y);
-	if (!g.open(x, y) && !g.doorAt(x, y)) return out('end', ['S5', `you are left on a closed tile (${x},${y})${e.gate ? '; say where he stops you, with room behind you: closed at @a..@b until ...' : ''}`]);
+	const swims = !!e.gate && g.wet(x, y);   // somebody who came on the water is sent back on the water
+	if (!g.open(x, y) && !swims && !g.doorAt(x, y)) return out('end', ['S5', `you are left on a closed tile (${x},${y})${e.gate ? '; say where he stops you, with room behind you: closed at @a..@b until ...' : ''}`]);
 	if (on) return out('end', ['S5', `you are left on the tile of ${on.row.name}`]);
 	const shut = new Set([...moved].filter(a => !a.hidden).map(a => k(a.tx, a.ty)));
-	if (!Object.entries(STEP).some(([d, [a, b]]) => (!shut.has(k(x + a, y + b)) && g.step(x, y, g.height(x, y), d, { shut, moves: new Set() })) || g.doorAt(x + a, y + b))) return out('end', ['S5', `you are left on (${x},${y}) with no way out${e.gate ? `; say where he stops you: closed at @${x},${y}..@${x},${y} until ...` : ''}`]);
+	if (!Object.entries(STEP).some(([d, [a, b]]) => (!shut.has(k(x + a, y + b)) && g.step(x, y, g.height(x, y), d, { shut, moves: new Set(swims ? ['SURF'] : []) })) || g.doorAt(x + a, y + b))) return out('end', ['S5', `you are left on (${x},${y}) with no way out${e.gate ? `; say where he stops you: closed at @${x},${y}..@${x},${y} until ...` : ''}`]);
 	if (e.scene) for (const a of moved) if (!a.hidden && !a.row.wander && (a.tx !== a.row.x || a.ty !== a.row.y)) return out('end', ['S4', `${a.row.name} is still on stage at the end, on (${a.tx},${a.ty})`]);
 	if (e.frame && E.getVar(e.frame.var) === e.frame.value) return out('end', ['S6', 'this scene would start again as soon as it ends']);
 	return out('end');

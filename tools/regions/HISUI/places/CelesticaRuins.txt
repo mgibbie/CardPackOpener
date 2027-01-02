@@ -1,0 +1,36 @@
+place Celestica Ruins   kind route, ground LAYOUT_HISUI_CELESTICA_RUINS, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	east -> Clamberclaw Cliffs, offset 16
+	west -> Sacred Plaza, offset -6
+	south -> Primeval Grotto, offset -12
+	sign @ruins-post "WHAT THE OLD ONES BUILT. WHAT THE WIND LEFT." "BOTH ARE FREE OF CHARGE."
+	read @15,13
+		before flute woken: "Of this statue only the legs are left. Six of them. Somebody has carefully knocked off the rest, and on the base the name has been scratched away."
+		then: "Six legs of stone. In the grass in front of them lie fresh flowers. You have an idea who brings them, and you do not know how you feel about it."
+	read @36,20 "Two beasts of stone look at each other over a round floor. One wears a diamond on its chest, the other has pearls on its shoulders. They have been staring for a thousand years. Neither has blinked."
+	read @crates "GINKGO GUILD, it says on the crates. They are empty. The dust on them is not very old."
+	trainer ASTRID diamond-f @30,23, faces up, sees 4
+		BRONZONG, MISDREAVUS
+		meet "On this side TIME, on that side SPACE, and in the middle ME. I decide who gets past!"
+		beaten "Past. In every sense of the word."
+		talk "I am from the DIAMOND CLAN, my husband is from the PEARL CLAN. We always picnic exactly in the middle. With a measuring tape."
+	trainer LEIF pearl-m @42,24, faces left, sees 4
+		NOSEPASS, SUDOWOODO, GLIGAR
+		meet "Nine pillars, and I have given a name to every one of them. Which one are YOU?"
+		beaten "You are not a pillar. You move."
+		talk "One of them was not a pillar. It was a SUDOWOODO. It had listened to my troubles for a whole week."
+	item Revive @4,4
+	item Super Potion @46,4
+	hidden Nugget @37,8
+	hidden Stardust @10,22
+	standing NOSEPASS#nosepass @nosepass
+		"A NOSEPASS looks like the other stones. The other stones do not look back."
+		fight
+	standing SUDOWOODO#sudowoodo @sudowoodo
+		"A SUDOWOODO looks like the other stones. The other stones do not look back."
+		fight
+	standing GLIGAR#gligar @gligar
+		"A GLIGAR stamps once. It is meant to be frightening. It is, a little."
+		fight
+	use wisp-heights(celestica-ruins-one, @wisp-1)
+	use unown(c, a C, @unown-c)
+	wild grass: NOSEPASS 20, SUDOWOODO 19, GLIGAR 18, GRAVELER 17, GEODUDE 16, GASTLY 4, HAUNTER 4, MISDREAVUS 4, BRONZOR 4, BRONZONG 4, BONSLY 8, BURMY 6, WORMADAM 6, PROTAURI 6

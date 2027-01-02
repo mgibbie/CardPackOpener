@@ -1,0 +1,62 @@
+place Mirelands River Valley   kind route, ground LAYOUT_HISUI_MIRELANDS_RIVER_VALLEY, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	south -> Golden Lowlands, offset -22
+	north -> Heavenward Lookout, offset -8
+	shut @choke-arcanine, back down, until arcanine calm by IDES "Poles, rope and two clans. That is how important it is. Up there the mountain begins. Nobody goes up as long as the coast is on fire behind us."
+	person IDES diamond-m#gate @8,2, faces up, until arcanine calm
+		"Poles, rope and two clans. That is how important it is. Up there the mountain begins. Nobody goes up as long as the coast is on fire behind us."
+	person pearl-f#n10-6 @10,6, faces down, until arcanine calm
+		"He tied the knots, I tied the knots again. We have been doing that for a week. By now they are VERY good knots."
+	read @torn-tent
+		before wall returned: "A torn tent. Somebody has mended it with a stocking, a flag and a page of a diary."
+		then: "An empty tent. On the post hangs a note: BACK SOON. NO, NOT REALLY."
+	read @cold-ashes "Cold ashes and three spoons. The smallest is the best polished."
+	person COIN coin#valley @coin, faces up, here if calaba asked and not wall returned
+		"What are you staring at? It is a STONE. I found it. In a wall."
+	scene The youngest of three   once, talk to COIN#valley, if calaba asked and not wall returned
+		you walk to @10,21
+		COIN faces you
+		COIN "So the old woman has sent somebody! Tell her she can have it back. For a hundred thousand. In small stones."
+		COIN "I am COIN. Of the MISS FORTUNES. There are three of us. The others are bigger, and worse, and not here right now, and that suits me fine, because then for ONCE I can..."
+		COIN "...Hand over your bag!"
+		battle COIN#valley (TOXICROAK)
+			beaten "Oh, come ON! On my very first hold-up!"
+		COIN "All right, all right! Here! It is only scratches! Scratches with eyes! CHARM said it was worth a fortune. CHARM cannot read either."
+		"You have got the piece of wall back. The scratches on it seem to follow your finger."
+		COIN "Do not tell my sisters. Please. I shall say there were nine of you."
+		set wall returned
+		black
+		COIN vanishes
+		light
+	person WANDA team-f#river @wanda, faces right, here if kleavor calm and not wanda one
+		"The river ought to be on my left. It is on my right. Who has MOVED it?"
+	scene WANDA by the river   once, talk to WANDA#river, if kleavor calm and not wanda one
+		WANDA "You come from the village? ZEKE has sent you. He always sends somebody. I am not LOST. I am drawing."
+		WANDA "Look. This is where the mountain begins. Nobody has ever drawn that. I only have to go a tiny bit further, and then I shall come home. Is the soup cold yet?"
+		WANDA "He may have this. And you as well. I find stones like these everywhere when I am looking for something else."
+		give Star Piece
+		set wanda one
+		black
+		WANDA vanishes
+		light
+	trainer SOYO town-f @20,39, faces up, sees 4
+		BUDEW, PSYDUCK
+		meet "I only came here to pick flowers, and there is a whole WAR on about a stone!"
+		beaten "Take the flowers as well, then."
+		talk "A girl ran past here. Blue hair, big bag. She said: you have not seen me. I said: seen whom? She said: GOOD."
+	item Poke Ball @4,20
+	item Potion @16,41
+	hidden Stardust @7,25
+	hidden Repel @12,8
+	use wisp-mires(mirelands-river-valley-one, @wisp-1)
+	standing BUDEW#budew @budew
+		"A BUDEW pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing PARAS#paras @paras
+		"A PARAS rubs its feet together. It has a plan, or an itch."
+		fight
+	standing GASTLY#gastly @gastly
+		"A GASTLY watches you with its mouth open. Something drips."
+		fight
+	wild grass: BUDEW 25, PARAS 20, PSYDUCK 15, GASTLY 12, PACHIRISU 6, TRICWE 6
+	wild water: BARBOACH 40, PSYDUCK 20, WHISCASH 10
+	wild rods: BARBOACH 40, PSYDUCK 20, WHISCASH 10

@@ -170,6 +170,7 @@ function mapFile(ctx, u) {
 	};
 	// a warp of the engine is always walked into, unless the map says that its tile decides
 	const doors = (u.opens || []).flatMap(o => o.tiles.filter(([x, y]) => isDoor(u.ground.at(x, y)))); if (doors.length) m.shutWarps = doors.map(([x, y]) => `${x},${y}`);
+	if (u.ground.climb.length) m.climb = u.ground.climb;
 	if (u.snows) m.deepSnow = { areas: u.snows.flatMap(s => s.areas), ride: u.snows[0].ride };
 	return m;
 }

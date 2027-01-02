@@ -1,0 +1,94 @@
+place Sacred Plaza   kind route, ground LAYOUT_HISUI_SACRED_PLAZA, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	east -> Celestica Ruins, offset 6
+	west -> Moonview Arena, offset 2
+	south -> Stonetooth Rows, offset 4
+	north -> Cloudcap Pass, offset 4
+	south-2 -> Primeval Grotto, offset 40
+	door @tent-door -> room Tent
+	sign @plaza-post "SACRED PLAZA." "WALK, DO NOT RUN. STAND, DO NOT LEAN."
+	sign @arena-post "MOONVIEW ARENA: UP THE WHITE STAIRS." "(SCRATCHED IN BELOW:) CLOSED FOR EVER. SIGNED: SOMEBODY IMPORTANT."
+	shut @choke-melli2, back right, until stairs free by MELLI "Halt! I have got a SPEECH!"
+	person MELLI melli#stairs @melli, faces right, here if not stairs free
+		"Halt! I have got a SPEECH!"
+	scene Three at once   once, talk to MELLI#stairs, if sneasler won and not stairs free
+		you walk to @4,5
+		MELLI "Ahem. Stranger! You come before the white stairs, and the stairs say to you: NO. For at their top dwells..."
+		MELLI "...dwells..."
+		"MELLI looks at the inside of his hand. The ink has run."
+		MELLI "Never mind! You have got up here on a lady's back. Well, I have got THREE, and they have not got a basket! I shall let them out one after the other so quickly that it counts as ALL AT ONCE!"
+		battle MELLI#stairs (GOLBAT, SKORUPI, SKUNTANK)
+			beaten "That was my whole PLAN. I have not got another one."
+		"From far above there is a crack. All the small stones on the plaza jump up, and fall down again. MELLI does not laugh at it."
+		MELLI "...He used to hum, you know. When he was content. One could stand beside him in winter and warm one's hands. Now I stand down here, and call up, and he THROWS things at me."
+		MELLI "I have said that there is nothing wrong with him. If I say it for long enough... All right. All RIGHT. Come. And if you hurt him I shall write a song about you, and you will NOT like it."
+		give Full Heal 3
+		set stairs free
+		black
+		MELLI vanishes
+		light
+	person GUARD guard#camp @10,6, faces down, here if red chain made and not commander yielded
+		"We pitched this in one night. The COMMANDER went on ahead and said we are to hold the camp. He did not look at us when he said it. He always looks at people." "...I ought to arrest you. I am going to go and see to the kettle."
+	person BENI beni#camp @beni, faces left, here if portal open and not sky healed
+		"I have cooked for forty. Nobody is eating. So you eat. This is an order from a man who lost against you."
+	person VOLTA ELECTRODE_HISUI#home @40,24, faces down, from electrode calm
+		"The LORD OF THE HOLLOW rolls in a circle on the warm stones and hums. If you hold your hands out, they get warm."
+	person SENKI team-m#spheal @senki, faces left, here if commander yielded and not spheal home
+		before spheal one: "SENKI, at your service. The COMMANDER wanted to cheer the men up, so I brought a SPHEAL. It is round. I had not thought that through. It is sitting right there. Please do not touch it."
+		then: "It is rolling! Downhill! Everything up here is DOWNHILL! Past the old pillars, past the teeth of stone, and then into the RAVINE!"
+	person SPHEAL SPHEAL#one @spheal-1, faces right, here if commander yielded and not spheal one
+		"A SPHEAL. It claps."
+	scene It rolls   once, talk to SPHEAL#one, if commander yielded and not spheal one
+		"You only touched it with one finger."
+		cry SPHEAL
+		"It rolls. It rolls quite slowly, and beams at you each time its face comes up."
+		set spheal one
+		SPHEAL vanishes
+	person SPHEAL SPHEAL#two @spheal-2, faces left, here if spheal one and not spheal two
+		"The SPHEAL is leaning against the edge of the old floor. It claps when it sees you."
+	scene It rolls on   once, talk to SPHEAL#two, if spheal one and not spheal two
+		"You stretch out both arms. It thinks you want to push."
+		cry SPHEAL
+		"Off over the edge, hop, hop, hop, towards the south. It is having the best day of its life."
+		set spheal two
+		SPHEAL vanishes
+	person town-m#nballoon-man @balloon-man, faces left
+		daily: "From up here they fly for a whole DAY! I tied sixty of them to the pillars. Four of them took a pillar along. Here, that came down again." ; give one of Nugget, Star Piece, Max Revive, Ultra Ball, Rare Candy
+		then: "Wait until tomorrow. Then the wind will have turned, and they will all come back. That is when it gets lively."
+	trainer EIRA diamond-f @25,15, faces down, sees 4
+		CHIMECHO, LUXRAY
+		meet "On these stones people used to dance. In a ring, with torches. Nobody knows the steps any more. I am making them up!"
+		beaten "You have trodden on my foot. That WAS a step, I think."
+		talk "I shall teach it to the clan. Two to the left, one to the right, and then fall over."
+	trainer VIGO pearl-m @41,20, faces up, sees 2
+		RHYDON, ROTOM, HAUNTER
+		meet "There are three floors here, and I have swept all THREE. You have got MUD on your boots!"
+		beaten "Sweep me up."
+		talk "Nobody asked me to. But if somebody does come back one day, it should look as if we had been expecting them."
+	item Revive @2,18
+	item Super Potion @36,3
+	item Ether @49,10
+	hidden Nugget @26,20
+	hidden Stardust @39,30
+	use fire(@camp-fire)
+	fly @fly-landing
+	read @old-verse-16 "An old verse, over the great floor:" "HERE THEY DANCED. TWO TO THE LEFT, ONE TO THE RIGHT. THEN SOMEBODY FELL OVER."
+	standing LUXRAY#alpha @alpha-luxray
+		"It looks at you, and through you, and at the thing behind you, and then again at you."
+		fight, boss
+	standing CHINGLING#chingling @chingling
+		"A CHINGLING looks at you with its eyes shut."
+		fight
+	standing VOLTORB_HISUI#voltorb @voltorb
+		"A VOLTORB pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing SHINX#shinx @shinx
+		"A SHINX crackles. All the hair on your arms stands up politely."
+		fight
+	standing RHYHORN#rhyhorn @rhyhorn
+		"A RHYHORN looks up out of its hole as if you had rung."
+		fight
+	use wisp-heights(sacred-plaza-one, @wisp-1)
+	use wisp-heights(sacred-plaza-two, @wisp-2)
+	wild grass: CHINGLING 20, CHIMECHO 19, VOLTORB_HISUI 18, SHINX 17, LUXIO 16, LUXRAY 15, ROTOM 14, RHYHORN 13, RHYDON 12, GRAVELER 11, HAUNTER 4, MISDREAVUS 4, RHYPERIOR 4, GASTLY 4, ELECTRODE_HISUI 4, MONOHM 6
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

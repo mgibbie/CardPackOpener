@@ -29,11 +29,12 @@ const data = (...rel) => { const own = OVER && path.join(OVER, ...rel); return J
 // A Champion of the regions before it, at the level they come at, whose party can learn every field move
 const mv = id => ({ id, name: id.toUpperCase(), pp: 20, maxPp: 20 });
 const mon = (speciesId, level, moves) => { const all = data('species_battle.json'), s = (all.species || all)[speciesId]; return { speciesId, name: speciesId.toUpperCase(), level, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 900, atk: 600, def: 600, spa: 600, spd: 600, spe: 600 }, maxHP: 900, curHP: 900, exp: 0, moves: moves.map(mv), sprite: s.sprite, num: s.num }; };
-export const party = () => [mon('lapras', 255, ['surf', 'waterfall', 'whirlpool', 'strength']), mon('rhyperior', 250, ['flash', 'rocksmash', 'fly', 'cut'])];
+export const party = () => [mon('lapras', 255, ['surf', 'waterfall', 'whirlpool', 'strength']), mon('rhyperior', 250, ['flash', 'rocksmash', 'fly', REGION === 'HISUI' ? 'rockclimb' : 'cut'])];
 // a field move and how many badges of the region (or which flag of its story) it asks for (regions_extra.json "gates"); ROCK SMASH asks for none
 const GATES = { ...JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).find(r => r.region === REGION).gates };
 GATES.rock = GATES.rocksmash ?? 0;
 GATES.boulder = GATES.strength;
+GATES.climb = GATES.rockclimb;
 
 const legs = [];
 export const leg = (name, run) => legs.push({ name, run });
@@ -224,7 +225,7 @@ export class Kalos extends Walker {
 				const g = window.__ow, text = g.cutscene.blocking && d.blocking && !window.__hold ? (d.pages || []).flat().join(' ') : '';
 				if (text && text !== last) {
 					last = text; const at = String(g.cutscene.runningLabels()[0] || 'x').replace(/_EventScript_/, '-').replace(/[^\w-]/g, ''), n = shot[at] = (shot[at] || 0) + 1;
-					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^(Kalos|Alola|Galar)/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
+					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^(Kalos|Alola|Galar|Hisui)/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
 				}
 				requestAnimationFrame(look);
 			}; look();
@@ -257,7 +258,7 @@ export async function walk({ n, port, end = false }) {
 	const t0 = Date.now(), g = await startGame({
 		// (data that waits may belong to a region that waits: it is open here, as it will be when the data is there)
 		serve: OVER ? u => { if (u === '/overworld/regions_extra.json') return JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, u.slice(1)), 'utf8')).map(r => (r.region === REGION ? { ...r, open: true } : r))); const f = u.startsWith('/overworld/data/') && path.join(OVER, u.slice(16)); return f && fs.existsSync(f) ? fs.readFileSync(f) : null; } : null,
-		port, party: party(), at: { map: 'SSAnne_Exterior', x: 30, y: 20 }, region: 'kanto', saved: saved && JSON.parse(fs.readFileSync(saved, 'utf8')), shots: process.env.SHOTS ? path.resolve(process.env.SHOTS) : null,
+		port: +process.env.PORT || port, party: party(), at: { map: 'SSAnne_Exterior', x: 30, y: 20 }, region: 'kanto', saved: saved && JSON.parse(fs.readFileSync(saved, 'utf8')), shots: process.env.SHOTS ? path.resolve(process.env.SHOTS) : null,
 		badges: ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH'],
 		story: { flags: { intro_started: true, intro_greeted: true, intro_done: true, story_seeded: true, newgame_flags_seeded: true, rival_tier0_done: true, grand_champion: true, beat_red: true }, vars: {} },
 		bag: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(i => ['hm' + i, 1])),

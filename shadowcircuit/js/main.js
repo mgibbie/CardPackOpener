@@ -435,7 +435,8 @@ function action(a, info) {
 }
 
 ctx = await startSolo({
-	id: 'shadowcircuit', name: 'Shadow Circuit', tagline: 'Build a team. Hire trainers. Beat 8 sets of shadows.',
+	id: 'shadowcircuit', name: 'Shadow Circuit', titleArt: { dir: '/shadowcircuit/title/', ground: [64, 64], top: [48, 16], wide: [300, 118], tall: [120, 112] },
+	tagline: 'Build a team. Hire trainers. Beat 8 sets of shadows.',
 	publish: 'publish-shadowcircuit', state: 'shadowcircuit-state', E,
 	async load() {
 		const J = async (u) => { const res = await fetch(u); if (!res.ok) throw new Error(u + ' did not load'); return res.json(); };

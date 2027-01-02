@@ -1,0 +1,18 @@
+place Lunker's Lair   kind route, ground LAYOUT_HISUI_LUNKERS_LAIR, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	south -> Sand's Reach, offset 0
+	west -> Tranquility Cove, offset 50
+	west-2 -> Veilstone Arches, offset 12
+	west-3 -> Seagrass Haven, offset -28
+	person pearl-m#n27-36 @27,36, faces left
+		"They call it the lair of the LUNKER. Nobody has ever seen him. I have seen his SHADOW. My boat fitted into it nine times."
+	item Rare Candy @22,14
+	item Big Pearl @32,40
+	item Super Potion @24,38
+	hidden Star Piece @21,30
+	standing TENTACRUEL#alpha @27,24
+		"Eighty arms, they say. You count to twelve and stop."
+		fight, boss
+	use wisp-coasts(lunkers-lair-one, @wisp-1)
+	wild grass: DRIFLOON 10, DRIFBLIM 8, FINLOCK 4
+	wild water: TENTACOOL 20, TENTACRUEL 20, QWILFISH_HISUI 20, OVERQWIL 4, FINLOCK 8, REMORAID 15, FINNEON 7, MANTYKE 5, OCTILLERY 3
+	wild rods: TENTACOOL 20, TENTACRUEL 20, QWILFISH_HISUI 20, OVERQWIL 4, FINLOCK 8

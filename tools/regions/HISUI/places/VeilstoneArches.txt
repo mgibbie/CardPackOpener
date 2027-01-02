@@ -1,0 +1,45 @@
+place Veilstone Arches   kind route, ground LAYOUT_HISUI_VEILSTONE_ARCHES, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Veilstone Cape, offset 0
+	south -> Tranquility Cove, offset 0
+	east -> Lunker's Lair, offset -12
+	sign @grave-post "BEYOND THIS POINT: PLEASE SPEAK QUIETLY."
+	read @gravestone
+		before arcanine calm: "A white stone with a paw print in it, as big as a plate. No name. Everybody knows it."
+		then: "The white stone with the big paw print. Beside it, in the wet clay, somebody has set a small one. Quite fresh."
+	person GROWLITHE GROWLITHE_HISUI#pup @31,16, faces up, here if coast open and not palina heard
+		"A GROWLITHE is lying in front of the stone. It wags its tail once when you come, and then it puts its head down again."
+	person PALINA palina#grave @palina, faces left, here if coast open and not arcanine calm
+		before palina heard: "..."
+		then: "FIRESPIT ISLAND. You need the water for that, and the water is ISCAN's. He lives on AIPOM HILL. He looks dangerous. He is not."
+	scene The warden without a lord   once, talk to PALINA#grave, if coast open and not palina heard
+		PALINA "Please do not step on the flowers. ...Thank you. Most people do not ask."
+		PALINA "He drowned for a child that was not even one of ours. I was asleep. I am his WARDEN, and I was asleep. Here he lies. Well. His collar lies here."
+		PALINA "He left two pups. This one here, who is small and does not want to eat. And his brother."
+		GROWLITHE ...
+		PALINA "There is nothing wrong with the brother. He is only... growing. He does not want to see me. That is all."
+		"Far out at sea a column of fire goes up. A good while later you hear the noise."
+		PALINA "...I have been lying. I am sorry. I have been lying to myself for so long that it just comes out like that."
+		PALINA "He touched a FIRE STONE, and turned into ARCANINE, and in the same moment the lightning struck. He is a lord, and he is three years old, and everything he touches burns. He thinks it is his own fault."
+		PALINA "I cannot get over there. ISCAN could, with BASCULEGION. But there is something at DEADWOOD HAUNT, and since then he will not go near the landing. Talk to him. On AIPOM HILL. Please."
+		give Rawst Berry 3
+		set palina heard
+		black
+		GROWLITHE vanishes
+		light
+	item Super Potion @25,10
+	item Poke Ball @9,16
+	hidden Stardust @22,16
+	use wisp-coasts(veilstone-arches-one, @wisp-1)
+	use unown(r, an R, @unown-r)
+	standing GLAMEOW#glameow @24,17
+		"A GLAMEOW is chewing. It stops chewing. It has seen you."
+		fight
+	standing GROWLITHE_HISUI#growlithe @growlithe
+		"A GROWLITHE warms its back at its own fire."
+		fight
+	standing VULPIX#vulpix @vulpix
+		"A VULPIX has burnt itself a comfortable bed in the grass."
+		fight
+	wild grass: GLAMEOW 20, GROWLITHE_HISUI 19, VULPIX 18, MURKROW 5, GEODUDE 4, MOTHIM 10, BEAUTIFLY 10, DUSTOX 8, DIALITH 6
+	wild water: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3
+	wild rods: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3

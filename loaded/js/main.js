@@ -192,7 +192,8 @@ function action(a, info) {
 }
 
 ctx = await startSolo({
-	id: 'loaded', name: 'Loaded', tagline: 'Roll. Keep. Score. Load your dice. Beat 8 targets.',
+	id: 'loaded', name: 'Loaded', titleArt: { dir: '/loaded/title/', ground: [64, 64], top: [48, 16], wide: [300, 118], tall: [120, 112] },
+	tagline: 'Roll. Keep. Score. Load your dice. Beat 8 targets.',
 	publish: 'publish-loaded', state: 'loaded-state', E,
 	howTo: () => `
 		<li>Each turn your 5 dice are rolled. Pick the dice to keep and roll the rest again, up to ${E.ROLLS} times. Then score.</li>

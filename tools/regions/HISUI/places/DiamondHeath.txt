@@ -1,0 +1,49 @@
+place Diamond Heath   kind route, ground LAYOUT_HISUI_DIAMOND_HEATH, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	west -> Solaceon Ruins, offset 18
+	west-2 -> Cloudpool Ridge, offset -6
+	north -> Shrouded Ruins, offset 0
+	east -> Diamond Settlement, offset 0
+	sign @heath-post "DIAMOND HEATH. EAST: THE SETTLEMENT." "VISITORS WILL BE RECEIVED AT A QUARTER PAST."
+	trainer KRON diamond-m @11,12, faces right, sees 4
+		RHYHORN, BONSLY
+		meet "You have taken one hundred and four breaths since you came round that rock. I have counted. Shall we?"
+		beaten "One hundred and five."
+		talk "The ruins in the north-east, in the fog. Our people built them, or the PEARL people, or somebody before both. We do not go there after supper."
+	trainer BRUMA diamond-f @5,37, faces up, sees 4
+		GOLBAT, GRAVELER
+		meet "I like winter best. I shall have to make do with YOU."
+		beaten "That was quite a cold wind."
+		talk "A BONSLY pretends to be a tree, and if you look at it too long it cries. Never stare at a tree here."
+	person pearl-m#n24-14 @24,14, faces down, from lilligant calm
+		"I have brought the DIAMOND CLAN a fish. From us. Nobody has ever done that. They asked me what time it was FOR."
+	item Super Potion @10,33
+	item Poke Ball @26,7
+	item Hard Stone @24,43
+	hidden Nugget @12,18
+	hidden Potion @2,42
+	standing RHYHORN#alpha @alpha-rhyhorn
+		"It is too heavy to turn round quickly. It does not plan to turn."
+		fight, boss
+	standing ONIX#onix @onix
+		"An ONIX has sand in its eyes and does not mind."
+		fight
+	standing PARAS#paras @paras
+		"A PARAS rubs its feet together. It has a plan, or an itch."
+		fight
+	standing PARASECT#parasect @parasect
+		"A PARASECT pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing RHYHORN#rhyhorn @rhyhorn
+		"A RHYHORN looks like the other stones. The other stones do not look back."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT hops two steps away, and one step back. It is curious."
+		fight
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE looks up out of its hole as if you had rung."
+		fight
+	standing BONSLY#bonsly @bonsly
+		"A BONSLY looks like the other stones. The other stones do not look back."
+		fight
+	use wisp-mires(diamond-heath-one, @wisp-1)
+	wild grass: PARAS 20, PARASECT 19, RHYHORN 18, ZUBAT 5, GOLBAT 4, GEODUDE 8, GRAVELER 8, BONSLY 8, BEAGASSO 6

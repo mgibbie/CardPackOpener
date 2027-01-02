@@ -1,8 +1,8 @@
 // flymap_test.mjs — the FLY MAP: a page for each region, each listing every place that region can be flown to.
 // The owner, 2026-11-16: "we need a comprehensive fly map with different page for each region".
-//   * ten pages: Kanto, the Sevii Isles, Johto, Kanto (past), Hoenn, Sinnoh, and Unova, Kalos, Alola and Galar, rows of regions_extra.json
+//   * eleven pages: Kanto, the Sevii Isles, Johto, Kanto (past), Hoenn, Sinnoh, and Unova, Kalos, Alola, Galar and Hisui, rows of regions_extra.json
 //   * comprehensive: beside the towns, FireRed's two roadside Centers and its seven islands, Crystal's Lake of Rage
-//     and Mt. Silver, old Kanto's Pallet Town, Hoenn's Battle Frontier, Sinnoh's eighteen, Unova's nineteen, Kalos's eighteen, Alola's thirty-nine, Galar's seventeen
+//     and Mt. Silver, old Kanto's Pallet Town, Hoenn's Battle Frontier, Sinnoh's eighteen, Unova's nineteen, Kalos's eighteen, Alola's thirty-nine, Galar's seventeen, Hisui's fifteen
 //   * every destination is a map that exists, lands inside it on a walkable tile, has its dot, and (on a page with
 //     map art) its marker inside the art; no map is on two pages
 //   * in a browser: the map opens on the page of the region you are in (a route is no fly point: it used to open
@@ -28,20 +28,21 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 const J = f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
 
 // ===== 1. the pages =====
-for (const name of ['UNOVA', 'KALOS', 'ALOLA', 'GALAR']) {
+for (const name of ['UNOVA', 'KALOS', 'ALOLA', 'GALAR', 'HISUI']) {
 	const row = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).find(r => r.region === name);
 	A(row?.open === true, name + ' is open'); addFlyPage(row);   // (as regions_extra.js does at boot)
 }
-A(JSON.stringify(REGION_ORDER) === JSON.stringify(['kanto', 'sevii', 'johto', 'johkanto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar']) && REGION_ORDER.every(r => REGION_LABEL[r] && GRID[r] && (FLY[r] || []).length > 0),
-	'ten pages, a region each: ' + REGION_ORDER.map(r => `${REGION_LABEL[r]} (${(FLY[r] || []).length})`).join(', '));
+A(JSON.stringify(REGION_ORDER) === JSON.stringify(['kanto', 'sevii', 'johto', 'johkanto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'hisui']) && REGION_ORDER.every(r => REGION_LABEL[r] && GRID[r] && (FLY[r] || []).length > 0),
+	'eleven pages, a region each: ' + REGION_ORDER.map(r => `${REGION_LABEL[r]} (${(FLY[r] || []).length})`).join(', '));
 const names = r => FLY[r].map(t => t.name);
 A(['Route 4 (Mt. Moon)', 'Route 10 (Rock Tunnel)', 'Indigo Plateau'].every(n => names('kanto').includes(n)) && FLY.sevii.length === 7
 	&& ['Lake of Rage', 'Mt. Silver'].every(n => names('johto').includes(n)) && names('johkanto').includes('Pallet Town')
 	&& names('hoenn').includes('Battle Frontier') && FLY.sinnoh.length === 18 && FLY.unova.length === 19 && ['Humilau City', 'Castelia City', 'Nuvema Town', 'Pokemon League'].every(n => names('unova').includes(n))
 	&& FLY.kalos.length === 18 && ['Vaniville Town', 'Lumiose City', 'Anistar City', 'Pokemon League', 'Kiloude City'].every(n => names('kalos').includes(n))
 	&& FLY.alola.length === 39 && ['Iki Town', 'Heahea City', 'Malie City', 'Seafolk Village', 'Lanakila Summit'].every(n => names('alola').includes(n))
-	&& FLY.galar.length === 17 && ['Postwick', 'Hulbury', 'Hammerlocke', 'Wyndon'].every(n => names('galar').includes(n)),
-	"comprehensive: the roadside Centers, the seven islands, Lake of Rage and Mt. Silver, old Pallet, the Battle Frontier, Sinnoh's eighteen, Unova's nineteen, Kalos's eighteen, Alola's thirty-nine, Galar's seventeen");
+	&& FLY.galar.length === 17 && ['Postwick', 'Hulbury', 'Hammerlocke', 'Wyndon'].every(n => names('galar').includes(n))
+	&& FLY.hisui.length === 15 && ['Jubilife Village', 'Diamond Settlement', 'Pearl Settlement', 'Ancient Retreat'].every(n => names('hisui').includes(n)),
+	"comprehensive: the roadside Centers, the seven islands, Lake of Rage and Mt. Silver, old Pallet, the Battle Frontier, Sinnoh's eighteen, Unova's nineteen, Kalos's eighteen, Alola's thirty-nine, Galar's seventeen, Hisui's fifteen");
 const index = J('map_index.json'), bad = [], seenMaps = new Map();
 for (const r of REGION_ORDER) for (const t of FLY[r]) {
 	if (seenMaps.has(t.map)) bad.push(`${t.name}: also on ${seenMaps.get(t.map)}`);
@@ -138,8 +139,8 @@ try {
 		A(s.page === 'sinnoh' && s.idx === 13, 'opened there, the map is on Sinnoh with Sunyshore selected: where you are', [s.page, s.idx]);
 		// the pages turn, each with its own list
 		const pages = [];
-		for (let i = 0; i < 10; i++) { await page.keyboard.press('ArrowRight'); await sleep(250); const q = await state(page); pages.push(`${q.page}:${q.n}:${q.dots}`); }
-		A(JSON.stringify(pages.map(p => p.split(':')[0])) === JSON.stringify(['unova', 'kalos', 'alola', 'galar', 'kanto', 'sevii', 'johto', 'johkanto', 'hoenn', 'sinnoh']) && pages.every(p => { const [, n, d] = p.split(':'); return n === d; }), '◄► turns the pages in order, each drawing a dot for every one of its places', pages);
+		for (let i = 0; i < 11; i++) { await page.keyboard.press('ArrowRight'); await sleep(250); const q = await state(page); pages.push(`${q.page}:${q.n}:${q.dots}`); }
+		A(JSON.stringify(pages.map(p => p.split(':')[0])) === JSON.stringify(['unova', 'kalos', 'alola', 'galar', 'hisui', 'kanto', 'sevii', 'johto', 'johkanto', 'hoenn', 'sinnoh']) && pages.every(p => { const [, n, d] = p.split(':'); return n === d; }), '◄► turns the pages in order, each drawing a dot for every one of its places', pages);
 		if (SHOTS) { await page.keyboard.press('ArrowRight'); await sleep(500); await page.screenshot({ path: path.join(SHOTS, 'flymap-unova.png') }); for (const _ of [1, 2, 3]) { await page.keyboard.press('ArrowRight'); await sleep(400); } await page.screenshot({ path: path.join(SHOTS, 'flymap-sevii.png') }); }
 		A(page.errors.length === 0, 'no page error', page.errors.slice(0, 3));
 		await page.close();

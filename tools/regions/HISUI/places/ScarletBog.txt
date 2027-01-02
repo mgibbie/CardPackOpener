@@ -1,0 +1,82 @@
+place Scarlet Bog   kind route, ground LAYOUT_HISUI_SCARLET_BOG, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	north -> Solaceon Ruins, offset 0
+	east -> Bolderoll Slope, offset -12
+	west -> Gapejaw Bog, offset 6
+	south -> Sludge Mound, offset 0
+	east-2 -> Bogbound Camp, offset 22
+	sign @bog-post "SCARLET BOG. THREE RINGS OF MUD, ONE INSIDE THE OTHER." "WHOEVER FINDS THE MIDDLE: WELL DONE. AND NOW BACK."
+	read @bogbound-view "From here one sees the grey tents of BOGBOUND CAMP. Somebody over there is holding his nose."
+	person AREZU arezu#mud @24,24, faces up, here if ursaluna won and not arezu found
+		"Is somebody there? I can only look LEFT."
+	scene Up to the chin   once, talk to AREZU#mud, if ursaluna won and not arezu found
+		"URSALUNA puts its nose to the ground, goes once round the ring, and stops in front of a hat. The hat is talking."
+		AREZU "Oh, thank goodness, a bear! I have been stuck in here since the day before yesterday. I have given every one of my toes a name."
+		black
+		URSALUNA appears at @26,23
+		wait 1
+		light
+		"There is a very long, very wet noise. Then AREZU stands in front of you, brown from top to toe."
+		AREZU "AREZU. Warden of the Lady of the Ridge. I was looking for a herb for her balm. I have FOUND it. It was under me the whole time."
+		AREZU "You came by yourself? With CALABA's bear? She lends it to nobody. She did not even lend me a SPOON."
+		AREZU "I run ahead and boil the balm with ADAMAN. Go up the long stair. The guards will let you by, if you tell them the names of my toes. No. Just tell them I said so."
+		give Big Root
+		set arezu found
+		black
+		AREZU vanishes
+		URSALUNA vanishes
+		light
+	person ENAMORUS ENAMORUS#spring @30,23, faces down, here if tornadus seen and thundurus seen and landorus seen and not enamorus met
+		"Pink clouds over the red mud. Somebody is sitting on them, with a snake for a shawl, and is looking at you as one looks at the first warm day."
+	scene The fourth wind   once, talk to ENAMORUS#spring, if tornadus seen and thundurus seen and landorus seen and not enamorus met
+		cry ENAMORUS
+		"Wherever her shadow falls, the mud breaks open and something green looks out."
+		choose "She blows you a kiss. Your feet want to go left when you say right." Say left, Say right, Stand still
+			Say left: "So you go right! She laughs, delighted. It has been a long time since anybody saw through that."
+			Say right: "You walk straight into the mud. She claps her hands. Again!" ; ask again
+			Stand still: "Flowers begin to grow on your boots. That is not a solution either." ; ask again
+			leave: "You tear yourself away. It is like getting up on a Monday." ; end for now
+		battle wild ENAMORUS, boss
+			gone: "She lets herself fall backwards into her cloud and laughs until petals rain. Then she drifts down beside you, and stays." ; give pokemon ENAMORUS ; set enamorus met
+			caught: "The BALL is warm in your hand, and for a moment the whole bog smells of spring." ; set enamorus met
+			ran: "She floats once round the ring and waits for you to try again." ; end for now
+		black
+		ENAMORUS vanishes
+		light
+	trainer TERUO builder @16,5, faces down, sees 4
+		GEODUDE, HIPPOPOTAS
+		meet "I have found the way through! Twice! It was a different one each time!"
+		beaten "I shall go round."
+		talk "Step on the yellow grass, never on the red. Or was it the other way round? Watch me. Then do the other thing."
+	trainer MORI team-m @45,26, faces left, sees 4
+		STUNKY, CROAGUNK
+		meet "From here one can nearly see the middle. Stand aside! No, FIGHT aside!"
+		beaten "I have lost my footing. And my match. And a boot."
+		talk "The mud is good for the skin, AREZU says. Then mine must be WONDERFUL."
+	person medic#n5-13 @5,13, faces right
+		before arezu found: "PANA has sent me for mud. Good mud. I had no idea that there are kinds."
+		then: "AREZU has been through here. One can see the exact spot. It is shaped like AREZU."
+	item Fire Stone @27,18
+	item Super Potion @6,28
+	item Revive @31,8
+	hidden Nugget @44,22
+	hidden Potion @10,13
+	standing SKUNTANK#alpha @alpha-skuntank
+		"Your eyes water long before you see it. Then you see it, a little blurred."
+		fight, boss
+	standing TANGROWTH#alpha @8,18
+		"A bush gets up, walks two steps and sits down again in front of you."
+		fight, boss
+	use unown(v, a V, @unown-v)
+	use wisp-mires(scarlet-bog-one, @wisp-1)
+	standing HIPPOPOTAS#hippopotas @hippopotas
+		"A HIPPOPOTAS stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing STUNKY#stunky @stunky
+		"A STUNKY bubbles quietly. Best not to ask with what."
+		fight
+	standing CROAGUNK#croagunk @12,16
+		"A CROAGUNK watches you with its mouth open. Something drips."
+		fight
+	standing SKUNTANK#skuntank @skuntank
+		"A SKUNTANK sits with its back to the light, and likes it that way."
+		fight

@@ -1,0 +1,58 @@
+place Lonely Spring   kind route, ground LAYOUT_HISUI_LONELY_SPRING, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	west -> Sonorous Path, offset 4
+	south -> Heavenward Lookout, offset -8
+	door @tent-door -> room Tent
+	sign @spring-post "LONELY SPRING." "NOW THAT YOU ARE HERE IT NEEDS A NEW NAME."
+	person OTO pearl-m#stall @7,17, faces left
+		if electrode calm: "OTO. A camp at last! I have had a stall here for six years and nobody knew. You are my third customer. The other two were you as well." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "OTO. A camp at last! I have had a stall here for six years and nobody knew. You are my third customer. The other two were you as well." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "OTO. A camp at last! I have had a stall here for six years and nobody knew. You are my third customer. The other two were you as well." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person ESHIM town-old#bells @eshim, faces down
+		before bronzor shown: "ESHIM. I cast bells. I came up here because something keeps ringing, and it rings WRONG. I should like to look a BRONZOR in the face. They float in the QUARRY. If you had one with you, I could hear what it is made of."
+		then: "I have got it now! It is not the metal, it is the HOLLOW that rings. I have been filling my bells for forty years. No wonder."
+	scene What a bell is made of   once, talk to ESHIM#bells, if BRONZOR in the party and not bronzor shown or BRONZONG in the party and not bronzor shown
+		"ESHIM taps it with one finger. It rings. ESHIM taps himself on the head. It rings as well. They look at each other for a long time."
+		give Star Piece 2
+		set bronzor shown
+	person WANDA team-f#spring @wanda, faces left, here if wanda two and electrode calm and not wanda three
+		"Nobody has ever been here. Except for that man with the stall. And the one with the bells. And you."
+	scene WANDA at the spring   once, talk to WANDA#spring, if wanda two and electrode calm and not wanda three
+		WANDA "There you are again! Do you know what I have found out? The WATER gets lost here. It falls over the edge, and then it is gone. Even on my map. ESPECIALLY on my map."
+		WANDA "ZEKE has sent soup? ...He asks whether I am WARM enough. He always asks that. I have put it on the map. Look. There, in the margin: WARM ENOUGH."
+		WANDA "There is only white left now. The north. I always leave that for last, because one sees at once where one has already been. That is cheating, really."
+		give Star Piece 2
+		set wanda three
+		black
+		WANDA vanishes
+		light
+	trainer SIMEON diamond-m @18,26, faces up, sees 2
+		GOLDUCK, CARNIVINE
+		meet "I wanted to be ALONE! It says so on the SIGN!"
+		beaten "At least it is quiet when one has lost."
+		talk "I have been alone for two hours now. It is overrated. Would you like a biscuit?"
+	item Ether @23,23
+	hidden Stardust @2,24
+	read @old-verse-8 "An old verse, high above the camp:" "HE CLIMBED UP TO SEE WHAT WAS THERE. A STONE WAS THERE. SO HE WROTE ON IT."
+	use fire(@camp-fire)
+	fly @fly-landing
+	standing CARNIVINE#alpha @alpha-carnivine
+		"It hangs between two stems with its mouth open. It has been open for a while. It is patient."
+		fight, boss
+	standing BRONZONG#alpha @alpha-bronzong
+		"It rings, by itself, at the wrong hour. The cliff answers."
+		fight, boss
+	standing PSYDUCK#psyduck @psyduck
+		"A PSYDUCK has dug itself a puddle and is proud of it."
+		fight
+	standing GOLDUCK#golduck @19,17
+		"A GOLDUCK has dug itself a puddle and is proud of it."
+		fight
+	standing CHERUBI#cherubi @cherubi
+		"A CHERUBI pretends to be a plant. It is a plant. It pretends well."
+		fight
+	use wisp-heights(lonely-spring-one, @wisp-1)
+	wild grass: PSYDUCK 20, GOLDUCK 19, CARNIVINE 18, HERACROSS 4, CHERUBI 8, CHERRIM 8, BRONZOR 8, LOCHNES 6
+	wild water: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8
+	wild rods: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

@@ -1,0 +1,43 @@
+place Arena's Approach   kind route, ground LAYOUT_HISUI_ARENAS_APPROACH, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	east -> Bonechill Wastes, offset 0
+	south -> Icebound Falls, offset 22
+	south-2 -> Avalanche Slopes, offset -22
+	north -> Icepeak Camp, offset 2
+	door @cavern-mouth -> Icepeak Cavern Approach@mat
+	sign @approach-post "ARENA'S APPROACH." "THOSE ARE NOT HILLS. THOSE ARE FOOTPRINTS."
+	person BRAVIARY BRAVIARY_HISUI#perch @braviary-home, faces left, from braviary won
+		"BRAVIARY sits on the rock like a second, better rock. It opens one eye, sees that it is only you, and shuts it again."
+	trainer STURE pearl-m @33,22, faces left, sees 4
+		SNORLAX, MACHAMP
+		meet "My SNORLAX lies on the path, and I lie on my SNORLAX. Nobody is getting past. We are WARM."
+		beaten "You have woken him. Nobody has ever WOKEN him."
+		talk "He has been asleep since autumn. I eat for both of us. That is not easy."
+	trainer LOVISA diamond-f @15,23, faces left, sees 4
+		GLIGAR, LOPUNNY, ELECTABUZZ
+		meet "These footprints are as long as my BED! I measured! I lay down in one! You may lie in it in a minute, TOO!"
+		beaten "It is quite comfortable in here."
+		talk "I fell asleep in one. When I woke there was a second one next to it. I had not heard ANYTHING."
+	item Shiny Stone @36,6
+	item Revive @19,15
+	item Ice Heal @40,21
+	hidden Nugget @3,23
+	standing MACHAMP#alpha @alpha-machamp
+		"Four arms, folded, two and two. It unfolds them."
+		fight, boss
+	standing PILOSWINE#alpha @alpha-piloswine
+		"You cannot see its eyes under all that hair. It can see you very well."
+		fight, boss
+	standing MACHOP#machop @machop
+		"A MACHOP is doing its exercises. It adds you to them."
+		fight
+	standing GLIGAR#gligar @gligar
+		"A GLIGAR stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing RIOLU#riolu @riolu
+		"A RIOLU cracks its knuckles, one after the other. It has many."
+		fight
+	standing BUNEARY#buneary @buneary
+		"A BUNEARY scratches its ear and keeps one eye on your bag."
+		fight
+	use wisp-ices(arenas-approach-one, @wisp-1)
+	wild grass: MACHOP 20, MACHOKE 19, GLIGAR 18, LICKITUNG 17, MUNCHLAX 16, SNORLAX 15, RIOLU 14, LUCARIO 13, BUNEARY 12, LOPUNNY 11, AIPOM 10, BERGMITE 9, ELEKID 8, ELECTABUZZ 7, DUSKULL 4, DUSCLOPS 4, AMBIPOM 4, SNORUNT 8, GLALIE 8, BRAVIARY_HISUI 4, RUFFSKI 6

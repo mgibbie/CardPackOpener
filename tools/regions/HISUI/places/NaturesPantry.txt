@@ -1,0 +1,54 @@
+place Nature's Pantry   kind route, ground LAYOUT_HISUI_NATURES_PANTRY, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Deertrack Heights, offset 0
+	west -> Windswept Run, offset 0
+	south -> Tidewater Dam, offset 0
+	trainer OFUKU diamond-f @20,15, faces left, sees 2
+		PICHU, PARAS
+		meet "I have picked four baskets, and something has eaten three of them. Was it YOU?"
+		beaten "You eat like a MUNCHLAX and fight like one too."
+		talk "There is a closed corner in the east. Only PARAS in there. They sit together and glow. I think it is a church."
+	trainer JURO town-m @30,17, faces left, sees 3
+		KRICKETUNE, PIKACHU
+		meet "Take your hands off my mushrooms!"
+		beaten "Oh, take one, then."
+		talk "The orange ones you can eat. The spotted ones you can eat ONCE."
+	person WANDA team-f#pantry @wanda, faces left, here if wanda three and not wanda four
+		"Not a word! I am NOT lost! I am... surrounded by mushrooms."
+	scene WANDA among mushrooms   once, talk to WANDA#pantry, if wanda three and not wanda four
+		WANDA "You again! Has ZEKE sent you? I know exactly where I am. I just do not know where the WAY is."
+		WANDA "And I can't get out. Three PARAS have been following me all morning. I think I have got one of their uncles in my basket."
+		battle wild PARASECT, no catching
+			gone: WANDA "It has taken its uncle and gone home. I do feel bad about that."
+			ran: WANDA "It is still standing there. It is looking at the BASKET." ; end for now
+		WANDA "I know the way from here! Over the HEIGHTS and always towards the smell of soup. I shall be home for ONE evening. Do not tell him, but on my map there is still a white spot in the north."
+		give Star Piece 2
+		set wanda four
+		black
+		WANDA vanishes
+		light
+	item Tiny Mushroom @9,3
+	item Big Mushroom @40,3
+	item Poke Ball @4,22
+	item Cheri Berry @8,9
+	hidden Stardust @41,17
+	hidden Tiny Mushroom @29,14
+	hidden Oran Berry @10,19
+	standing PARASECT#alpha @alpha-parasect
+		"The mushroom is as big as a roof. You would rather not know how the rest is doing."
+		fight, boss
+	use wisp-fields(natures-pantry-one, @wisp-1)
+	standing PARAS#paras @paras
+		"A PARAS pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing PICHU#pichu @pichu
+		"A PICHU crackles. All the hair on your arms stands up politely."
+		fight
+	standing PIKACHU#pikachu @pikachu
+		"A PIKACHU jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing KRICKETUNE#kricketune @kricketune
+		"A KRICKETUNE sits so still that a smaller bug has sat down on it."
+		fight
+	standing STARAVIA#staravia @staravia
+		"A STARAVIA stands up on its hind legs to see you better."
+		fight

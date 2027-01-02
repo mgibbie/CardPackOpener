@@ -1,0 +1,20 @@
+place Ice Column Chamber   kind cave, ground LAYOUT_HISUI_ICE_COLUMN_CHAMBER, music sinnoh_MUS_DPP_ROUTE216
+	door @mat -> Avalanche Slopes@chamber-mouth
+	trainer YNGVE builder @15,8, faces right, sees 4
+		BERGMITE, MISDREAVUS
+		meet "I have licked the column. No! Do not LAUGH! It was for SCIENCE! I have only been free since this morning!"
+		beaten "At leatht I can talk again."
+		talk "It tastes of nothing. But of a very OLD nothing."
+	item Ice Stone @25,8
+	hidden Stardust @4,20
+	standing FROSLASS#froslass @froslass
+		"A FROSLASS giggles. It is not a giggle that wants company."
+		fight
+	standing SNORUNT#snorunt @snorunt
+		"A SNORUNT breathes out, and the breath falls down and tinkles."
+		fight
+	standing BERGMITE#bergmite @bergmite
+		"A BERGMITE looks at your warm coat with pity."
+		fight
+	use unown(o, an O, @unown-o)
+	wild floor: BERGMITE 20, MISDREAVUS 19, COLARVA 6

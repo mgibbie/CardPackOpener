@@ -1,0 +1,641 @@
+place Jubilife Village   kind town, ground LAYOUT_HISUI_JUBILIFE_VILLAGE, music sinnoh_MUS_DPP_JUBILIFE, weather sunny
+	south -> Practice Field, offset 7
+	east -> Fieldlands Camp, offset 18
+	door @galaxy-hall-door -> Galaxy Hall 1F@mat
+	door @your-quarters-door -> room Your Quarters
+	door @rivals-house-door -> room Rival's House
+	door @training-hall-door -> room Training Hall
+	door @craftworks-door -> room Craftworks
+	door @general-store-door -> room General Store
+	door @clothier-door -> room Clothier
+	door @hairdresser-door -> room Hairdresser
+	door @photo-studio-door -> room Photo Studio
+	door @trading-post-door -> room Trading Post
+	door @farmhouse-door -> room Farmhouse
+	door @survey-quarters-door -> room Survey Quarters
+	door @security-quarters-door -> room Security Quarters
+	door @agriculture-quarters-door -> room Agriculture Quarters
+	door @supply-quarters-door -> room Supply Quarters
+	door @construction-quarters-door -> room Construction Quarters
+	door @medical-quarters-door -> room Medical Quarters
+	door @sanquas-house-door -> room Sanqua's House
+	door @riverside-house-door -> room Riverside House
+	door @idas-house-door -> room Ida's House
+	# Two years old, one street, one wall, and everybody behind it holding his breath.
+	fly @fly-landing
+	sign @welcome-board "JUBILIFE VILLAGE. YEAR TWO." "WE ARE STILL HERE."
+	sign @trading-post-sign "TRADING POST. LOST SATCHELS HANDED IN HERE." "WHAT IS IN THEM STAYS IN THEM. MOSTLY."
+	sign @wallflower-sign "THE WALLFLOWER." "TODAY: POTATO MOCHI. YESTERDAY: THE SAME."
+	sign @general-store-sign "GENERAL STORE." "WHAT WE HAVE NOT GOT, NOBODY HAS."
+	sign @hairdresser-sign "HAIRDRESSER." "ONE CHAIR. ONE MIRROR. ONE OPINION."
+	sign @clothier-sign "CLOTHIER." "ALL SIZES, IF YOU HOLD STILL."
+	sign @your-quarters-sign
+		before cyllene met: "AN EMPTY HOUSE. THE NAME PLATE HAS NO NAME ON IT YET."
+		then: "{player}." "SOMEBODY HAS WRITTEN UNDER IT: THE ONE FROM THE SEA."
+	sign @milkiwa-river-sign "MILKIWA RIVER." "NO SWIMMING. IT SWIMS BACK."
+	sign @canala-avenue-sign "CANALA AVENUE." "IT IS THE ONLY ONE. WE GAVE IT A NAME ANYWAY."
+	sign @farm-sign "FIELDS OF THE AGRICULTURE CORPS." "PLEASE DO NOT WALK ON THE SUPPER."
+	sign @seaside-gate-sign "SEASIDE GATE. TO THE PRACTICE FIELD AND PRELUDE BEACH."
+	sign @empty-plot-sign from below
+		before sky healed: "EMPTY PLOT. RESERVED FOR WHOEVER IS BRAVE ENOUGH TO COME."
+		then: "SOLD." "BUILDING BEGINS WHEN IT STOPS BEING WINDY."
+	sign @pasture-sign "PASTURES." "THEY ARE BEHIND THE FENCE FOR OUR SAFETY. (OR THE OTHER WAY ROUND.)"
+	# ---- the east gate
+	shut @choke-volo1, back left, until east gate open by HOLLIS "Nobody goes out there alone. First a POKéMON of ours on your belt and then a word from that merchant. He has been outside. He came back."
+	person HOLLIS guard#gate @70,19, faces left, until east gate open
+		"Nobody goes out there alone. First a POKéMON of ours on your belt and then a word from that merchant. He has been outside. He came back."
+	person VOLO volo#gate @volo, faces left, until east gate open
+		before starter chosen: "Ah, a new face! And what a hat! VOLO, of the GINKGO GUILD. I buy, I sell, I am curious." "Come back when they have given you a partner of your own here. Then I shall have something to ask you."
+		then: "There you are again."
+	scene A merchant at the gate   once, talk to VOLO#gate, if starter chosen and not east gate open
+		you walk to @68,20
+		VOLO "So it is true. They let you choose one of the professor's three. That one chose YOU, I should say. Look at it."
+		VOLO "I travel a great deal. Old stones, old tales, old pots. And wherever I go, people are afraid. You are not. I find that very interesting."
+		VOLO "May I? I have a little friend who is just out of its egg. And one who is not. It costs you nothing but a few minutes."
+		battle VOLO#gate (TOGEPI, GIBLE)
+			beaten "Oh, that was a pleasure! Truly!"
+		VOLO "No fear at all. Neither you nor they. You would think you had grown up with them in the house."
+		VOLO "Here. The GUILD calls it a sample. Out there you will use it up before supper."
+		give Potion 5
+		VOLO "We shall meet again. I am always wherever something is broken."
+		set east gate open
+		black
+		VOLO vanishes
+		light
+	person guard#n69-18 @69,18, faces left
+		before east gate open: "Seven men have walked out of this gate to draw maps. Four came back. One of them drew a very good map of a tree."
+		before kleavor calm: "You came back again! I had you down in the book already. I shall rub it out."
+		before sky healed: "I used to stand here to keep them out. Now a STARLY sits on my spear, and I do not move so as not to wake it."
+		then: "The gate stands open at noon these days. In and out! It gets draughty, and I would not have it otherwise."
+	# ---- the square: AKARI, then the two clans, then AKARI again
+	person AKARI akari#square @rival-square, faces down, here if kamado met and not bridge free
+		"I have been waiting! CYLLENE says we two go out together."
+	scene AKARI in the square rowlet   once, talk to AKARI#square, if kamado met and not bridge free and rowlet chosen
+		you walk to @31,15
+		AKARI faces you
+		AKARI "So that is the uniform on you! On me it took a week to look like that. I am AKARI. SURVEY CORPS, since spring."
+		AKARI "I have caught six kinds so far. Six! It is the record. You have... how many pages did you say?"
+		AKARI "...Right. Then show me! Here, now! The whole village is watching, and they think we are mad as it is!"
+		battle AKARI#square-rowlet (OSHAWOTT, PIKACHU)
+			beaten "PIKACHU! Oh, you were so good! We lost, but you were SO good!"
+		AKARI "They clapped. Did you hear? Somebody behind the store CLAPPED."
+		AKARI "The guard on the rope bridge has orders to let nobody over who cannot look after himself. I will go and tell him about you. He will not like it."
+		set bridge free
+		AKARI "Over the bridge is the wood, and there lives a warden of the DIAMOND CLAN. MAI. Be polite. She has a MUNCHLAX and no patience."
+		black
+		AKARI vanishes
+		light
+	scene AKARI in the square cyndaquil   once, talk to AKARI#square, if kamado met and not bridge free and cyndaquil chosen
+		you walk to @31,15
+		AKARI faces you
+		AKARI "So that is the uniform on you! On me it took a week to look like that. I am AKARI. SURVEY CORPS, since spring."
+		AKARI "I have caught six kinds so far. Six! It is the record. You have... how many pages did you say?"
+		AKARI "...Right. Then show me! Here, now! The whole village is watching, and they think we are mad as it is!"
+		battle AKARI#square-cyndaquil (ROWLET, PIKACHU)
+			beaten "PIKACHU! Oh, you were so good! We lost, but you were SO good!"
+		AKARI "They clapped. Did you hear? Somebody behind the store CLAPPED."
+		AKARI "The guard on the rope bridge has orders to let nobody over who cannot look after himself. I will go and tell him about you. He will not like it."
+		set bridge free
+		AKARI "Over the bridge is the wood, and there lives a warden of the DIAMOND CLAN. MAI. Be polite. She has a MUNCHLAX and no patience."
+		black
+		AKARI vanishes
+		light
+	scene AKARI in the square oshawott   once, talk to AKARI#square, if kamado met and not bridge free and oshawott chosen
+		you walk to @31,15
+		AKARI faces you
+		AKARI "So that is the uniform on you! On me it took a week to look like that. I am AKARI. SURVEY CORPS, since spring."
+		AKARI "I have caught six kinds so far. Six! It is the record. You have... how many pages did you say?"
+		AKARI "...Right. Then show me! Here, now! The whole village is watching, and they think we are mad as it is!"
+		battle AKARI#square-oshawott (CYNDAQUIL, PIKACHU)
+			beaten "PIKACHU! Oh, you were so good! We lost, but you were SO good!"
+		AKARI "They clapped. Did you hear? Somebody behind the store CLAPPED."
+		AKARI "The guard on the rope bridge has orders to let nobody over who cannot look after himself. I will go and tell him about you. He will not like it."
+		set bridge free
+		AKARI "Over the bridge is the wood, and there lives a warden of the DIAMOND CLAN. MAI. Be polite. She has a MUNCHLAX and no patience."
+		black
+		AKARI vanishes
+		light
+	person ADAMAN adaman#square @adaman, faces right, here if kricketune calm and not clans agreed
+		"I have no time for this. I never have time. It is the one thing I know all about."
+	person IRIDA irida#square @28,14, faces left, here if kricketune calm and not clans agreed
+		"He counts the minutes, and never sees where he is standing."
+	scene Two clans and one hall   once, step on @24,15..@31,15, if kricketune calm and not clans agreed
+		ADAMAN "You are LATE, IRIDA. Your lord of the wood has been raging for four days. FOUR. Every hour he breaks something that took a hundred years to grow!"
+		IRIDA "My wood is a large place, ADAMAN. You would know that if you ever stood still in it."
+		KAMADO enters from @galaxy-hall-door to @27,13
+		KAMADO "ENOUGH. I hear you through brick."
+		KAMADO "KLEAVOR, whom the PEARL CLAN calls a lord, has gone mad. Since the lightning came out of the torn sky. If he leaves the wood, my wall is a garden fence to him."
+		IRIDA "He is not mad! He is ILL. He has guarded us since before there WAS a wall."
+		ADAMAN "For once I agree with her. Write it down, somebody, and the time as well."
+		KAMADO "{player}. You saw off the big singer on the HEIGHTS, I am told. With your own people watching. And nobody was eaten."
+		IRIDA faces you
+		IRIDA "You? ...You are from the sea. You belong to nobody. Perhaps that is just what is wanted."
+		IRIDA "LIAN is the warden there. He is young, and he will not let you near his lord. But I shall tell my watchers to take down the ropes."
+		ADAMAN "And I shall tell MAI that the big one may carry you. Go and see her, she will grumble. And be QUICK!"
+		set clans agreed
+		IRIDA "And be careful where you put your feet."
+		black
+		ADAMAN vanishes
+		IRIDA vanishes
+		KAMADO vanishes
+		light
+	person ADAMAN adaman#again @26,13, faces right, here if arcanine calm and not cave open
+		"I came at once. That is, an hour ago."
+	scene The leader of the DIAMOND CLAN   once, talk to ADAMAN#again, if arcanine calm and not cave open
+		you walk to @27,14
+		ADAMAN faces you
+		ADAMAN "Three lords in one summer. My grandfather saw ONE go mad, and he talked of nothing else until he died."
+		ADAMAN "The fourth is ours. ELECTRODE, on the mountain. Whoever goes near him gets his hair done. And his warden, MELLI, says there is nothing the matter."
+		ADAMAN "MELLI would say there was nothing the matter with a house on fire, if he had lit it himself."
+		ADAMAN "The only way up leads through a cave, and only one man knows it. He will take you if I ask him to. And I shall ask him, if you are worth his time. Show me!"
+		battle ADAMAN#square (EEVEE, UMBREON, LEAFEON)
+			beaten "Two minutes! I had allowed for twenty!"
+		ADAMAN "Good. Very good. Then there are eighteen left over, and I do not know what to do with them. That has never happened to me."
+		ADAMAN "The man's name is INGO. He waits in the mouth of the cave, north of the red marshes. He does not remember who he is, but he remembers every single bend."
+		set cave open
+		black
+		ADAMAN vanishes
+		light
+	person AKARI akari#snow @32,13, faces down, here if electrode calm and not akari ready
+		"Look! Mittens!"
+	scene AKARI before the snow rowlet   once, talk to AKARI#snow, if electrode calm and not akari ready and rowlet chosen
+		you walk to @31,15
+		AKARI faces you
+		AKARI "You are going up into the ice, and CYLLENE says I am to stay and write. WRITE! I have written the word SNOW eleven times."
+		AKARI "So I said: if I beat {player}, I go. She said: and if not? I said: then I write it a twelfth time."
+		battle AKARI#snow-rowlet (DEWOTT, STARAVIA, MRMIME, PIKACHU)
+			beaten "S, N, O, W. Twelve."
+		AKARI "All right. Somebody has to be here when you come back half frozen and want soup."
+		AKARI "In the valley mouth stands GAERIC. He wears half a shirt. In the SNOW. Do not ask him about it, or he takes off the other half."
+		give Ice Heal 5
+		set akari ready
+		black
+		AKARI vanishes
+		light
+	scene AKARI before the snow cyndaquil   once, talk to AKARI#snow, if electrode calm and not akari ready and cyndaquil chosen
+		you walk to @31,15
+		AKARI faces you
+		AKARI "You are going up into the ice, and CYLLENE says I am to stay and write. WRITE! I have written the word SNOW eleven times."
+		AKARI "So I said: if I beat {player}, I go. She said: and if not? I said: then I write it a twelfth time."
+		battle AKARI#snow-cyndaquil (DARTRIX, STARAVIA, MRMIME, PIKACHU)
+			beaten "S, N, O, W. Twelve."
+		AKARI "All right. Somebody has to be here when you come back half frozen and want soup."
+		AKARI "In the valley mouth stands GAERIC. He wears half a shirt. In the SNOW. Do not ask him about it, or he takes off the other half."
+		give Ice Heal 5
+		set akari ready
+		black
+		AKARI vanishes
+		light
+	scene AKARI before the snow oshawott   once, talk to AKARI#snow, if electrode calm and not akari ready and oshawott chosen
+		you walk to @31,15
+		AKARI faces you
+		AKARI "You are going up into the ice, and CYLLENE says I am to stay and write. WRITE! I have written the word SNOW eleven times."
+		AKARI "So I said: if I beat {player}, I go. She said: and if not? I said: then I write it a twelfth time."
+		battle AKARI#snow-oshawott (QUILAVA, STARAVIA, MRMIME, PIKACHU)
+			beaten "S, N, O, W. Twelve."
+		AKARI "All right. Somebody has to be here when you come back half frozen and want soup."
+		AKARI "In the valley mouth stands GAERIC. He wears half a shirt. In the SNOW. Do not ask him about it, or he takes off the other half."
+		give Ice Heal 5
+		set akari ready
+		black
+		AKARI vanishes
+		light
+	# ---- the day the sky turned red
+	scene Red over the roofs   once, step on @27,57..@28,57, @70,19..@70,21, if avalugg calm and not cast out
+		"The sky over the village is red from one end to the other. It is the middle of the day."
+		"Nobody is working. They stand in the street and look up, and then they look at you."
+		"The COMMANDER wants to see you. In the hall, at the top. He did not say please."
+	# ---- people
+	person town-m#n12-20 @12,20, faces down
+		before kleavor calm: "ANDRA's my name. My son wants to be in the SURVEY CORPS. I hid his shoes." "He has two feet and no fear. I have enough for both of us."
+		before cast out: "He found the shoes. He is in the SURVEY CORPS. He drew a BIDOOF, and it looks like a potato, and I have hung it up."
+		before commander yielded: "I am not supposed to talk to you. So I shall talk to the radish. RADISH, tell that person there is soup behind the farmhouse."
+		then: "The sky is blue! Have you seen it? Of course you have seen it, you... Thank you. That was all. Thank you."
+	person team-m#n27-19 @27,19, faces left
+		before three caught: "The professor ran past here. After that, nothing. After that, the professor again, in the other direction."
+		before bridge free: "Nobody here has ever seen a CHAMPION. What is it you are the CHAMPION of? ...POKéMON? And they let you?"
+		before sky healed: "I keep the count of who goes out and who comes in. Since you are here, the two numbers match."
+		then: "I have been asked for a second street. I said: where to? They said: OUT."
+	person town-f#n48-35 @48,35, faces right
+		before east gate open: "I have put a bucket of water by the door. And a broom. And the cat. In case something comes over the wall."
+		before arcanine calm: "A SHINX came over the wall. I had the broom. It had such big eyes. It is asleep in the bucket now."
+		then: "We have three. My husband thinks we have two."
+	person boy#n18-13 @18,13, faces up
+		before bridge free: "My sister says a POKéMON can swallow a grown-up whole. Can it? Which one? Can I see it?"
+		then: "I am going to be like you! I already have the hat. It is a cabbage leaf."
+	person town-old#n15-11 @15,11, faces up
+		"I came here with the first cart. There was nothing but fog and a tree." "We burned the tree. I have been sorry about it for two years."
+	person town-f2#n38-20 @38,20, faces right
+		before chimchar home: "My PAIRA! No, I am PAIRA. I had a CHIMCHAR once, before the fire. It ran off towards the windy shore. It was not the CHIMCHAR's fire."
+		then: "He sits by the stove and does not touch it. We are both a little careful with each other. It is going very well."
+	person town-m2#n50-21 @50,21, faces down
+		once: "You! BELAMY. I am not afraid of POKéMON. I simply do not like how they look at me. As if they knew something." "My grandmother used to look like that. She was always right, too." "...Now I have to think about that. Here, take this, and leave me alone with it." ; give Rare Candy
+		then: "I have told the STARLY on my roof what I had for breakfast. It nodded. GRANDMOTHER used to nod."
+	person town-old#n56-20 @56,20, faces left
+		before lilligant calm: "My knees say rain. My wife says sun. We have been married forty years, and my knees are usually right."
+		then: "AREZU has cut my hair. My wife walked past me twice. In the same room!"
+	person farmer#n21-22 @21,22, faces down
+		"I fish here because the water gate is shut, and what is inside cannot get out." "Neither can we, come to think of it. Good day."
+	person boy#n27-30 @27,30, faces down
+		before hall way asked: "The big house? Over the bridge and there it is. Everybody asks me. I ought to charge for it." ; set hall way asked
+		then: "Still over the bridge. They have not moved it."
+	person girl#n37-54 @37,54, faces left
+		"IDA lives there, and something under her roof goes ding at night, and she goes out with a spoon and goes ding back."
+	person town-f#n42-38 @42,38, faces down
+		"All the corps have a house each down here. The MEDICAL CORPS has the one that smells of leeks. One does not get ill there. One does not dare."
+	person medic#n36-46 @36,46, faces right
+		before ursaluna won: "I dig for leeks. A hundred leeks make one bottle. One bottle makes one grown man say OW and then THANK YOU."
+		then: "With URSALUNA's nose one finds a hundred leeks before breakfast. My back sends its regards to your bear."
+	person builder#n59-53 @59,53, faces up
+		"Two beams, a beam across, and then we argue about the roof. That is how a house is made."
+	person builder#n65-53 @65,53, faces up
+		before sky healed: "We build for people who are not here yet. One has to believe in them very hard, or the walls go crooked."
+		then: "They are here! They want WINDOWS! Nobody told me about windows!"
+	person builder#n54-54 @54,54, faces right
+		"I hit my thumb every day at about this time. I do not know why. I have begun to look forward to it."
+	person town-old#n17-55 @17,55, faces right
+		"Nights I hear the pastures breathe. Forty of them, all asleep. I had thought it would frighten me. I sleep like a stone."
+	person farmer#n9-38 @9,38, faces left
+		before mud king shown: "MILLER. Radishes. The ground here is as hard as the COMMANDER's face. I would give something for one who can DIG." "Have you got one of the GROUND kind with you? A RHYHORN, a HIPPOPOTAS, anything with good feet?"
+		daily: "Help yourself. Since the big feet went through it, the field gives more than we can eat." ; give one of Oran Berry, Pecha Berry, Cheri Berry, Rawst Berry, Leppa Berry
+		then: "Nothing ripe until tomorrow. It is a field, not a shop."
+	scene Good feet   once, step on @10,38..@10,39, if bridge free and not mud king shown
+		if RHYHORN in the party or HIPPOPOTAS in the party or HIPPOWDON in the party or GEODUDE in the party or GRAVELER in the party or URSALUNA in the party or SWINUB in the party or PILOSWINE in the party or ONIX in the party or GIBLE in the party:
+			"MILLER looks at your belt, at the field, and at your belt again. You let the big one out."
+			"It walks once up the field and once down it. The ground looks as if it had been combed."
+			"MILLER: That is a WEEK's work! It did not even SWEAT! Here. Eat. Both of you."
+			give Sitrus Berry 3
+			set mud king shown
+		else: "MILLER scratches the hard ground with his hoe. It rings."
+	person farmer#n13-39 @13,39, faces down
+		"COLZA is the head of us, up in the hall. He has a desk. He waters it."
+	person boy#n7-44 @7,44, faces left
+		before bidoof one and bidoof two and bidoof three: "KIT. I am to guard the seeds. From whom, they did not say. There are three BIDOOF in the village, I think it is from them."
+		then: "You caught all three? I gave each of them one seed. In secret. They looked so hungry."
+	person girl#n18-37 @18,37, faces left
+		"MANI reads old letters in there behind the bush. He says they are sad. I say, then read new ones."
+	person town-m2#n42-39 @42,39, faces down, until three caught
+		"Somebody is running about with a net. I hope it is the professor. I hope it is after something."
+	person town-f2#n40-47 @40,47, faces left
+		before finneon shown: "NETTA. I have drawn this FINNEON from what my brother told me. It has legs. Something is wrong with it." "If you ever have a FINNEON with you, let me see it. Only for a moment. I have got ink ready."
+		then: "No legs! I TOLD him it could not have legs!"
+	scene A fish without legs   once, step on @41,47, @40,48, if basculegion won and not finneon shown
+		if FINNEON in the party or LUMINEON in the party:
+			"You show NETTA the fish. She looks, and looks, and draws, with her tongue between her teeth."
+			"NETTA: It has WINGS. Not legs. Wings! That is so much better than what I had!"
+			give Star Piece
+			set finneon shown
+		else: "NETTA has drawn eleven fish with legs. They are all running away."
+	person town-m#n47-42 @47,42, faces down
+		before three boats: "I wave at the smoke on the sea every evening. Nobody has waved back. But nobody ever said NO, either." ; set three boats
+		then: "Your captain waved! With a whole TOWEL!"
+	person town-f2#n45-32 @45,32, faces down
+		before sky healed: "My house faces west so that I need not see the hole in the sky. Now I see everybody who is looking at it. That is worse."
+		then: "I have had a window cut. To the east. First thing in the morning, there is the mountain, with nothing wrong with it."
+	person town-m2#n45-50 @45,50, faces up
+		"We are twelve houses. I know what every one of them had for supper. That is not nosiness. That is wind."
+	person town-m#n62-42 @62,42, faces right
+		"Behind the water the pasture, behind the pasture the wall, behind the wall everything else. I like to know the order of things."
+	person town-old#n29-43 @29,43, faces up
+		once: "CECI. My husband says a MAGIKARP is good for nothing. I said, then it is like you, and I married you." "He laughed so hard that he gave me this. But I have no POKéMON. You have." ; give Ether
+		then: "He is still laughing. He is a good man, for a MAGIKARP."
+	person town-f#n25-49 @25,49, faces right
+		"RISA. I want a hedge. A hedge that keeps people out and lets the wind in. They tell me there is a POKéMON made of nothing but hedge."
+	person town-m#n28-55 @28,55, faces up
+		"This is the seaside gate. The sea side is that side. I am asked more often than you would think."
+	person team-m#n47-40 @47,40, faces up, here if not (wanda four and sky healed)
+		before wanda one: "ZEKE, mapmaker. WANDA, that is my wife, also a mapmaker. She never gets lost. She says it is the land that gets lost." "She went to the red marshes three days ago, to the valley where the river ends. If you get that far, tell her the soup is cold."
+		before wanda two: "By the river! Of course! And now she has gone to draw the COAST. The shingle beach, she wrote. I have put the soup back on."
+		before wanda three: "She WROTE to me! From the beach! And from there she has gone up the mountain, to the lonely spring. I am eating the soup now."
+		before wanda four: "The mountain as well? She says she took a wrong turning in autumn. She is looking for mushrooms in NATURE'S PANTRY, south of the HEIGHTS."
+		then: "Home! She came home! For one evening. We drew all night. Then she saw a white spot on the map, up in the north..."
+	person town-f#n51-13 @51,13, faces left
+		before bidoof one and bidoof two and bidoof three: "TSUMUGI. Something eats my fence. Not the vegetables. The FENCE. There are three of them, they hide in the alleys, and they are SMILING." "One is behind the training hall, one by your own house, and one up here past the studio."
+		before fence mended: "All three? And now they sit in the pasture and eat the COMMANDER's fence? HA! Here. With my compliments." ; give Rare Candy ; set fence mended
+		then: "The COMMANDER has asked me whether I know anything about his fence. I said: BIDOOF, I suppose."
+	mould stray(TAG, AT)
+		person BIDOOF BIDOOF#TAG AT, faces down, here if bridge free and not bidoof TAG
+			"Chomp."
+		scene Stray TAG   once, talk to BIDOOF#TAG, if bridge free and not bidoof TAG
+			"A BIDOOF with half a fence post in its mouth. It offers you the other half."
+			"You carry it down to the pasture. It weighs as much as it has eaten."
+			BIDOOF vanishes
+			set bidoof TAG
+	use stray(one, @bidoof-alley-1)
+	use stray(two, @bidoof-alley-2)
+	use stray(three, @bidoof-alley-3)
+	person town-f#n61-14 @61,14, faces down
+		before bridge free: "CLARISSA. Do you know what hangs in the caves? I have a broom AND a hat now."
+		then: "A ZUBAT, they tell me, has no eyes at all. Then it cannot see that I am frightened. I find that decent of it."
+	person town-m#n23-14 @23,14, faces right, here if not (kricketune calm and not clans agreed)
+		before kleavor calm: "TOSHI. I drew lots for the night watch. I have drawn the long one nine times. I think it is always the same straw."
+		then: "I have asked FOR the night watch now. You would not believe how many stars there are when nobody is screaming."
+	person girl#n44-13 @44,13, faces right
+		"DORIAN says there is an otter in the river as long as a man. I say DORIAN is as long as an otter."
+	person town-m2#n26-12 @26,12, faces down, here if not (kricketune calm and not clans agreed)
+		before bridge free: "MARLI. I am to learn all about the STARLY. So far: it has two ends. One of them bites."
+		then: "They fly in from the east in the morning, two hundred of them. I used to shut the window."
+	person VESSA town-f2#flames @19,7, faces left, until stone of souls given
+		before night flames asked: "VESSA. You can see me? Good. Most people look a little to the left." "On the night of the lightning, one hundred and seven small flames were torn loose and blown all over HISUI. They were ONE, once. I should like to have them back." "You will know them when you see them. They are violet, and they are not warm." ; set night flames asked
+		then: "Violet, and not warm. They wait where people do not look."
+	scene Flames seven   once, talk to VESSA, if village gathered
+		VESSA "Seven, from the village itself. They were hiding quite close to you all. They are shy."
+		give Oval Stone ; give Rare Candy
+		set seven paid
+	scene Flames fields   once, talk to VESSA, if fields gathered
+		VESSA "Twenty, out of the green land. They smell of grass. Do you smell it? No. People never do."
+		give Dusk Stone ; give Rare Candy 2
+		set fields paid
+	scene Flames mires   once, talk to VESSA, if mires gathered
+		VESSA "Twenty, out of the marsh. They were the saddest. They are in good company now."
+		give Reaper Cloth ; give Rare Candy 2
+		set mires paid
+	scene Flames coasts   once, talk to VESSA, if coasts gathered
+		VESSA "Twenty from the coast. They had listened to the sea so long that they say SHHH."
+		give Spell Tag ; give Rare Candy 2
+		set coasts paid
+	scene Flames heights   once, talk to VESSA, if heights gathered
+		VESSA "Twenty from the mountain. They know something about the top of it. They will not tell me."
+		give PP Max ; give Rare Candy 2
+		set heights paid
+	scene Flames ices   once, talk to VESSA, if ices gathered
+		VESSA "Twenty, out of the snow. They were not cold. They ARE the cold."
+		give Dusk Stone ; give Rare Candy 3
+		set ices paid
+	scene One hundred and eight   once, talk to VESSA, if seven paid and fields paid and mires paid and coasts paid and heights paid and ices paid
+		VESSA "One hundred and seven. And I make one hundred and eight."
+		VESSA "Take this stone. In the old ruins east of the heath lies its other half. Put your hand on it. And do not be afraid. I was only ever lonely."
+		give Odd Keystone
+		set stone of souls given
+		black
+		VESSA vanishes
+		light
+		"There is nobody here. Only the grass is a little flat, as if somebody had stood in it for a very long time."
+	person town-old#n19-8 @19,8, faces left
+		daily: "LUCILLE. I make charms. This one is against bad dreams, this one against good ones that end too early." "And this one is for you. I do not know yet against what." ; give one of Soothe Bell, Ether, Antidote, Awakening, Full Heal, Heart Scale
+		then: "One charm a day. More would be greedy, and the charm would notice."
+	person town-m2#n16-12 @16,12, faces right
+		before sky healed: "BONN's sweets! For you and your friends! It makes them grow. It makes ME grow too, only sideways." ; sells Rare Candy 12000, Honey 900, Moomoo Milk 600, Rage Candy Bar 400
+		then: "A whole street of children! I have had to hide the jar from MYSELF." ; sells Rare Candy 10000, Honey 900, Moomoo Milk 600, Rage Candy Bar 400
+	person BENI beni @beni, faces right
+		before mochi eaten: "BENI. I cook. You are new, you are thin, and you look at my dumplings. Sit." "It is potato. Everything here is potato. You will learn to love it, or you will be hungry." ; heal ; give Lava Cookie 2 ; set mochi eaten
+		before cast out: "Eat first. Then save somebody." ; black ; heal ; light ; "You feel full, warm and about twice as heavy."
+		before commander yielded: "The kitchen is closed to you. Those are my orders." "I have put a plate outside the kitchen, for the birds. It is a big plate. There are no birds." ; black ; heal ; light ; "You were a very well behaved bird."
+		then: "I stood in your way once. I still cook for you. Draw your own conclusions, and your own chair." ; black ; heal ; light ; "Nobody here says sorry. They say: have another one."
+	person GINTER ginter @ginter, faces down, from bridge free
+		"GINTER, GINKGO GUILD. I carry on my back what others keep in a house. Look, but look with your purse." ; sells Fire Stone 3000, Water Stone 3000, Thunder Stone 3000, Leaf Stone 3000, Ice Stone 3000, Moon Stone 3000, Sun Stone 3000, Dusk Stone 3000, Dawn Stone 3000, Shiny Stone 3000, Oval Stone 3000
+	person TULI tuli @tuli, faces left, from bridge free
+		"TULI. Plants, seeds, and whatever grew on GINTER's cart while he was talking." ; sells Oran Berry 200, Pecha Berry 200, Cheri Berry 200, Sitrus Berry 500, Lum Berry 800, Tiny Mushroom 500, Energy Root 800, Heal Powder 450, Revival Herb 2800
+	person team-f#n55-11 @55,11, faces left
+		"DAGERO has a box with an eye in it. You stand still, and then you are in the box. I have been in the box twice. It does not hurt."
+	person MARIE farmer#pasture @marie, faces left
+		before kleavor calm: "MARIE. I look after the ones that stay at home. Nobody else wanted to. That was two years ago, and I have been happy for two years."
+		then: "They come to the fence now, the children. First with sticks. Then with apples. The sticks were better for my apples."
+	person team-m#n38-46 @38,46, faces up
+		"ASABEI. One of the SECURITY CORPS told me that a GLAMEOW loves nobody. Now I want one. I like a challenge."
+	person town-f#n29-38 @29,38, faces left
+		before honey tasted: "ALMOUS, honey. One says so, but it is not true, I have no honey. I have only heard of it. They say there is a hollow full of it, in the grove beyond the river, and someone at home in it."
+		then: "GOLD. You have brought me GOLD in a jar. I shall never sell a spoonful."
+	scene A spoon and a jar   once, step on @28,38, @29,39, if queen bowed and not honey tasted
+		"ALMOUS: You smell of... Is that... You have BEEN there?"
+		"You put the comb on the table. ALMOUS has a spoon out of the apron before you have let go of it."
+		give Leaf Stone
+		set honey tasted
+	person town-m#n61-46 @61,46, faces left
+		"My wife wanted a garden, I wanted a shed. We have a garden. There is a chair in it that I call the shed."
+	person town-old#n44-55 @44,55, faces right
+		"Two MAGIKARP on the roof of the hall, in stone. The COMMANDER says they bring luck. From where? That is what I should like to know."
+	person CAEL pearl-m#sleepless @18,39, faces down, here if sky healed and not darkrai met
+		before cael asked: "CAEL, of the PEARL CLAN. I came down here because I cannot sleep at home. I cannot sleep here either. I have taken a long way for it." "On the cliffs under the old ruins, between two trees, somebody stands at night. Since I have seen him I dream that I am awake." ; set cael asked
+		then: "Between the two trees on the CLAMBERCLAW CLIFFS. He does not do anything. He is only THERE, and then it is morning, and one is tired."
+	person pearl-m#n18-40 @18,40, faces down, from darkrai met
+		"I slept until NOON. I dreamed of soup. It was the best night of my life."
+	# ---- the four under the eaves
+	mould chime(TAG, AT, LINE)
+		person CHIMECHO CHIMECHO#TAG AT, faces down, here if avalugg calm and not chime TAG
+			"Ding."
+		scene Chime TAG   once, talk to CHIMECHO#TAG, if avalugg calm and not chime TAG
+			"LINE"
+			CHIMECHO vanishes
+			set chime TAG
+	use chime(one, @eaves-farmhouse, It hangs under the thatch among the radishes and dings. You point towards IDA's house. It thinks it over and floats off.)
+	use chime(two, @eaves-training, It swings in time with the shouting in the hall. Left and right. When you whistle it loses the beat and floats off south.)
+	use chime(four, @eaves-neighbour, This one has hung next door the whole time and listened to IDA's spoon. It only needed somebody to ask.)
+	# ---- DAYBREAK: the crowds (after the crown)
+	person MAI mai#gate @mai-gate, faces right, here if dawn two and not dawn seen
+		before dawn three: "First the ZORUA, and now it starts in the marshes. Whole crowds of them, all running the same way. Mornings only." "MELLI is at the LOWLANDS camp. He says he has it under control. So I am worried."
+		before dawn four: "And now the coast. GAERIC is on the sand of the BEACHSIDE CAMP, without his shirt, and counts them. He gets to forty and then he starts to swim."
+		before dawn five: "They all run east. Every crowd, in every land. To the one place where the sun comes up first." "But there is one that hides instead. LIAN found a hole in the ice, in the east rock of the GLACIER TERRACE. I have baked something to put in front of it. It is mushroom. Go and wait there."
+		before dawn six: "It took the cake, and you never saw it? That is how I felt about my MUNCHLAX for a year. SABI is at the HIGHLANDS CAMP and says she has seen it in a dream. Twice."
+		before dawn seven: "One crowd left, in the snow. ADAMAN and IRIDA are both there, in the SAME tent. Hurry."
+		then: "That is all of them. Now I know what they want. Not to run away. They want to WATCH." "Come to the HEIGHTS, up in the FIELDLANDS, by the spire. Before it gets light. Bring somebody. I bring everybody."
+	item Oran Berry @6,18
+	item Potion @13,3
+	item Poke Ball @56,4
+	item Pecha Berry @16,38
+	item Antidote @19,52
+	item Super Potion @66,29
+	item Cheri Berry @58,43
+	item Repel @68,53
+	hidden Potion @50,4
+	hidden Oran Berry @2,20
+	hidden Poke Ball @23,55
+	hidden Oran Berry#at-54-34 @54,34
+	hidden Nugget @66,53
+	use wisp-village(jubilife-village-one, @wisp-1)
+	use wisp-village(jubilife-village-two, @wisp-2)
+	use wisp-village(jubilife-village-three, @wisp-3)
+	use wisp-village(jubilife-village-four, @wisp-4)
+	use wisp-village(jubilife-village-five, @wisp-5)
+	use wisp-village(jubilife-village-six, @wisp-6)
+	use unown(h, an H, @unown-h)
+	use unown(question, a question mark, @unown-question)
+	room Your Quarters   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_YOUR_QUARTERS
+		read @chest-rare-candy
+			once: "A chest. On the lid it says: FOR THE NEW ONE. In it lies one single sweet, wrapped in three sheets of paper." ; give Rare Candy
+			then: "Three sheets of paper, neatly folded. You have put your socks on top of them."
+		read @house-rules "RULES OF THE HOUSE. ONE: NO POKéMON INDOORS. (Crossed out.) ONE: WIPE ITS FEET."
+		read @mirror "You, with straw in your hair. The uniform suits you. You would not have thought so."
+		read @photo-wall
+			before kleavor calm: "An empty wall with five nails in it. Somebody had high hopes."
+			before avalugg calm: "A photograph: you, a good deal of mud, and behind you something very large that is moving out of the picture."
+			before sky healed: "Five photographs. Five lords, seen from rather close. On every one of them you have your eyes shut."
+			then: "In the middle hangs a new one. The whole village before the hall, squinting into a blue sky. Somebody has held up the professor."
+		read @bed
+			ask "Your own futon. Lie down for a while?"
+				yes: black ; heal ; wait 1 ; light ; "You slept so deeply that you do not know what year it is. That is not entirely the futon's fault."
+				no: "It will wait. It is good at it."
+		read @hearth "The kettle sings. It only knows the one song."
+		mould machine(TAG, AT, LINE)
+			person ROTOM ROTOM#TAG AT, faces down, from kamado met
+				"LINE"
+		use machine(stove, @table, There is a ROTOM under your table. It looks at the kettle as others look at the sea.)
+		standing ROTOM#rotom-1 @rotom-1
+			"A ROTOM jumps from stone to stone, and a small spark jumps after it."
+			fight
+		standing ROTOM#rotom-2 @rotom-2
+			"A ROTOM was not there a moment ago. It would like you to think about that."
+			fight
+		standing ROTOM#rotom-3 @rotom-3
+			"A ROTOM giggles. It is not a giggle that wants company."
+			fight
+		standing ROTOM#rotom-4 @rotom-4
+			"A ROTOM giggles. It is not a giggle that wants company."
+			fight
+		standing ROTOM#rotom-5 @rotom-5
+			"A ROTOM was not there a moment ago. It would like you to think about that."
+			fight
+	room Rival's House   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_RIVALS_HOUSE
+		read @map
+			before avalugg calm: "A map with pins and red thread. All the threads meet on the mountain. Under it stands: WHY?"
+			then: "Under the WHY on the map somebody has written: ASK {player}."
+		person REI rei @rei, faces up
+			before bridge free: "REI. I make the maps, AKARI walks about on them. This is her house. I only live in the maps."
+			before avalugg calm: "Every lord went mad where the lightning struck. I have pinned it. If I go on, the line leads up the mountain. Nobody wants to go on."
+			before commander yielded: "You were never here. And this is not a bag of things from me." ; end for now
+			before sky healed: "Up there. It IS up there. I knew it, and now I wish I had been wrong for once."
+			before rei thanked: "I have had to draw the sky again. It was so much LESS work! Here. I found it while I was clearing up. It has been under HISUI the whole time." ; give Sun Stone ; give Moon Stone ; set rei thanked
+			then: "There is a white spot left, in the far north-east. I think I shall leave it white. One should have something to look forward to."
+	room Training Hall   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_TRAINING_HALL
+		person ZISU zisu @zisu, faces down
+			before bridge free: "ZISU, SECURITY CORPS! Stand up straight! Good! Now stand as if you were not afraid! ...You are not? Then sit down. I have seventeen who need it more."
+			before captain floored: "One can strike fast, and one can strike hard. I can teach you the blow that is BOTH. For a small fee. The roof leaks." ; teaches Close Combat for money 4000
+			then: "You floored me in front of my whole corps. They have never trained so hard. Thank you. I mean it. OW. Thank you." ; teaches Close Combat for money 4000
+		scene The captain's own round   once, talk to ZISU, if sky healed and not captain floored
+			you walk to @9,8
+			ZISU faces you
+			ZISU "You! In the ring! I have waited since spring for the sky to be finished!"
+			battle ZISU (AMBIPOM, LUXRAY, HONCHKROW, LOPUNNY, ZOROARK_HISUI)
+				beaten "DOWN! I am DOWN! Look, everybody! THAT is how one falls!"
+			ZISU "Seventeen guards, and not one of them has ever dared to lay me on my back. And then a visitor does it before breakfast."
+			give Macho Brace
+			set captain floored
+		trainer WENTON guard @6,9, faces right, sees 2
+			MOTHIM, GASTRODON, JOLTEON
+			meet "One, two! One, two! And you are THREE!"
+			beaten "I had not practised three."
+			talk "One, two! One, two! ...It is all I know, but I know it well."
+		trainer BREN guard @14,11, faces left, sees 2
+			WORMADAM, GASTRODON, SYLVEON
+			meet "ZISU says I think too long. So I do not think. HA!"
+			beaten "I should have thought."
+			talk "I am thinking now. It is too late, but it feels good."
+		person INGO ingo#ring @ingo, faces left, from flute woken
+			"Here I stand again beside a white line, and wait for somebody to come in on time."
+		scene A train of thought   once, talk to INGO#ring, if flute woken
+			you walk to @14,10
+			INGO faces you
+			INGO "I have dreamed of a long room that moves. There were lights outside, one after the other, and a man who had my face, only he smiled the other way round."
+			INGO "We two fought side by side against all who came on board. I said one thing before every match. I think it was: ALL ABOARD."
+			battle INGO#ring (ALAKAZAM, TANGROWTH, PROBOPASS, MACHAMP, MAGNEZONE, GLISCOR)
+				beaten "The line ends here. Everybody out, please. What a wonderful ride."
+			INGO "Thank you. Somewhere, I think, a light has just changed to green."
+			give Max Revive
+		person GARED guard#path @gared, faces left, from sky healed
+			daily: "GARED. I run the path. Come every day, and one of mine will stand in your way. Today it is I. I am tired, so I shall only give you the prize." ; give one of Rare Candy, PP Up, Hyper Potion, Revive, Full Restore
+			then: "Once a day. Otherwise it is not a path, it is a habit."
+	room Craftworks   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_CRAFTWORKS
+		person ANVIN builder#smith @anvin, faces left
+			before bridge free: "ANVIN. A hollow fruit, a soft stone, a hinge and a good blow. That is a POKé BALL. Do not tell anybody how easy it is, or they will stop paying." ; sells Poke Ball, Heavy Ball
+			before lilligant calm: "Bring me stones, bring me fruit. Or bring me money, and I have brought them myself." ; sells Poke Ball, Great Ball, Heavy Ball
+			before sky healed: "You use them up faster than I can hammer. I have learned a few new ones out of sheer need." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Net Ball, Dive Ball
+			then: "The ORIGIN BALL stands on the shelf in my head. I shall not make a better one. So now I make them for FUN." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Net Ball, Dive Ball, Quick Ball, Timer Ball, Luxury Ball
+		read @work-bench
+			daily: "A work bench for everybody. Bits of apricorn, a little hammer, a great many bent hinges. You try your hand at it." ; give Poke Ball 2 "They are a bit crooked. They will do."
+			then: "You have hammered enough for today. Your thumb agrees."
+		read @forge "It is so hot that ANVIN fries his egg on the door."
+	room General Store   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_GENERAL_STORE
+		person CHOY town-m#store @choy, faces down
+			before kleavor calm: "CHOY. Take what you need, and pay what it says. If it says nothing, pay more." ; sells Poke Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Revive, Repel, Escape Rope 1000
+			before arcanine calm: "The cart from the marshes got through! With everything on it! Even the driver!" ; sells Poke Ball, Great Ball, Potion, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+			before avalugg calm: "Since the sea is quiet they bring me things I cannot pronounce. I put them on the shelf and look proud." ; sells Poke Ball, Great Ball, Ultra Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+			before commander yielded: "I am not to serve you. So I shall turn round and count the salt. If something is gone afterwards and there is money there instead, it was the BIDOOF." ; sells Great Ball, Ultra Ball, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+			then: "For you I have cleared a shelf of its own. It says HERO on it. My wife wrote that. I wrote the prices." ; sells Poke Ball, Great Ball, Ultra Ball, Hyper Potion, Max Potion, Full Restore 3000, Full Heal, Revive, Max Repel, Escape Rope 1000
+		person girl#n3-8 @3,8, faces right
+			"I am the helper. I help by not touching the salt."
+		person town-old#n10-7 @10,7, faces right
+			"I only came in for an onion. That was this morning. He has such a lot to tell."
+		read @scale "A round wooden BIDOOF sits in the pan of the scale. It weighs exactly one BIDOOF. That is how they do it here."
+	room Clothier   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_CLOTHIER
+		person ANTHE town-f#robes @anthe, faces down
+			before bridge free: "ANTHE. Arms up. Turn round. What is THAT on your back? ...A RUCKSACK. Hideous. It has so many pockets. May I copy it?"
+			before robe given: "I have copied your rucksack. And because you were so patient, I have made you something to wear under the coat. It is silk. Do not tell the COMMANDER what it cost." ; give Silk Scarf ; set robe given
+			then: "The whole village wants pockets now. I have created a monster, and it has eleven compartments."
+		read @mirror "From the front: dashing. From behind: straw."
+	room Hairdresser   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_HAIRDRESSER
+		person EDITH town-f2#chair @edith, faces left, until lilligant calm
+			"EDITH. I do one cut. It is short. Everybody in the village has it. You see, it is a success."
+		person AREZU arezu#chair @6,4, faces left, from lilligant calm
+			before avalugg calm: "I said I would come down when my lady was well again, and here I am! EDITH has gone fishing. She sang on the way out." "I have never had so much hair at once. I am in HEAVEN."
+			before commander yielded: "Sit. Quickly. If anybody asks, you are a broom." "You brought my lady back to me. Do they think I am going to forget that because the SKY is a funny colour?"
+			daily: "For my favourite customer. Hold still. ...There! And one for the road." ; give one of Soothe Bell, Silk Scarf, Silver Powder, Heart Scale, Honey
+			then: "You were here this morning! It has not grown since. Give it a day."
+		read @chair "A red chair. It spins. You are not supposed to spin it. It spins very well."
+	room Photo Studio   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_PHOTO_STUDIO
+		person DAGERO town-m2#box @dagero, faces left
+			"DAGERO! Stand over there, by the painted mountain, and do not BREATHE."
+			ask "Shall I take you? One picture, all of you together?"
+				yes: black ; sound fanfare badge ; wait 1 ; light ; "One blinked. One has its back to us. One is not there at all. It is PERFECT."
+				no: "People are afraid of my box. Nobody is afraid of a BEAR, oh no, but of my box!"
+		read @coast "A painted sea. Somebody has put a real shell in front of it, and a real crab has put itself into the shell."
+		read @photographs "A wall of faces. They all look as if they had been told not to breathe."
+	room Trading Post   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_TRADING_POST
+		person SIMONA town-f2#post @simona, faces down
+			before bridge free: "SIMONA. Every satchel on that wall belongs to somebody who ran. Most of them came back. For the satchel, no. For the soup."
+			daily: "You found another one out there? Good. The owner sends his thanks, and whatever was at the bottom." ; give one of Stardust, Star Piece, Nugget, Ether, Revive, Great Ball
+			then: "Nothing new today. People are running less. It is bad for business, and I am glad."
+		person town-m#n6-3 @6,3, faces up
+			"That one is mine. The brown one. I am not ready to talk about it."
+		read @satchels "Each satchel has a label. FOUND BY THE RIVER. FOUND UP A TREE. FOUND ON AN URSARING."
+	room Farmhouse   ground LAYOUT_HISUI_JUBILIFE_VILLAGE_FARMHOUSE
+		person COLZA farmer#house @colza, faces left
+			"White radishes over the bed, over the stove, over my head. At night I dream that I am one. It is a quiet life, being a radish."
+		person farmer#n9-7 @9,7, faces up
+			"We grow for forty and there are forty-six of us. I have told people to breathe in."
+		person boy#n2-8 @2,8, faces left, until bridge free
+			"I am not hiding. I am just standing behind something."
+	room Survey Quarters   ground LAYOUT_HISUI_CORPS_QUARTERS
+		person RADISA team-f#bunk @radisa, faces down
+			before geodude heard: "RADISA. Do you know what a GEODUDE sounds like when it sleeps? I do. I used one as a pillow for two nights and did not notice." ; set geodude heard
+			then: "I have written a book about it. It is called HARD NIGHTS."
+	room Security Quarters   ground LAYOUT_HISUI_CORPS_QUARTERS
+		person guard#nkichi @kichi, faces down
+			"KICHI. Off duty. I am still looking at the door, you notice? It never stops."
+		person guard#n5-6 @5,6, faces right
+			"Four bunks, seven guards. We sleep in shifts and dream in turns."
+	room Agriculture Quarters   ground LAYOUT_HISUI_CORPS_QUARTERS
+		person farmer#nkichi @kichi, faces down
+			"CHERRIM closes up when it rains. Like my brother. Only with him it is WORK."
+	room Supply Quarters   ground LAYOUT_HISUI_CORPS_QUARTERS
+		person team-f#nkichi @kichi, faces down
+			"We carry everything. You eat it, you throw it, you lose it in a bog. And then we carry it again."
+		person team-m#n5-6 @5,6, faces right
+			before lilligant calm: "The cart is overdue. The cart is always overdue. I should worry if it were on time."
+			then: "On time. Every day this week. I do not like it one bit."
+	room Construction Quarters   ground LAYOUT_HISUI_CORPS_QUARTERS
+		person WARD builder#bunk @ward, faces down
+			before charm heard: "WARD. My son CONLAN wants a GASTLY. I said: what does it eat? He said: nothing. I said: then yes." ; set charm heard
+			then: "It eats DREAMS. He could have mentioned that."
+	room Medical Quarters   ground LAYOUT_HISUI_CORPS_QUARTERS
+		person medic#nkichi @kichi, faces down
+			"Leeks. In the pillow, in the stockings, in my hair. But nobody in this house has had a cold for two years."
+	room Sanqua's House   ground LAYOUT_HISUI_HOME
+		person SANQUA builder#home @sanqua, faces left
+			before pichu dance seen: "SANQUA. I have built every house in this village, and only in MINE there are noises at night. Little feet. On the sill. Would you look?" "I am not afraid! I just do not want to look."
+			then: "They DANCE. Every night, on MY sill. I have built them a railing."
+		read @pichu-midnight
+			if bridge free and not pichu dance seen: "You sit down and wait. At midnight two PICHU climb in, join hands and dance, and every time they step on each other's feet there is a small flash." "They bow to you. They leave something on the sill. It was clearly meant as an entrance fee." ; give Thunder Stone ; set pichu dance seen
+			then: "Tiny footprints, all in circles."
+		read @scratches "Somebody small has scratched on the wall here: a line for every night."
+	room Riverside House   ground LAYOUT_HISUI_HOME
+		person BEAUREGARD town-old#river @beauregard, faces left
+			before wurmple seen: "BEAUREGARD. I am going to have a WURMPLE. I have read that it turns into something beautiful, or into something else beautiful. One cannot tell beforehand!" "I am seventy-one. I should like to be surprised once more." ; set wurmple seen
+			before sky healed: "It has wrapped itself up. I sit beside it and read aloud. I do not know which one it will be. I have never been so happy."
+			then: "It is the brown one. It eats my lamp. It is the most beautiful thing in the WORLD."
+		read @river-window "The river stands in the window like a picture that somebody keeps repainting."
+	room Ida's House   ground LAYOUT_HISUI_HOME
+		person IDA town-f#bells @ida, faces left
+			before chime one and chime two and chime three and chime four: "IDA. Do you hear it? Ding. There are four of them in the village, under the eaves. They must have come with the wind. I want them to have one another." "One sits under the farmhouse roof, one behind the training hall, one under the hut on the beach, and one next door to me."
+			before bells home: "All four! Under ONE roof! MINE! Listen!" "...They are terribly out of tune." ; give Sun Stone ; give Rare Candy ; set bells home
+			then: "Ding, ding, ding, dong. The fourth one is a little slow. That is the one I like best."
+		read @folded-paper "Paper birds on the sill, all with their beaks to the window."

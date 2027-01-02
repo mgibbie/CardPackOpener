@@ -1,0 +1,63 @@
+place Molten Arena   kind route, ground LAYOUT_HISUI_MOLTEN_ARENA, music emerald_MUS_SEALED_CHAMBER, weather sunny
+	south -> Firespit Island, offset -6
+	door @dome-mouth -> Lava Dome Sanctum@mat   closed until lakes again "A crust of cooled lava. Behind it something walks up and down, heavily, and the floor shakes."
+	badge ISLES STAR
+	sign @arena-post "MOLTEN ARENA." "THE FLOOR IS FLOOR. THE REST IS NOT."
+	person ARCANINE ARCANINE_HISUI#arena @arcanine, faces down, until arcanine calm
+		"As big as a house, with a mane of fire and gold, and he howls like a pup that has been shut out."
+	person IRIDA irida#molten @16,28, faces down, here if bandits gone and not arcanine calm
+		before volcano talk: "You came over the sea for us."
+		then: "He charges, and then he looks back to see whether you are still there. Use that."
+	person PALINA palina#molten @18,28, faces down, here if bandits gone and not arcanine calm
+		"I can hear him. I cannot make my feet go in."
+	scene Ash in the wind   once, talk to IRIDA#molten, if bandits gone and not volcano talk
+		you walk to @17,29
+		IRIDA "I have brought the balm. We cooked it together, PALINA and I. What did he like best, I asked. And she told me for two hours, and then she cried, and then it was done."
+		PALINA "His father's blanket is in it. A bit of it. I thought... then it smells right."
+		PALINA "When it is over, would you tell him something? Tell him that nobody is cross."
+		"You have got a bag full of VOLCANO BALM. It smells of smoke, of wool and of dog."
+		give Full Restore 2
+		set volcano talk
+	scene The lord of the isles   once, talk to ARCANINE#arena, if volcano talk and not arcanine calm
+		you walk to @17,18
+		ARCANINE !
+		choose "He puts his ears back and breathes in. Lines of red light run over the floor towards you." Between the lines, Onto a line, Back to the gate
+			Between the lines: "To the left and to the right of you fire shoots up. Where you stand it is only very, very warm. You throw."
+			Onto a line: "You jump straight off it again, faster than you have ever jumped. Put your boots out. Again." ; ask again
+			Back to the gate: "He thinks you are leaving, and howls. You cannot do that to him. Again." ; ask again
+			leave: "You go back to the others for a moment. He watches you go." ; end for now
+		choose "He charges! Right past you! And then he stops, and looks round to see where you are." Hide, Call his name, Throw a stone
+			Hide: "He looks for you, and whimpers, and sets three things on fire. Again." ; ask again
+			Call his name: "You call him. His ears go up. For one moment he is three years old, and you throw the whole bag at him."
+			Throw a stone: "He brings it back to you. Red hot. He is ill, but he knows THAT game. Again." ; ask again
+			leave: "You go back to the others for a moment. He watches you go." ; end for now
+		"He smells the blanket. He stands stock still, and the fire round him flickers."
+		battle wild ARCANINE_HISUI, boss, no catching
+			gone: "The gold blows away like ash. A large, confused dog stands in front of you and sneezes."
+			ran: "The fire jumps up again. He did not WANT that. Get your breath." ; end for now
+		black
+		PALINA vanishes
+		PALINA appears at @16,18
+		light
+		"You say it to him. Nobody is cross."
+		ARCANINE ...
+		PALINA "Come here. Come HERE, you great silly thing. I am here. I have been awake the whole time."
+		"The LORD OF THE ISLES tries to climb onto her lap. It does not work. They try it all the same."
+		PALINA "He has buried this. He buries everything he likes. He has dug it up again for YOU. That is the greatest thing he has got."
+		give Flame Plate
+		PALINA "And IRIDA has cut a star out of the blanket. So that you can smell where you belong. That sounds odd. But it is meant well."
+		badge
+		give TM Flare Blitz
+		PALINA "The islands are going out, one after the other. Do you see? The fourth one is up on MOUNT CORONET. ADAMAN wants to talk to you about it, in your village. He has asked for the SECOND time, he says. I am to say it with that face."
+		set arcanine calm
+		black
+		PALINA vanishes
+		IRIDA vanishes
+		ARCANINE vanishes
+		light
+	person PALINA palina#dome @palina-dome, faces left, from arcanine calm
+		before lakes again: "Something lives behind that wall that is older than the island. My lord barks at it. It knocks back. Leave it alone for now, please."
+		before heatran calm: "The crust has burst! From the INSIDE! It has come closer to the door, and it is not in a good mood. There is cool mud along the walls. Use it. It hates mud."
+		then: "It sleeps again. Sometimes it snores, and then every cup on every island rattles."
+	item Fire Stone @35,12
+	hidden Nugget @4,29

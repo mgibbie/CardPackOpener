@@ -175,7 +175,8 @@ function action(a, info) {
 }
 
 ctx = await startSolo({
-	id: 'inkwell', name: 'Inkwell', tagline: 'Spell words. Build your bag. Beat 8 targets.',
+	id: 'inkwell', name: 'Inkwell', titleArt: { dir: '/inkwell/title/', ground: [64, 64], wide: [300, 118], tall: [120, 112] },
+	tagline: 'Spell words. Build your bag. Beat 8 targets.',
 	publish: 'publish-inkwell', state: 'inkwell-state', E,
 	async load() {
 		const res = await fetch('/inkwell/data/words_v' + E.DICT_VERSION + '.txt');

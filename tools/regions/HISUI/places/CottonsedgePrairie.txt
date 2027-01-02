@@ -1,0 +1,44 @@
+place Cottonsedge Prairie   kind route, ground LAYOUT_HISUI_COTTONSEDGE_PRAIRIE, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	west -> Bolderoll Slope, offset 0
+	south -> Droning Meadow, offset -12
+	sign @prairie-post "COTTONSEDGE PRAIRIE." "IF YOU SNEEZE, YOU OWE US A PILLOW."
+	trainer PRIMA diamond-f @21,22, faces down, sees 2
+		TOGEPI, PETILIL
+		meet "PRIMA, because I was the first. The first of eleven. I have learned to assert myself."
+		beaten "The first who has beaten me since breakfast."
+		talk "I come here to have some quiet. White everywhere, and nobody who wants anything from me. And now YOU."
+	trainer SHIZU farmer @8,10, faces right, sees 4
+		PACHIRISU, CARNIVINE, VESPIQUEN
+		meet "I gather the white stuff for pillows. Four hundred pillows. Do not breathe out!"
+		beaten "You have scattered it all over the place!"
+		talk "Everybody in the village sleeps on my work. I sleep on straw. One does not want to take one's work home."
+	trainer KIP boy @29,30, faces up, sees 4
+		TOGETIC, COMBEE, LILLIGANT_HISUI
+		meet "I have been crawling through the fluff all day! I am a GHOST! WHOO!"
+		beaten "Whoo..."
+		talk "I have got fluff in my nose. It tickles. I shall take it home and tickle my sister."
+	item Hyper Potion @23,12
+	item Super Potion @31,7
+	item Revive @4,30
+	hidden Nugget @12,17
+	hidden Pearl @24,2
+	read @old-verse-13 "An old verse, scratched very deep:" "ONE WAS SENT OUT OF THE HALL. NOBODY WROTE DOWN WHY. I AM WRITING DOWN THAT NOBODY DID."
+	standing CARNIVINE#alpha @alpha-carnivine
+		"It hangs between two stems with its mouth open. It has been open for a while. It is patient."
+		fight, boss
+	standing VESPIQUEN#alpha @alpha-vespiquen
+		"The hum comes first. Then the swarm. Then she, and all of it goes quiet."
+		fight, boss
+	use wisp-mires(cottonsedge-prairie-one, @wisp-1)
+	standing PACHIRISU#pachirisu @pachirisu
+		"A PACHIRISU jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing TOGEPI#togepi @togepi
+		"A TOGEPI beams at you. It beams at everybody, but at you as well."
+		fight
+	standing PETILIL#petilil @petilil
+		"A PETILIL smells of fresh earth and a little of trouble."
+		fight
+	wild grass: PACHIRISU 20, TOGEPI 19, PETILIL 18, GASTLY 5, HAUNTER 4, PARAS 4, PARASECT 4, TOGETIC 4, COMBEE 8, VESPIQUEN 8, GEODUDE 8, GRAVELER 8, LILLIGANT_HISUI 4, BURRAMBLE 6
+	wild water: BARBOACH 40, PSYDUCK 20, WHISCASH 10
+	wild rods: BARBOACH 40, PSYDUCK 20, WHISCASH 10

@@ -1,0 +1,41 @@
+place Tranquility Cove   kind route, ground LAYOUT_HISUI_TRANQUILITY_COVE, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Ginkgo Landing, offset 24
+	south -> Bathers' Lagoon, offset 0
+	south-2 -> Beachside Camp, offset 76
+	east -> Sand's Reach, offset 8
+	west-2 -> Castaway Shore, offset -8
+	north -> Veilstone Arches, offset 0
+	east-2 -> Lunker's Lair, offset -50
+	person town-old#n42-10 @42,10, faces left
+		"Over there lies a rock like a letter C, and the water inside is as smooth as a mirror. I have rowed in here every day for thirty years. I have never fished. I have not told my wife that."
+	item Super Potion @21,10
+	item Pearl @35,10
+	item Water Stone @78,24
+	item Big Pearl @13,39
+	item Revive @70,38
+	hidden Star Piece @61,12
+	hidden Nugget @41,42
+	read @old-verse-10 "An old verse, blown full of sand:" "THE PRINCE HAS ONLY ONE THOUGHT, AND IT IS YOU."
+	standing MANTINE#alpha @68,26
+		"It lies on the water like a raft for twenty people. Nobody gets on."
+		fight, boss
+	use wisp-coasts(tranquility-cove-one, @wisp-1)
+	use wisp-coasts(tranquility-cove-two, @wisp-2)
+	standing SHELLOS#shellos @shellos
+		"A SHELLOS has dug itself a puddle and is proud of it."
+		fight
+	standing TOGEPI#togepi @togepi
+		"A TOGEPI beams at you. It beams at everybody, but at you as well."
+		fight
+	standing STARAVIA#staravia @staravia
+		"A STARAVIA hops two steps away, and one step back. It is curious."
+		fight
+	standing MANTYKE#mantyke @26,40
+		"A MANTYKE blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing MANTINE#mantine @70,34
+		"A MANTINE spreads its wings so that you can see how big it nearly is."
+		fight
+	wild grass: SHELLOS 20, TOGEPI 19, TOGETIC 18, STARAVIA 17, STARAPTOR 16, DRIFBLIM 8, SELKID 4
+	wild water: BASCULIN 20, REMORAID 20, QWILFISH_HISUI 20, MANTYKE 20, MANTINE 20, BASCULEGION 4, SELKID 8, TENTACOOL 12, FINNEON 7, OCTILLERY 3
+	wild rods: BASCULIN 20, REMORAID 20, QWILFISH_HISUI 20, MANTYKE 20, MANTINE 20

@@ -15,7 +15,7 @@ export const flag = name => BADGES.find(b => b.name === name)?.flag || (/^([A-Z@
 
 // flag -> its step of the story ("event sky red "17 DONE. ..""): what comes later is never what a shut gate waits for now
 const step = new Map([...fs.readFileSync(path.join(ROOT, `tools/regions/${REGION}/region.txt`), 'utf8').matchAll(/\bevent ([^";]+) "(\d+)[ .]/g)].map(([, n, k]) => [flag(n), +k]));
-({ GALAR: [6, 7, 8, 10, 11, 12, 13, 14] })[REGION]?.forEach((k, i) => step.set(BADGES[i].flag, k));
+({ GALAR: [6, 7, 8, 10, 11, 12, 13, 14], HISUI: [6, 9, 14, 19, 24] })[REGION]?.forEach((k, i) => step.set(BADGES[i].flag, k));
 let now = Infinity;   // the step of what the walk itself asked for
 const later = q => (step.get(q) ?? -1) > now;
 

@@ -4,9 +4,10 @@
 // site. So this builds what is LIVE now (the manifest) plus only what you name, and bundles the later regions' maps on the way
 // (overworld/datapack.js: the host holds 20,000 files).
 //
-//   node tools/cloud/stage-owdata.mjs --out <new folder> [--hours 48] [--write-manifest] [<path or prefix*> ...]
+//   node tools/cloud/stage-owdata.mjs --out <new folder> [--hours 48] [--drop a,b] [--write-manifest] [<path or prefix*> ...]
 //     <path>      a file under overworld/data to add or replace:  people/unova_*  maps/Unova*  encounters.json
 //     --hours N   a live file whose copy here changed in the last N hours is taken from the live site, not from here
+//     --drop a,b  map files of the bundles that go for good (a map that got another name)
 //     --write-manifest   tools/cloud/owdata_manifest.txt = what was staged (commit it with the change)
 //   npx wrangler pages deploy <folder> --project-name=magepunk-owdata --branch=main --commit-dirty=true
 //
@@ -19,7 +20,7 @@ import { makePacks, openPacks } from './owdata_packs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), opt = (f, d) => { const i = args.indexOf(f); return i < 0 ? d : args.splice(i, 2)[1]; }, flag = f => { const i = args.indexOf(f); return i >= 0 && !!args.splice(i, 1); };
-const OUT = opt('--out'), HOURS = +opt('--hours', 48), WRITE = flag('--write-manifest');
+const OUT = opt('--out'), HOURS = +opt('--hours', 48), DROP = (opt('--drop') || '').split(',').filter(Boolean), WRITE = flag('--write-manifest');
 const SRC = path.join(ROOT, 'overworld/data'), MANIFEST = path.join(ROOT, 'tools/cloud/owdata_manifest.txt');
 const LIVE = process.env.OWDATA_BASE || 'https://magepunk-owdata.pages.dev/', LIMIT = 20000;
 if (!OUT) { console.error('--out <new folder> is needed'); process.exit(2); }
@@ -50,6 +51,7 @@ if (live.includes('packs/index.json')) {   // the bundles as they are live, open
 	const packs = new Map(); for (const f of live.filter(f => f.startsWith('packs/'))) packs.set(f, (await fromLive(f)).toString('utf8'));
 	for (const [p, t] of openPacks(packs)) bundle.set(p, t);
 }
+for (const d of DROP) if (!bundle.delete(d)) { console.error('not in any bundle: ' + d); process.exit(2); }
 const todo = live.filter(f => !f.startsWith('packs/') && !named.has(f));
 await Promise.all(Array.from({ length: 12 }, async () => {
 	for (let rel; (rel = todo.pop()) !== undefined;) {

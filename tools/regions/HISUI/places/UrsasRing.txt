@@ -1,0 +1,41 @@
+place Ursa's Ring   kind route, ground LAYOUT_HISUI_URSAS_RING, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	west -> Sludge Mound, offset -10
+	north -> Bogbound Camp, offset 0
+	east -> Droning Meadow, offset -22
+	west-2 -> Holm of Trials, offset 20
+	sign @ring-post "URSA'S RING." "GREEN, GOLD, DEAD. WALK SLOWLY. SOMEBODY IS ASLEEP IN THE MIDDLE."
+	read @ursaluna-moon "A hollow lined with leaves, with a hole in the roof of branches exactly above it. At full moon, the bear people say, the light falls right in, and whoever lies there wakes up bigger."
+	trainer SEROTINA diamond-f @6,24, faces left, sees 4
+		TEDDIURSA, BIBAREL
+		meet "LATE, my name means. I am. But now I am HERE!"
+		beaten "And now I am late for supper as well."
+		talk "In this wood it is spring on the outside and winter in the middle. If you walk the spiral, you have walked through a year. I call that saving time."
+	trainer BANKEI farmer @10,9, faces left, sees 3
+		YANMA, PACHIRISU, URSARING
+		meet "I collect honey, the bears collect me. We have an arrangement."
+		beaten "That was not in the arrangement."
+		talk "An URSARING hugs only once. If you have been hugged by one, you will not need it a second time."
+	item Hyper Potion @17,15
+	item Revive @27,20
+	item Water Stone @6,19
+	hidden Nugget @23,8
+	hidden Potion @18,22
+	standing URSARING#alpha @alpha-ursaring
+		"It has scratched its mark into nine trees and is looking for a tenth. You are about the right height."
+		fight, boss
+	use wisp-mires(ursas-ring-one, @wisp-1)
+	standing TEDDIURSA#teddiursa @teddiursa
+		"A TEDDIURSA is chewing. It stops chewing. It has seen you."
+		fight
+	standing YANMA#yanma @yanma
+		"A YANMA tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing BIBAREL#bibarel @bibarel
+		"A BIBAREL scratches its ear and keeps one eye on your bag."
+		fight
+	wild grass: TEDDIURSA 20, GEODUDE 19, GRAVELER 18, GASTLY 5, HAUNTER 4, BIDOOF 4, BIBAREL 4, YANMA 10, BURMY 8, PACHIRISU 8, URSALUNA 4, BAASHAUN 6
+	wild water: BARBOACH 40, PSYDUCK 20, WHISCASH 10
+	wild rods: BARBOACH 40, PSYDUCK 20, WHISCASH 10

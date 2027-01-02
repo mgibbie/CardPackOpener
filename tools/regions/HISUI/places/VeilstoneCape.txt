@@ -1,0 +1,42 @@
+place Veilstone Cape   kind route, ground LAYOUT_HISUI_VEILSTONE_CAPE, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	south -> Castaway Shore, offset 44
+	west -> Windbreak Stand, offset 18
+	east -> Veilstone Arches, offset 0
+	sign @cape-post "VEILSTONE CAPE." "LEFT: SEA. RIGHT: SEA. AHEAD: MORE OF IT."
+	trainer MUNEO pearl-m @33,15, faces up, sees 4
+		GLAMEOW, GROWLITHE_HISUI
+		meet "Whoever wants to see PALINA has to go past me. She does not want to see ANYBODY. So go past me slowly."
+		beaten "You went past me fast."
+		talk "She sings for him in the evening. For the old one. One can hear it as far as the camp, when the wind is right."
+	trainer FUSAE town-f @57,15, faces right, sees 4
+		VULPIX, PURUGLY, ARCANINE_HISUI
+		meet "How narrow it is here! One push, and you are in the sea! So stand still and take it!"
+		beaten "I have been pushed."
+		talk "I walk along here to get over my fear of heights. Now I have got a fear of WIDTHS."
+	trainer CANALA pearl-f @21,15, faces up, sees 4
+		VULPIX, STARAVIA
+		meet "CANALA. Yes, like the avenue. The avenue is named after ME. I am still waiting for the statue."
+		beaten "Nobody names a street after THAT."
+		talk "I was the first who was born in HISUI after the ships came. So they gave me a street. It is a good street. It has got a puddle."
+	person diamond-m#n50-15 @50,15, faces left, from basculegion won
+		"I have been sent to measure how LONG the cape is. In minutes. The PEARL girl over there measures it in paces. We have both got twelve hundred. That cannot be."
+	item Super Potion @42,6
+	item Rare Candy @79,8
+	item Poke Ball @3,24
+	item Revive @66,24
+	hidden Nugget @38,19
+	hidden Stardust @22,9
+	standing PURUGLY#alpha @alpha-purugly
+		"The fattest cat in the land fills the whole path. It has seen you, and it will not get up for you."
+		fight, boss
+	use wisp-coasts(veilstone-cape-one, @wisp-1)
+	standing GLAMEOW#glameow @glameow
+		"A GLAMEOW is chewing. It stops chewing. It has seen you."
+		fight
+	standing GROWLITHE_HISUI#growlithe @growlithe
+		"A GROWLITHE warms its back at its own fire."
+		fight
+	standing VULPIX#vulpix @vulpix
+		"A VULPIX warms its back at its own fire."
+		fight
+	wild grass: GLAMEOW 20, GROWLITHE_HISUI 19, VULPIX 18, MURKROW 5, GEODUDE 4, MOTHIM 10, BEAUTIFLY 10, DUSTOX 8, DIALITH 6
