@@ -1,0 +1,33 @@
+{
+ "name": "RanseiDragnorCastle_Roof",
+ "about": "the roof of DRAGNOR CASTLE: one bare round of stone with a rim of gold, a mast, and nothing above it but sky",
+ "kind": "wild place",
+ "sheet": ["hoenn", "RanseiDragnorGarden"],
+ "stamps": [
+  {"what": "mast", "x": 6, "y": 3},
+  {"what": "plate that leads away", "x": 7, "y": 11, "name": "way-down"},
+  {"what": "tooth of rock", "x": 3, "y": 2},
+  {"what": "tooth of rock", "x": 11, "y": 2},
+  {"what": "tooth of rock", "x": 2, "y": 7},
+  {"what": "tooth of rock", "x": 12, "y": 7},
+  {"what": "small cloud", "x": 0, "y": 0},
+  {"what": "small cloud", "x": 12, "y": 12}
+ ],
+ "exits": [],
+ "plan": [
+  "OOOOOOOOOOOOOOOO",
+  "OOOggggggggggOOO",
+  "OOOgmmmmmmmmgOOO",
+  "OgggmmmmmmmmgggO",
+  "OgmmmmmmmmmmmmgO",
+  "OgmmmmmmmmmmmmgO",
+  "OgmmmmmmmmmmmmgO",
+  "OgmmmmmmmmmmmmgO",
+  "OgmmmmmmmmmmmmgO",
+  "OgmmmmmmmmmmmmgO",
+  "OgggmmmmmmmmgggO",
+  "OOOgmmmmmmmmgOOO",
+  "OOOggggggggggOOO",
+  "OOOOOOOOOOOOOOOO"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "name": "RanseiDragnor_General",
+ "about": "the house of the OLD GENERAL: armour with dust on it, a map turned to the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInDragon",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "dusty armour",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "map turned round",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bed of red silk",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "low table",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 7,
+   "y": 2
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

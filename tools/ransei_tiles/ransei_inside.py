@@ -468,7 +468,7 @@ PROPS = {        # name: (picture, rows on the wall, rows over the player)
     'table of seedlings': (seedlings, 0, 0), 'great pan': (pan, 0, 0), 'heap of cotton': (lambda: cotton(False), 0, 0), 'cotton with eyes': (cotton, 0, 0), 'glass in the floor': (glass_floor, 0, 0), 'ship on its stocks': (ship, 0, 1),
     'hand wheel': (hand_wheel, 2, 0), 'chart of the dykes': (chart, 2, 0), "healer's desk": (healer, 0, 0), 'spears': (rack, 2, 0), 'fire bowl': (brazier, 0, 1), 'stone beast': (statue, 0, 1),
 }
-WALKED = ('line on the floor', 'glass in the floor')
+WALKED = ('line on the floor', 'glass in the floor', 'map in the floor')
 
 
 def props(s, *names):

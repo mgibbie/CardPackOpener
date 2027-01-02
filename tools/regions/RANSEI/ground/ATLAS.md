@@ -164,25 +164,25 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiOldDocks`: the old docks: planks over cold water, a crane, a warehouse with a saw roof, a warship on its slip, floes. On it: OldDocksQuay, OldDocksWarehouse, OldDocksPiers, OldDocksIce, OldDocksSlip.
 - `RanseiHollowStrait`: the hollow strait: grey water, buoys with bells, drowned quays, the roof of a gatehouse just under the surface. On it: HollowStraitNorth, HollowStraitSouth.
 - `RanseiRainbowShoals`: the rainbow shoals: two long reefs in every colour, twelve white pillars in a ring, a rainbow that stands on the spray. On it: RainbowShoalsWest, RainbowShoalsMiddle, RainbowShoalsEast, RainbowShoals_Ring.
-- `RanseiNixtorm`: NOT DRAWN YET. On it: Nixtorm.
-- `RanseiInNixtorm`: NOT DRAWN YET. On it: NixtormCastle_Hall, NixtormCastle_Lord.
-- `RanseiNixtormField`: NOT DRAWN YET. On it: NixtormCastle_Court, NixtormCastle_Field.
-- `RanseiInFrost`: NOT DRAWN YET. On it: Nixtorm_Lodge, Nixtorm_FrozenShip, FrostbackTrailWest_Tent, RibbonRoad_RibbonHut.
-- `RanseiNixtormGarden`: NOT DRAWN YET. On it: NixtormSkyGarden.
-- `RanseiFrostPeak`: NOT DRAWN YET. On it: NixtormSnowyMountain, NixtormSnowyMountain_Shelf.
-- `RanseiIceCave`: NOT DRAWN YET. On it: NixtormSnowyMountain_IceCave.
-- `RanseiSnowlineRoad`: NOT DRAWN YET. On it: SnowlineRoadWest, SnowlineRoadMiddle.
-- `RanseiGildedGrade`: NOT DRAWN YET. On it: SnowlineRoadEast, GildedGradeWest, GildedGradeEast.
-- `RanseiFrostbackTrail`: NOT DRAWN YET. On it: FrostbackTrailWest, FrostbackTrailEast.
-- `RanseiBackboneCave`: NOT DRAWN YET. On it: BackboneCave_1F, BackboneCave_2F, BackboneCave_3F, DragnorRavine_Gate.
-- `RanseiRibbonRoad`: NOT DRAWN YET. On it: RibbonRoad.
-- `RanseiInDragon`: NOT DRAWN YET. On it: GildedGradeWest_Carver, LanternfireRoadWest_SwordKeeper, Dragnor_Lodge, Dragnor_DragonChamber, Dragnor_General.
-- `RanseiLanternfireRoad`: NOT DRAWN YET. On it: LanternfireRoadWest, LanternfireRoadEast.
-- `RanseiDragnor`: NOT DRAWN YET. On it: Dragnor.
-- `RanseiInDragnor`: NOT DRAWN YET. On it: DragnorCastle_Hall, DragnorCastle_Lord.
-- `RanseiDragnorField`: NOT DRAWN YET. On it: DragnorCastle_Court, DragnorCastle_Field.
-- `RanseiDragnorGarden`: NOT DRAWN YET. On it: DragnorCastle_Roof, DragnorSkyGarden.
-- `RanseiDragnorRavine`: NOT DRAWN YET. On it: DragnorRavine.
+- `RanseiNixtorm`: NIXTORM: a white keep full of icicles on a shelf of ice, a ship frozen into a lake, walls and figures of snow, a fountain that is ice. On it: Nixtorm.
+- `RanseiInNixtorm`: the castle of NIXTORM inside. On it: NixtormCastle_Hall, NixtormCastle_Lord.
+- `RanseiNixtormField`: the court and the lake of NIXTORM castle: needles of ice that ring, a floor one slides on, banks of snow. On it: NixtormCastle_Court, NixtormCastle_Field.
+- `RanseiInFrost`: homes of NIXTORM: a stove as large as a bed, wet boots, a diary under ice, a pot of soup, spools. On it: Nixtorm_Lodge, Nixtorm_FrozenShip, FrostbackTrailWest_Tent, RibbonRoad_RibbonHut.
+- `RanseiNixtormGarden`: the sky garden of NIXTORM: blocks with ice on top under green lights. On it: NixtormSkyGarden.
+- `RanseiFrostPeak`: the snowy mountain of NIXTORM: violet shadows, long slides of ice, sledges that wait. On it: NixtormSnowyMountain, NixtormSnowyMountain_Shelf.
+- `RanseiIceCave`: the ice cave: a floor like a mirror, needles, a light in the ice. On it: NixtormSnowyMountain_IceCave.
+- `RanseiSnowlineRoad`: the road of the snowline: trodden snow, frozen ponds, a roofed gallery, a hot spring that is half ice. On it: SnowlineRoadWest, SnowlineRoadMiddle.
+- `RanseiGildedGrade`: the gilded grade: yellow rock in terraces, a road of gold stone, seventeen stone lords and an empty base. On it: SnowlineRoadEast, GildedGradeWest, GildedGradeEast.
+- `RanseiFrostbackTrail`: the frostback trail: a blue ridge at night over the open sea, bergs, bridges of ice, a white tent, ribs of rock. On it: FrostbackTrailWest, FrostbackTrailEast.
+- `RanseiBackboneCave`: the backbone cave: white ribs as thick as towers, sheets of ice, a fall that froze, niches with a sign in each. On it: BackboneCave_1F, BackboneCave_2F, BackboneCave_3F, DragnorRavine_Gate.
+- `RanseiRibbonRoad`: the ribbon road: a brown and violet moor along a white cliff, ropes full of ribbons, an arch in the sea. On it: RibbonRoad.
+- `RanseiInDragon`: homes of DRAGNOR: beds of red silk, pillars with dragons, armour, a wall of names, faces of stone. On it: GildedGradeWest_Carver, LanternfireRoadWest_SwordKeeper, Dragnor_Lodge, Dragnor_DragonChamber, Dragnor_General.
+- `RanseiLanternfireRoad`: the lanternfire road: a dark wood on shelves of yellow rock, baskets of blue fire, a field of old swords. On it: LanternfireRoadWest, LanternfireRoadEast.
+- `RanseiDragnor`: DRAGNOR: a black tower with rings of gold, a round place with an emblem, roads of gold stone, gatehouses with spikes, teeth of rock. On it: Dragnor.
+- `RanseiInDragnor`: the castle of DRAGNOR inside. On it: DragnorCastle_Hall, DragnorCastle_Lord.
+- `RanseiDragnorField`: the court and the long hall of DRAGNOR castle: a gold road, dragons' mouths with fire, plates and lights in five colours. On it: DragnorCastle_Court, DragnorCastle_Field.
+- `RanseiDragnorGarden`: the sky garden and the roof of DRAGNOR: blocks edged with gold in a violet storm, a clock that has stopped, a mast. On it: DragnorCastle_Roof, DragnorSkyGarden.
+- `RanseiDragnorRavine`: the ravine of DRAGNOR: yellow shelves over a deep blue river, a fall that the wind blows back up, marks of claws. On it: DragnorRavine.
 
 ## Choices that are the owner's, and what stands here
 

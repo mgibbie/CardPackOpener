@@ -1,0 +1,86 @@
+{
+ "name": "RanseiNixtorm_FrozenShip",
+ "about": "the FROZEN SHIP of NIXTORM: round windows with ice behind them, a diary under ice",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInFrost",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".....mmmm....",
+  ".....mmmm....",
+  ".....mmmm....",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "round windows",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "round windows",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "diary under ice",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "bookcase with things",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "blue futon",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "pot that steams",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "red cushion",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "wet boots",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 12,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

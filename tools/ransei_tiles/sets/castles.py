@@ -91,4 +91,5 @@ def make_innixtorm(general):
 
 
 def make_indragnor(general):
-    return one('Dragnor', 'stairs up')
+    import ransei_innorth    # noqa: F401
+    return one('Dragnor', 'stairs up', 'map in the floor')

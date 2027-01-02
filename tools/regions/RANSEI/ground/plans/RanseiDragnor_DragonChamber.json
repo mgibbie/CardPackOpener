@@ -1,0 +1,78 @@
+{
+ "name": "RanseiDragnor_DragonChamber",
+ "about": "the DRAGON CHAMBER: four pillars with a dragon round each, and their eyes are open",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInDragon",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 5,
+   "y": 10,
+   "name": "mat"
+  },
+  {
+   "what": "gate with a dragon",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "pillar with a dragon",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "pillar with a dragon",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "pillar with a dragon",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "pillar with a dragon",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "fire bowl",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "fire bowl",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "what": "fire bowl",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "fire bowl",
+   "x": 12,
+   "y": 8
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -186,7 +186,17 @@ def dragon_gate():
     return c
 
 
+def floor_map():
+    """the map of the land cut into the floor, 4 x 2, walked on"""
+    c = sheet(4, 2, 'cloth').rect(1, 1, 62, 30, 'K').rect(2, 2, 61, 29, 's').rect(4, 4, 59, 27, 'K').rect(5, 5, 58, 26, 'B')
+    polygon(c, [(9, 12), (18, 7), (30, 9), (41, 6), (54, 11), (56, 19), (46, 25), (33, 22), (21, 25), (10, 20)], 'K'), polygon(c, [(10, 13), (18, 8), (30, 10), (41, 7), (53, 12), (55, 18), (46, 24), (33, 21), (21, 24), (11, 19)], 's')
+    for x, y, k in ((14, 15, 'r'), (20, 11, 'g'), (21, 20, 'b'), (28, 14, 'o'), (33, 18, 'r'), (38, 11, 'b'), (44, 20, 'g'), (47, 12, 'o'), (51, 16, 'r')):
+        c.rect(x, y, x + 1, y + 1, k)
+    return c
+
+
 rooms.PROPS.update({
+    'map in the floor': (floor_map, 0, 0),
     'stove as large as a bed': (stove, 0, 1), 'wet boots': (boots, 0, 0), 'diary under ice': (diary, 0, 0), 'pot that steams': (pot, 0, 0), 'round windows': (portholes, 2, 0), 'shelf of spools': (spools, 2, 0), 'desk with a ribbon': (writing, 0, 0),
     'faces on a shelf': (faces, 2, 0), 'block of stone': (block, 0, 1), 'wall of names': (names, 2, 0), 'bed of red silk': (silk_bed, 0, 0), 'pillar with a dragon': (dragon_pillar, 0, 2), 'dusty armour': (armour, 0, 1), 'map turned round': (turned, 2, 0),
     'gate with a dragon': (dragon_gate, 2, 0),

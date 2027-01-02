@@ -68,7 +68,7 @@ def make_dragnorgarden(general):
     s.squeeze(3)
     gold.put(s, 'dragon\'s mouth', 'tooth of rock')
     wind.put(s, 'springboard', 'springboard that leads away')
-    s.shown = '.mg'
+    s.shown = 'mg.'
     return s, 'the sky garden and the roof of DRAGNOR: blocks edged with gold in a violet storm, a clock that has stopped, a mast'
 
 

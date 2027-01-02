@@ -43,7 +43,7 @@ def slab(near):
 
 
 def put_road(s, c='m'):
-    s.letters[c] = {'name': 'slabs of gold stone', 'mask': {k: s.cell([Layer(slab(v), 'gold')], 0, 0, None, False, 0) for k, v in SIDES.items()}, 'joins': ''}
+    s.letters[c] = {'name': 'slabs of gold stone', 'mask': {k: s.cell([Layer(slab(v), 'gold')], 0, 0, None, False, 0) for k, v in SIDES.items()}, 'joins': '', 'runs on': True}
     s.letters[c]['fill'] = [s.cell([Layer(slab(15), 'gold')], 0, 0, None, False, 0)]
 
 
@@ -311,9 +311,9 @@ def fall_up(w=5, h=6):
     """a fall that the wind blows back up, w x h; the dark way in behind its edge is the door"""
     c = sheet(w, h)
     W, H = w * 16, h * 16
-    c.rect(0, 10, W - 1, H - 1, 'B')
+    c.rect(0, 0, W - 1, H - 1, 'B')
     for x in range(W):
-        for y in range(10, H):
+        for y in range(0, H):
             k, v = x % 16, (y + (x // 2 * 7) % 16) % 16
             c.dot(x, y, '*' if k in (3, 11) and v < 9 else 'b' if k in (2, 4, 10, 12) and v < 12 or k in (7, 14) and v > 5 else 'B')
     for k in range(9):                                                                                     # spray blown up over the lip
@@ -331,8 +331,8 @@ def fall_up(w=5, h=6):
 
 
 ALL = lambda w, h: tuple((x, y) for x in range(w) for y in range(h))
-THINGS = {'half of a gatehouse': (gate_tower, 3, {}), 'dragon\'s mouth': (dragon_mouth, 1, {}), 'emblem in the pavement': (emblem, 0, {'open_': ALL(5, 5)}), 'gatehouse with a door': (gate_tower, 3, {'door': (2, 5)}), 'stone lord who looks away': (lord, 2, {}), 'stone lord': (lambda: lord(False), 2, {}), 'empty base': (base, 0, {}),
-          'ring of gold': (ring, 0, {'open_': tuple(q for q in ALL(3, 3) if q != (1, 1)), 'door': (1, 1)}), 'tooth of rock': (tooth, 1, {}), 'great tooth of rock': (lambda: tooth(3, 5), 3, {}),
+THINGS = {'half of a gatehouse': (gate_tower, 0, {}), 'dragon\'s mouth': (dragon_mouth, 1, {}), 'emblem in the pavement': (emblem, 0, {'open_': ALL(5, 5)}), 'gatehouse with a door': (gate_tower, 0, {'door': (2, 5)}), 'stone lord who looks away': (lord, 2, {}), 'stone lord': (lambda: lord(False), 2, {}), 'empty base': (base, 0, {}),
+          'ring of gold': (ring, 0, {'open_': ((1, 2),), 'door': (1, 1)}), 'tooth of rock': (tooth, 1, {}), 'great tooth of rock': (lambda: tooth(3, 5), 3, {}),
           **{'%s plate' % k: ((lambda v=v: plate(*v)), 0, {'open_': ALL(2, 2)}) for k, v in PLATE.items()}, **{'%s light on a pillar' % k: ((lambda v=v: node(*v)), 2, {}) for k, v in PLATE.items()},
           'blue fire in a basket': (basket, 2, {}), 'old sword': (sword, 1, {}), 'leaning sword': (lambda: sword(1), 1, {}), 'old black sword': (lambda: sword(2), 1, {}), 'clock that has stopped': (clock, 2, {}), 'mast': (mast, 4, {}),
           'dragon\'s jaws': (chamber, 2, {'door': (2, 4), 'open_': ()}), 'marks of claws': (claws, 0, {'open_': ((0, 0), (1, 0))}), 'fall that blows up': (fall_up, 0, {'door': (2, 5)})}
@@ -364,3 +364,25 @@ def dragon_wall(w=6, h=3):
 
 
 THINGS['wall with a dragon'] = (dragon_wall, 0, {})
+
+
+def tower_top():
+    """the top of a black tower that stands below the edge of the map, 6 x 4: roof, horns, gold, two lit windows"""
+    c = sheet(6, 4)
+    c.rect(22, 40, 73, 63, 'K').rect(23, 41, 72, 63, 'D')
+    for y in (46, 54, 62):
+        c.h_line(23, 72, y, 'K')
+    for x in (30, 40):
+        c.rect(x, 48, x + 5, 59, 'K').rect(x + 1, 49, x + 4, 58, 'f').v_line(x + 2, 49, 58, 'y')
+    polygon(c, [(47.5, 8), (58, 14), (70, 32), (94, 42), (1, 42), (25, 32), (37, 14)], 'K'), polygon(c, [(47.5, 11), (56, 16), (68, 33), (88, 40), (7, 40), (27, 33), (39, 16)], 'p')
+    for x in range(14, 48, 8):
+        line(c, 47.5 - (47.5 - x) * .3, 15, x, 39, 'P', .7)
+    c.rect(1, 40, 94, 43, 'K').h_line(2, 93, 41, 'y').h_line(2, 93, 42, 'Y')
+    c.rect(46, 0, 49, 10, 'K').rect(47, 1, 48, 10, 'y')
+    for k in range(12):
+        x = 12 - k * .7 + max(0, k - 5) * 1.5
+        c.rect(round(x) - 1, 39 - k, round(x) + 1, 40 - k, 'K').dot(round(x), 39 - k, 'y')
+    return mirror(c)
+
+
+THINGS['top of a black tower'] = (tower_top, 4, {})

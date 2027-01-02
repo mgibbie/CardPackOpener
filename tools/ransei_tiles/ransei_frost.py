@@ -368,9 +368,8 @@ def ice_bridge(long=8):
     return c
 
 
-PASS = {'open_': tuple((x, 4) for x in range(1, 5))}
 THINGS = {'frozen ship': (ship, 5, {'door': (6, 8)}), 'figure of snow': (figure, 1, {}), 'lord of snow': (lambda: figure(1), 1, {}), 'needle of ice': (needle, 2, {}), 'great needle of ice': (lambda: needle(2, 4), 2, {}), 'frozen fountain': (fountain, 2, {'door': (1, 3)}),
-          'sledge': (sledge, 0, {}), 'white tent': (tent, 2, {'door': (2, 3)}), 'piece of a gallery': (gallery, 4, PASS), 'hot spring on the line': (spring, 0, {}), 'white rib from the W': (rib, 4, {}), 'white rib from the E': (lambda: flip(rib()), 4, {}),
+          'sledge': (sledge, 0, {}), 'white tent': (tent, 2, {'door': (2, 3)}), 'piece of a gallery': (gallery, 0, {'behaviour': {(x, 4): 'over' for x in range(6)}}), 'hot spring on the line': (spring, 0, {}), 'white rib from the W': (rib, 4, {}), 'white rib from the E': (lambda: flip(rib()), 4, {}),
           'low white rib': (lambda: rib(4), 2, {}), 'fall that froze': (frozen_fall, 0, {}), 'rope of ribbons': (ribbons, 1, {}), 'short rope of ribbons': (lambda: ribbons(3), 1, {}), 'pole with ribbons': (pole, 2, {}), 'lost skate': (skates, 0, {}),
           'niche with a red sign': (niche, 1, {}), 'niche with a gold sign': (lambda: niche('y', 1), 1, {}), 'niche with a blue sign': (lambda: niche('b', 2), 1, {}), 'niche with a white sign': (lambda: niche('*', 3), 1, {})}
 WET = {'berg': berg, 'low berg': lambda: berg(4, 3, 0), 'arch in the sea': arch}

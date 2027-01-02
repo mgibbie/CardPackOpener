@@ -2,10 +2,13 @@
 import hisui_plants as plants
 import paldea_inside as inside
 import paldea_kita as kita
+import paldea_city as city
 import paldea_plants
 import ransei
 import ransei_caves as caves
+import ransei_fire as fire
 import ransei_frost as frost
+import ransei_gold as gold
 import ransei_innorth as north
 import ransei_inside as rooms
 import ransei_themes as themes
@@ -41,8 +44,9 @@ def make_nixtorm(general):
     def fit(s):
         frost.put(s, 'frozen ship')
         s.squeeze(3)
-        frost.put(s, 'frozen fountain', 'lord of snow', 'figure of snow', 'needle of ice')
-    s = towns.town('Nixtorm', general, SNOWFIR, BANKS, small=('sign', 'bush'), stones=(1,), well=False, water=False, rocks=True, before=before, fit=fit, homes=('small house', 'shop'))
+        fire.put_mouth(s)
+        frost.put(s, 'frozen fountain', 'figure of snow', 'needle of ice')
+    s = towns.town('Nixtorm', general, SNOWFIR, BANKS, small=('sign',), stones=(1,), well=False, water=False, rocks=True, before=before, fit=fit, homes=('small house', 'shop'))
     s.shown = '.idb'
     return s, 'NIXTORM: a white keep full of icicles on a shelf of ice, a ship frozen into a lake, walls and figures of snow, a fountain that is ice'
 
@@ -73,6 +77,8 @@ def make_frostpeak(general):
     s = ransei.kingdom('FrostPeak', PEAK, SNOWFIR, general, BANKS, rocks=True, water=False)
     dark(s, False)
     frost.put_ice(s)
+    city.put_steps_out(s, 4, 'earth')
+    fire.put_mouth(s)
     frost.put(s, 'sledge', 'fall that froze', 'needle of ice', 'great needle of ice')
     s.squeeze(3)
     kita.put(s, 'sign', 'bush', 'bench')
@@ -90,14 +96,13 @@ def make_icecave(general):
 
 
 def make_backbonecave(general):
-    s = caves.cave('BackboneCave', 'c8ccd4 a0a4b4 787c90 54586c 3c4054', 'f4f0e8 ccc8c8 9c98a4 6c6880 484860 2c2c44', 'd8f4fc', banks={**BANKS, 'gold': __import__('ransei_gold').GOLD_COLOURS}, general=general, line='1c1c30', hole='0c0c18', light=((5, 4),), moss='b0b4b4 7c8088',
+    s = caves.cave('BackboneCave', 'c8ccd4 a0a4b4 787c90 54586c 3c4054', 'f4f0e8 ccc8c8 9c98a4 6c6880 484860 2c2c44', 'd8f4fc', banks={**BANKS, 'gold': gold.GOLD_COLOURS}, general=general, line='1c1c30', hole='0c0c18', light=((5, 4),), moss='b0b4b4 7c8088',
                    before=lambda s: frost.put_ice(s, ground='floor'))
     s.squeeze(3)
     frost.put(s, 'white rib from the W', 'white rib from the E', 'low white rib', 'fall that froze')
     s.squeeze(3)
     frost.put(s, 'niche with a red sign', 'niche with a gold sign', 'niche with a blue sign', 'niche with a white sign', 'needle of ice')
     s.squeeze(3)
-    import ransei_gold as gold
     gold.put(s, 'wall with a dragon')
     return s, 'the backbone cave: white ribs as thick as towers, sheets of ice, a fall that froze, niches with a sign in each'
 
@@ -117,9 +122,11 @@ def make_snowlineroad(general):
 
 
 def make_frostbacktrail(general):
-    s = ransei.kingdom('FrostbackTrail', RIDGE, SNOWFIR, general, BANKS, rocks=True)
+    s = ransei.kingdom('FrostbackTrail', RIDGE, SNOWFIR, general, {**BANKS, 'gold': gold.GOLD_COLOURS}, rocks=True)
     dark(s, False)
+    fire.put_mouth(s)
     frost.put(s, 'bridge of ice', 'berg', 'low berg')
+    gold.put(s, 'top of a black tower')
     s.squeeze(3)
     frost.put(s, 'white tent', 'white rib from the W', 'white rib from the E', 'low white rib')
     s.squeeze(3)
@@ -135,6 +142,7 @@ def make_ribbonroad(general):
     import ransei_houses as homes
     homes.put(s, 'Nixtorm', 'small house')
     s.squeeze(3)
+    fire.put_mouth(s)
     frost.put(s, 'arch in the sea', 'rope of ribbons', 'short rope of ribbons', 'pole with ribbons')
     s.squeeze(3)
     kita.put(s, 'sign', 'bush', 'bench')

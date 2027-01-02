@@ -1,0 +1,65 @@
+{
+ "name": "RanseiRibbonRoad_RibbonHut",
+ "about": "the HUT OF RIBBONS: spools in every colour, a desk with ink",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInFrost",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  "...mmmm..",
+  "...mmmm..",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "shelf of spools",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "shelf of spools",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "desk with a ribbon",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "blue cushion",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "blue futon",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

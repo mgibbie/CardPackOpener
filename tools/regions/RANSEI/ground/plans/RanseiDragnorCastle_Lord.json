@@ -1,0 +1,110 @@
+{
+ "name": "RanseiDragnorCastle_Lord",
+ "about": "the lord of DRAGNOR: a seat at the head of a long carpet, the map of RANSEI before it, a stair to the roof",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInDragnor",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  "....mmmmmm.....",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "painted screen on carpet",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "seat on carpet",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "banner on the wall",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "fire bowl",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "fire bowl",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "spears",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "spears",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "cushion",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "cushion",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "stone beast",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "what": "stone beast",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "stairs up",
+   "x": 11,
+   "y": 0,
+   "name": "roof-door"
+  },
+  {
+   "what": "map in the floor",
+   "x": 5,
+   "y": 8
+  }
+ ],
+ "exits": [],
+ "marks": {
+  "lord": [
+   7,
+   7
+  ]
+ }
+}

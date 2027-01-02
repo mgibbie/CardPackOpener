@@ -1,0 +1,102 @@
+{
+ "name": "RanseiDragnorCastle_Hall",
+ "about": "the gate hall of DRAGNOR CASTLE: guards in black and gold who do not move",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInDragnor",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 13,
+   "name": "mat"
+  },
+  {
+   "what": "door",
+   "x": 6,
+   "y": 0,
+   "name": "court-door"
+  },
+  {
+   "what": "banner on the wall",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "stone beast",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "stone beast",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "stone beast",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "what": "stone beast",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "what": "spears",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "spears",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 11
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

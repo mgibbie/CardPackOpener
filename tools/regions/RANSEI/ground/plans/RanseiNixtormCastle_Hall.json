@@ -1,0 +1,102 @@
+{
+ "name": "RanseiNixtormCastle_Hall",
+ "about": "the gate hall of NIXTORM CASTLE: guards in white, and breath that one can see",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInNixtorm",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  ".....mmmm......",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 13,
+   "name": "mat"
+  },
+  {
+   "what": "door",
+   "x": 6,
+   "y": 0,
+   "name": "court-door"
+  },
+  {
+   "what": "banner on the wall",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "banner on the wall",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "fire bowl",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "fire bowl",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "fire bowl",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "fire bowl",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "what": "stone beast",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "stone beast",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "spears",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "spears",
+   "x": 13,
+   "y": 0
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

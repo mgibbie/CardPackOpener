@@ -1,0 +1,46 @@
+{
+ "name": "RanseiDragnorRavine_Gate",
+ "about": "the chamber behind the fall: a gate with a dragon drawn on it in one line",
+ "kind": "cave",
+ "sheet": ["hoenn", "RanseiBackboneCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [6, 11], "name": "way-out"},
+  {"what": "wall with a dragon", "x": 4, "y": 0},
+  {"what": "small boulder", "x": 3, "y": 8},
+  {"what": "pebbles", "x": 9, "y": 7},
+  {"what": "needle of ice", "x": 10, "y": 4}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 9, "y": 8, "item": "DRAGON SCALE"}
+ ],
+ "height": [
+  "              ",
+  "              ",
+  "              ",
+  "   00000000   ",
+  "   00000000   ",
+  "   00000000   ",
+  "   00000000   ",
+  "   00000000   ",
+  "   00000000   ",
+  "     0000     ",
+  "     0000     ",
+  "     0000     "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCC",
+  "CCCWWWWWWWWCCC",
+  "CCCWWWWWWWWCCC",
+  "CCC........CCC",
+  "CCC........CCC",
+  "CCC........CCC",
+  "CCC........CCC",
+  "CCC........CCC",
+  "CCC........CCC",
+  "CCCCC....CCCCC",
+  "CCCCC....CCCCC",
+  "CCCCC....CCCCC"
+ ]
+}
