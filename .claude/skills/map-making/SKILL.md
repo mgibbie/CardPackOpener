@@ -162,6 +162,10 @@ Smaller ones, all made more than once:
 - **Things that begin, hang or guard nowhere.** Pipes, belts and cables end in a wall or a machine; a light lies under its window; a rope guards something.
 - **A mat beside the middle of its carpet.** Way in, carpet, stairs and statues share one line; an odd carpet needs a mat of odd width.
 - **Water nobody sees.** A lake behind trees or rock is lost: open a view from the road.
+- **Cliffs painted as thick winding strokes.** A wall one brush wide that turns every other tile falls apart into corners. Draw a hill as a shape with
+  long straight feet, stepped one tile here and there, and let the face stand on its S side.
+- **Small boulders in a ruled row** along an edge. Mix large ones in, and leave the line in places.
+- **A person on the one tile a later scene needs**, such as before a captain or in a neck one tile wide. Walk the map with the people as walls.
 - **A plain boulder on bare rock** brings its square of lawn. Take the one `on rock`, or the letter `o`.
 - **A pond's step under a tree.** Keep one tile of plain lawn between the corner of a pond and trees or flowers.
 
