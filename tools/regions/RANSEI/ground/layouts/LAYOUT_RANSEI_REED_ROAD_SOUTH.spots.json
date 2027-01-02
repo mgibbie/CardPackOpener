@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_REED_ROAD_SOUTH","spots":{},"doors":{},"areas":{"choke-pugilis-toll":[18,0,20,0],"choke-cragspur-stage":[39,9,39,11]},"edges":{"south":{"from":10,"to":15},"north":{"from":18,"to":20},"west":{"from":19,"to":21}}}

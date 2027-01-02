@@ -1,0 +1,40 @@
+{
+ "name": "RanseiGreenleaf_Woodlands",
+ "about": "the WOODLANDS of GREENLEAF: a round glade in old trees, a spring",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiGreenleaf"],
+ "stamps": [
+  {"what": "flat stone", "x": 5, "y": 8},
+  {"what": "lotus", "x": 10, "y": 8},
+  {"what": "small boulder", "x": 15, "y": 12},
+  {"what": "bush", "x": 6, "y": 5},
+  {"what": "bush", "x": 13, "y": 14},
+  {"what": "flat stone", "x": 11, "y": 13},
+  {"what": "way into the wood", "x": 14, "y": 4, "name": "way-out"}
+ ],
+ "exits": [],
+ "marks": {"spring": [10, 12]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TT................TT",
+  "TT..........ff....TT",
+  "TTTT.....pppff.dddTT",
+  "TTTT....pppppffdddTT",
+  "TTTT....pppppp.ddTTT",
+  "TTTT....pppppppddTTT",
+  "TTTT....ppppppp.TTTT",
+  "TTTTff...ppppp..TTTT",
+  "TT.ffff......ff.TTTT",
+  "TT.fff.......ff.TTTT",
+  "TTTT............TTTT",
+  "TTTT............TTTT",
+  "TTTTTTTT..TTTTTTTTTT",
+  "TTTTTTTT..TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT"
+ ]
+}

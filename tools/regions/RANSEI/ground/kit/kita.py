@@ -69,3 +69,12 @@ def fenced(M, x0, y0, x1, y1, *gaps, c='='):
 def band(M, y, *steps, n=3):
     """a cliff from border to border whose foot lies at row y and moves by one at `steps` ((x, y), W to E): the land N of it is the higher"""
     return mesa(-3, -4, M.w + 2, y, *steps, n=n)
+
+
+def plain(M, foot, *steps, c='.', on=None, x0=0, x1=None):
+    """fills the land above a band's foot with `c`: the same rows and steps as band()"""
+    at = dict(steps)
+    for x in range(x0, (x1 or M.w - 1) + 1):
+        foot = at.get(x, foot)
+        for y in range(0, min(foot, M.h - 1) + 1):
+            if on is None or M.g[y][x] in on: M.g[y][x] = c

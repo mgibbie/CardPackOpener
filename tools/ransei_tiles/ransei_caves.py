@@ -67,10 +67,30 @@ def sky_rock(name, theme, sky_colours, crystal, general, tree=None):
     s.letters['m']['joins'] += 'Kx'
     sky.put_sky(s)
     s.letters['O']['joins'] += 'Kx'
+    put_light(s)
+    s.letters['O']['joins'] += 'B'
     s.squeeze(3)
     sky.put_clouds(s)
     zero.stuff(s, ('small crystals', 'crystals', 'great crystals'))
     s.thing('plate of light', [Layer(plate(), 'zero')], 0, open_=((0, 0),), on=True)
     s.thing('plate that leads away', [Layer(plate(), 'zero')], 0, door=(0, 0), on=True)
     plants.boulders(s, (0, 1, 2))
+    return s
+
+
+def put_light(s, c='B', ground='sky', bank='zero'):
+    """`B`, a way of light from slab to slab over the sky, two tiles wide or more, walked on"""
+    from canvas import Canvas
+    from grounds import SIDES
+    from paldea_zero import ZERO
+
+    def one(near):
+        d = Canvas(16, 16, ZERO)
+        for y in range(16):
+            for x in range(16):
+                e = min([99] + [q for bit, q in ((1, y), (4, 15 - y), (8, x), (2, 15 - x)) if not near & bit])
+                if e > 1 or (x + y) % 2 and e == 1:
+                    d.px[y, x] = 7 if e < 3 else 6 if (x + y * 3) % 8 in (0, 1) else 8 if (x * 3 + y) % 32 == 5 else 12
+        return d
+    s.letters[c] = {'name': 'way of light', 'mask': {k: s.cell([Layer(one(v), bank)], 0, 0, s.grounds[ground], False, 0) for k, v in SIDES.items()}, 'joins': 'm.d'}
     return s

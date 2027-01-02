@@ -28,8 +28,8 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiAuroraFarm`: the farms of AURORA: a red barn, rows of crops, rice in water, log fences, hay. On it: AuroraFarm.
 - `RanseiAuroraRavine`: the ravine of AURORA: steps of warm rock, falls, red flowers, flat stones over the stream. On it: AuroraRavine.
 - `RanseiPaddyRoad`: the road from AURORA to IGNIS: rice and dykes, a bridge of red posts, ash and warm rock. On it: PaddyRoad.
-- `RanseiHedgerowRoad`: NOT DRAWN YET. On it: HedgerowRoad.
-- `RanseiWeirRoad`: NOT DRAWN YET. On it: WeirRoad.
+- `RanseiHedgerowRoad`: the road between AURORA and GREENLEAF: gold grass, clipped hedges, figures cut from them, a brook. On it: HedgerowRoad.
+- `RanseiWeirRoad`: the weir between AURORA and FONTAINE: slabs in shallow water, seven stone beasts. On it: WeirRoad.
 - `RanseiInAurora`: the castle of AURORA inside: white plaster, pale boards, red and gold. On it: AuroraCastle_Hall, AuroraCastle_Lord.
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
 - `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
@@ -40,23 +40,23 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInIgnis`: the castle of IGNIS inside. On it: IgnisCastle_Hall, IgnisCastle_Lord.
 - `RanseiIgnisField`: the battlefield of IGNIS: a cross of black rock in a lake of lava. On it: IgnisCastle_Court, IgnisCastle_Field.
 - `RanseiIgnisCave`: the caves under IGNIS: pale rock, a lake of lava, hot springs. On it: IgnisCave_1F, IgnisCave_B1F.
-- `RanseiSkyRock`: slabs in a red sky round a pink crystal, plates of light. On it: IgnisFloatingRock.
-- `RanseiGreenleaf`: NOT DRAWN YET. On it: Greenleaf, Greenleaf_Woodlands.
-- `RanseiOrchardRoad`: NOT DRAWN YET. On it: OrchardRoad.
-- `RanseiOrchardBridge`: NOT DRAWN YET. On it: OrchardBridge.
-- `RanseiOldCoast`: NOT DRAWN YET. On it: OldCoastWest, OldCoastEast.
-- `RanseiGreenleafFarm`: NOT DRAWN YET. On it: GreenleafFarm.
-- `RanseiGreenleafRavine`: NOT DRAWN YET. On it: GreenleafRavine.
+- `RanseiSkyRock`: slabs in a red sky round a pink crystal, ways of light. On it: IgnisFloatingRock.
+- `RanseiGreenleaf`: GREENLEAF: the keep under its green dome, clipped hedges, pale flags, the hollow stump, a pool with lotus. On it: Greenleaf, Greenleaf_Woodlands.
+- `RanseiOrchardRoad`: the road N from GREENLEAF: pears in rows, a keeper's house, a wood, the toll gate. On it: OrchardRoad.
+- `RanseiOrchardBridge`: the long bridge between GREENLEAF's wood and VIOLIGHT: lamps, grey road. On it: OrchardBridge.
+- `RanseiOldCoast`: the old coast: a cliff with pines, sand, three huts, a ship's ribs, a square rock with a hole. On it: OldCoastWest, OldCoastEast.
+- `RanseiGreenleafFarm`: the farm of GREENLEAF: tea on three steps, a house of glass, white sand and palms. On it: GreenleafFarm.
+- `RanseiGreenleafRavine`: the ravine of GREENLEAF: fern, moss, a stream, a rope bridge. On it: GreenleafRavine.
 - `RanseiInGreenleaf`: the castle of GREENLEAF inside. On it: GreenleafCastle_Hall, GreenleafCastle_Lord.
-- `RanseiGreenleafField`: NOT DRAWN YET. On it: GreenleafCastle_Court, GreenleafCastle_Field.
+- `RanseiGreenleafField`: the court under the dome and the battlefield of GREENLEAF: pale flags, palms, knolls, a bridge of vine. On it: GreenleafCastle_Court, GreenleafCastle_Field.
 - `RanseiInGardens`: homes of GREENLEAF, FONTAINE and the coast between: flowers, pages, nets, a ship. On it: Greenleaf_Lodge, Greenleaf_GardenersHouse, Greenleaf_Bookbinder, Greenleaf_Stump, GreenleafFarm_SeedHouse, OrchardRoad_KeepersHouse, OrchardRoad_TollHouse, OldCoastEast_NetLoft, OldCoastEast_CooksHut, OldCoastEast_OldLadysHut, Fontaine_Lodge, Fontaine_Boatbuilder, Fontaine_InstrumentMaker, FontaineFarm_SluiceHouse.
-- `RanseiFontaine`: NOT DRAWN YET. On it: Fontaine.
-- `RanseiFallsRoad`: NOT DRAWN YET. On it: FallsRoadNorth, FallsRoadSouth.
-- `RanseiReedRoad`: NOT DRAWN YET. On it: ReedRoadNorth, ReedRoadSouth.
-- `RanseiFontaineFarm`: NOT DRAWN YET. On it: FontaineFarm.
-- `RanseiFontaineRavine`: NOT DRAWN YET. On it: FontaineRavine.
+- `RanseiFontaine`: FONTAINE: the white keep with two falls, slabs over shallow water, red bridges, the round fountain. On it: Fontaine.
+- `RanseiFallsRoad`: the road of falls N of FONTAINE: a green cliff, fords, the sea, a red gate on a rock. On it: FallsRoadNorth, FallsRoadSouth.
+- `RanseiReedRoad`: the road through the reeds: boardwalks over brackish water, a causeway with champions of stone. On it: ReedRoadNorth, ReedRoadSouth.
+- `RanseiFontaineFarm`: the farm of FONTAINE: a chequer of water, rice and lotus, dykes between. On it: FontaineFarm.
+- `RanseiFontaineRavine`: the ravine of FONTAINE: five pools one under the other, a cave by the sea. On it: FontaineRavine.
 - `RanseiInFontaine`: the castle of FONTAINE inside. On it: FontaineCastle_Hall, FontaineCastle_Lord.
-- `RanseiFontaineField`: NOT DRAWN YET. On it: FontaineCastle_Court, FontaineCastle_Field.
+- `RanseiFontaineField`: the court with the long basin and the battlefield with the river of FONTAINE. On it: FontaineCastle_Court, FontaineCastle_Field.
 
 ## Choices that are the owner's, and what stands here
 

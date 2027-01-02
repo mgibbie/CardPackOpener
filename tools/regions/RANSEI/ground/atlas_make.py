@@ -119,8 +119,8 @@ def set_of(m):
 
 
 # what a set may draw such a road with where it goes over a border; a face for climbing (ROCK) is X on the map that carries it
-LETTERS = {kit.EARTH: 'd', kit.HEATH: 'd', kit.GRASS: '.,og', kit.SAND: 'bd', kit.WATER: 'pw', kit.PLANKS: '=', kit.MUD: 'dbo', kit.STONE: '#K', kit.STAIR: 'S', kit.WHITE: 'S', kit.ICE: 'S', kit.LEDGE: 'v<>;', kit.SNOW: 'd'}
-CAVE_DOORS = 'cave mouth|old door|mouth of the|temple|steps down|cleft|on the water|isle, open|inner room'
+LETTERS = {kit.EARTH: 'd', kit.HEATH: 'd', kit.GRASS: '.,og', kit.SAND: 'bd', kit.WATER: 'pw', kit.PLANKS: '=', kit.MUD: 'dbo', kit.STONE: 'kK', kit.STAIR: 'S', kit.WHITE: 'S', kit.ICE: 'S', kit.LEDGE: 'v<>;', kit.SNOW: 'd'}
+CAVE_DOORS = 'cave mouth|old door|mouth of the|temple|steps down|cleft|on the water|isle, open|inner room|ribs of a ship'
 
 
 def check_maps():

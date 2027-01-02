@@ -26,4 +26,4 @@ def door(s, name='old stone door'):
 def make_skyrock(general):
     sky = '5c2434 d86858 e88868 f4ac80 fff4d8 fcd4b0 d08898 a06080 784468 502c50 fce4cc f0b898 fff0c0 f8c870 903c60'.split()
     s = caves.sky_rock('SkyRock', themes.T['Dragnor'], sky, caves.crystal_bank('fcd8f0', 'f078c0', 'b04090', '682060', '40183c'), general)
-    return s, 'slabs in a red sky round a pink crystal, plates of light'
+    return s, 'slabs in a red sky round a pink crystal, ways of light'
