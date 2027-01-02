@@ -14,7 +14,10 @@
 //   gen 10      their own tab and gacha banner, "Fakemon"
 //   fk: 1       marks them. The lists drawn from a FIXED seed (the Tower's bosses, the daily Pokémon, Expedition's and Dive's
 //               floors) skip fk rows: a new row there would change old replays, saved runs and this week's Dive
-// TO ADD MORE: a line [base, kit] in GROUP. Every stage of the line needs a finished sheet.
+// TO ADD MORE: a line [base, kit, abilities] in GROUP. A STAGE WITH NO FINISHED SHEET is left out, and the line goes on without it: with a
+// gap in the middle the earlier stage evolves past it (Cupra -> Aurumoth, at the later level); with its first stage missing it
+// starts at the first one drawn (Voltasu, not Volchik); with its last missing it stops before it.
+// When such a FIRST stage gets its sheet, keep the old base as the family's root: League progress is saved under it.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -46,8 +49,89 @@ const GROUP = [
   ['ramnarok', ['flame-wheel', 'metal-claw', 'heat-wave', 'meteor-mash'], ['flamebody']],
   ['zephy', ['thunder-shock', 'powder-snow', 'thunderbolt', 'ice-beam'], ['protean']],
   ['sakurovix', ['fairy-wind', 'razor-leaf', 'dazzling-gleam', 'giga-drain'], ['regenerator']],
+  // the other 114 finished creatures (owner, 2027-01-02)
+  ['revenankh', ['lick', 'karate-chop', 'shadow-ball', 'aura-sphere'], ['sandveil']],
+  ['flarelm', ['flame-wheel', 'vine-whip', 'fire-spin', 'giga-drain'], ['sturdy', 'battlearmor']],
+  ['privatyke', ['water-gun', 'karate-chop', 'hydro-pump', 'aura-sphere'], ['technician']],
+  ['kitsunoh', ['lick', 'metal-claw', 'shadow-ball', 'meteor-mash'], ['limber']],
+  ['colossoil', ['mud-shot', 'bite', 'bonemerang', 'night-shade'], ['guts']],
+  ['necturna', ['vine-whip', 'lick', 'giga-drain', 'shadow-ball'], ['chlorophyll']],
+  ['cupra', ['bug-bite', 'confusion', 'bug-buzz', 'psycho-cut'], ['battlearmor', 'speedboost']],
+  ['brattler', ['bite', 'vine-whip', 'night-shade', 'giga-drain'], ['regenerator']],
+  ['volkritter', ['bubble', 'ember', 'bubble-beam', 'flamethrower'], ['moldbreaker', 'adaptability']],
+  ['caimanoe', ['water-gun', 'metal-claw', 'hydro-pump', 'meteor-mash'], ['flashfire', 'guts']],
+  ['pluffle', ['fairy-wind', 'hyper-voice', 'dazzling-gleam', 'aqua-ring'], ['regenerator']],
+  ['kerfluffle', ['fairy-wind', 'karate-chop', 'dazzling-gleam', 'aura-sphere'], ['regenerator']],
+  ['pajantom', ['dragon-rage', 'lick', 'dragon-dance', 'shadow-ball'], ['innerfocus']],
+  ['mumbao', ['razor-leaf', 'fairy-wind', 'leaf-storm', 'dazzling-gleam'], ['protean', 'drought']],
+  ['caribolt', ['vine-whip', 'thunder-shock', 'giga-drain', 'discharge'], ['overgrow']],
+  ['smogecko', ['flame-wheel', 'mud-shot', 'fire-spin', 'bonemerang'], ['blaze', 'technician']],
+  ['justyke', ['metal-claw', 'mud-shot', 'flash-cannon', 'bulldoze'], ['levitate', 'levitate']],
+  ['solotl', ['ember', 'dragon-rage', 'flamethrower', 'dragon-dance'], ['regenerator']],
+  ['miasmite', ['bug-bite', 'dragon-rage', 'bug-buzz', 'dragon-dance'], ['compoundeyes', 'intimidate']],
+  ['chromera', ['bite', 'tackle', 'dark-pulse', 'hyper-voice'], ['protean']],
+  ['monohm', ['thunder-shock', 'dragon-rage', 'thunderbolt', 'dragon-dance'], ['static', 'static', 'static']],
+  ['venomicon', ['sludge', 'gust', 'toxic', 'aerial-ace'], ['solidrock']],
+  ['saharascal', ['mud-shot', 'bulldoze', 'bonemerang', 'spikes'], ['waterabsorb', 'waterabsorb']],
+  ['ababo', ['fairy-wind', 'flame-wheel', 'dazzling-gleam', 'fire-spin'], ['adaptability', 'intimidate', 'intimidate']],
+  ['cresceidon', ['bubble', 'fairy-wind', 'bubble-beam', 'dazzling-gleam'], ['multiscale']],
+  ['draggalong', ['dragon-rage', 'sludge', 'dragon-dance', 'toxic'], ['battlearmor']],
+  ['orchynx', ['razor-leaf', 'metal-claw', 'leaf-storm', 'flash-cannon'], ['overgrow']],
+  ['birbie', ['tackle', 'gust', 'hyper-voice', 'aerial-ace'], ['compoundeyes', 'furcoat']],
+  ['tofurang', ['poison-sting', 'toxic-spikes', 'sludge', 'toxic'], ['poisonpoint']],
+  ['felunge', ['quick-attack', 'swords-dance', 'body-slam', 'agility'], ['pickup', 'intimidate']],
+  ['empirilla', ['karate-chop', 'swords-dance', 'aura-sphere', 'body-slam'], ['guts']],
+  ['brainoar', ['bubble', 'confusion', 'bubble-beam', 'psychic'], ['innerfocus']],
+  ['sponee', ['bug-bite', 'bubble', 'bug-buzz', 'agility'], ['swarm']],
+  ['pajay', ['ember', 'gust', 'flamethrower', 'aerial-ace'], ['flashfire']],
+  ['jerbolta', ['thunder-shock', 'mud-shot', 'thunderbolt', 'bulldoze'], ['speedboost']],
+  ['comite', ['rock-throw', 'confusion', 'rock-slide', 'psychic'], ['levitate']],
+  ['harylect', ['bug-bite', 'thunder-shock', 'bug-buzz', 'discharge'], ['swarm']],
+  ['lunapup', ['mud-shot', 'karate-chop', 'bonemerang', 'aura-sphere'], ['guts', 'defiant']],
+  ['minyan', ['bite', 'poison-sting', 'night-shade', 'sludge'], ['poisonpoint', 'moxie']],
+  ['cararalm', ['vine-whip', 'mud-shot', 'giga-drain', 'bonemerang'], ['sandveil', 'chlorophyll']],
+  ['corsoreef', ['bubble', 'rock-throw', 'bubble-beam', 'rock-slide'], ['roughskin']],
+  ['cassnail', ['mud-shot', 'bubble', 'bulldoze', 'bubble-beam'], ['battlearmor', 'sandveil', 'sandstream']],
+  ['nupin', ['razor-leaf', 'thunder-shock', 'leaf-storm', 'thunderbolt'], ['chlorophyll', 'chlorophyll']],
+  ['barand', ['dragon-rage', 'body-slam', 'dragon-dance', 'heat-wave'], ['adaptability']],
+  ['s51_a', ['confusion', 'metal-claw', 'psychic', 'flash-cannon'], ['megalauncher']],
+  ['paraudio', ['tackle', 'confusion', 'hyper-voice', 'psychic'], ['megalauncher']],
+  ['chimical', ['ember', 'sludge', 'flamethrower', 'toxic'], ['intimidate', 'intimidate']],
+  ['tikiki', ['vine-whip', 'flame-wheel', 'giga-drain', 'fire-spin'], ['ironfist', 'technician']],
+  ['harptera', ['bug-bite', 'wing-attack', 'bug-buzz', 'aerial-ace'], ['moxie']],
+  ['snopach', ['powder-snow', 'rock-throw', 'ice-beam', 'rock-slide'], ['solidrock']],
+  ['titanice', ['powder-snow', 'water-gun', 'ice-beam', 'hydro-pump'], ['snowwarning']],
+  ['frynai', ['water-gun', 'metal-claw', 'hydro-pump', 'meteor-mash'], ['swiftswim', 'swiftswim']],
+  ['selkid', ['bubble', 'fairy-wind', 'bubble-beam', 'dazzling-gleam'], ['cutecharm']],
+  ['miasmedic', ['fairy-wind', 'poison-sting', 'dazzling-gleam', 'sludge'], ['regenerator']],
+  ['winotinger', ['fairy-wind', 'karate-chop', 'dazzling-gleam', 'aura-sphere'], ['innerfocus']],
+  ['ratsy', ['bite', 'quick-attack', 'night-shade', 'dark-pulse'], ['pickup', 'runaway']],
+  ['antarki', ['ember', 'lick', 'flamethrower', 'hex'], ['prankster']],
+  ['chupacho', ['poison-sting', 'karate-chop', 'sludge', 'aura-sphere'], ['poisonpoint', 'poisonpoint']],
+  ['linkite', ['lick', 'metal-claw', 'shadow-ball', 'night-shade'], ['cutecharm']],
+  ['alpico', ['powder-snow', 'fairy-wind', 'ice-beam', 'dazzling-gleam'], ['technician']],
+  ['anderind', ['powder-snow', 'mud-shot', 'ice-beam', 'bonemerang'], ['snowwarning']],
+  ['colarva', ['bug-bite', 'powder-snow', 'bug-buzz', 'ice-beam'], ['regenerator', 'regenerator']],
+  ['fafninter', ['powder-snow', 'dragon-rage', 'ice-beam', 'dragon-dance'], ['thickfat']],
+  ['stenowatt', ['thunder-shock', 'thunderbolt', 'discharge', 'agility'], ['speedboost']],
+  ['hagoop', ['sludge', 'thunder-shock', 'toxic', 'thunderbolt'], ['regenerator', 'regenerator']],
+  ['minicorn', ['quick-attack', 'fairy-wind', 'body-slam', 'dazzling-gleam'], ['cutecharm', 'defiant']],
+  ['luxi', ['dragon-rage', 'fairy-wind', 'dragon-dance', 'dazzling-gleam'], ['luck', 'luck', 'regenerator']],
+  ['praseopunk', ['confusion', 'thunder-shock', 'psychic', 'thunderbolt'], ['adaptability']],
+  ['neopunk', ['confusion', 'thunder-shock', 'dream-eater', 'discharge'], ['magnetpull']],
+  ['sheebit', ['mud-shot', 'bulldoze', 'bonemerang', 'spikes'], ['intimidate', 'moxie']],
+  ['voltasu', ['thunder-shock', 'gust', 'thunderbolt', 'aerial-ace'], ['voltabsorb', 'drizzle']],
+  ['devimp', ['flame-wheel', 'bite', 'fire-spin', 'night-shade'], ['defiant', 'intimidate']],
+  ['garlikid', ['vine-whip', 'karate-chop', 'giga-drain', 'aura-sphere'], ['moxie']],
+  ['baitatao', ['bubble', 'ember', 'hydro-pump', 'flamethrower'], ['intimidate']],
+  ['krakanao', ['water-gun', 'bite', 'hydro-pump', 'night-shade'], ['intimidate']],
+  ['ovipter', ['quick-attack', 'swords-dance', 'body-slam', 'agility'], ['pickup']],
+  ['aardart', ['quick-attack', 'mud-shot', 'body-slam', 'swords-dance'], ['technician']],
+  ['agnite', ['ember', 'heat-wave', 'flamethrower', 'will-o-wisp'], ['blaze']],
+  ['anoleaf', ['razor-leaf', 'sludge', 'leaf-storm', 'toxic'], ['poisonpoint']],
+  ['sunnydra', ['razor-leaf', 'giga-drain', 'leaf-storm', 'ember'], ['flashfire']],
 ];
-const HOVER = new Set([-227, -265]);   // (they float in their sheets: Navighast, Zephy; over rocks and water)
+const HOVER = new Set([-227, -265, -27, -108, -141, -184]);   // (they fly or float in their sheets: Navighast, Zephy, Aurumoth, Birbie, Pajay, Harptera; over rocks and water)
 
 const battle = J(AROOT, 'overworld/data/species_battle.json'), extra = J(AROOT, 'overworld/data/species_extra.json');
 const lively = J(ROOT, 'spritelab/sets/lively/meta.json');
@@ -80,16 +164,17 @@ for (const [base, kit, abilities] of GROUP) {
   const line = [[base, null, 0]];
   for (let i = 0; i < line.length; i++) {
     const [k, , at] = line[i], evos = evosOf(k);
-    for (const e of evos) {
+    const go = (list, at, depth) => { for (const e of list) {
       // (a stone's or a friendship's level: 30 from a two-stage line's first, 36 from a middle stage; as gen_league.mjs treeOf)
-      const lv = Math.min(55, Math.max(e.type === 'level' ? +e.param : i ? 36 : 30, at + 6));
-      line.push([e.target, k, lv]);
-    }
+      const lv = Math.min(55, Math.max(e.type === 'level' ? +e.param : depth ? 36 : 30, at + 6));
+      if (lively[num(e.target)]) line.push([e.target, k, lv]); else go(evosOf(e.target), lv, depth + 1);   // (not drawn: past it)
+    } };
+    go(evos, at, i);
   }
   if (abilities.length !== line.length) throw new Error(base + ': ' + line.length + ' stages, ' + abilities.length + ' abilities');
   const evo = {};
   line.forEach(([k, from, lv], i) => {
-    if (!lively[num(k)]) throw new Error(k + ' has no finished sheet: its line cannot join yet');
+    if (!lively[num(k)]) throw new Error(k + ' has no finished sheet: start the line at its first drawn stage');
     const s = battle[k], b = s.baseStats, st = [b.hp, b.atk, b.def, b.spa, b.spd, b.spe], bst = st.reduce((x, y) => x + y, 0);
     rows.push({ dex: idOf(k), name: s.name, types: s.types.map(t => t.toLowerCase()), hp: pyRound(70 + b.hp * 0.45), spd: pyRound(78 + b.spe * 0.42),
       atk: pyRound(0.70 + Math.max(b.atk, b.spa) / 100 * 0.55, 2), rarity: rarity(bst), bst, starter: false, gen: GEN, fk: 1, ab: abilities[i], ow: k, base: st,
@@ -141,6 +226,8 @@ for (const [f, t] of [[OUT_SHEETS, sheetsJs], [OUT, js]]) {
   if (!check) { fs.writeFileSync(f, t); continue; }
   if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n') !== t) { bad++; console.log(path.basename(f) + ' is out of date: run node tools/micasurvivor/gen_fakemon.mjs'); }
 }
+const inn = new Set(rows.map(r => r.ow)), out = Object.keys(lively).map(Number).filter(n => n < 0 && !inn.has(KEY[n])).map(n => KEY[n]);
+if (out.length) console.log('finished but not playable: ' + out.join(', '));
 const n = {}; for (const r of rows) n[r.rarity] = (n[r.rarity] || 0) + 1;
 console.log(`${sheets.length} sheets; ${rows.length} playable fakemon in ${members.length} lines; by rarity ${S(n)}; types ${new Set(rows.flatMap(r => r.types)).size}`);
 process.exit(bad ? 1 : 0);
