@@ -114,6 +114,26 @@ turns come from the set's meta), polishes it, and writes `<id>-polished` ("— i
 296 creatures: height / battle 0.365 (PMD 0.364), 11 colours (was 9; PMD 12). Still off: a little brighter than PMD
 (value / battle 0.83 vs 0.72), stiff walks, few inner lines.
 
+## Mending a creature by hand (2027-01-01: the 120 marked "Repair")
+The drawings were mostly good; the SHRINK spoiled them (limbs turned into black sticks, eyes gone, colours pulled to the battle
+sprite's). Before asking for a new drawing, pack the old one again: `node tools/sprites/mend.mjs --nums <a,b> --lively` (no AI call),
+then put right what you SEE wrong with a line in `mends.mjs`. What was learned:
+- **The palette comes from the drawing**, small bright areas counted for more (shrink.mjs `paletteFrom`), not from the battle sprite.
+- **The outline goes AROUND the small fill, never over it.** A limb thinner than a pixel is followed along its middle: 1 px of colour,
+  black on both sides. Each cell is tried at 16 sub-pixel positions; the one most like the drawing wins.
+- **Put a bad row together from good frames** (`i`, `w`, `a`): most wrong views have a right one in another animation's drawing.
+  A frame facing left is mirrored (`m0`). No attack frame is right: `lunge` makes one from Idle.
+- **Size by area, not height**: a raised tail or a puff of smoke makes the height lie. Idle and Attack are sized to Walk's bulk.
+- **A nearly black creature**: `dark` lower (what counts as a line) and `lift` its dark colours a little, half towards grey. Lifting
+  bright colours too turns them neon. A light lost in a dark body (a red eye, an orange nose): `add` its colour and `look: { glow }`.
+- **Compare with the battle sprite at the end, not only with the drawing**: Masking's drawings had a black head in half the rows, the
+  battle sprite a white one. The white rows were the right ones to spread.
+- `spritelab/sets/lively` is what the games PLAY: a creature there is playable, and its frame sizes are copied into
+  `micasurvivor/js/data/fakemon-sheets.js`. After changing one, run `tools/micasurvivor/gen_fakemon.mjs`. A mended creature not yet
+  playable goes in `spritelab/sets/mended`; adding it to lively changes evolution lines and is the owner's choice.
+- Not mendable this way, they need a drawing: Bamboon (no back view), Leviathao (no straight front), Tubjaw and Tubareel (front and back
+  are a squeezed side view).
+
 ## Green creatures (2026-12-31)
 Drawings are made on a #00FF00 background, and a green body's own colours sit only 70-110 from it. The old fixed cut of 100
 erased them (Nupin, Chicoatl, Squawkabilly ...); the raw drawings were whole. `keyCut` (pack.mjs) now finds the gap between the
