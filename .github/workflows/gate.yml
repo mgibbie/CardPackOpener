@@ -102,7 +102,7 @@ jobs:
             overworld/data
             micasurvivor/assets
             micatro/mods/*/assets
-          key: gate-assets-v1-${{ hashFiles('tools/cloud/*_manifest.txt') }}
+          key: gate-assets-v2-${{ hashFiles('tools/cloud/*_manifest.txt') }}
           lookup-only: true
       - name: Fetch the gitignored assets from their Pages projects
         if: steps.cache.outputs.cache-hit != 'true'
@@ -118,7 +118,7 @@ jobs:
             overworld/data
             micasurvivor/assets
             micatro/mods/*/assets
-          key: gate-assets-v1-${{ hashFiles('tools/cloud/*_manifest.txt') }}
+          key: gate-assets-v2-${{ hashFiles('tools/cloud/*_manifest.txt') }}
 
   shard:
     needs: [plan, assets]
@@ -142,7 +142,7 @@ jobs:
             overworld/data
             micasurvivor/assets
             micatro/mods/*/assets
-          key: gate-assets-v1-${{ hashFiles('tools/cloud/*_manifest.txt') }}
+          key: gate-assets-v2-${{ hashFiles('tools/cloud/*_manifest.txt') }}
           fail-on-cache-miss: true
       - name: Install dev dependencies
         run: npm install --no-audit --no-fund # package-lock.json is gitignored, so not `npm ci`

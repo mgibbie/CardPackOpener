@@ -50,7 +50,7 @@
  ],
  "items": [
   {"x": 31, "y": 29, "item": "TM137"},
-  {"x": 47, "y": 34, "item": "TOXIC_ORB"}
+  {"x": 47, "y": 34, "item": "BLACK_SLUDGE"}
  ],
  "signs": [
   {"x": 38, "y": 22, "name": "camp-sign"}

@@ -43,7 +43,7 @@
   {"x": 56, "y": 8, "item": "ICE_STONE"}
  ],
  "hidden": [
-  {"x": 54, "y": 16, "item": "COMET_SHARD"}
+  {"x": 54, "y": 16, "item": "STAR_PIECE"}
  ],
  "signs": [
   {"x": 5, "y": 22, "name": "trail-sign"},

@@ -78,7 +78,7 @@
   {"x": 25, "y": 36, "item": "SHINY_STONE"}
  ],
  "hidden": [
-  {"x": 85, "y": 8, "item": "BIG_NUGGET"}
+  {"x": 85, "y": 8, "item": "NUGGET"}
  ],
  "signs": [
   {"x": 47, "y": 18, "name": "gym-sign"},

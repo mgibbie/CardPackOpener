@@ -72,7 +72,7 @@
   {"x": 30, "y": 39, "item": "TM149"}
  ],
  "hidden": [
-  {"x": 24, "y": 39, "item": "BIG_NUGGET"}
+  {"x": 24, "y": 39, "item": "NUGGET"}
  ],
  "signs": [
   {"x": 46, "y": 13, "name": "port-sign"},

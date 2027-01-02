@@ -45,7 +45,7 @@
  ],
  "items": [
   {"x": 34, "y": 32, "item": "TM079"},
-  {"x": 46, "y": 31, "item": "FAIRY_FEATHER"}
+  {"x": 46, "y": 31, "item": "SILVER_POWDER"}
  ],
  "signs": [
   {"x": 41, "y": 23, "name": "camp-sign"}
