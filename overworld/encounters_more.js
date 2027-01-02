@@ -1042,6 +1042,262 @@ export const MORE = {
 		water: [{id:'cassnail',min:18,max:26,w:5}],
 		fishing: [{id:'cassnail',min:18,max:26,w:5,rod:2}],
 	},
+	'MAP_PALDEA_ALFORNADA_CAVERN': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_ALFORNADA_CAVERN_PIT': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_AREA_FOUR_BEACH': {
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_FOUR_LAKES': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_THREE': {
+		water: [{id:'feloam',min:1,max:1,w:5}],
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_TWO': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_TWO_ORCHARD': {
+		water: [{id:'swirlpool',min:1,max:1,w:5}],
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_TWO_SOUTH': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_ZERO_LOW': {
+		water: [{id:'cassnail',min:1,max:1,w:5}],
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_ZERO_MIDDLE': {
+		water: [{id:'aqualisk',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_AREA_ZERO_TOP': {
+		water: [{id:'bubbalo',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_BAMBOO_GROVE': {
+		water: [{id:'fortog',min:1,max:1,w:5}],
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_BLOOM_BAY': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_CANYON_NORTH': {
+		water: [{id:'floatoy',min:1,max:1,w:5}],
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_CANYON_SOUTH': {
+		water: [{id:'floatoy',min:1,max:1,w:5}],
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_CLIFFS': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_COASTAL_NORTH': {
+		land: [{id:'squick',min:1,max:1,w:5}],
+	},
+	'MAP_PALDEA_COASTAL_SOUTH': {
+		land: [{id:'squick',min:1,max:1,w:5}],
+	},
+	'MAP_PALDEA_COLONNADE_HOLLOW': {
+		water: [{id:'volkritter',min:1,max:1,w:5}],
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_CRATER_LAKE': {
+		water: [{id:'eletux',min:1,max:1,w:5}],
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_CRYSTAL_CAVERN': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_CRYSTAL_POOL': {
+		water: [{id:'swirlpool',min:1,max:1,w:5}],
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_DALIZAPA_CAVE': {
+		water: [{id:'bubbalo',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_DALIZAPA_EAST': {
+		water: [{id:'feloam',min:1,max:1,w:5}],
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_EAST_BEACH': {
+		water: [{id:'brailip',min:1,max:1,w:5}],
+		fishing: [{id:'brailip',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_EAST_SLOPES': {
+		water: [{id:'brailip',min:1,max:1,w:5}],
+		fishing: [{id:'brailip',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_FELLHORN_GORGE': {
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_GLASEADO_EAST': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_GLASEADO_ICE_LAKE': {
+		water: [{id:'cassnail',min:1,max:1,w:5}],
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_GLASEADO_SHORE': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_ICE_CAVE': {
+		water: [{id:'blubbark',min:1,max:1,w:5}],
+		fishing: [{id:'blubbark',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_INFERNAL_PASS': {
+		water: [{id:'fortog',min:1,max:1,w:5}],
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_INLET_BEACH': {
+		fishing: [{id:'bullfount',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_KITAKAMI_ROAD': {
+		water: [{id:'volkritter',min:1,max:1,w:5}],
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_LOW_CAVES': {
+		water: [{id:'finlock',min:1,max:1,w:5}],
+		fishing: [{id:'finlock',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_MEDALI_CAVE': {
+		water: [{id:'mistiger',min:1,max:1,w:5}],
+		fishing: [{id:'mistiger',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_MOOR_SOUTH': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_MOSSFELL_RIVER': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_NORTH_LAKES': {
+		water: [{id:'aqualisk',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_NORTH_LEDGE': {
+		water: [{id:'aqualisk',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_ONIS_MAW': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_OPEN_SKY_MOUNTAIN': {
+		water: [{id:'bullfount',min:1,max:1,w:5}],
+		fishing: [{id:'bullfount',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_POCO_PATH': {
+		water: [{id:'cassnail',min:1,max:1,w:5}],
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_POLAR_NORTH': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_POLAR_SOUTH': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_RIVER_MOOR': {
+		water: [{id:'fortog',min:1,max:1,w:5}],
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_ROUND_BAY': {
+		water: [{id:'bubbalo',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_SAVANNA_NORTH': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_SAVANNA_SOUTH': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_SECLUDED_BEACH': {
+		fishing: [{id:'gobblin',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_SIX_COAST': {
+		water: [{id:'eletux',min:1,max:1,w:5}],
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_SIX_TOWER': {
+		water: [{id:'blubbark',min:1,max:1,w:5}],
+		fishing: [{id:'blubbark',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_SOCARRAT': {
+		water: [{id:'floatoy',min:1,max:1,w:5}],
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_STAIR_ROAD': {
+		fishing: [{id:'pearlizz',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_TAGTREE_THICKET': {
+		water: [{id:'sandozer',min:1,max:1,w:5}],
+		fishing: [{id:'sandozer',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_TIMELESS_WOODS': {
+		water: [{id:'finlock',min:1,max:1,w:5}],
+		fishing: [{id:'finlock',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_TOWER_HILL': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_PALDEA_UNDERDEPTHS': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_VALLEY': {
+		fishing: [{id:'gobblin',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_VALLEY_LAKES': {
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_VALLEY_RUINS': {
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_WEST_CANYON': {
+		water: [{id:'brailip',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_WEST_COAST': {
+		water: [{id:'brailip',min:1,max:1,w:5}],
+		fishing: [{id:'mistiger',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_WEST_MILLS': {
+		water: [{id:'mistiger',min:1,max:1,w:5}],
+		fishing: [{id:'mistiger',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_WEST_SEA_STRAIT': {
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_WISTERIA_POND': {
+		fishing: [{id:'pearlizz',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_WISTFUL_SOUTH': {
+		water: [{id:'feloam',min:1,max:1,w:5}],
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_PALDEA_ZERO_HALL': {
+		water: [{id:'sphyrnizor',min:1,max:1,w:5}],
+		fishing: [{id:'sphyrnizor',min:1,max:1,w:5,rod:2}],
+	},
 	'MAP_PALLET_TOWN': {
 		water: [{id:'aqualisk',min:14,max:22,w:5}],
 		fishing: [{id:'aqualisk',min:15,max:23,w:5,rod:3}],
