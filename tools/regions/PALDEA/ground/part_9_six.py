@@ -32,7 +32,6 @@ grid('SixCoast', 'right', 'Alfornada', -94, 6, GRASS)
 later('SixTower', W1, 'dondozo', 'down the N cliff with ROCK CLIMB')
 wait('sea-six', 'SixCoast', 'West Paldean Sea', 'dondozo', 'left', 24, 3, WATER, 'between two tall islets')
 neck('dondozo', 'SixCoast', 'sea-six', 'the tide race between the islets turns every swimmer back', more='sea', width=3)
-later('SixCoast', 'South Paldean Sea', 'dondozo', 'out between the islets and round the head')
 
 shared('Alfornada', A, 'Gym', 'GYM')
 MAPS[full('Alfornada_Gym')]['places'] = ['Alfornada']

@@ -23,8 +23,6 @@ grid('FiveCanyon', 'down', 'FiveSwamp', 120, 6, GRASS)
 grid('FiveSwamp', 'right', 'SecludedBeach', -80, 6, GRASS)
 wait('sea-five', 'SecludedBeach', 'East Paldean Sea', 'dondozo', 'down', 14, 3, WATER, 'between two reefs off the white sand')
 neck('dondozo', 'SecludedBeach', 'sea-five', 'the tide race between the reefs turns every swimmer back', more='sea', width=3)
-later('FiveSwamp', 'South Paldean Sea', 'dondozo', 'E to the SECLUDED BEACH and out between its reefs, then round the point')
-later('SecludedBeach', 'South Paldean Sea', 'dondozo', 'out between the reefs and round the point')
 
 batch('W1', 'the canyon and the swamp', 'FiveCanyon', 'FiveSwamp')
 batch('W2', 'SPIRAL MOUNTAIN and the SECLUDED BEACH', 'SpiralMountain', 'SecludedBeach')

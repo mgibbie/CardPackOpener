@@ -2,25 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-197 maps, 86 under the sky and 111 inside, on 135 plans; 109 joins, 124 doors, 73 necks for 27 chokes, 55 sets.
-
-## Ways that wait for land without maps
-
-- `sea-capo`: PaldeaCaboPoco, left 35 to 37, water; after `dondozo` to South Paldean Sea. between two reefs in the SW corner
-- `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
-- `sea-four`: PaldeaAreaFourBeach, down 30 to 32, water; after `dondozo` to South Paldean Sea. between two reefs off the beach
-- `sea-five`: PaldeaSecludedBeach, down 14 to 16, water; after `dondozo` to East Paldean Sea. between two reefs off the white sand
-- `sea-six`: PaldeaSixCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two tall islets
-- `sea-west`: PaldeaWestCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two reefs
-- `sea-beach`: PaldeaEastBeach, right 30 to 32, water; after `dondozo` to East Paldean Sea. between two reefs off the long beach
-- `sea-pier`: PaldeaLevincia, right 30 to 32, water; after `dondozo` to East Paldean Sea. the gap in the sea wall behind the pier
-- `sea-cape`: PaldeaSkylineCoast, right 24 to 26, water; after `dondozo` to East Paldean Sea. between two reefs under the cape
-- `sea-bay`: PaldeaRoundBay, left 4 to 6, water; after `dondozo` to West Paldean Sea. out of the bay, between two rocks
-- `sea-port`: PaldeaPortoMarinada, left 22 to 24, water; after `dondozo` to West Paldean Sea. out of the port, past the red buoy
-- `sea-lake`: PaldeaCasseroyaHeadlands, left 35 to 37, water; after `dondozo` to West Paldean Sea. the strait between the heads
-- `sea-north`: PaldeaGlaseadoShore, up 48 to 50, water; after `dondozo` to North Paldean Sea. between floes
-- `sea-bay-north`: PaldeaBloomBay, up 18 to 20, water; after `dondozo` to North Paldean Sea. out of the bay
-- `sea-ledge`: PaldeaNorthLedge, up 20 to 22, water; after `dondozo` to North Paldean Sea. off the grey beach
+213 maps, 102 under the sky and 111 inside, on 151 plans; 133 joins, 124 doors, 73 necks for 27 chokes, 59 sets.
 
 ## Chokes
 
@@ -111,6 +93,10 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaHighland`: NORTH PROVINCE, AREA ONE: a mint highland over the sea, birches and dark firs, rose cliffs. On it: NorthLedge, TowerHill, NorthLakes.
 - `PaldeaBamboo`: NORTH PROVINCE, AREA TWO: golden bamboo, tan spires, violet pools, FURY FALLS. On it: BambooGrove, CraterLake.
 - `PaldeaCaph`: the camp of CAPH SQUAD: dust tents, red light, a ring, on a cape of tan rock. On it: CaphCamp.
+- `PaldeaSouthsea`: the S sea: warm sand, palms, a boat pulled ashore. On it: SouthSeaReef, SouthSeaPalms, SouthSeaMouth, SouthSeaPoint.
+- `PaldeaWestsea`: the W sea: windy islands with umbrella pines, tall stacks of rock. On it: WestSeaStrait, WestSeaBay, WestSeaPort, WestSeaSand, WestSeaIslets.
+- `PaldeaEastsea`: the E sea: palms, and columns of something that sank. On it: EastSeaCape, EastSeaPier, EastSeaBeach, EastSeaSand.
+- `PaldeaIcesea`: the N sea: bare islands under snow, blocks of ice that ran aground. On it: NorthSeaWest, NorthSeaFloes, NorthSeaEast.
 
 ## Choices that are the owner's, and what stands here
 
@@ -127,7 +113,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### S1. the home coast
 
 - **PaldeaCaboPoco** (village, 44 x 40, `PaldeaCapo`). Remember: NEMONA's villa with its pool and a court for battles above the sea, and one lane of white cobbles that leads to her gate. Shape: a green ledge on a pale cliff, one lane from its SW to its NE; a beach along the whole foot, a canyon of sand up its W side.
-  - joins: up to POCO_PATH, 33 to 35, offset 12, trodden earth; up to INLET_BEACH, 4 to 6, offset -20, pale sand
+  - joins: up to POCO_PATH, 33 to 35, offset 12, trodden earth; up to INLET_BEACH, 4 to 6, offset -20, pale sand; left to SOUTH_SEA_PALMS, 35 to 37, offset 0, water
   - doors: `your-house-1f-door` to CABO_POCO_YOUR_HOUSE_1F `mat`; `fishers-house-door` to CABO_POCO_FISHERS_HOUSE `mat`; `nemonas-house-door` to CABO_POCO_NEMONAS_HOUSE `mat`
   - holds: the lane of cobbles from the landlady's house in the SW past a small square to NEMONA's gate in the NE, two or three wide; SW: your lodging, a house with an upper floor (TM049 on its roof), a garden with a white fence; a second house; the square with a well of flowers, benches, lamps; NE: the villa (10 x 7) with a hedged garden, a pool, parasols, and on the beach side the battle court (10 x 6), whose S edge looks over the sea; the staff of the house at the gate; the beach along the S and up the W side: palms, parasols, boulders; a stair from the ledge; the captain; the S.S. ANNE is said to lie out of sight; GREAT BALL, POTION, ANTIDOTE; a rare thing on an islet with one palm, by SURF
   - spots: `captain`, `choke-dondozo-sea`, `choke-grotto-canyon`, `choke-nemona1`, `clavell`, `court`, `gate-staff`, `islet`, `landlady`, `nemona`, `roof-tm`, `wake`
@@ -136,7 +122,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `grotto-mouth` to INLET_GROTTO `way-out`
   - holds: only here on this sheet: the cave the sea runs into; the ledges one jumps down from POCO PATH at its E side; the cave's mouth in the N, a runnel of sea water beside it; one way on besides the cave: the canyon S; wild: WIGLETT and WINGULL on the sand, tall dune grass
   - spots: `landing`, `ride-fallen`
-  - seams: LIGHTHOUSE_HILL: the cliff over the cove, trees on top
+  - seams: LIGHTHOUSE_HILL: the cliff over the cove, trees on top; SOUTH_SEA_REEF: a reef; SOUTH_SEA_PALMS: a reef
 - **PaldeaPocoPath** (field, 30 x 30, `PaldeaHeadland`, opens after step 1). Remember: the white rail along the edge, and the lighthouse far up the road. Shape: a lane in two lazy bends on a headland, the sea cliff to its E, a slope of broom to its W.
   - joins: down to CABO_POCO, 21 to 23, offset -12, trodden earth; left to INLET_BEACH, 18 to 22, offset 0, ledges one jumps down; up to LIGHTHOUSE_HILL, 12 to 14, offset -2, trodden earth
   - holds: only here on this sheet: the white rail and the broom; the lane from NEMONA's gate N, 3 wide, with a white rail where the cliff drops to the sea in the E; yellow flowers and broom, three fields of tall grass beside the lane, umbrella pines on the land side; the broken edge in the N: fallen cliff, planks [the open form]; a place to jump down W to the cove; TM and a hidden thing off the lane; wild: HOPPIP, FLETCHLING, SCATTERBUG, LECHONK, TAROUNTULA, PAWMI; rare CHYINMUNK, PUPSEA in tall grass
@@ -168,7 +154,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `lighthouse-door` to LIGHTHOUSE_LAB `mat`; `grotto-top` to INLET_GROTTO `top`
   - holds: only here on this sheet: the lighthouse; the lighthouse on the top terrace in the NE, one flight of steps to it, room for a battle before its door; the hole where the grotto comes out, in the W under a low cliff; the lane from the S border round the foot of the terraces to the gap in the rail in the N; TM096 behind the tower, NUGGET on a side ledge; wild: the same as on the lane, tall grass on the lower two terraces
   - spots: `arven`, `arven-door`, `choke-arven1`, `choke-nemona6`, `tower-ladder`
-  - seams: INLET_BEACH: the cliff over the cove, trees on top; VALLEY_RUINS: the sea cliff of the headland
+  - seams: INLET_BEACH: the cliff over the cove, trees on top; VALLEY_RUINS: the sea cliff of the headland; SOUTH_SEA_MOUTH: the cliff under the light, and a reef
 - **PaldeaInletGrotto** (cave, 40 x 40, `PaldeaInlet`, opens after step 1). Remember: a shaft of sunlight on a ring of pillars, and under it somebody who is hurt. Shape: the sea's own hall with a pool, a great chamber, and three ledges up its W wall to a hole of daylight.
   - doors: `top` to LIGHTHOUSE_HILL `grotto-top`; `way-out` to INLET_BEACH `grotto-mouth`
   - holds: S: the sea mouth with a pool; middle: the great chamber with pillars, light from a hole in the roof, the hurt ride lies in the light; W wall: three ledges up, steps between them; N: the hole of daylight; TM151 on a high shelf in the NE of the chamber, DUSK BALL, ULTRA BALL, REVIVE; wild: DIGLETT, PSYDUCK, HOUNDOUR, PAWNIARD, YUNGOOS, GUMSHOOS; rare REBBLE, PRIVATYKE in the pool
@@ -204,7 +190,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: only here on this sheet: the ponds and the fall; three ponds, each with an islet, joined by short streams; the fall in the N cliff; a road E to the stone bridge and its rocks, one N to the gap in the cliff; reeds and lily pads, tall grass at two shores; LUXURY BALL and a TM on islets, by SURF; wild: BUIZEL, CHEWTLE, PSYDUCK, SURSKIT, FLAMIGO, TADBULB; rare FLOATOY in the water
   - spots: `choke-giacomo-south`, `choke-klawf-lakes`, `fall-foot`, `islet`
 - **PaldeaValleyRuins** (field, 50 x 30, `PaldeaRuins`, opens after step 3). Remember: a square of old columns before a shut door in the cliff. Shape: a tongue of meadow between a river mouth and a beach, the ruin on its back.
-  - joins: left to VALLEY, 11 to 16, offset -30, grass; up to VALLEY_LAKES, 22 to 27, offset 0, grass
+  - joins: left to VALLEY, 11 to 16, offset -30, grass; up to VALLEY_LAKES, 22 to 27, offset 0, grass; down to SOUTH_SEA_MOUTH, 38 to 40, offset 6, water
   - doors: `grasswither-shrine-door` to VALLEY_RUINS_GRASSWITHER_SHRINE `mat`
   - holds: a court of old paving under a low cliff, columns round it, some fallen; the door in the cliff; the arch where the track from the valley comes in; the river mouth in the E, a beach along the S; HP UP behind a column, TM in the court; wild: BRONZOR, DROWZEE, GREAVARD, TINKATINK in the grass between the columns; WIGLETT, CRABRAWLER on the sand
   - spots: `choke-dondozo-mouth`, `choke-klawf-shrine`, `court`, `pillar`
@@ -471,7 +457,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - seams: AREA_TWO_ORCHARD: trees on both banks of the orchard's river; SIX_TOWER: the white cliff under the heath, trees at its foot
   - water over the border: up 50 to 54, water that runs on, beside an open road
 - **PaldeaAreaFourBeach** (field, 60 x 40, `PaldeaHeadland`, opens after step 6). Remember: the first warm sand of the west, and a mountain with its door shut by fallen rock. Shape: a bow of sand under a low cliff, a mountain at its W end, reefs in the water.
-  - joins: up to AREA_FOUR_LAKES, 20 to 26, offset 0, trodden earth; left to SIX_TOWER, 2 to 6, offset -30, grass
+  - joins: up to AREA_FOUR_LAKES, 20 to 26, offset 0, trodden earth; left to SIX_TOWER, 2 to 6, offset -30, grass; down to SOUTH_SEA_REEF, 30 to 32, offset 0, water
   - doors: `cavern-mouth` to ALFORNADA_CAVERN `foot`
   - holds: only here on this sheet: the long bow of sand and the shut mountain; a low cliff with one flight of steps, sand below it; the mountain W with a cave mouth behind fallen rock; reefs, and a gap between two of them; TM078, a WATER STONE; wild: PHANPY, NUMEL, CACNEA, SALAZZLE, NACLI, TOEDSCOOL, PRIMEAPE, RUFFLET; rare KANGALOOP
   - spots: `cavern`, `choke-dondozo-sea`, `choke-quaking-foot`, `climb-heath-foot`, `climb-heath-top`
@@ -511,11 +497,11 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `center`, `choke-quaking`, `road-end`
   - seams: ALFORNADA: the cliff over the town, trees at its foot
 - **PaldeaWestCoast** (field, 60 x 32, `PaldeaRedshore`, opens after step 6). Remember: a red cliff, a strip of sand, and a door in the rock with four words on it. Shape: a shelf along the N and E, a hook of sand under it, the sea in its arm.
-  - joins: right to WEST_ROAD, 9 to 14, offset 0, trodden earth; down to SIX_COAST, 47 to 51, offset 25, grass
+  - joins: right to WEST_ROAD, 9 to 14, offset 0, trodden earth; down to SIX_COAST, 47 to 51, offset 25, grass; left to WEST_SEA_SAND, 24 to 26, offset 0, water
   - doors: `icerend-shrine-door` to WEST_COAST_ICEREND_SHRINE `mat`
   - holds: a shelf of gold grass over the sea; a hook of sand; the door of ICEREND SHRINE in the cliff; the sheer way down to AREA SIX; TM061, a SUN STONE; wild: CRABRAWLER, WIGLETT, ARROKUDA, WATTREL, BOMBIRDIER; rare VOLCHIK
   - spots: `choke-dondozo-sea`, `choke-quaking-shrine`, `climb-down-foot`, `climb-down-top`, `sand`
-  - seams: OPEN_SKY_MOUNTAIN: the foot of the mountain over the sea
+  - seams: OPEN_SKY_MOUNTAIN: the foot of the mountain over the sea; WEST_SEA_ISLETS: a reef
 - **PaldeaWestCoast_IcerendShrine** (cave, 17 x 14, `PaldeaShrine`, opens after step 17). Remember: a pedestal in a ring of stakes, and nothing on it that one can see.
   - doors: `mat` to WEST_COAST `icerend-shrine-door`
   - holds: the shared shrine
@@ -585,6 +571,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: up to FIVE_CANYON, 20 to 25, offset 0, grass; right to SECLUDED_BEACH, 16 to 21, offset 0, grass
   - holds: dark pools, mud, plank walks over them; a CENTER on the dry rim E, near the way to the beach; TM051, TM050; wild: SLOWPOKE, CROAGUNK, SHROOMISH, MUDBRAY, CRABRAWLER, CLODSIRE, SCATTERBUG; BARBOACH and SHELLOS in the pools; rare FINJOY
   - spots: `center`
+  - seams: SOUTH_SEA_MOUTH: the wall of the swamp; EAST_SEA_SAND: the wall of the swamp
 
 ### W2. SPIRAL MOUNTAIN and the SECLUDED BEACH
 
@@ -594,7 +581,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `top`
   - seams: SECLUDED_BEACH: the foot of the hill, trees over the cliff
 - **PaldeaSecludedBeach** (field, 30 x 28, `PaldeaHeadland`, opens after step 9). Remember: white sand that no road sign admits to. Shape: a pocket of sand between two cliffs.
-  - joins: left to FIVE_SWAMP, 16 to 21, offset 0, grass
+  - joins: left to FIVE_SWAMP, 16 to 21, offset 0, grass; down to EAST_SEA_SAND, 14 to 16, offset 0, water
   - holds: only here on this sheet: the pocket of sand between two cliffs; a pocket of white sand; reefs, a gap between two of them; TM035; wild: SANDYGAST, WIGLETT, ARROKUDA; rare FINJOY
   - spots: `choke-dondozo-sea`, `sand`
   - seams: FIVE_CANYON: the long wall over the beach; SPIRAL_MOUNTAIN: the foot of the hill, trees over the cliff
@@ -619,7 +606,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `center`, `choke-iono-inlet`, `ruin`
   - seams: EAST_BEACH: the low cliff over the beach
 - **PaldeaEastBeach** (field, 40 x 50, `PaldeaEastland`, opens after step 10). Remember: a beach so long that one cannot see who stands at its other end. Shape: grass W, sand in a long bow, the sea E; a low cliff over the N end.
-  - joins: left to EAST_SLOPES, 21 to 26, offset 0, grass
+  - joins: left to EAST_SLOPES, 21 to 26, offset 0, grass; right to EAST_SEA_BEACH, 30 to 32, offset 0, water
   - holds: a long bow of sand, reefs; a low cliff N; TM049, TM071; wild: CRABRAWLER, SANDYGAST, WIGLETT, WATTREL, PINCURCHIN, SQUAWKABILLY; rare SCURLEY
   - spots: `choke-dondozo-sea`, `sand`
   - seams: EAST_SHELF: the low cliff over the beach; LEVINCIA: the sea wall of the city
@@ -627,11 +614,11 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### Z3. LEVINCIA
 
 - **PaldeaLevincia** (village, 60 x 70, `PaldeaLevincia`, opens after step 11). Remember: a pier bent like a bow with five blue halls on it, and lightning on a wall of glass. Shape: two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side.
-  - joins: left to EAST_SHELF, 44 to 46, offset 20, trodden earth; up to SKYLINE_COAST, 20 to 22, offset 0, trodden earth
+  - joins: left to EAST_SHELF, 44 to 46, offset 20, trodden earth; up to SKYLINE_COAST, 20 to 22, offset 0, trodden earth; right to EAST_SEA_PIER, 30 to 32, offset 0, water
   - doors: `gym-door` to LEVINCIA_GYM `mat`; `supermarket-door` to LEVINCIA_SUPERMARKET `mat`; `deli-door` to LEVINCIA_DELI `mat`; `boutique-door` to LEVINCIA_BOUTIQUE `mat`; `north-tower-door` to LEVINCIA_NORTH_TOWER `mat`; `stream-tower-door` to LEVINCIA_STREAM_TOWER `mat`; `bolt-tower-door` to LEVINCIA_BOLT_TOWER `mat`; `south-tower-door` to LEVINCIA_SOUTH_TOWER `mat`
   - holds: the N quarter: a CENTER, two towers, shops, the gate to the cape; a canal with a bridge and an island in its middle; the S quarter: the GYM and its court, a CENTER, towers; the pier with five blue halls, the gap in the sea wall
   - spots: `center-north`, `center-south`, `choke-dondozo-sea`, `choke-iono`, `iono`, `island`, `pier`
-  - seams: EAST_BEACH: the sea wall of the city; QUARRY: the wood behind the city
+  - seams: EAST_BEACH: the sea wall of the city; QUARRY: the wood behind the city; EAST_SEA_CAPE: the sea wall; EAST_SEA_BEACH: the sea wall
 - **PaldeaLevincia_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 11). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
   - doors: `field-door` to LEVINCIA_STUDIO `mat`; `mat` to LEVINCIA `gym-door`
   - holds: a desk, a screen, the BALL in the floor, a door in the N wall
@@ -674,7 +661,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `center`, `choke-orthworm`, `floor`
   - seams: LEVINCIA: the wood behind the city
 - **PaldeaSkylineCoast** (field, 50 x 50, `PaldeaEastland`, opens after step 12). Remember: the green cape, and from its edge a million lights of LEVINCIA. Shape: a green cape, high ground N, the sea along the E.
-  - joins: down to LEVINCIA, 20 to 22, offset 0, trodden earth; left to QUARRY, 43 to 48, offset 10, grass; up to CRATER_LAKE, 14 to 16, offset 0, trodden earth
+  - joins: down to LEVINCIA, 20 to 22, offset 0, trodden earth; left to QUARRY, 43 to 48, offset 10, grass; up to CRATER_LAKE, 14 to 16, offset 0, trodden earth; right to EAST_SEA_CAPE, 24 to 26, offset 0, water
   - holds: the road from the bridge of LEVINCIA; high ground N with a watch tower, the view; the road N, chained, 3 wide; TM108, a DAWN STONE; wild: SUNFLORA, MASQUERAIN, LILLIGANT, VESPIQUEN, KILOWATTREL, FLAMIGO, TOXEL, LUXIO; FINIZEN, PELIPPER; rare PROTOWATT
   - spots: `choke-dondozo-sea`, `choke-ortega-east`, `view`
   - seams: SPIRAL_MOUNTAIN_2: the high ground of the cape
@@ -825,7 +812,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `choke-eri-bridge`, `choke-larry-north`, `hill`
   - seams: CASCARRAFA: the city wall, trees along it; RIVER_MOOR: the river between the two moors
 - **PaldeaRoundBay** (field, 40 x 50, `PaldeaWindcliff`, opens after step 14). Remember: a bay as round as a plate, a fall at its back. Shape: a round bay in the NW with sand round it, a shelf with a fall E of it, the road S.
-  - joins: right to CLIFFS, 30 to 35, offset 0, grass; left to PORTO_MARINADA, 27 to 32, offset 10, grass
+  - joins: right to CLIFFS, 30 to 35, offset 0, grass; left to PORTO_MARINADA, 27 to 32, offset 10, grass; left to WEST_SEA_BAY, 4 to 6, offset -20, water
   - holds: a round bay, sand round it; a shelf with a fall; a CENTER for the port; TM137, TM041; wild: SLOWPOKE, AZUMARILL, FLOATZEL, CROAGUNK, CRABRAWLER, SANDYGAST, PINCURCHIN, WUGTRIO, FINIZEN, FLAMIGO; rare SOLOTL
   - spots: `center`, `choke-dondozo-bay`, `sand`
   - seams: ASADO_EAST: the red cliff over the desert; CASSEROYA_SHORE: trees over the bay
@@ -837,11 +824,11 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### C3. PORTO MARINADA
 
 - **PaldeaPortoMarinada** (town, 40 x 40, `PaldeaMarinada`, opens after step 14). Remember: gulls, ropes, and a voice from the hall that counts up and up. Shape: a hall in the middle, a quay W of it with boats, a basin S, the lighthouse N.
-  - joins: right to ROUND_BAY, 17 to 22, offset -10, grass; down to ASADO_WEST, 18 to 20, offset -25, trodden earth
+  - joins: right to ROUND_BAY, 17 to 22, offset -10, grass; down to ASADO_WEST, 18 to 20, offset -25, trodden earth; left to WEST_SEA_PORT, 22 to 24, offset 0, water
   - doors: `auction-door` to PORTO_MARINADA_AUCTION `mat`; `deli-door` to PORTO_MARINADA_DELI `mat`; `supply-door` to PORTO_MARINADA_SUPPLY `mat`; `quay-flat-door` to PORTO_MARINADA_QUAY_FLAT `mat`; `fishers-house-door` to PORTO_MARINADA_FISHERS_HOUSE `mat`
   - holds: the auction hall; the lighthouse N; a quay with boats and cranes; a deli, a shop, two houses; two gates: E, and S with a warden, 3 wide
   - spots: `choke-dondozo-harbour`, `choke-larry-port`, `kofu`, `quay`
-  - seams: ASADO_EAST: the red cliff behind the port
+  - seams: ASADO_EAST: the red cliff behind the port; WEST_SEA_BAY: the mole of the port and a reef
 - **PaldeaPortoMarinada_Auction** (roof, 24 x 20, `PaldeaMarinada`, opens after step 14). Remember: a stone floor wet from ice, a desk, a hammer, and hands in the air. Shape: a stone floor with stalls on both sides and the block N, the way in S.
   - doors: `mat` to PORTO_MARINADA `auction-door`
   - holds: stalls, a block, a desk
@@ -885,6 +872,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to ASADO_EAST, 24 to 29, offset 0, pale sand; up to PORTO_MARINADA, 43 to 45, offset 25, trodden earth
   - holds: the round plain of the TITAN; a great rock in the middle; ribs in the sand; the prize of the League; TM024, TM090, TM066; wild: CACTURNE, HIPPOPOTAS, HIPPOWDON, SANDACONDA, RELLOR, ORTHWORM, STONJOURNER, DONPHAN, LARVITAR, FLITTLE, ESPATHRA; rare SAHARASCAL, DORSOIL
   - spots: `titan`
+  - seams: WEST_SEA_PORT: the cliffs of the desert, and a reef
 
 ### X1. AREA SIX and ALFORNADA
 
@@ -904,7 +892,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### X2. the coast of the heath
 
 - **PaldeaSixCoast** (field, 50 x 40, `PaldeaHeath`, opens after step 17). Remember: purple heather to the very edge, and the sea a long way down. Shape: a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S.
-  - joins: right to ALFORNADA, 16 to 21, offset -10, grass; up to WEST_COAST, 22 to 26, offset -25, grass
+  - joins: right to ALFORNADA, 16 to 21, offset -10, grass; up to WEST_COAST, 22 to 26, offset -25, grass; left to WEST_SEA_ISLETS, 24 to 26, offset 0, water
   - holds: a path through heather to the head; the cliff, one flight of steps to a strip of sand; tall islets, a gap between two of them; TM117, SHINY_STONE; wild: VESPIQUEN, HONCHKROW, RUFFLET, SYLVEON, SUNFLORA, LILLIGANT, GOTHITELLE, DREEPY, PAWMO, BOMBIRDIER, BELLIBOLT; rare SKOWL
   - spots: `choke-dondozo-sea`, `head`
 
@@ -997,10 +985,11 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### E5. the N shore and the ICE CAVE
 
 - **PaldeaGlaseadoShore** (field, 100 x 40, `PaldeaHighpeak`, opens after step 20). Remember: grey sand, grey sea, and a wind that comes straight from the ice. Shape: a long beach under one long low cliff with a cave mouth.
-  - joins: down to GLASEADO_PEAK, 54 to 56, offset 40, trodden earth; down to GLASEADO_EAST, 92 to 97, offset 90, trodden snow; left to BLOOM_BAY, 26 to 31, offset 20, trodden snow
+  - joins: down to GLASEADO_PEAK, 54 to 56, offset 40, trodden earth; down to GLASEADO_EAST, 92 to 97, offset 90, trodden snow; left to BLOOM_BAY, 26 to 31, offset 20, trodden snow; up to NORTH_SEA_FLOES, 48 to 50, offset 0, water
   - doors: `ice-cave` to ICE_CAVE `north`
   - holds: a grey beach; the N mouth of the ICE CAVE; TM039, TM037, TM026; wild: CETODDLE, BERGMITE, DELIBIRD, SPIRITOMB, DRIFBLIM; PINCURCHIN, VELUZA in the sea; rare FAFURR
   - spots: `beach`, `choke-dondozo-north`, `choke-grusha-ice`
+  - seams: NORTH_SEA_WEST: a reef; NORTH_SEA_EAST: a reef
 - **PaldeaIceCave** (cave, 40 x 40, `PaldeaRimecave`, opens after step 18). Remember: light that comes through the walls. Shape: a bent hall with two sheets of ice to slide over, a pool, the way out N.
   - doors: `south` to GLASEADO_WEST `ice-cave`; `north` to GLASEADO_SHORE `ice-cave`
   - holds: two sheets of ice; a pool; TM024, TM089; wild: CRYOGONAL, GLALIE, FROSLASS, FRIGIBAX, BERGMITE, HAUNTER; rare SNOPACH
@@ -1040,7 +1029,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### F1. AREA THREE and the camp of RUCHBAH
 
 - **PaldeaBloomBay** (field, 60 x 60, `PaldeaBloombay`, opens after step 20). Remember: a green bay with cherries in flower, and snow on three sides of it. Shape: a half round bay N with a light on its tip, a stream with a bridge, a cliff with falls SW, the road from S to E.
-  - joins: down to GLASEADO_ICE_LAKE, 22 to 24, offset -10, trodden earth; right to GLASEADO_SHORE, 6 to 11, offset -20, trodden snow; left to RUCHBAH_CAMP, 18 to 23, offset 0, grass
+  - joins: down to GLASEADO_ICE_LAKE, 22 to 24, offset -10, trodden earth; right to GLASEADO_SHORE, 6 to 11, offset -20, trodden snow; left to RUCHBAH_CAMP, 18 to 23, offset 0, grass; up to NORTH_SEA_WEST, 18 to 20, offset 0, water
   - holds: the lighthouse on its tip; a CENTER; a stream, a bridge, two falls SW; TM122, TM028, TM159, FULL RESTORE; wild: JUMPLUFF, ESPEON, UMBREON, FLORGES, LILLIGANT, HAWLUCHA, DEDENNE, BLISSEY, TINKATUFF, SALAZZLE; PINCURCHIN in the sea; rare NARPOON, KIRICORN
   - spots: `center`, `choke-dondozo-bay-north`, `light`
   - seams: MONTENEVERA: the ridge behind the village, trees
@@ -1052,7 +1041,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### F2. AREA ONE W
 
 - **PaldeaNorthLedge** (field, 40 x 60, `PaldeaHighland`, opens after step 21). Remember: a green shelf between a grey beach and the feet of the snow. Shape: a beach N, a cliff W, the road from W to E and down the S.
-  - joins: left to GLASEADO_EAST, 36 to 38, offset 20, trodden earth; right to NORTH_LAKES, 29 to 34, offset 10, grass; down to TOWER_HILL, 21 to 26, offset 10, grass
+  - joins: left to GLASEADO_EAST, 36 to 38, offset 20, trodden earth; right to NORTH_LAKES, 29 to 34, offset 10, grass; down to TOWER_HILL, 21 to 26, offset 10, grass; up to NORTH_SEA_EAST, 20 to 22, offset -40, water
   - holds: a grey beach; the two roads on; TM150, TM061, TM095; wild: PRIMEAPE, GOLDUCK, NOIVERN, FROSMOTH, BRAVIARY, WIGGLYTUFF; PELIPPER at sea; rare OWLMINOUS
   - spots: `beach`, `choke-dondozo-ledge-north`
 - **PaldeaTowerHill** (field, 40 x 60, `PaldeaHighland`, opens after step 21). Remember: a tower on a hill, from which one sees four lands. Shape: a hill of two shelves W with the tower on it, the road round its E side.
@@ -1107,10 +1096,10 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### D2. the lake, W and E
 
 - **PaldeaCasseroyaHeadlands** (field, 40 x 74, `PaldeaCasseroya`, opens after step 22). Remember: two green heads in the water, and the open sea behind them. Shape: two large islands N and S with a strait between them that leads to the sea.
-  - joins: right to CASSEROYA_ISLANDS, 22 to 31, offset 0, water; up to SOCARRAT, 16 to 21, offset 0, grass
+  - joins: right to CASSEROYA_ISLANDS, 22 to 31, offset 0, water; up to SOCARRAT, 16 to 21, offset 0, grass; left to WEST_SEA_STRAIT, 35 to 37, offset 14, water
   - holds: two heads and the strait; ruins NW; a beach SW; LIFE ORB; TM076, TM002; wild: VENOMOTH, FORRETRESS, ALTARIA, STARAPTOR, BRONZONG, DRAKLOAK; SLOWBRO, AZUMARILL in the water; rare LUMINAY
   - spots: `choke-dondozo-strait`, `ruin`
-  - seams: CASSEROYA_SHORE: willows over the strait
+  - seams: CASSEROYA_SHORE: willows over the strait; WEST_SEA_BAY: a reef
 - **PaldeaCasseroyaFalls** (field, 70 x 50, `PaldeaLakefalls`, opens after step 22). Remember: spray in the face from a wall of white water. Shape: three falls side by side from a high ledge NE, a pool that runs W into the lake, a path round it.
   - joins: down to CASSEROYA_SHORE, 2 to 7, offset -60, grass; left to CASSEROYA_ISLANDS, 16 to 31, offset 0, water; up to SOCARRAT, 12 to 17, offset -100, grass; right to GLASEADO_WEST, 24 to 26, offset 0, trodden earth
   - holds: three falls and a pool; a causeway over the narrows; the way up to the snow, barred; TM160, TM058; wild: TROPIUS, BERGMITE, AVALUGG, COPPERAJAH, HAWLUCHA, GOGOAT; DRATINI, DREDNAW in the pool; rare SNAELSTROM
@@ -1128,3 +1117,102 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaSocarrat_GroundblightShrine** (cave, 17 x 14, `PaldeaShrine`, opens after step 22). Remember: a pedestal in a ring of stakes, and nothing on it that one can see.
   - doors: `mat` to SOCARRAT `groundblight-shrine-door`
   - holds: the shared room
+
+### G1. the S sea W
+
+- **PaldeaSouthSeaReef** (field, 60 x 50, `PaldeaSouthsea`, opens after step 23). Remember: the beach seen from the water. Shape: a palm island W, two sands, a reef along the N.
+  - joins: up to AREA_FOUR_BEACH, 30 to 32, offset 0, water; down to SOUTH_SEA_PALMS, 22 to 51, offset 20, water
+  - holds: an island with palms, a boat; TM123, RARE CANDY; wild: SHELLDER, MAGIKARP, QWILFISH, WINGULL, LUVDISC, BUIZEL, SKRELP, CLAUNCHER, ARROKUDA, WATTREL, FINIZEN; rare SANDRAY, STARPHIN
+  - spots: `isle`
+  - seams: INLET_BEACH: a reef
+- **PaldeaSouthSeaPalms** (field, 60 x 44, `PaldeaSouthsea`, opens after step 23). Remember: three sands with palms, one behind the other. Shape: three small islands in a bow.
+  - joins: right to CABO_POCO, 35 to 37, offset 0, water; up to SOUTH_SEA_REEF, 2 to 31, offset -20, water
+  - holds: three sands; TM099, CALCIUM, a hidden PEARL STRING; wild: SHELLDER, MAGIKARP, QWILFISH, WINGULL, LUVDISC, BUIZEL, SKRELP, CLAUNCHER, ARROKUDA, WATTREL, FINIZEN; rare SANDRAY, STARPHIN
+  - spots: `isle`
+  - seams: INLET_BEACH: a reef
+
+### G5. the S sea E
+
+- **PaldeaSouthSeaMouth** (field, 54 x 66, `PaldeaSouthsea`, opens after step 23). Remember: the light over one's head. Shape: the river mouth N, a long hill island S.
+  - joins: up to VALLEY_RUINS, 32 to 34, offset -6, water; down to SOUTH_SEA_POINT, 4 to 43, offset 0, water
+  - holds: a hill island; IRON, PEARL; wild: SHELLDER, MAGIKARP, QWILFISH, WINGULL, LUVDISC, BUIZEL, SKRELP, CLAUNCHER, ARROKUDA, WATTREL, FINIZEN; rare SANDRAY, STARPHIN
+  - spots: `isle`
+  - seams: LIGHTHOUSE_HILL: the cliff under the light, and a reef; FIVE_SWAMP: the wall of the swamp
+- **PaldeaSouthSeaPoint** (field, 60 x 44, `PaldeaSouthsea`, opens after step 23). Remember: an island like a hook. Shape: one island with a tail of sand.
+  - joins: up to SOUTH_SEA_MOUTH, 4 to 43, offset 0, water
+  - holds: an island like a hook; TM088, ZINC; wild: SHELLDER, MAGIKARP, QWILFISH, WINGULL, LUVDISC, BUIZEL, SKRELP, CLAUNCHER, ARROKUDA, WATTREL, FINIZEN; rare SANDRAY, STARPHIN
+  - spots: `isle`
+
+### G2. the E sea N
+
+- **PaldeaEastSeaCape** (field, 60 x 50, `PaldeaEastsea`, opens after step 23). Remember: two islands that a beach joins. Shape: two green islands, sand between.
+  - joins: left to SKYLINE_COAST, 24 to 26, offset 0, water; down to EAST_SEA_PIER, 12 to 51, offset 10, water
+  - holds: two islands, a beach between; TM152, TM163; wild: QWILFISH, GYARADOS, TOXAPEX, MAREANIE, VELUZA; SUNFLORA, COMBEE, VESPIQUEN, VIVILLON, FLOETTE, DOLLIV on the islands; rare SWIRLPOOL, ELETUX
+  - spots: `isle`
+  - seams: LEVINCIA: the sea wall
+- **PaldeaEastSeaPier** (field, 50 x 70, `PaldeaEastsea`, opens after step 23). Remember: columns on a sand where nobody built. Shape: a palm island N, a sunken court S.
+  - joins: left to LEVINCIA, 30 to 32, offset 0, water; up to EAST_SEA_CAPE, 2 to 41, offset -10, water; down to EAST_SEA_BEACH, 2 to 27, offset -30, water
+  - holds: a palm island, a sunken court; RARE CANDY, TM146; wild: QWILFISH, GYARADOS, TOXAPEX, MAREANIE, VELUZA; SUNFLORA, COMBEE, VESPIQUEN, VIVILLON, FLOETTE, DOLLIV on the islands; rare SWIRLPOOL, ELETUX
+  - spots: `isle`
+
+### G6. the E sea S
+
+- **PaldeaEastSeaBeach** (field, 60 x 50, `PaldeaEastsea`, opens after step 23). Remember: a hill with three trees. Shape: one big island with a hill and three trees, a sand SW.
+  - joins: left to EAST_BEACH, 30 to 32, offset 0, water; up to EAST_SEA_PIER, 32 to 57, offset 30, water
+  - holds: the big island, three trees; TM144, TM145, PROTEIN; wild: QWILFISH, GYARADOS, TOXAPEX, MAREANIE, VELUZA; SUNFLORA, COMBEE, VESPIQUEN, VIVILLON, FLOETTE, DOLLIV on the islands; rare SWIRLPOOL, ELETUX
+  - spots: `isle`
+  - seams: LEVINCIA: the sea wall
+- **PaldeaEastSeaSand** (field, 60 x 44, `PaldeaEastsea`, opens after step 23). Remember: one tree, far out. Shape: a small island E, a sand W.
+  - joins: up to SECLUDED_BEACH, 14 to 16, offset 0, water
+  - holds: a small island; CALCIUM, TM130; wild: QWILFISH, GYARADOS, TOXAPEX, MAREANIE, VELUZA; SUNFLORA, COMBEE, VESPIQUEN, VIVILLON, FLOETTE, DOLLIV on the islands; rare SWIRLPOOL, ELETUX
+  - spots: `isle`
+  - seams: FIVE_SWAMP: the wall of the swamp
+
+### G3. the W sea N
+
+- **PaldeaWestSeaStrait** (field, 60 x 60, `PaldeaWestsea`, opens after step 23). Remember: two stacks like a gate. Shape: a pine island W, two stacks E.
+  - joins: right to CASSEROYA_HEADLANDS, 21 to 23, offset -14, water; down to WEST_SEA_BAY, 14 to 53, offset 10, water
+  - holds: only here on this sheet: two stacks like a gate; two stacks, a pine island; TM118, HP UP; wild: CLOYSTER, GYARADOS, PELIPPER, LUMINEON, EELEKTRIK, BRUXISH, BARRASKEWDA, KILOWATTREL, BOMBIRDIER, VELUZA; rare SHARFIN, CHOMPAL
+  - spots: `isle`
+- **PaldeaWestSeaBay** (field, 60 x 30, `PaldeaWestsea`, opens after step 23). Remember: an island that is only stacks. Shape: one sand with three stacks.
+  - joins: right to ROUND_BAY, 24 to 26, offset 20, water; up to WEST_SEA_STRAIT, 4 to 43, offset -10, water; down to WEST_SEA_PORT, 2 to 17, offset -40, water
+  - holds: only here on this sheet: three stacks on one sand; three stacks on a sand; TM151, MAX REVIVE; wild: CLOYSTER, GYARADOS, PELIPPER, LUMINEON, EELEKTRIK, BRUXISH, BARRASKEWDA, KILOWATTREL, BOMBIRDIER, VELUZA; rare SHARFIN, CHOMPAL
+  - spots: `isle`
+  - seams: CASSEROYA_HEADLANDS: a reef; PORTO_MARINADA: the mole of the port and a reef
+
+### G7. the W sea, the port and the big island
+
+- **PaldeaWestSeaPort** (field, 60 x 40, `PaldeaWestsea`, opens after step 23). Remember: the lane of the boats. Shape: a scrap of green W, a sand SE.
+  - joins: right to PORTO_MARINADA, 22 to 24, offset 0, water; up to WEST_SEA_BAY, 42 to 57, offset 40, water
+  - holds: only here on this sheet: the lane of the boats; a scrap of green; TM029, HP UP; wild: CLOYSTER, GYARADOS, PELIPPER, LUMINEON, EELEKTRIK, BRUXISH, BARRASKEWDA, KILOWATTREL, BOMBIRDIER, VELUZA; rare SHARFIN, CHOMPAL
+  - spots: `isle`
+  - seams: ASADO_WEST: the cliffs of the desert, and a reef
+- **PaldeaWestSeaIslets** (field, 60 x 44, `PaldeaWestsea`, opens after step 23). Remember: the biggest island of the W. Shape: one big island with a hill.
+  - joins: right to SIX_COAST, 24 to 26, offset 0, water; up to WEST_SEA_SAND, 4 to 31, offset -25, water
+  - holds: only here on this sheet: the big island with its hill; the big island; TM107, ZINC, BOTTLE CAP; wild: CLOYSTER, GYARADOS, PELIPPER, LUMINEON, EELEKTRIK, BRUXISH, BARRASKEWDA, KILOWATTREL, BOMBIRDIER, VELUZA; rare SHARFIN, CHOMPAL
+  - spots: `isle`
+  - seams: WEST_COAST: a reef
+
+### G8. the sandbar and the last rock
+
+- **PaldeaWestSeaSand** (field, 60 x 32, `PaldeaWestsea`, opens after step 23). Remember: a sandbar as long as a street. Shape: a sandbar N to S.
+  - joins: right to WEST_COAST, 24 to 26, offset 0, water; down to WEST_SEA_ISLETS, 29 to 56, offset 25, water
+  - holds: only here on this sheet: a sandbar from N to S; a sandbar; NUGGET, TM170; wild: CLOYSTER, GYARADOS, PELIPPER, LUMINEON, EELEKTRIK, BRUXISH, BARRASKEWDA, KILOWATTREL, BOMBIRDIER, VELUZA; rare SHARFIN, CHOMPAL
+  - spots: `isle`
+- **PaldeaNorthSeaEast** (field, 80 x 40, `PaldeaIcesea`, opens after step 23). Remember: the last rock before nothing. Shape: two islands, the E one bare.
+  - joins: down to NORTH_LEDGE, 60 to 62, offset 40, water; left to NORTH_SEA_FLOES, 2 to 17, offset -20, water
+  - holds: two islands; TM109, TM065, BIG NUGGET; wild: ALOMOMOLA, DRAGALGE, AVALUGG, EISCUE, VELUZA, CLOYSTER, PELIPPER; rare NARPOON, GLASLUG
+  - spots: `isle`
+  - seams: GLASEADO_SHORE: a reef
+
+### G4. the N sea
+
+- **PaldeaNorthSeaFloes** (field, 100 x 40, `PaldeaIcesea`, opens after step 23). Remember: ice that ran aground and stayed. Shape: two bare islands, two sands.
+  - joins: down to GLASEADO_SHORE, 48 to 50, offset 0, water; left to NORTH_SEA_WEST, 22 to 37, offset 20, water; right to NORTH_SEA_EAST, 22 to 37, offset 20, water
+  - holds: two bare islands; TM041, TM058, TM108, BIG NUGGET; wild: ALOMOMOLA, DRAGALGE, AVALUGG, EISCUE, VELUZA, CLOYSTER, PELIPPER; rare NARPOON, GLASLUG
+  - spots: `isle`
+- **PaldeaNorthSeaWest** (field, 60 x 40, `PaldeaIcesea`, opens after step 23). Remember: a block of ice as long as a ship. Shape: a fir island in the middle, a sand NE.
+  - joins: down to BLOOM_BAY, 18 to 20, offset 0, water; right to NORTH_SEA_FLOES, 2 to 17, offset -20, water
+  - holds: a block of ice; TM130, TM093; wild: ALOMOMOLA, DRAGALGE, AVALUGG, EISCUE, VELUZA, CLOYSTER, PELIPPER; rare NARPOON, GLASLUG
+  - spots: `isle`
+  - seams: GLASEADO_SHORE: a reef

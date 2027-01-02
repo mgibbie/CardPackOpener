@@ -47,7 +47,8 @@
  ],
  "exits": [
   {"side": "right", "from": 22, "to": 31},
-  {"side": "up", "from": 16, "to": 21}
+  {"side": "up", "from": 16, "to": 21},
+  {"side": "left", "from": 35, "to": 37}
  ],
  "people": [
   {"x": 26, "y": 13, "who": "EXPERT_F", "faces": "up"},

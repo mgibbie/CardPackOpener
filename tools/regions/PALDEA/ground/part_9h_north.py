@@ -47,7 +47,6 @@ wait('sea-bay-north', 'BloomBay', NS, 'dondozo', 'up', 18, 3, WATER, 'out of the
 neck('dondozo', 'BloomBay', 'sea-bay-north', 'the race at the mouth of the bay', more='bay-north', width=3)
 wait('sea-ledge', 'NorthLedge', NS, 'dondozo', 'up', 20, 3, WATER, 'off the grey beach')
 neck('dondozo', 'NorthLedge', 'sea-ledge', 'the race off the beach', more='ledge-north', width=3)
-later('NorthLakes', ES, 'dondozo', 'round the cape, by the N sea')
 later('CraterLake', ES, 'dondozo', 'by the SKYLINE coast')
 shared('BambooGrove', N, 'FirescourgeShrine', 'TREASURE_SHRINE')
 MAPS[full('BambooGrove_FirescourgeShrine')]['places'] = ['Firescourge Shrine']

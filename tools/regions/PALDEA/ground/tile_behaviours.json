@@ -17,6 +17,7 @@
   "emerald secondary gTileset_PaldeaColdcave": {"tiles":260,"0x10":"63-82","0x65":"147-149","0x69":"154 160"},
   "emerald secondary gTileset_PaldeaCortondo": {"tiles":512,"0x02":"3-4 30-31","0x38":"64-65","0x39":"62-63","0x3B":"57-61","0x65":"353-355","0x69":"181 217 235 273"},
   "emerald secondary gTileset_PaldeaEastland": {"tiles":512,"0x02":"3-4 50-51","0x10":"30-49 147-166","0x15":"146","0x21":"124-145 167-204","0x38":"94-95","0x39":"92-93","0x3B":"87-91"},
+  "emerald secondary gTileset_PaldeaEastsea": {"tiles":270,"0x02":"3-4 30-31","0x10":"93-112","0x15":"92","0x21":"70-91 113-150","0x38":"68-69","0x39":"66-67","0x3B":"61-65"},
   "emerald secondary gTileset_PaldeaGlaseado": {"tiles":512,"0x02":"3-4 50-51","0x10":"30-49","0x20":"110-129","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"134 153 156 221"},
   "emerald secondary gTileset_PaldeaHeadland": {"tiles":397,"0x02":"3-4 50-51","0x10":"30-49 167-186","0x15":"166","0x21":"144-165 187-224","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"253 272 275 317"},
   "emerald secondary gTileset_PaldeaHeath": {"tiles":512,"0x02":"3-4 50-51","0x10":"30-49 150-169","0x13":"266-271","0x15":"149","0x21":"127-148 170-207","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"236 255 258"},
@@ -24,6 +25,7 @@
   "emerald secondary gTileset_PaldeaHighpass": {"tiles":392,"0x02":"3-4 50-51","0x10":"30-49","0x25":"120-140","0x38":"90-91","0x39":"88-89","0x3B":"83-87","0x69":"145 164 167"},
   "emerald secondary gTileset_PaldeaHighpeak": {"tiles":431,"0x02":"3-4 50-51","0x10":"30-49 173-192","0x13":"265-270","0x15":"172","0x20":"110-129","0x21":"130-151 193-230","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x65":"313-315","0x69":"235 254 257"},
   "emerald secondary gTileset_PaldeaHollow": {"tiles":294,"0x10":"63-82","0x65":"147-149","0x69":"154 160"},
+  "emerald secondary gTileset_PaldeaIcesea": {"tiles":336,"0x02":"3-4 30-31","0x10":"93-112","0x15":"92","0x21":"70-91 113-150","0x38":"68-69","0x39":"66-67","0x3B":"61-65"},
   "emerald secondary gTileset_PaldeaInGym": {"tiles":132,"0x64":"32-33","0x65":"129-131"},
   "emerald secondary gTileset_PaldeaInHomes": {"tiles":157,"0x64":"146-147 152-153","0x65":"154-156"},
   "emerald secondary gTileset_PaldeaInLab": {"tiles":109,"0x65":"106-108"},
@@ -53,10 +55,12 @@
   "emerald secondary gTileset_PaldeaSegin": {"tiles":512,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
   "emerald secondary gTileset_PaldeaShrine": {"tiles":182,"0x65":"105-107","0x69":"112 118"},
   "emerald secondary gTileset_PaldeaSocarrat": {"tiles":311,"0x02":"3-4 50-51","0x10":"30-49","0x13":"131-136","0x25":"110-130","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"146"},
+  "emerald secondary gTileset_PaldeaSouthsea": {"tiles":285,"0x02":"3-4 30-31","0x10":"93-112","0x15":"92","0x21":"70-91 113-150","0x38":"68-69","0x39":"66-67","0x3B":"61-65"},
   "emerald secondary gTileset_PaldeaStony": {"tiles":447,"0x02":"3-4 50-51","0x10":"30-49","0x13":"194-199","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"164 183 186"},
   "emerald secondary gTileset_PaldeaSwamp": {"tiles":392,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
   "emerald secondary gTileset_PaldeaTagtree": {"tiles":512,"0x02":"3-4 50-51","0x10":"30-49","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
   "emerald secondary gTileset_PaldeaValley": {"tiles":323,"0x02":"3-4 50-51","0x10":"30-49","0x13":"167-174","0x38":"90-91","0x39":"88-89","0x3B":"83-87"},
+  "emerald secondary gTileset_PaldeaWestsea": {"tiles":326,"0x02":"3-4 30-31","0x10":"93-112","0x15":"92","0x21":"70-91 113-150","0x38":"68-69","0x39":"66-67","0x3B":"61-65"},
   "emerald secondary gTileset_PaldeaWindcliff": {"tiles":407,"0x02":"3-4 50-51","0x10":"30-49 147-166","0x13":"239-244","0x15":"146","0x21":"124-145 167-204","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"209 228 231"}
  }
 }

@@ -37,7 +37,8 @@
   {"what": "small boulder", "x": 2, "y": 27}
  ],
  "exits": [
-  {"side": "left", "from": 16, "to": 21}
+  {"side": "left", "from": 16, "to": 21},
+  {"side": "down", "from": 14, "to": 16}
  ],
  "people": [
   {"x": 18, "y": 14, "who": "TUBER_F", "faces": "down"},

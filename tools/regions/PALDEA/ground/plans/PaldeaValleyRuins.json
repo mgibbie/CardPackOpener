@@ -52,17 +52,23 @@
   {"what": "rock in the sea", "x": 24, "y": 28},
   {"what": "rock in the sea", "x": 35, "y": 28},
   {"what": "rock in the sea", "x": 45, "y": 28},
-  {"what": "small boulder", "x": 0, "y": 10},
-  {"what": "small boulder", "x": 0, "y": 19},
-  {"what": "small boulder", "x": 49, "y": 8},
-  {"what": "small boulder", "x": 49, "y": 9},
-  {"what": "small boulder", "x": 49, "y": 14},
+  {"what": "rock in the sea", "x": 37, "y": 29},
+  {"what": "rock in the sea", "x": 37, "y": 28},
+  {"what": "rock in the sea", "x": 41, "y": 29},
+  {"what": "rock in the sea", "x": 41, "y": 28},
+  {"what": "rock in the sea", "x": 49, "y": 21},
+  {"what": "bush", "x": 0, "y": 10},
+  {"what": "bush", "x": 0, "y": 19},
+  {"what": "bush", "x": 49, "y": 8},
+  {"what": "bush", "x": 49, "y": 9},
+  {"what": "bush", "x": 49, "y": 14},
   {"what": "small boulder", "x": 49, "y": 15},
-  {"what": "small boulder", "x": 4, "y": 29}
+  {"what": "bush", "x": 4, "y": 29}
  ],
  "exits": [
   {"side": "left", "from": 11, "to": 16},
-  {"side": "up", "from": 22, "to": 27}
+  {"side": "up", "from": 22, "to": 27},
+  {"side": "down", "from": 38, "to": 40}
  ],
  "people": [
   {"x": 24, "y": 9, "who": "HIKER", "faces": "left"},
@@ -81,7 +87,7 @@
   {"x": 21, "y": 11, "name": "ruins-sign"}
  ],
  "marks": {"court": [35, 10], "pillar": [44, 10]},
- "areas": {"choke-klawf-shrine": [35, 6, 35, 6], "choke-dondozo-mouth": [49, 20, 49, 22]},
+ "areas": {"choke-klawf-shrine": [35, 6, 35, 6], "choke-dondozo-mouth": [38, 29, 40, 29]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTT.ddd..TTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTT.ddd..TTTTTTTTTTTTTTTTTTTTTT",

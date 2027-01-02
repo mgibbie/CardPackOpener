@@ -47,7 +47,7 @@ wait('area-five', 'ValleyLakes', 'South Province, Area Five', 'klawf', 'right', 
 neck('klawf', 'ValleyLakes', 'area-five', 'red rocks on the stone bridge', more='lakes', width=2)
 wait('area-three-south', 'ValleyLakes', 'South Province, Area Three', 'giacomo', 'up', 45, 3, EARTH, 'the gap in the N cliff; a cart of SEGIN SQUAD stands in it')
 neck('giacomo', 'ValleyLakes', 'area-three-south', 'a loudspeaker cart chained across the road', more='south', width=3)
-wait('sea-ruins', 'ValleyRuins', 'South Paldean Sea', 'dondozo', 'right', 20, 3, WATER, 'the river mouth, between two reefs')
+wait('sea-ruins', 'ValleyRuins', 'South Paldean Sea', 'dondozo', 'down', 38, 3, WATER, 'the river mouth, between two reefs')
 neck('dondozo', 'ValleyRuins', 'sea-ruins', 'the tide race turns every swimmer back', more='mouth', width=3)
 
 batch('S4', 'the valley and LOS PLATOS', 'Valley', 'LosPlatos')

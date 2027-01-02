@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-197 maps, 86 under the sky and 111 inside, on 135 plans; 73 necks for 27 chokes. Sizes in tiles, a screen is 15 x 10.
+213 maps, 102 under the sky and 111 inside, on 151 plans; 73 necks for 27 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -308,7 +308,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| CaboPoco | 44 x 40 | NEMONA's villa with its pool and a court for battles above the sea, and one lane of white cobbles that leads to her gate; a green ledge on a pale cliff, one lane from its SW to its NE; a beach along the whole foot, a canyon of sand up its W side | N PocoPath, N InletBeach, door CaboPoco_YourHouse_1F, door CaboPoco_FishersHouse, door CaboPoco_NemonasHouse, ship to KANTO | start | 1 `nemona1` to PocoPath; 2 `grotto` to InletBeach; 23 `dondozo` to sea-capo |
+| CaboPoco | 44 x 40 | NEMONA's villa with its pool and a court for battles above the sea, and one lane of white cobbles that leads to her gate; a green ledge on a pale cliff, one lane from its SW to its NE; a beach along the whole foot, a canyon of sand up its W side | N PocoPath, N InletBeach, W SouthSeaPalms, door CaboPoco_YourHouse_1F, door CaboPoco_FishersHouse, door CaboPoco_NemonasHouse, ship to KANTO | start | 1 `nemona1` to PocoPath; 2 `grotto` to InletBeach; 23 `dondozo` to SouthSeaPalms |
 | InletBeach | 32 x 30 | a black mouth in the cliff with the sea running into it; a cove between two heads, its beach drawn up to the cave like a tongue | S CaboPoco, E PocoPath, door InletGrotto | 1 | - |
 | PocoPath | 30 x 30 | the white rail along the edge, and the lighthouse far up the road; a lane in two lazy bends on a headland, the sea cliff to its E, a slope of broom to its W | S CaboPoco, W InletBeach, N LighthouseHill | 1 | 2 `grotto` to LighthouseHill |
 | LighthouseHill | 36 x 36 | a white lighthouse with two dishes, alone on the highest ledge; three low terraces that climb to the NE, the lane round their foot | S PocoPath, N Valley, door LighthouseLab, door InletGrotto | 2 | 25 `nemona6` to lighthouse-door; 3 `arven1` to Valley |
@@ -322,7 +322,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | LosPlatos | 30 x 30 | a bow of cobbles round a duck pond, and a red CENTER under the plane trees; one street bent like a bow, a pond in its bend | S Valley, N StairRoad, door LosPlatos_GrandmothersHouse, door LosPlatos_BakersHouse, door LosPlatos_PottersHouse, door LosPlatos_FarmersHouse, door LosPlatos_Cafe, door LosPlatos_StudyHouse | 3 | - |
 | StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos, N Mesagoza, W AreaTwoSouth | 3 | 4 `nemona2` to Mesagoza; 5 `treasure` to AreaTwoSouth |
 | ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins, N StonyCliffs, E FiveCanyon | 3 | 9 `klawf` to FiveCanyon; 8 `giacomo` to StonyCliffs |
-| ValleyRuins | 50 x 30 | a square of old columns before a shut door in the cliff; a tongue of meadow between a river mouth and a beach, the ruin on its back | W Valley, N ValleyLakes, door ValleyRuins_GrasswitherShrine | 3 | 9 `klawf` to grasswither-shrine-door; 23 `dondozo` to sea-ruins |
+| ValleyRuins | 50 x 30 | a square of old columns before a shut door in the cliff; a tongue of meadow between a river mouth and a beach, the ruin on its back | W Valley, N ValleyLakes, S SouthSeaMouth, door ValleyRuins_GrasswitherShrine | 3 | 9 `klawf` to grasswither-shrine-door; 23 `dondozo` to SouthSeaMouth |
 | ValleyRuins_GrasswitherShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door ValleyRuins | 9 | - |
 | LosPlatos_GrandmothersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
 | LosPlatos_BakersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
@@ -335,19 +335,19 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | AreaTwoOrchard | 60 x 46 | the Grand Olive Orchard: terrace over terrace of old silver trees; three terraces that step down to a river bent round their foot | E AreaTwoSouth, N Cortondo, W WestMills | 5 | 6 `katy` to WestMills |
 | AreaTwoSouth_PressHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door AreaTwoSouth | 5 | - |
 | AreaFourLakes | 60 x 56 | lakes on three steps, and white water falling from each to the next; a high bank with two falls in its face, lakes E and W of one road that comes down a flight of steps | E Valley, N AreaTwoSouth, S AreaFourBeach | 6 | - |
-| AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes, W SixTower, door AlfornadaCavern | 6 | 23 `dondozo` to sea-four; 17 `quaking` to cavern-mouth; 23 dondozo to SixTower |
+| AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes, W SixTower, S SouthSeaReef, door AlfornadaCavern | 6 | 23 `dondozo` to SouthSeaReef; 17 `quaking` to cavern-mouth; 23 dondozo to SixTower |
 | AreaThree | 60 x 40 | the red wall of the crater along the whole N side, and under it a red CENTER; a stony meadow under the crater wall, a road that climbs NE and then runs straight E | W Mesagoza, S StonyCliffs, E Artazon | 8 | 9 `klawf` to Artazon |
 | StonyCliffs | 60 x 60 | red cliffs full of holes, shaped like a C, and a ring of bare ground in its arms; three ledges in the shape of a C that opens W, a bare ring in the middle with a cave mouth over it | S ValleyLakes, N AreaThree, E StonyPlateau, S FiveCanyon | 8 | 9 `klawf` to FiveCanyon |
 | StonyPlateau | 40 x 40 | high bare ground with one ruin, and nothing S of it but air; a bare shelf, a ring of columns, a drop on every side | W StonyCliffs | 8 | - |
 | FiveCanyon | 60 x 50 | a river between two red blocks, and a lake with one green island where it gets out; two red blocks N with a river between them, a bridge, a lake SE | W ValleyLakes, N StonyCliffs, E SpiralMountain, S FiveSwamp | 9 | - |
 | FiveSwamp | 50 x 50 | plank walks over water like cold tea, and trees that gave up; five dark pools tied together with plank walks, one dry rim E | N FiveCanyon, E SecludedBeach | 9 | - |
 | SpiralMountain | 50 x 50 | a hill like a snail's house: the path goes round it three times; three shelves on one another, each flight of steps on the other side | W FiveCanyon | 9 | - |
-| SecludedBeach | 30 x 28 | white sand that no road sign admits to; a pocket of sand between two cliffs | W FiveSwamp | 9 | 23 `dondozo` to sea-five |
+| SecludedBeach | 30 x 28 | white sand that no road sign admits to; a pocket of sand between two cliffs | W FiveSwamp, S EastSeaSand | 9 | 23 `dondozo` to EastSeaSand |
 | AlfornadaCavern | 50 x 50 | green pools in the dark, and crystals that shine with nobody to see it; four halls in a ring, a pool in three of them, a shelf NW | door AlfornadaCavernPit, door AreaFourBeach | 17 | - |
 | AlfornadaCavernPit | 50 x 40 | a pool as wide as a town square, and one road that goes round it; a ring of floor round a pool, shelves W and E | door AlfornadaCavernTop, door AlfornadaCavern, door WestRoad | 17 | - |
 | AlfornadaCavernTop | 40 x 30 | a gallery where the walls are lit by their own crystals; one gallery that turns three times and ends in daylight | door SixTower, door AlfornadaCavernPit | 17 | - |
 | SixTower | 50 x 50 | a white tower that leans out of a lake, water running from its windows; a high bank N with a broad fall, a lake under it, purple heath S | E AreaFourBeach, W Alfornada, door AlfornadaCavernTop | 17 | - |
-| SixCoast | 50 x 40 | purple heather to the very edge, and the sea a long way down; a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S | E Alfornada, N WestCoast | 17 | 23 `dondozo` to sea-six |
+| SixCoast | 50 x 40 | purple heather to the very edge, and the sea a long way down; a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S | E Alfornada, N WestCoast, W WestSeaIslets | 17 | 23 `dondozo` to WestSeaIslets |
 
 ### MESAGOZA
 
@@ -454,13 +454,13 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | SeginCamp | 50 x 40 | a black fort in the gold grass, violet light, and music one feels in the ground; a square of spikes with one gate S; the road goes round its W side | S WestMills, N WestCanyon | 7 | - |
 | WestCanyon | 50 x 40 | a canyon bent like a horseshoe with a fall at its back; one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it | S SeginCamp, N Cascarrafa, N AsadoEast | 7 | 15 `kofu` to Cascarrafa; 16 `larry` to AsadoEast |
 | WestRoad | 60 x 22 | the end of the road: a fence, a cliff, and nothing but air beyond; a long shelf under a low cliff with one cave mouth, the road from its NW to its E end | N WestMills, W WestCoast, door AlfornadaCavernPit | 6 | 17 `quaking` to cavern-north |
-| WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to sea-west; 23 dondozo to SixCoast |
+| WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, W WestSeaSand, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to WestSeaSand; 23 dondozo to SixCoast |
 | WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
 | MoorSouth | 70 x 44 | a grey moor with walls that nobody mends, and wind; a cross of roads between dry walls, a mere SW, a low hill NE | S Cascarrafa, N RiverMoor, E Terraces, W Cliffs | 14 | - |
 | RiverMoor | 60 x 50 | a broad river that turns under ruins, mist on the far bank; a river along the N, ruins W, one road S to E | S MoorSouth, E Medali, W CasseroyaShore | 14 | 15 `kofu` to Medali; 22 `eri` to CasseroyaShore |
 | Terraces | 50 x 50 | a smooth white tower with a shut steel door, all alone on the moor; three steps of rock down from the NE, the tower on a flat place S | E DalizapaWest, W MoorSouth | 14 | - |
 | Cliffs | 60 x 50 | wind that never stops, and a ringed hill with a hole in it; a ringed hill E of the middle with a mouth in its S face, the road round its foot | E MoorSouth, W RoundBay, S AsadoEast, N CasseroyaShore, door ColonnadeHollow | 14 | 16 `larry` to AsadoEast; 22 `eri` to CasseroyaShore |
-| RoundBay | 40 x 50 | a bay as round as a plate, a fall at its back; a round bay in the NW with sand round it, a shelf with a fall E of it, the road S | E Cliffs, W PortoMarinada | 14 | 23 `dondozo` to sea-bay |
+| RoundBay | 40 x 50 | a bay as round as a plate, a fall at its back; a round bay in the NW with sand round it, a shelf with a fall E of it, the road S | E Cliffs, W PortoMarinada, W WestSeaBay | 14 | 23 `dondozo` to WestSeaBay |
 | ColonnadeHollow | 40 x 40 | pillars of rock that hold up nothing but the sky; a round hall with a ring of pillars, sun in the middle, a pool behind | door Cliffs | 14 | - |
 
 ### EAST PROVINCE
@@ -470,12 +470,12 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | EastSlopes | 60 x 50 | a great green slope, a tower on its brow, and the sea behind it; a cross of roads on a slope, one broad hill NE, a small one SW, a pond SE | S Artazon, W EastGully, E EastBeach, N EastShelf | 10 | 11 `mela` to EastShelf |
-| EastBeach | 40 x 50 | a beach so long that one cannot see who stands at its other end; grass W, sand in a long bow, the sea E; a low cliff over the N end | W EastSlopes | 10 | 23 `dondozo` to sea-beach |
+| EastBeach | 40 x 50 | a beach so long that one cannot see who stands at its other end; grass W, sand in a long bow, the sea E; a low cliff over the N end | W EastSlopes, E EastSeaBeach | 10 | 23 `dondozo` to EastSeaBeach |
 | EastGully | 50 x 40 | a red fort at the bottom of a gully, fire in every barrel; a gully under a cliff, a square of spikes in it, the road round its E side | E EastSlopes | 10 | - |
 | EastShelf | 70 x 50 | two green shelves with a river between them, and one bridge; a river from W to E between two slices of land, a mesa and a ruin N, the road and the CENTER S | S EastSlopes, E Levincia, N Quarry | 11 | 12 `iono` to Quarry |
 | Quarry | 60 x 60 | a bite taken out of a mountain, tan steps with scaffolds on them; a horseshoe of two rock steps open to the S, a river along the S edge | S EastShelf, E SkylineCoast, N SpiralMountain2, W Zapapico, W TagtreeThicket, door QuarryMine | 12 | 13 `orthworm` to TagtreeThicket |
 | SpiralMountain2 | 60 x 50 | a hill like a snail's shell, and a wind that wants your hat; three rock rings one on the other, each with its steps on another side, a river N | S Quarry | 12 | - |
-| SkylineCoast | 50 x 50 | the green cape, and from its edge a million lights of LEVINCIA; a green cape, high ground N, the sea along the E | S Levincia, W Quarry, N CraterLake | 12 | 21 `ortega` to CraterLake; 23 `dondozo` to sea-cape |
+| SkylineCoast | 50 x 50 | the green cape, and from its edge a million lights of LEVINCIA; a green cape, high ground N, the sea along the E | S Levincia, W Quarry, N CraterLake, E EastSeaCape | 12 | 21 `ortega` to CraterLake; 23 `dondozo` to EastSeaCape |
 | QuarryMine | 50 x 50 | holes as wide as a house, and something of steel that goes from one to the next; three halls one over the other, props between them, a shelf NE | door Quarry | 12 | - |
 
 ### LEVINCIA
@@ -484,7 +484,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Levincia | 60 x 70 | a pier bent like a bow with five blue halls on it, and lightning on a wall of glass; two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side | W EastShelf, N SkylineCoast, door Levincia_Gym, door Levincia_Supermarket, door Levincia_Deli, door Levincia_Boutique, door Levincia_NorthTower, door Levincia_StreamTower, door Levincia_BoltTower, door Levincia_SouthTower | 11 | 12 `iono` to SkylineCoast; 23 `dondozo` to sea-pier |
+| Levincia | 60 x 70 | a pier bent like a bow with five blue halls on it, and lightning on a wall of glass; two quarters with a broad canal between, a round island in the middle of its bridge, a pier along the E side | W EastShelf, N SkylineCoast, E EastSeaPier, door Levincia_Gym, door Levincia_Supermarket, door Levincia_Deli, door Levincia_Boutique, door Levincia_NorthTower, door Levincia_StreamTower, door Levincia_BoltTower, door Levincia_SouthTower | 11 | 12 `iono` to SkylineCoast; 23 `dondozo` to EastSeaPier |
 | Levincia_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Levincia_Studio, door Levincia | 11 | - |
 | Levincia_Studio | 24 x 20 | a white floor between two neon signs, and somewhere a camera that is running; a deck over the water in a rail, a court of paving, the way in S | door Levincia_Gym | 11 | - |
 | Levincia_Supermarket | 13 x 10 | boxes to the ceiling, and everything in them cheaper than yesterday | door Levincia | 11 | - |
@@ -572,7 +572,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| PortoMarinada | 40 x 40 | gulls, ropes, and a voice from the hall that counts up and up; a hall in the middle, a quay W of it with boats, a basin S, the lighthouse N | E RoundBay, S AsadoWest, door PortoMarinada_Auction, door PortoMarinada_Deli, door PortoMarinada_Supply, door PortoMarinada_QuayFlat, door PortoMarinada_FishersHouse | 14 | 16 `larry` to AsadoWest; 23 `dondozo` to sea-port |
+| PortoMarinada | 40 x 40 | gulls, ropes, and a voice from the hall that counts up and up; a hall in the middle, a quay W of it with boats, a basin S, the lighthouse N | E RoundBay, S AsadoWest, W WestSeaPort, door PortoMarinada_Auction, door PortoMarinada_Deli, door PortoMarinada_Supply, door PortoMarinada_QuayFlat, door PortoMarinada_FishersHouse | 14 | 16 `larry` to AsadoWest; 23 `dondozo` to WestSeaPort |
 | PortoMarinada_Auction | 24 x 20 | a stone floor wet from ice, a desk, a hammer, and hands in the air; a stone floor with stalls on both sides and the block N, the way in S | door PortoMarinada | 14 | - |
 | PortoMarinada_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door PortoMarinada | 14 | - |
 | PortoMarinada_Supply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door PortoMarinada | 14 | - |
@@ -587,7 +587,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 |---|---|---|---|---|---|
 | CasseroyaShore | 70 x 44 | a shore road with nothing but blue on one side; the lake along the N, one road from the bridge S to the moor E, the watch tower on a spit | S Cliffs, E RiverMoor, N CasseroyaIslands, N CasseroyaFalls | 22 | - |
 | CasseroyaIslands | 60 x 50 | a rock like an egg-timer on an island of its own, and something large that shouts; a great island with a hill in the middle, six small ones round it, the egg-timer NE | S CasseroyaShore, E CasseroyaFalls, W CasseroyaHeadlands | 22 | - |
-| CasseroyaHeadlands | 40 x 74 | two green heads in the water, and the open sea behind them; two large islands N and S with a strait between them that leads to the sea | E CasseroyaIslands, N Socarrat | 22 | 23 `dondozo` to sea-lake |
+| CasseroyaHeadlands | 40 x 74 | two green heads in the water, and the open sea behind them; two large islands N and S with a strait between them that leads to the sea | E CasseroyaIslands, N Socarrat, W WestSeaStrait | 22 | 23 `dondozo` to WestSeaStrait |
 | CasseroyaFalls | 70 x 50 | spray in the face from a wall of white water; three falls side by side from a high ledge NE, a pool that runs W into the lake, a path round it | S CasseroyaShore, W CasseroyaIslands, N Socarrat, E GlaseadoWest | 22 | 22 `eri` to GlaseadoWest |
 
 ### SOCARRAT TRAIL
@@ -611,7 +611,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | GlaseadoSouth | 110 x 40 | a blue hall alone on a white field, and flags that snap in the wind; a long open field, the hall and the piste in the middle, ruins E, the road along the S | S TagtreeThicket, W GlaseadoWest, W Montenevera, S SnowStair, N GlaseadoPeak, N GlaseadoEast, door GlaseadoSouth_Gym | 19 | 19 `ryme` to GlaseadoPeak; 20 `grusha` to GlaseadoEast |
 | GlaseadoPeak | 50 x 60 | the highest place in PALDEA, and nobody there; three hills on one another, the stair on another side each time, the road round the foot | W Montenevera, S GlaseadoSouth, E GlaseadoEast, N GlaseadoShore | 19 | 20 `grusha` to GlaseadoEast; 20 `grusha` to GlaseadoShore |
 | GlaseadoEast | 50 x 60 | a black stream that never freezes; a stream from N to S with two bridges, shelves E and W of it | S GlaseadoSouth, W GlaseadoPeak, N GlaseadoShore, E NorthLedge | 20 | 21 `ortega` to NorthLedge |
-| GlaseadoShore | 100 x 40 | grey sand, grey sea, and a wind that comes straight from the ice; a long beach under one long low cliff with a cave mouth | S GlaseadoPeak, S GlaseadoEast, W BloomBay, door IceCave | 20 | 20 `grusha` to ice-cave; 23 `dondozo` to sea-north |
+| GlaseadoShore | 100 x 40 | grey sand, grey sea, and a wind that comes straight from the ice; a long beach under one long low cliff with a cave mouth | S GlaseadoPeak, S GlaseadoEast, W BloomBay, N NorthSeaFloes, door IceCave | 20 | 20 `grusha` to ice-cave; 23 `dondozo` to NorthSeaFloes |
 | IceCave | 40 x 40 | light that comes through the walls; a bent hall with two sheets of ice to slide over, a pool, the way out N | door GlaseadoWest, door GlaseadoShore | 18 | - |
 | GlaseadoSouth_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door GlaseadoSouth_Piste, door GlaseadoSouth | 19 | - |
 | GlaseadoSouth_Piste | 24 x 36 | ice underfoot and a flag at every turn; a long run of ice sheets with gates, a floor at its N end | door GlaseadoSouth_Gym | 19 | - |
@@ -636,15 +636,59 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| BloomBay | 60 x 60 | a green bay with cherries in flower, and snow on three sides of it; a half round bay N with a light on its tip, a stream with a bridge, a cliff with falls SW, the road from S to E | S GlaseadoIceLake, E GlaseadoShore, W RuchbahCamp | 20 | 23 `dondozo` to sea-bay-north |
+| BloomBay | 60 x 60 | a green bay with cherries in flower, and snow on three sides of it; a half round bay N with a light on its tip, a stream with a bridge, a cliff with falls SW, the road from S to E | S GlaseadoIceLake, E GlaseadoShore, W RuchbahCamp, N NorthSeaWest | 20 | 23 `dondozo` to NorthSeaWest |
 | RuchbahCamp | 50 x 40 | pink tents round a little lake; a wall of spikes with its gate E, tents in a ring round a lake | E BloomBay | 20 | - |
-| NorthLedge | 40 x 60 | a green shelf between a grey beach and the feet of the snow; a beach N, a cliff W, the road from W to E and down the S | W GlaseadoEast, E NorthLakes, S TowerHill | 21 | 23 `dondozo` to sea-ledge |
+| NorthLedge | 40 x 60 | a green shelf between a grey beach and the feet of the snow; a beach N, a cliff W, the road from W to E and down the S | W GlaseadoEast, E NorthLakes, S TowerHill, N NorthSeaEast | 21 | 23 `dondozo` to NorthSeaEast |
 | TowerHill | 40 x 60 | a tower on a hill, from which one sees four lands; a hill of two shelves W with the tower on it, the road round its E side | S TagtreeThicket, N NorthLedge, E BambooGrove | 21 | - |
 | NorthLakes | 60 x 50 | a lake full of islets, each with one birch; a lake of islets NE, ruins SW, the road W to S | W NorthLedge, S BambooGrove | 21 | - |
 | BambooGrove | 60 x 50 | light that falls in stripes through golden bamboo; lanes between stands of bamboo, a long cliff S with two falls and a sealed door over a violet pool | W TowerHill, N NorthLakes, E CaphCamp, E CraterLake, door BambooGrove_FirescourgeShrine | 21 | - |
 | CraterLake | 50 x 60 | three needles of rock in a violet lake; the lake in the middle with three spires, a hill NE, the road round the W side | S SkylineCoast, W BambooGrove | 21 | - |
 | CaphCamp | 50 x 40 | dust, drums and red light on the last cape; a wall of spikes with its gate W, a ring of trodden earth, the stage E | W BambooGrove | 21 | - |
 | BambooGrove_FirescourgeShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door BambooGrove | 21 | - |
+
+### SOUTH PALDEAN SEA
+
+4 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| SouthSeaReef | 60 x 50 | the beach seen from the water; a palm island W, two sands, a reef along the N | N AreaFourBeach, S SouthSeaPalms | 23 | - |
+| SouthSeaPalms | 60 x 44 | three sands with palms, one behind the other; three small islands in a bow | E CaboPoco, N SouthSeaReef | 23 | - |
+| SouthSeaMouth | 54 x 66 | the light over one's head; the river mouth N, a long hill island S | N ValleyRuins, S SouthSeaPoint | 23 | - |
+| SouthSeaPoint | 60 x 44 | an island like a hook; one island with a tail of sand | N SouthSeaMouth | 23 | - |
+
+### WEST PALDEAN SEA
+
+5 maps, 5 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| WestSeaStrait | 60 x 60 | two stacks like a gate; a pine island W, two stacks E | E CasseroyaHeadlands, S WestSeaBay | 23 | - |
+| WestSeaBay | 60 x 30 | an island that is only stacks; one sand with three stacks | E RoundBay, N WestSeaStrait, S WestSeaPort | 23 | - |
+| WestSeaPort | 60 x 40 | the lane of the boats; a scrap of green W, a sand SE | E PortoMarinada, N WestSeaBay | 23 | - |
+| WestSeaSand | 60 x 32 | a sandbar as long as a street; a sandbar N to S | E WestCoast, S WestSeaIslets | 23 | - |
+| WestSeaIslets | 60 x 44 | the biggest island of the W; one big island with a hill | E SixCoast, N WestSeaSand | 23 | - |
+
+### EAST PALDEAN SEA
+
+4 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| EastSeaCape | 60 x 50 | two islands that a beach joins; two green islands, sand between | W SkylineCoast, S EastSeaPier | 23 | - |
+| EastSeaPier | 50 x 70 | columns on a sand where nobody built; a palm island N, a sunken court S | W Levincia, N EastSeaCape, S EastSeaBeach | 23 | - |
+| EastSeaBeach | 60 x 50 | a hill with three trees; one big island with a hill and three trees, a sand SW | W EastBeach, N EastSeaPier | 23 | - |
+| EastSeaSand | 60 x 44 | one tree, far out; a small island E, a sand W | N SecludedBeach | 23 | - |
+
+### NORTH PALDEAN SEA
+
+3 maps, 3 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| NorthSeaWest | 60 x 40 | a block of ice as long as a ship; a fir island in the middle, a sand NE | S BloomBay, E NorthSeaFloes | 23 | - |
+| NorthSeaFloes | 100 x 40 | ice that ran aground and stayed; two bare islands, two sands | S GlaseadoShore, W NorthSeaWest, E NorthSeaEast | 23 | - |
+| NorthSeaEast | 80 x 40 | the last rock before nothing; two islands, the E one bare | S NorthLedge, W NorthSeaFloes | 23 | - |
 
 ### Choices that are the owner's
 

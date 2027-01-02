@@ -35,8 +35,6 @@ wait('slope-trail', 'Socarrat', SLOPE, 'eri', 'right', 15, 3, EARTH, 'into the s
 neck('eri', 'Socarrat', 'slope-trail', 'a drift on the trail, and CAPH SQUAD\'s ropes across it', more='trail', width=3)
 wait('sea-lake', 'CasseroyaHeadlands', 'West Paldean Sea', 'dondozo', 'left', 35, 3, WATER, 'the strait between the heads')
 neck('dondozo', 'CasseroyaHeadlands', 'sea-lake', 'the race in the strait turns every swimmer back', more='strait', width=3)
-later('Socarrat', 'West Paldean Sea', 'dondozo', 'its shores are cliffs: by the strait of the headlands')
-later('Socarrat', 'North Paldean Sea', 'dondozo', 'its shores are cliffs: by the N shore of GLASEADO')
 later('CasseroyaFalls', 'North Province, Area Three', 'eri', 'over the ice lake above the falls')
 
 shared('Socarrat', S, 'GroundblightShrine', 'TREASURE_SHRINE')

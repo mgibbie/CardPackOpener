@@ -39,7 +39,6 @@ wait('sea-bay', 'RoundBay', 'West Paldean Sea', 'dondozo', 'left', 4, 3, WATER, 
 neck('dondozo', 'RoundBay', 'sea-bay', 'the swell in the mouth of the bay turns every swimmer back', more='bay', width=3)
 wait('sea-port', 'PortoMarinada', 'West Paldean Sea', 'dondozo', 'left', 22, 3, WATER, 'out of the port, past the red buoy')
 neck('dondozo', 'PortoMarinada', 'sea-port', 'a chain of floats across the mouth of the port: no swimmers', more='harbour', width=3)
-later('AsadoWest', 'West Paldean Sea', 'dondozo', 'its sea side is a cliff: by PORTO MARINADA')
 
 own('PortoMarinada', P, 'Auction', 'roof', 24, 20, 'Marinada', 'a stone floor wet from ice, a desk, a hammer, and hands in the air', name='PortoMarinada_Auction', da='auction-door')
 MAPS[full('PortoMarinada_Auction')]['shape'] = 'a stone floor with stalls on both sides and the block N, the way in S'

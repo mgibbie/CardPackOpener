@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_ROUND_BAY","spots":{"center":[22,28],"sand":[16,17],"port-sign":[11,27],"bay-sign":[13,22],"cliff-sign":[33,30]},"doors":{},"areas":{"choke-dondozo-bay":[0,4,0,6]},"edges":{"east":{"from":30,"to":35},"west":{"from":27,"to":32}}}
+{"layout":"LAYOUT_PALDEA_ROUND_BAY","spots":{"center":[22,28],"sand":[16,17],"port-sign":[11,27],"bay-sign":[13,22],"cliff-sign":[33,30]},"doors":{},"areas":{"choke-dondozo-bay":[0,4,0,6]},"edges":{"east":{"from":30,"to":35},"west":{"from":27,"to":32},"west-2":{"from":4,"to":6}}}

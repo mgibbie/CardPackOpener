@@ -41,7 +41,8 @@
  ],
  "exits": [
   {"side": "right", "from": 9, "to": 14},
-  {"side": "down", "from": 47, "to": 51}
+  {"side": "down", "from": 47, "to": 51},
+  {"side": "left", "from": 24, "to": 26}
  ],
  "people": [
   {"x": 18, "y": 14, "who": "FISHERMAN", "faces": "down"},

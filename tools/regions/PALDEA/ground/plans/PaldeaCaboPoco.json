@@ -55,22 +55,23 @@
   {"what": "rock in the sea", "x": 24, "y": 37},
   {"what": "rock in the sea", "x": 12, "y": 38},
   {"what": "rock in the sea", "x": 27, "y": 36},
-  {"what": "small boulder", "x": 0, "y": 8},
-  {"what": "small boulder", "x": 0, "y": 17},
+  {"what": "bush", "x": 0, "y": 8},
+  {"what": "bush", "x": 0, "y": 17},
   {"what": "small boulder", "x": 0, "y": 30},
   {"what": "small boulder", "x": 7, "y": 0},
-  {"what": "small boulder", "x": 8, "y": 0},
-  {"what": "small boulder", "x": 31, "y": 0},
-  {"what": "small boulder", "x": 32, "y": 0},
-  {"what": "small boulder", "x": 36, "y": 0},
-  {"what": "small boulder", "x": 37, "y": 0},
-  {"what": "small boulder", "x": 40, "y": 0},
+  {"what": "bush", "x": 8, "y": 0},
+  {"what": "bush", "x": 31, "y": 0},
+  {"what": "bush", "x": 32, "y": 0},
+  {"what": "bush", "x": 36, "y": 0},
+  {"what": "bush", "x": 37, "y": 0},
+  {"what": "bush", "x": 40, "y": 0},
   {"what": "small boulder", "x": 41, "y": 0},
   {"what": "small boulder", "x": 42, "y": 0}
  ],
  "exits": [
   {"side": "up", "from": 33, "to": 35},
-  {"side": "up", "from": 4, "to": 6}
+  {"side": "up", "from": 4, "to": 6},
+  {"side": "left", "from": 35, "to": 37}
  ],
  "people": [
   {"x": 36, "y": 3, "who": "LASS", "faces": "down"},
