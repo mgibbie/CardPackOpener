@@ -4,6 +4,7 @@
  "kind": "wild place",
  "sheet": ["hoenn", "RanseiSkyRock"],
  "stamps": [
+  {"what": "plate that leads away", "x": 3, "y": 10, "name": "last-plate"},
   {"what": "plate that leads away", "x": 15, "y": 27, "name": "way-out"},
   {"what": "great crystals", "x": 14, "y": 11},
   {"what": "crystals", "x": 11, "y": 13},
@@ -33,7 +34,7 @@
  "hidden": [
   {"x": 14, "y": 4, "item": "LIGHT BALL"}
  ],
- "marks": {"crystal": [15, 15]},
+ "marks": {"crystal": [15, 15], "choke-tower-ideals": [3, 10]},
  "plan": [
   "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
   "OOOOOOOOOOOOOOmmmmOOOOOOOOOOOO",

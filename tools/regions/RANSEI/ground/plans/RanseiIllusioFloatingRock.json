@@ -4,6 +4,7 @@
  "kind": "wild place",
  "sheet": ["hoenn", "RanseiDreamRock"],
  "stamps": [
+  {"what": "plate that leads away", "x": 5, "y": 15, "name": "edge-plate"},
   {"what": "plate that leads away", "x": 16, "y": 29, "name": "way-out"},
   {"what": "tall statue", "x": 15, "y": 10},
   {"what": "crystals", "x": 8, "y": 3},
@@ -32,7 +33,7 @@
   {"x": 5, "y": 25, "item": "ODD INCENSE"},
   {"x": 22, "y": 6, "item": "KING'S ROCK"}
  ],
- "marks": {"statue": [15, 16]},
+ "marks": {"statue": [15, 16], "choke-tower-mystery": [5, 15]},
  "plan": [
   "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
   "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",

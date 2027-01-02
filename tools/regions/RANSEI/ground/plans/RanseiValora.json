@@ -13,6 +13,7 @@
   {"what": "castle", "x": 20, "y": 7, "name": "castle-door"},
   {"what": "lift", "x": 34, "y": 0, "name": "lift-stop"},
   {"what": "lift", "x": 21, "y": 0, "name": "gold-mine-door"},
+  {"what": "lift", "x": 26, "y": 0, "name": "deep-lift"},
   {"what": "crane", "x": 11, "y": 21},
   {"what": "red container", "x": 13, "y": 12},
   {"what": "red container", "x": 13, "y": 15},
@@ -64,9 +65,8 @@
   {"what": "bush", "x": 39, "y": 28},
   {"what": "bush", "x": 20, "y": 0},
   {"what": "bush", "x": 25, "y": 0},
-  {"what": "bush", "x": 28, "y": 0},
-  {"what": "bush", "x": 29, "y": 0},
   {"what": "bush", "x": 33, "y": 0},
+  {"what": "bush", "x": 38, "y": 0},
   {"what": "bush", "x": 5, "y": 39},
   {"what": "bush", "x": 8, "y": 39},
   {"what": "bush", "x": 12, "y": 39},
@@ -100,7 +100,8 @@
   {"side": "right", "from": 9, "to": 11},
   {"side": "right", "from": 29, "to": 33},
   {"side": "down", "from": 9, "to": 11},
-  {"side": "left", "from": 9, "to": 11}
+  {"side": "left", "from": 9, "to": 11},
+  {"side": "up", "from": 30, "to": 32}
  ],
  "items": [
   {"x": 38, "y": 24, "item": "METAL COAT"}
@@ -109,11 +110,11 @@
   {"x": 3, "y": 7, "item": "IRON BALL"},
   {"x": 37, "y": 36, "item": "NUGGET"}
  ],
- "marks": {"lodge": [21, 29], "fly-landing": [21, 29]},
+ "marks": {"choke-tower-resolve": [27, 6], "lodge": [21, 29], "fly-landing": [21, 29]},
  "areas": {"choke-valora-lift": [35, 6, 35, 6], "choke-nixtorm-lift": [30, 1, 32, 1]},
  "plan": [
-  "TTTTTTTTTTTTTTTTTTTT......TT.ddddd....TT",
-  "TTTTTTTTTTTTTTTTTTTT......TT..ddd.....TT",
+  "TTTTTTTTTTTTTTTTTTTT.........ddddd.....T",
+  "TTTTTTTTTTTTTTTTTTTT..........ddd......T",
   "TT.,,,,,,,,,TT,...............ddd.....TT",
   "TT,,.,,,,,,,TT,...............SSS.....TT",
   "TT,,,,,,,,,...................SSS.....TT",

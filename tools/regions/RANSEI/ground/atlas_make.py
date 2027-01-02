@@ -120,7 +120,7 @@ def set_of(m):
 
 # what a set may draw such a road with where it goes over a border; a face for climbing (ROCK) is X on the map that carries it
 LETTERS = {kit.EARTH: 'd', kit.HEATH: 'd', kit.GRASS: '.,og', kit.SAND: 'bd', kit.WATER: 'pw', kit.PLANKS: '=', kit.MUD: 'dbo', kit.STONE: 'kK', kit.STAIR: 'S', kit.WHITE: 'S', kit.ICE: 'S', kit.LEDGE: 'v<>;', kit.SNOW: 'd'}
-CAVE_DOORS = 'cave mouth|old door|mouth of the|temple|steps down|cleft|on the water|isle, open|inner room|ribs of a ship|funnel|with a cave|bottomless hole|slab that slid|lift|ring of gold|blows up'
+CAVE_DOORS = 'cave mouth|old door|mouth of the|temple|steps down|cleft|on the water|isle, open|inner room|ribs of a ship|funnel|with a cave|bottomless hole|slab that slid|lift|ring of gold|blows up|leads away'
 
 
 def check_maps():
@@ -293,7 +293,7 @@ def check_necks():
         kinds += [('border', x['width']) for x in WAIT.values() if to == x['key'] and x['a'] == n['map'] and not x['by']]
         if n['id'] not in N:
             bad.append('the neck %s belongs to no step' % n['id'])
-        elif not STORY['steps'][N[n['id']] - 1].get('choke'):
+        elif not STORY['steps'][N[n['id']] - 1].get('choke') and n['id'] != RIDES['legend']:             # the doors of legend open when the tower is done
             bad.append('the step %s shuts no road in the story, but %s has a neck of it' % (n['id'], n['map']))
         if len(kinds) != 1:
             bad.append('the neck %s of %s stands at nothing (or at two ways): %s' % (n['spot'], n['map'], to))

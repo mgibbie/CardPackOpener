@@ -2,7 +2,7 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-418 maps, 190 under the sky and 228 inside, on 370 plans; 153 joins, 289 doors, 56 necks for 18 chokes, 154 sets.
+442 maps, 203 under the sky and 239 inside, on 394 plans; 153 joins, 313 doors, 64 necks for 19 chokes, 165 sets.
 
 ## Chokes
 
@@ -23,13 +23,14 @@ Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and p
 - 15 `valora`: MirageShoreWest `choke-valora-strait` (3 wide, border): a chain of patrol boats across the gap in the reef; CloudfootRoadNorth `choke-valora-bridge` (3 wide, border): the iron bridge over the dry gorge is drawn up; OldDocksWarehouse `choke-valora` (3 wide, border): a drawbridge, raised, and its crane locked; Valora `choke-valora-lift` (1 wide, door): the lift stands still until the lord gives the word
 - 16 `nixtorm`: Valora `choke-nixtorm-lift` (3 wide, border): the lift goes no higher than its half-way stop; Spectra `choke-nixtorm-graves` (3 wide, border): the graveyard gate, shut with a seal of ice; Spectra `choke-nixtorm-torii` (3 wide, border): a shrine gate hung with seals; Nixtorm `choke-nixtorm-fountain` (1 wide, door): a fountain that is ice from top to bottom; Nixtorm `choke-nixtorm` (3 wide, border): a wall of ice across the E gate; Nixtorm `choke-nixtorm-tunnel` (3 wide, border): the tunnel behind the keep, shut by ice
 - 17 `oichi`: SnowlineRoadEast `choke-oichi` (3 wide, border): the gatehouse with three locks, and soldiers who open to one voice only
-- 18 `dragnor`: GildedGradeEast `choke-dragnor-west` (3 wide, border): the W gatehouse, walled up from within; Dragnor `choke-dragnor-east` (3 wide, border): the E gatehouse, walled up from within; Dragnor `choke-dragnor-ring` (1 wide, door): the ring hangs high round the tower until its lord is beaten
+- 18 `dragnor`: GildedGradeEast `choke-dragnor-west` (3 wide, border): the W gatehouse, walled up from within; Dragnor `choke-dragnor-east` (3 wide, border): the E gatehouse, walled up from within; Dragnor `choke-dragnor-ring` (1 wide, door): the ring hangs high round the tower until its lord is beaten; DragnorCastle_Roof `choke-dragnor-beam` (1 wide, door): bare air, until seventeen beams meet at the mast and a ring comes down
+- 19 `tower`: AuroraRavine_FallCave `choke-tower-ruins` (1 wide, door): the old stone door behind the fall, without a handle; IgnisCave_B1F `choke-tower-truth` (1 wide, door): the door of bronze, hot to the hand; ViolightFloatingRock `choke-tower-ideals` (1 wide, door): a plate on the last slab, without a light in it; IllusioFloatingRock `choke-tower-mystery` (1 wide, door): a plate at the edge, dark as a shut eye; Terrera `choke-tower-ancient` (1 wide, door): the lowest step of the open pit, which still holds; Valora `choke-tower-resolve` (1 wide, door): a lift that goes no lower than the street; NixtormSnowyMountain_Shelf `choke-tower-peak` (1 wide, door): the cleft in the N wall, full of ice
 
 ## The sets
 
 All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sheets/ransei_*.json. `python -B tools/mapkit letters` and `stamps` show what each has.
 
-- `RanseiAurora`: AURORA: the white castle with its wall and gates, houses under slate and straw, rice in water, rows of crops, pines. On it: Aurora, AuroraCastle_Court.
+- `RanseiAurora`: AURORA: the white castle with its wall and gates, houses under slate and straw, rice in water, rows of crops, pines. On it: Aurora, AuroraCastle_Court, InfiniteTower_7F.
 - `RanseiAuroraFarm`: the farms of AURORA: a red barn, rows of crops, rice in water, log fences, hay. On it: AuroraFarm.
 - `RanseiAuroraRavine`: the ravine of AURORA: steps of warm rock, falls, red flowers, flat stones over the stream. On it: AuroraRavine.
 - `RanseiPaddyRoad`: the road from AURORA to IGNIS: rice and dykes, a bridge of red posts, ash and warm rock. On it: PaddyRoad, AshenPaddies.
@@ -107,7 +108,7 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInIllusio`: the castle of ILLUSIO inside. On it: IllusioCastle_Hall, IllusioCastle_Lord.
 - `RanseiIllusioField`: the court and the battlefield of ILLUSIO: a black pool, crystals that chime, platforms in the air. On it: IllusioCastle_Court, IllusioCastle_Field.
 - `RanseiInMist`: homes of ILLUSIO: a ball of crystal, clocks that disagree, roots, pictures of one city. On it: Illusio_Lodge, Illusio_DreamReader, Illusio_TwinSisters, Illusio_HeartReader, ThornwallEast_DiceHut, MirageShoreEast_PaintersHut, FourWindsCross_Inn, FourWindsCross_DiningHall.
-- `RanseiDreamRock`: the dream rock: slabs in a violet mist, pink crystals, ways of light. On it: IllusioFloatingRock.
+- `RanseiDreamRock`: the dream rock: slabs in a violet mist, pink crystals, ways of light. On it: IllusioFloatingRock, MysteryRock.
 - `RanseiSnowSlope`: the snowy mountain of ILLUSIO: a zigzag under the peak, a frozen stream, crystals under the snow, a bell. On it: IllusioSnowyMountain, IllusioSnowyMountain_Summit, AviaSnowyMountain, AviaSnowyMountain_Summit.
 - `RanseiTideCave`: the cave in the stack: tide pools with a light in each. On it: MirageShore_StackCave.
 - `RanseiCragspur`: CRAGSPUR: dark roofs among domes of rock, a giant asleep, a signpost with six arms, a stream with bridges of stone. On it: Cragspur.
@@ -168,8 +169,8 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiInNixtorm`: the castle of NIXTORM inside. On it: NixtormCastle_Hall, NixtormCastle_Lord.
 - `RanseiNixtormField`: the court and the lake of NIXTORM castle: needles of ice that ring, a floor one slides on, banks of snow. On it: NixtormCastle_Court, NixtormCastle_Field.
 - `RanseiInFrost`: homes of NIXTORM: a stove as large as a bed, wet boots, a diary under ice, a pot of soup, spools. On it: Nixtorm_Lodge, Nixtorm_FrozenShip, FrostbackTrailWest_Tent, RibbonRoad_RibbonHut.
-- `RanseiNixtormGarden`: the sky garden of NIXTORM: blocks with ice on top under green lights. On it: NixtormSkyGarden.
-- `RanseiFrostPeak`: the snowy mountain of NIXTORM: violet shadows, long slides of ice, sledges that wait. On it: NixtormSnowyMountain, NixtormSnowyMountain_Shelf.
+- `RanseiNixtormGarden`: the sky garden of NIXTORM: blocks with ice on top under green lights. On it: NixtormSkyGarden, InfiniteTower_6F.
+- `RanseiFrostPeak`: the snowy mountain of NIXTORM: violet shadows, long slides of ice, sledges that wait. On it: NixtormSnowyMountain, NixtormSnowyMountain_Shelf, IcyPeak, IcyPeak_Top.
 - `RanseiIceCave`: the ice cave: a floor like a mirror, needles, a light in the ice. On it: NixtormSnowyMountain_IceCave.
 - `RanseiSnowlineRoad`: the road of the snowline: trodden snow, frozen ponds, a roofed gallery, a hot spring that is half ice. On it: SnowlineRoadWest, SnowlineRoadMiddle.
 - `RanseiGildedGrade`: the gilded grade: yellow rock in terraces, a road of gold stone, seventeen stone lords and an empty base. On it: SnowlineRoadEast, GildedGradeWest, GildedGradeEast.
@@ -183,6 +184,17 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiDragnorField`: the court and the long hall of DRAGNOR castle: a gold road, dragons' mouths with fire, plates and lights in five colours. On it: DragnorCastle_Court, DragnorCastle_Field.
 - `RanseiDragnorGarden`: the sky garden and the roof of DRAGNOR: blocks edged with gold in a violet storm, a clock that has stopped, a mast. On it: DragnorCastle_Roof, DragnorSkyGarden.
 - `RanseiDragnorRavine`: the ravine of DRAGNOR: yellow shelves over a deep blue river, a fall that the wind blows back up, marks of claws. On it: DragnorRavine.
+- `RanseiInfiniteTower`: the infinite tower at dusk: pale slabs with a rim of gold in the sky, dark banners, pillars, a spring. On it: InfiniteTower_1F, InfiniteTower_2F, InfiniteTower_5F, InfiniteTower_Roof.
+- `RanseiTowerNight`: the infinite tower in the dark: black slabs, a few lights on pillars. On it: InfiniteTower_3F.
+- `RanseiTowerRoofs`: the infinite tower, the floor of roofs: violet tiles one walks on, springboards between. On it: InfiniteTower_4F.
+- `RanseiTowerGates`: the infinite tower, the floor of seventeen doors, a disc over each. On it: InfiniteTower_8F.
+- `RanseiTowerLight`: the top of the infinite tower: white and gold in the morning light. On it: InfiniteTower_9F.
+- `RanseiSunkenRuins`: the mysterious ruins: pillars half sunk, seventeen worn signs in a ring, ivy. On it: MysteriousRuins_Hall, MysteriousRuins_Ring.
+- `RanseiWhiteShrine`: the shrine of truth: white stone, white fire that does not burn, doors with a ring and doors with a bar. On it: ShrineOfTruth_Stair, ShrineOfTruth.
+- `RanseiBlackGlass`: the expanse of ideals: a plain of black glass, light in its cracks, rods for the lightning. On it: ExpanseOfIdeals.
+- `RanseiMachineRock`: the inside of the mystery rock: tanks, screens that still change, cables, a cold light. On it: MysteryRock_Inside.
+- `RanseiBoneCave`: the ancient cave: red rock over lava, a horned skull with steps down in its mouth, ribs, three pits. On it: AncientCave_1F, AncientCave_B1F, AncientCave_B2F.
+- `RanseiSevenLights`: the shrine of resolve: steel, lines of cold light, a door with seven dots. On it: ShrineOfResolve_Corridor, ShrineOfResolve.
 
 ## Choices that are the owner's, and what stands here
 
@@ -269,9 +281,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `koroku`, `nagayasu`, `naoshige`
   - seams: AURORA_FARM: a ditch with pines on both banks; AURORA_RAVINE: the wall of the ravine
 - **RanseiAuroraRavine_FallCave** (cave, 20 x 15, `RanseiMine`, opens after step 2). Remember: a curtain of falling water seen from behind.
-  - doors: `way-out` to AURORA_RAVINE `fall-cave`
+  - doors: `old-door` to MYSTERIOUS_RUINS_HALL `way-out`; `way-out` to AURORA_RAVINE `fall-cave`
   - holds: the back of the fall; a wall in the N that is a door after the ending
-  - spots: `ruins-door`
+  - spots: `choke-tower-ruins`, `ruins-door`
 
 ### B1. IGNIS
 
@@ -296,9 +308,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `down` to IGNIS_CAVE_B1F `up`; `way-out` to IGNIS `cave-mouth`
   - holds: a ring round a lake of lava, an island (RED SHARD); a side room behind boulders: HEAT ROCK; hidden STARDUST x2; wild: the floor
 - **RanseiIgnisCave_B1F** (cave, 25 x 20, `RanseiIgnisCave`, opens after step 1). Remember: two hot springs in the dark, and a door of bronze.
-  - doors: `up` to IGNIS_CAVE_1F `down`
+  - doors: `bronze` to SHRINE_OF_TRUTH_STAIR `way-out`; `up` to IGNIS_CAVE_1F `down`
   - holds: two springs, the bronze door in the N; wild: the floor
-  - spots: `bronze-door`
+  - spots: `bronze-door`, `choke-tower-truth`
 - **RanseiIgnisFloatingRock** (roof, 30 x 30, `RanseiSkyRock`, opens after step 2). Remember: a pink crystal that hangs in a red sky. Shape: five slabs in the air, joined by nothing but light.
   - doors: `way-out` to IGNIS `chain-lift`
   - holds: five slabs, seven pairs of plates, the crystal on one, FLAME ORB on the last; wild: the slabs
@@ -596,9 +608,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `way-out` to VIOLIGHT `glass-lift`
   - holds: blocks of turf, lamps; GENERATOR; hidden YELLOW SHARD; wild: turf
 - **RanseiViolightFloatingRock** (roof, 30 x 30, `RanseiSkyRock`, opens after step 5). Remember: a crystal that flashes, and all ways change. Shape: six slabs in a ring round a seventh with the crystal.
-  - doors: `way-out` to VIOLIGHT `cable-car`
+  - doors: `last-plate` to EXPANSE_OF_IDEALS `way-out`; `way-out` to VIOLIGHT `cable-car`
   - holds: six slabs round the crystal; HYPER POTION; hidden LIGHT BALL; wild: the slabs
-  - spots: `crystal`
+  - spots: `choke-tower-ideals`, `crystal`
 
 ### E3. the rooms of VIOLIGHT
 
@@ -843,9 +855,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 
 - **RanseiTerrera** (village, 40 x 40, `RanseiTerrera`, opens after step 7). Remember: a red tower over flat white roofs, and a pipe on legs that crosses the whole town. Shape: streets in a grid, three blocks by three, the castle square in the NE, a stepped pit in the SE.
   - joins: left to BANNER_ROAD_EAST, 28 to 30, offset 9, pale sand; down to TERRERA_FARM, 19 to 21, offset 0, pale sand; up to CARAVAN_ROAD_EAST, 10 to 12, offset -48, pale sand; right to GREAT_SAND_WEST, 8 to 10, offset -50, pale sand; right to STRAND_ROAD_WEST, 30 to 32, offset 26, pale sand
-  - doors: `castle-door` to TERRERA_CASTLE_HALL `mat`; `lodge-door` to TERRERA_LODGE `mat`; `shop-door` to TERRERA_SHOP `mat`; `ponigiri-door` to TERRERA_PONIGIRI `mat`; `bank-door` to TERRERA_BANK `mat`; `gold-mine-door` to TERRERA_GOLD_MINE `mat`; `carpet-weaver-door` to TERRERA_CARPET_WEAVER `mat`; `potter-door` to TERRERA_POTTER `mat`; `water-keeper-door` to TERRERA_WATER_KEEPER `mat`; `junk-dealer-door` to TERRERA_JUNK_DEALER `mat`
+  - doors: `castle-door` to TERRERA_CASTLE_HALL `mat`; `lodge-door` to TERRERA_LODGE `mat`; `shop-door` to TERRERA_SHOP `mat`; `ponigiri-door` to TERRERA_PONIGIRI `mat`; `bank-door` to TERRERA_BANK `mat`; `gold-mine-door` to TERRERA_GOLD_MINE `mat`; `carpet-weaver-door` to TERRERA_CARPET_WEAVER `mat`; `potter-door` to TERRERA_POTTER `mat`; `water-keeper-door` to TERRERA_WATER_KEEPER `mat`; `junk-dealer-door` to TERRERA_JUNK_DEALER `mat`; `pit-step` to ANCIENT_CAVE_1F `way-out`
   - holds: the castle square in the NE; the pipe on legs from W to E on row 14; three blocks by three of flat white houses: lodge, shop, rice-ball shop, bank, weaver, potter, water-keeper, junk dealer; the stepped pit with the gold mine in the SE, the sundial; SOFT SAND, RED SHARD, RARE CANDY; hidden NUGGET
-  - spots: `cart`, `choke-cragspur-strand`, `choke-illusio-sand`, `choke-terrera`, `fly-landing`, `lodge`
+  - spots: `cart`, `choke-cragspur-strand`, `choke-illusio-sand`, `choke-terrera`, `choke-tower-ancient`, `fly-landing`, `lodge`
 - **RanseiTerreraCastle_Court** (roof, 30 x 24, `RanseiTerreraField`, opens after step 7). Remember: clipped hedges round a white square, and a lion drawn in black on the wall. Shape: a white square in four parts between clipped hedges, a cross of ways.
   - doors: `field-door` to TERRERA_CASTLE_FIELD `way-in`; `hall-door` to TERRERA_CASTLE_HALL `court-door`
   - holds: hedges, four squares
@@ -961,8 +973,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `lord-door` to ILLUSIO_CASTLE_LORD `mat`; `way-in` to ILLUSIO_CASTLE_COURT `field-door`
   - holds: platforms, plates
 - **RanseiIllusioFloatingRock** (roof, 32 x 32, `RanseiDreamRock`, opens after step 8). Remember: a tall statue on a slab that no plate shows. Shape: seven slabs in a ring, an eighth in the middle, violet mist.
-  - doors: `way-out` to ILLUSIO `pink-plate`
+  - doors: `edge-plate` to MYSTERY_ROCK `way-out`; `way-out` to ILLUSIO `pink-plate`
   - holds: seven slabs round an eighth; ODD INCENSE, KING'S ROCK; wild: the slabs
+  - spots: `choke-tower-mystery`
 - **RanseiIllusioSnowyMountain** (roof, 30 x 40, `RanseiSnowSlope`, opens after step 8). Remember: crystals that glow under the snow. Shape: a zigzag of four legs, a frozen stream straight down through all of them.
   - doors: `summit-stair` to ILLUSIO_SNOWY_MOUNTAIN_SUMMIT `way-down`; `way-out` to ILLUSIO `mountain-stair`
   - holds: four legs, the frozen stream, crystals; ICY ROCK, NEVERMELTICE; wild: snow
@@ -1717,9 +1730,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 
 - **RanseiValora** (village, 40 x 40, `RanseiValora`, opens after step 14). Remember: lines of blue light that beat in the walls like a heart. Shape: a quay along the W, streets of slabs at right angles, the great hall over the whole NE.
   - joins: right to FOUNDRY_ROAD_WEST, 9 to 11, offset 1, trodden earth; right to VALORA_PARK, 29 to 33, offset 21, trodden earth; down to CLOUDFOOT_ROAD_NORTH, 9 to 11, offset -26, trodden earth; left to OLD_DOCKS_QUAY, 9 to 11, offset -40, trodden earth; up to GILDED_GRADE_WEST, 30 to 32, offset 16, trodden earth
-  - doors: `castle-door` to VALORA_CASTLE_HALL `mat`; `lodge-door` to VALORA_LODGE `mat`; `ponigiri-door` to VALORA_PONIGIRI `mat`; `gold-mine-door` to VALORA_GOLD_MINE `mat`; `bank-door` to VALORA_BANK `mat`; `mystery-springs-door` to VALORA_MYSTERY_SPRINGS `mat`; `shipwright-door` to VALORA_SHIPWRIGHT `mat`; `foundry-door` to VALORA_FOUNDRY `mat`; `lift-stop` to VALORA_SNOWY_MOUNTAIN `way-out`
+  - doors: `castle-door` to VALORA_CASTLE_HALL `mat`; `lodge-door` to VALORA_LODGE `mat`; `ponigiri-door` to VALORA_PONIGIRI `mat`; `gold-mine-door` to VALORA_GOLD_MINE `mat`; `bank-door` to VALORA_BANK `mat`; `mystery-springs-door` to VALORA_MYSTERY_SPRINGS `mat`; `shipwright-door` to VALORA_SHIPWRIGHT `mat`; `foundry-door` to VALORA_FOUNDRY `mat`; `lift-stop` to VALORA_SNOWY_MOUNTAIN `way-out`; `deep-lift` to SHRINE_OF_RESOLVE_CORRIDOR `way-out`
   - holds: the great hall with its blue lines; the harbour: crane, containers, the anchor; the lift, rails in the ground; lodge, rice-ball shop, bank, springs, gold mine, shipwright, foundry; METAL COAT; hidden IRON BALL, NUGGET
-  - spots: `choke-nixtorm-lift`, `choke-valora-lift`, `fly-landing`, `lodge`
+  - spots: `choke-nixtorm-lift`, `choke-tower-resolve`, `choke-valora-lift`, `fly-landing`, `lodge`
 - **RanseiValoraCastle_Court** (roof, 30 x 24, `RanseiValoraField`, opens after step 14). Remember: blue light that runs along the walls and stops when one stops. Shape: a yard of slabs between two bunkers, cogs in the floor.
   - doors: `field-door` to VALORA_CASTLE_FIELD `way-in`; `hall-door` to VALORA_CASTLE_HALL `court-door`
   - holds: bunkers, cogs
@@ -1860,8 +1873,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `up` to NIXTORM_SNOWY_MOUNTAIN_SHELF `way-down`; `way-out` to NIXTORM_SNOWY_MOUNTAIN `cave-mouth`
   - holds: the floor that slides; RAZOR CLAW; wild: the floor
 - **RanseiNixtormSnowyMountain_Shelf** (roof, 25 x 20, `RanseiFrostPeak`, opens after step 15). Remember: a bench, and the whole of RANSEI below it. Shape: one high shelf open to the S, a bench at its edge, a cleft in the N wall.
-  - doors: `way-down` to NIXTORM_SNOWY_MOUNTAIN_ICE_CAVE `up`
+  - doors: `cleft` to ICY_PEAK `way-down`; `way-down` to NIXTORM_SNOWY_MOUNTAIN_ICE_CAVE `up`
   - holds: the bench, the view, the cleft; hidden RARE CANDY; wild: snow
+  - spots: `choke-tower-peak`
 
 ### O3. the rooms of NIXTORM
 
@@ -2028,8 +2042,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `lord-door` to DRAGNOR_CASTLE_LORD `mat`; `way-in` to DRAGNOR_CASTLE_COURT `field-door`
   - holds: five bands of plates, pillars
 - **RanseiDragnorCastle_Roof** (roof, 16 x 14, `RanseiDragnorGarden`, opens after step 17). Remember: a mast, and nothing above it but sky. Shape: one bare round roof with a mast and teeth of gold along the edge.
-  - doors: `way-down` to DRAGNOR_CASTLE_LORD `roof-door`
+  - doors: `beam-ring` to INFINITE_TOWER_1F `way-out`; `way-down` to DRAGNOR_CASTLE_LORD `roof-door`
   - holds: the mast
+  - spots: `choke-dragnor-beam`
 - **RanseiDragnorSkyGarden** (roof, 32 x 32, `RanseiDragnorGarden`, opens after step 18). Remember: a clock that has stopped, on a block by itself. Shape: twelve blocks edged with gold round a middle one, like the hours on a dial.
   - doors: `way-out` to DRAGNOR `ring`
   - holds: blocks edged with gold, torches, the clock; DRAGON SCALE; hidden STAR PIECE; wild: grass
@@ -2038,3 +2053,107 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `behind-the-fall` to DRAGNOR_RAVINE_GATE `way-out`
   - holds: the fall, the river, claw marks, dens; hidden HEART SCALE x2, RARE CANDY; wild: water, grass
   - seams: GILDED_GRADE_EAST: the yellow rock wall; LANTERNFIRE_ROAD_WEST: the yellow rock wall
+
+### P5. the infinite tower, floors 1 to 5
+
+- **RanseiInfiniteTower_1F** (roof, 20 x 20, `RanseiInfiniteTower`, opens after step 18). Remember: seventeen dark banners, and no wind that moves them. Shape: one broad floor with a row of banners down either side.
+  - doors: `up` to INFINITE_TOWER_2F `down`; `way-out` to DRAGNOR_CASTLE_ROOF `beam-ring`
+  - holds: seventeen banners
+- **RanseiInfiniteTower_2F** (roof, 20 x 20, `RanseiInfiniteTower`, opens after step 18). Remember: a stage whose slabs never lie twice in one place. Shape: a round stage in the middle, five small slabs round it.
+  - doors: `up` to INFINITE_TOWER_3F `down`; `down` to INFINITE_TOWER_1F `up`
+  - holds: the stage, slabs that move
+  - spots: `okuni`
+- **RanseiInfiniteTower_3F** (roof, 20 x 20, `RanseiTowerNight`, opens after step 18). Remember: slabs in the dark, and one light that is always on the next. Shape: a crooked line of seven slabs, black on black.
+  - doors: `up` to INFINITE_TOWER_4F `down`; `down` to INFINITE_TOWER_2F `up`
+  - holds: seven slabs, lights
+- **RanseiInfiniteTower_4F** (roof, 20 x 20, `RanseiTowerRoofs`, opens after step 18). Remember: roofs with no house under them. Shape: four roofs of violet tiles at the corners, a fifth in the middle.
+  - doors: `up` to INFINITE_TOWER_5F `down`; `down` to INFINITE_TOWER_3F `up`
+  - holds: five roofs, springboards
+  - spots: `hanzo`
+- **RanseiInfiniteTower_5F** (roof, 20 x 20, `RanseiInfiniteTower`, opens after step 18). Remember: water that falls upward and comes down warm. Shape: a quiet floor like a flower, a basin in its heart.
+  - doors: `up` to INFINITE_TOWER_6F `down`; `down` to INFINITE_TOWER_4F `up`
+  - holds: the spring, the box machine
+  - spots: `spring`
+
+### P6. the infinite tower, floors 6 to 9 and the roof
+
+- **RanseiInfiniteTower_6F** (roof, 20 x 20, `RanseiNixtormGarden`, opens after step 18). Remember: a bridge of ice that hums in the wind. Shape: one long floor of ice between two small blocks.
+  - doors: `up` to INFINITE_TOWER_7F `down`; `down` to INFINITE_TOWER_5F `up`
+  - holds: the bridge of ice
+  - spots: `keiji`
+- **RanseiInfiniteTower_7F** (roof, 20 x 20, `RanseiAurora`, opens after step 18). Remember: AURORA on the day you came, and nobody in it. Shape: a street, a field of rice, one house, sharp at the edges as a picture.
+  - doors: `up` to INFINITE_TOWER_8F `down`; `down` to INFINITE_TOWER_6F `up`
+  - holds: a street, rice, a house, nobody
+- **RanseiInfiniteTower_8F** (roof, 20 x 20, `RanseiTowerGates`, opens after step 18). Remember: seventeen doors that stand in the open air. Shape: three steps of slabs, a row of doors on each.
+  - doors: `up` to INFINITE_TOWER_9F `down`; `down` to INFINITE_TOWER_7F `up`
+  - holds: seventeen doors
+  - spots: `tadakatsu`
+- **RanseiInfiniteTower_9F** (roof, 30 x 30, `RanseiTowerLight`, opens after step 18). Remember: a place so white that one casts no shadow. Shape: a great round of white and gold, pillars all about it.
+  - doors: `up` to INFINITE_TOWER_ROOF `down`; `down` to INFINITE_TOWER_8F `up`
+  - holds: the round place, the altar
+  - spots: `arceus`
+- **RanseiInfiniteTower_Roof** (roof, 32 x 24, `RanseiInfiniteTower`, opens after step 18). Remember: broken pillars, and the whole sky going round them. Shape: one broad bare roof with its edge broken off on three sides.
+  - doors: `down` to INFINITE_TOWER_9F `up`
+  - holds: broken pillars, room for a battle
+  - spots: `nobunaga`
+
+### P1. the ruins and the shrine of truth
+
+- **RanseiMysteriousRuins_Hall** (cave, 20 x 30, `RanseiSunkenRuins`, opens after step 19). Remember: two rows of pillars, each sunk a little deeper than the last.
+  - doors: `up` to MYSTERIOUS_RUINS_RING `way-out`; `way-out` to AURORA_RAVINE_FALL_CAVE `old-door`
+  - holds: pillars half sunk; RARE CANDY
+- **RanseiMysteriousRuins_Ring** (cave, 24 x 24, `RanseiSunkenRuins`, opens after step 19). Remember: seventeen worn signs in a ring round an altar.
+  - doors: `way-out` to MYSTERIOUS_RUINS_HALL `up`
+  - holds: seventeen signs in a ring, the altar; hidden MAX REVIVE
+  - spots: `legend`
+- **RanseiShrineOfTruth_Stair** (cave, 12 x 30, `RanseiWhiteShrine`, opens after step 19). Remember: white fires that go on one by one as you climb.
+  - doors: `up` to SHRINE_OF_TRUTH `way-out`; `way-out` to IGNIS_CAVE_B1F `bronze`
+  - holds: white fires on both sides; HEAT ROCK
+- **RanseiShrineOfTruth** (cave, 20 x 20, `RanseiWhiteShrine`, opens after step 19). Remember: five doors with a ring and five with a bar.
+  - doors: `way-out` to SHRINE_OF_TRUTH_STAIR `up`
+  - holds: five pairs of doors; FLAME ORB
+  - spots: `legend`
+
+### P2. the black glass and the mystery rock
+
+- **RanseiExpanseOfIdeals** (cave, 40 x 40, `RanseiBlackGlass`, opens after step 19). Remember: black glass to the end of sight, and lightning under it.
+  - doors: `way-out` to VIOLIGHT_FLOATING_ROCK `last-plate`
+  - holds: rods for the lightning, cracks full of light; LIGHT CLAY; hidden THUNDERSTONE
+  - spots: `legend`
+- **RanseiMysteryRock** (roof, 32 x 32, `RanseiDreamRock`, opens after step 19). Remember: your own steps, which come after you a moment late. Shape: three broad slabs on a bent line, a hollow rock on the last.
+  - doors: `hollow` to MYSTERY_ROCK_INSIDE `way-out`; `way-out` to ILLUSIO_FLOATING_ROCK `edge-plate`
+  - holds: three slabs, the hollow rock; hidden STAR PIECE
+- **RanseiMysteryRock_Inside** (cave, 20 x 20, `RanseiMachineRock`, opens after step 19). Remember: machines that nobody of this land built.
+  - doors: `way-out` to MYSTERY_ROCK `hollow`
+  - holds: machines, tanks, cables; TWISTEDSPOON
+  - spots: `legend`
+
+### P3. the ancient cave
+
+- **RanseiAncientCave_1F** (cave, 40 x 30, `RanseiBoneCave`, opens after step 19). Remember: a horned skull as large as a house, its mouth open.
+  - doors: `down` to ANCIENT_CAVE_B1F `up`; `way-out` to TERRERA `pit-step`
+  - holds: the skull, ribs, lava; RED SHARD; hidden HARD STONE
+- **RanseiAncientCave_B1F** (cave, 30 x 30, `RanseiBoneCave`, opens after step 19). Remember: three pits, and three boulders that fit them.
+  - doors: `down` to ANCIENT_CAVE_B2F `up`; `up` to ANCIENT_CAVE_1F `down`
+  - holds: three pits, three boulders (STRENGTH); RED SHARD
+- **RanseiAncientCave_B2F** (cave, 24 x 24, `RanseiBoneCave`, opens after step 19). Remember: an island in the lava with the marks of a great sleeper.
+  - doors: `up` to ANCIENT_CAVE_B1F `down`
+  - holds: the island in the lava; SOFT SAND
+  - spots: `legend`
+
+### P4. the shrine of resolve and the icy peak
+
+- **RanseiShrineOfResolve_Corridor** (cave, 12 x 40, `RanseiSevenLights`, opens after step 19). Remember: a line of cold light that runs ahead of you.
+  - doors: `seven-dots` to SHRINE_OF_RESOLVE `way-out`; `way-out` to VALORA `deep-lift`
+  - holds: the line of light, the door with seven dots; IRON BALL
+- **RanseiShrineOfResolve** (cave, 24 x 20, `RanseiSevenLights`, opens after step 19). Remember: seven dots in the floor, and one right way to press them.
+  - doors: `way-out` to SHRINE_OF_RESOLVE_CORRIDOR `seven-dots`
+  - holds: seven dots in the floor; METAL COAT
+  - spots: `legend`
+- **RanseiIcyPeak** (roof, 20 x 40, `RanseiFrostPeak`, opens after step 19). Remember: two slides, one above the other, and the wind on both. Shape: a steep climb in three shelves between walls of blue needles.
+  - doors: `up` to ICY_PEAK_TOP `down`; `way-down` to NIXTORM_SNOWY_MOUNTAIN_SHELF `cleft`
+  - holds: two slides, needles; ICY ROCK
+- **RanseiIcyPeak_Top** (roof, 20 x 16, `RanseiFrostPeak`, opens after step 19). Remember: a crown of blue needles over the whole of the land. Shape: a small round top, needles all about it, open to the S.
+  - doors: `down` to ICY_PEAK `up`
+  - holds: the crown of needles; NEVERMELTICE
+  - spots: `legend`

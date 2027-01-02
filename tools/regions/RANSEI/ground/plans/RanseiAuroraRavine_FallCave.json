@@ -7,13 +7,13 @@
  "walls": false,
  "stamps": [
   {"what": "way out", "door": [10, 14], "name": "way-out"},
-  {"what": "old stone door", "x": 5, "y": 1},
+  {"what": "old stone door that opens", "x": 5, "y": 1, "name": "old-door"},
   {"what": "pebbles", "x": 11, "y": 7},
   {"what": "small boulder", "x": 4, "y": 9},
   {"what": "small boulder", "x": 13, "y": 6}
  ],
  "exits": [],
- "marks": {"ruins-door": [7, 6]},
+ "marks": {"ruins-door": [7, 6], "choke-tower-ruins": [7, 4]},
  "height": [
   "                    ",
   "                    ",

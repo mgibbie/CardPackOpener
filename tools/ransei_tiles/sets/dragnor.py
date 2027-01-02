@@ -65,7 +65,7 @@ def make_dragnorgarden(general):
     s.letters['O']['joins'] += 'g'
     s.letters['m']['joins'] = s.letters['m'].get('joins', '') + 'g'       # the stone runs up to the gold without a rim, so that things stand on plain stone
     s.squeeze(3)
-    gold.put(s, 'mast', 'clock that has stopped')
+    gold.put(s, 'mast', 'clock that has stopped', 'ring of gold')
     s.squeeze(3)
     gold.put(s, 'dragon\'s mouth', 'tooth of rock')
     wind.put(s, 'springboard', 'springboard that leads away')

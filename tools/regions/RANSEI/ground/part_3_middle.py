@@ -138,8 +138,6 @@ out('FourWindsCross_DiningHall', I, 'hall', 17, 12, 'InMist', 'one long table wi
 door('FourWindsCross_Inn', 'hall-door', 'FourWindsCross_DiningHall')
 
 link('cart', 'Terrera', 'cart', 'Chrysalia', 'cart', 'terrera', 'SHINGEN\'s cart stands in the caravan yard and goes there and back')
-later('Terrera', 'Ancient Cave', 'tower', 'the lowest step of the open pit gives way')
-later('IllusioFloatingRock', 'Mystery Rock', 'tower', 'a plate at the edge lights up')
 later('TerreraFarm', 'R49 Rainbow Shoals', 'cragspur', 'the dry canal under the wall, open from the sea side')
 seam('BannerRoadEast', 'TerreraFarm', 'palms on a dune')
 seam('CaravanRoadWest', 'PugilisPark', 'red rock, steep on both sides')

@@ -1,0 +1,43 @@
+{
+ "name": "RanseiInfiniteTower_2F",
+ "about": "the INFINITE TOWER, the second floor: a round stage, five small slabs about it",
+ "kind": "wild place",
+ "sheet": ["hoenn", "RanseiInfiniteTower"],
+ "stamps": [
+  {"what": "plate that leads away", "x": 9, "y": 18, "name": "down"},
+  {"what": "plate that leads away", "x": 17, "y": 2, "name": "up"},
+  {"what": "broken pale pillar", "x": 6, "y": 6},
+  {"what": "broken pale pillar", "x": 12, "y": 6},
+  {"what": "stump of a pale pillar", "x": 6, "y": 11},
+  {"what": "stump of a pale pillar", "x": 12, "y": 11},
+  {"what": "small cloud", "x": 8, "y": 1},
+  {"what": "small cloud", "x": 0, "y": 9},
+  {"what": "small cloud", "x": 16, "y": 9},
+  {"what": "small cloud", "x": 4, "y": 18},
+  {"what": "small cloud", "x": 13, "y": 18}
+ ],
+ "exits": [],
+ "marks": {"okuni": [9, 8]},
+ "plan": [
+  "OOOOOOOOOOOOOOOOOOOO",
+  "OgggOOOOOOOOOOOOgggO",
+  "OgggOOOOOOOOOOOOgggO",
+  "OgggOOOOOOOOOOOOgggO",
+  "OOBBOOOOOOOOOOOOBBOO",
+  "OOBBOOggggggggOOBBOO",
+  "OOBBBggggggggggBBBOO",
+  "OOBBBggggggggggBBBOO",
+  "OOOOOggggggggggOOOOO",
+  "OOOOOggggggggggOOOOO",
+  "OOOOOggggggggggOOOOO",
+  "OOOOOggggggggggOOOOO",
+  "OOBBBggggggggggBBBOO",
+  "OOBBBggggggggggBBBOO",
+  "OgggOOggggggggOOgggO",
+  "OgggOOOOOBBOOOOOgggO",
+  "OgggOOOOOBBOOOOOgggO",
+  "OOOOOOOOggggOOOOOOOO",
+  "OOOOOOOOggggOOOOOOOO",
+  "OOOOOOOOggggOOOOOOOO"
+ ]
+}

@@ -11,6 +11,7 @@ import ransei_caves as caves
 import ransei_houses as homes
 import ransei_inside as rooms
 import ransei_inmiddle as middle
+import ransei_legend as legend
 import ransei_mist as mist
 import ransei_themes as themes
 import ransei_towns as towns
@@ -100,8 +101,9 @@ def make_stacksound(general):
 
 
 def make_dreamrock(general):
-    s = caves.sky_rock('DreamRock', T, AIR, caves.crystal_bank('fcd8f4', 'f098d8', 'b058b0', '683c78'), general, banks=BANKS)
+    s = caves.sky_rock('DreamRock', T, AIR, caves.crystal_bank('fcd8f4', 'f098d8', 'b058b0', '683c78'), general, banks={**BANKS, 'legend': legend.colours('f4ecfc c8b8e4 9480bc 5c4888', 'f8e4fc b890e0', 'c4a0e8 8460b8')})
     mist.put(s, 'tall statue')
+    legend.put(s, 'hollow rock with a cave')
     return s, 'the dream rock: slabs in a violet mist, pink crystals, ways of light'
 
 

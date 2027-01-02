@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_DRAGNOR_CASTLE_ROOF","spots":{},"doors":{"way-down":{"at":[[7,11]],"from":"up"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_RANSEI_DRAGNOR_CASTLE_ROOF","spots":{"choke-dragnor-beam":[10,9]},"doors":{"way-down":{"at":[[7,11]],"from":"up"},"beam-ring":{"at":[[10,8]],"from":"up"}},"areas":{},"edges":{}}

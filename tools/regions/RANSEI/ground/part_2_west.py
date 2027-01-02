@@ -117,7 +117,6 @@ own('Pugilis', P, 'Bath', 'house', 11, 9, 'InWest', 'a tub for twelve wrestlers,
 own('PugilisFarm', P, 'SleepingHall', 'house', 13, 9, 'InWest', 'four cots, and a TIMBURR who uses its log for a pillow', da='barn-door')
 own('AshBridge', P, 'PoetsNiche', 'house', 8, 8, 'InWest', 'verses from the floor to the ceiling, all about ash', da='niche-door')
 
-later('ViolightFloatingRock', 'Expanse of Ideals', 'tower', 'the last slab opens')
 
 seam('AshBridge', 'ChampionsMile', 'cliffs, and deep water under the bridge')
 seam('ChrysaliaRavine', 'MulberryRoad', 'the ridge, trees on top')

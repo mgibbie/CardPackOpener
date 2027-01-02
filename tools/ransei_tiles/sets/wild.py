@@ -21,6 +21,7 @@ def make_mine(general):
 def door(s, name='old stone door'):
     c = hisui_high.stone_door('slab')
     s.thing(name, [Layer(c, 'rock')], 0, on=True)
+    s.thing(name + ' that opens', [Layer(c, 'rock')], 0, door=(c.w // 32, c.h // 16 - 1), on=True)
 
 
 def make_skyrock(general):

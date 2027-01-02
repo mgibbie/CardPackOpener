@@ -27,7 +27,6 @@ out('NixtormSnowyMountain_Shelf', N, 'roof', 25, 20, 'FrostPeak', 'a bench, and 
 door('Nixtorm', 'mountain-gate', 'NixtormSnowyMountain', 'way-out')
 door('NixtormSnowyMountain', 'cave-mouth', 'NixtormSnowyMountain_IceCave', 'way-out')
 door('NixtormSnowyMountain_IceCave', 'up', 'NixtormSnowyMountain_Shelf', 'way-down')
-later('NixtormSnowyMountain_Shelf', 'Icy Peak', 'tower', 'the cleft in the N wall is no longer full of ice')
 
 # ------------------------------------------------------------ R42, the road of the snowline
 
@@ -96,7 +95,6 @@ castle('Dragnor', D, ('mouths of stone dragons with fire in them', 'a black yard
        'a seat on seven steps, and the map of RANSEI cut into the floor before it', (20, 36))
 out('DragnorCastle_Roof', D, 'roof', 16, 14, 'DragnorGarden', 'a mast, and nothing above it but sky', places=['Dragnor'], shape='one bare round roof with a mast and teeth of gold along the edge')
 door('DragnorCastle_Lord', 'roof-door', 'DragnorCastle_Roof', 'way-down')
-later('DragnorCastle_Roof', 'The Infinite Tower', 'dragnor', 'seventeen beams meet at the mast, and a ring comes down')
 own('Dragnor', D, 'Lodge', 'house', 15, 10, 'InDragon', 'red silk on every bed, and nobody who dares to sit on it')
 shared('Dragnor', D, 'Shop', 'SHOP'), shared('Dragnor', D, 'GoldMine', 'MINE'), shared('Dragnor', D, 'Bank', 'BANK')
 own('Dragnor', D, 'DragonChamber', 'hall', 13, 11, 'InDragon', 'four pillars with a dragon round each, and their eyes are open', da='chamber-door')

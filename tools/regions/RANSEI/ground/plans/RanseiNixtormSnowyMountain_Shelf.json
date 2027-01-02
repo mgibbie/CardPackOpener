@@ -13,11 +13,12 @@
  ],
  "stamps": [
   {"what": "cave mouth", "x": 5, "y": 5, "name": "way-down"},
+  {"what": "cave mouth", "x": 18, "y": 5, "name": "cleft"},
   {"what": "fall that froze", "x": 12, "y": 5},
   {"what": "bench", "x": 11, "y": 12},
   {"what": "needle of ice", "x": 8, "y": 11},
   {"what": "needle of ice", "x": 19, "y": 9},
-  {"what": "great needle of ice", "x": 20, "y": 7},
+  {"what": "great needle of ice", "x": 22, "y": 7},
   {"what": "sledge", "x": 3, "y": 10},
   {"what": "small boulder", "x": 9, "y": 8},
   {"what": "small boulder", "x": 20, "y": 13},
@@ -31,6 +32,7 @@
  "hidden": [
   {"x": 21, "y": 11, "item": "RARE CANDY"}
  ],
+ "marks": {"choke-tower-peak": [19, 7]},
  "plan": [
   "TTTTTTTTTTTTTTTT..TT....T",
   "TTTTTTTTTTTTTTTT..TT....T",
@@ -40,10 +42,10 @@
   ".........................",
   ".........................",
   ".....ddd.................",
-  "TT...ddd...............TT",
-  "TT...dddddddddd........TT",
-  "TT....dddddddddd..,....TT",
-  "TT.......ddddddd,,,.,,.TT",
+  "TT...ddd.................",
+  "TT...dddddddddd..........",
+  "TT....dddddddddd..,.,....",
+  "TT.......ddddddd,,,.,,...",
   "TT,,,,....ddddddd.,,,,.TT",
   "TT,,,,............,,.,,TT",
   "..,,,,...................",

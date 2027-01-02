@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_IGNIS_CAVE_B1F","spots":{"bronze-door":[12,8]},"doors":{"up":{"at":[[12,19],[13,19],[14,19]],"from":"down"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_RANSEI_IGNIS_CAVE_B1F","spots":{"bronze-door":[12,8],"choke-tower-truth":[12,4]},"doors":{"up":{"at":[[12,19],[13,19],[14,19]],"from":"down"},"bronze":{"at":[[12,3]],"from":"up"}},"areas":{},"edges":{}}

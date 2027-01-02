@@ -123,7 +123,6 @@ neck('nixtorm', 'Spectra', 'graveyard', 'the graveyard gate, shut with a seal of
 wait('torii', 'Spectra', 'R46 Ribbon Road', 'nixtorm', 'up', 28, 3, EARTH, 'a sealed shrine gate by the sea cliff')
 neck('nixtorm', 'Spectra', 'torii', 'a shrine gate hung with seals', more='torii', width=3)
 neck('valora', 'Valora', 'lift-stop', 'the lift stands still until the lord gives the word', more='lift', width=1)
-later('Valora', 'Shrine of Resolve', 'tower', 'a lift under the great hall goes one floor lower')
 link('canal', 'RainbowShoalsMiddle', 'sluice', 'TerreraFarm', 'canal-foot', 'cragspur', 'the sluice in the wall, opened from the sea side: the farm\'s dry canal is a short cut from then on')
 
 ONE_WAY = []

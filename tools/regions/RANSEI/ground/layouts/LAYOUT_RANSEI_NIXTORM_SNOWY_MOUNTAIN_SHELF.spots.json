@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_NIXTORM_SNOWY_MOUNTAIN_SHELF","spots":{},"doors":{"way-down":{"at":[[6,6]],"from":"up"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_RANSEI_NIXTORM_SNOWY_MOUNTAIN_SHELF","spots":{"choke-tower-peak":[19,7]},"doors":{"way-down":{"at":[[6,6]],"from":"up"},"cleft":{"at":[[19,6]],"from":"up"}},"areas":{},"edges":{}}

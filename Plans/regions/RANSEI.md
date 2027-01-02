@@ -80,13 +80,13 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 <!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-418 maps, 190 under the sky and 228 inside, on 370 plans; 56 necks for 18 chokes. Sizes in tiles, a screen is 15 x 10.
+442 maps, 203 under the sky and 239 inside, on 394 plans; 64 necks for 19 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
 
 ### AURORA
 
-21 maps, 9 under the sky.
+23 maps, 9 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -110,11 +110,13 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Aurora_Farmhouse | 11 x 9 | five bowls of rice round one hearth, and a sixth for the MEOWTH | door Aurora | start | - |
 | Aurora_SoldiersHouse | 11 x 9 | a helmet on a stand, polished every day for nobody | door Aurora | start | - |
 | AuroraFarm_Hayloft | 11 x 9 | a ladder into the hay, and sun through every crack of the boards | door AuroraFarm | 1 | - |
-| AuroraRavine_FallCave | 20 x 15 | a curtain of falling water seen from behind | door AuroraRavine | 2 | - |
+| AuroraRavine_FallCave | 20 x 15 | a curtain of falling water seen from behind | door MysteriousRuins_Hall, door AuroraRavine | 2 | 19 `tower` to old-door |
+| MysteriousRuins_Hall | 20 x 30 | two rows of pillars, each sunk a little deeper than the last | door MysteriousRuins_Ring, door AuroraRavine_FallCave | 19 | - |
+| MysteriousRuins_Ring | 24 x 24 | seventeen worn signs in a ring round an altar | door MysteriousRuins_Hall | 19 | - |
 
 ### IGNIS
 
-18 maps, 7 under the sky.
+20 maps, 7 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -134,8 +136,10 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Ignis_PagesHouse | 11 x 9 | three beds and two lines drawn across the floor | door Ignis | 1 | - |
 | Ignis_Glassblower | 11 x 9 | flutes of ash glass that ring when the door shuts | door Ignis | 1 | - |
 | IgnisCave_1F | 30 x 30 | an island of rock in a lake of lava | door IgnisCave_B1F, door Ignis | 1 | - |
-| IgnisCave_B1F | 25 x 20 | two hot springs in the dark, and a door of bronze | door IgnisCave_1F | 1 | - |
+| IgnisCave_B1F | 25 x 20 | two hot springs in the dark, and a door of bronze | door ShrineOfTruth_Stair, door IgnisCave_1F | 1 | 19 `tower` to bronze |
 | IgnisFloatingRock | 30 x 30 | a pink crystal that hangs in a red sky; five slabs in the air, joined by nothing but light | door Ignis | 2 | - |
+| ShrineOfTruth_Stair | 12 x 30 | white fires that go on one by one as you climb | door ShrineOfTruth, door IgnisCave_B1F | 19 | - |
+| ShrineOfTruth | 20 x 20 | five doors with a ring and five with a bar | door ShrineOfTruth_Stair | 19 | - |
 
 ### GREENLEAF
 
@@ -205,7 +209,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 ### VIOLIGHT
 
-21 maps, 7 under the sky.
+22 maps, 7 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -228,8 +232,9 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Violight_BreakerRoom | 12 x 10 | one lever as tall as a child, and a red lamp | door Violight_CoilHall | 4 | - |
 | ViolightSkyGarden | 30 x 30 | lamps that light the turf from below; blocks of turf in a chequer, way of light from one to the next, falls off two edges | door Violight | 4 | - |
 | Violight_CableHouse | 9 x 8 | a wheel in the ceiling that is wider than the room | door Violight | 4 | - |
-| ViolightFloatingRock | 30 x 30 | a crystal that flashes, and all ways change; six slabs in a ring round a seventh with the crystal | door Violight | 5 | - |
+| ViolightFloatingRock | 30 x 30 | a crystal that flashes, and all ways change; six slabs in a ring round a seventh with the crystal | door ExpanseOfIdeals, door Violight | 5 | 19 `tower` to last-plate |
 | LanternGrade_CandleMaker | 9 x 8 | candles in every colour hung up by their wicks | door LanternGrade | 5 | - |
+| ExpanseOfIdeals | 40 x 40 | black glass to the end of sight, and lightning under it | door ViolightFloatingRock | 19 | - |
 
 ### CHRYSALIA
 
@@ -286,11 +291,11 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 ### TERRERA
 
-31 maps, 12 under the sky.
+34 maps, 12 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Terrera | 40 x 40 | a red tower over flat white roofs, and a pipe on legs that crosses the whole town; streets in a grid, three blocks by three, the castle square in the NE, a stepped pit in the SE | W BannerRoadEast, S TerreraFarm, N CaravanRoadEast, E GreatSandWest, E StrandRoadWest, door TerreraCastle_Hall, door Terrera_Lodge, door Terrera_Shop, door Terrera_Ponigiri, door Terrera_Bank, door Terrera_GoldMine, door Terrera_CarpetWeaver, door Terrera_Potter, door Terrera_WaterKeeper, door Terrera_JunkDealer | 7 | 8 `terrera` to CaravanRoadEast; 9 `illusio` to GreatSandWest; 10 `cragspur` to StrandRoadWest |
+| Terrera | 40 x 40 | a red tower over flat white roofs, and a pipe on legs that crosses the whole town; streets in a grid, three blocks by three, the castle square in the NE, a stepped pit in the SE | W BannerRoadEast, S TerreraFarm, N CaravanRoadEast, E GreatSandWest, E StrandRoadWest, door TerreraCastle_Hall, door Terrera_Lodge, door Terrera_Shop, door Terrera_Ponigiri, door Terrera_Bank, door Terrera_GoldMine, door Terrera_CarpetWeaver, door Terrera_Potter, door Terrera_WaterKeeper, door Terrera_JunkDealer, door AncientCave_1F | 7 | 8 `terrera` to CaravanRoadEast; 9 `illusio` to GreatSandWest; 10 `cragspur` to StrandRoadWest; 19 `tower` to pit-step |
 | BannerRoadEast | 40 x 40 | a stone where two armies once stopped because it was dinner time; meadow that thins to sand, twenty more banners, a fork round one big stone | W BannerRoadWest, E Terrera, S TerreraPark, door BannerRoadEast_CooksHut | 7 | - |
 | TerreraPark | 40 x 40 | a red beam that comes out of the dunes twice; a playground half under three dunes, a hollow between them | N BannerRoadEast | 7 | - |
 | TerreraFarm | 40 x 40 | melons under nets, and date palms with their feet in the water; an oasis in the middle, channels from it like the fingers of a hand, dry canals in the S | N Terrera, door TerreraFarm_DateHouse | 7 | - |
@@ -321,10 +326,13 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | GreatSand_Tower3F | 12 x 12 | helmets in a row, each filled with sand | door GreatSand_Tower2F, door GreatSand_Tower4F | 9 | - |
 | GreatSand_Tower2F | 12 x 12 | a table laid for a watch that never came down | door GreatSand_Tower1F, door GreatSand_Tower3F | 9 | - |
 | GreatSand_Tower1F | 12 x 12 | a map of RANSEI on the floor, drawn without borders | door GreatSand_Tower2F | 9 | - |
+| AncientCave_1F | 40 x 30 | a horned skull as large as a house, its mouth open | door AncientCave_B1F, door Terrera | 19 | - |
+| AncientCave_B1F | 30 x 30 | three pits, and three boulders that fit them | door AncientCave_B2F, door AncientCave_1F | 19 | - |
+| AncientCave_B2F | 24 x 24 | an island in the lava with the marks of a great sleeper | door AncientCave_B1F | 19 | - |
 
 ### ILLUSIO
 
-31 maps, 17 under the sky.
+33 maps, 18 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -349,7 +357,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Illusio_DreamReader | 11 x 9 | a ball of crystal that shows what one had for breakfast | door Illusio | 8 | - |
 | Illusio_TwinSisters | 13 x 9 | one room, two of everything | door Illusio | 8 | - |
 | Illusio_HeartReader | 9 x 9 | a room in a tree that is older than the castle | door Illusio | 8 | - |
-| IllusioFloatingRock | 32 x 32 | a tall statue on a slab that no plate shows; seven slabs in a ring, an eighth in the middle, violet mist | door Illusio | 8 | - |
+| IllusioFloatingRock | 32 x 32 | a tall statue on a slab that no plate shows; seven slabs in a ring, an eighth in the middle, violet mist | door MysteryRock, door Illusio | 8 | 19 `tower` to edge-plate |
 | IllusioSnowyMountain | 30 x 40 | crystals that glow under the snow; a zigzag of four legs, a frozen stream straight down through all of them | door IllusioSnowyMountain_Summit, door Illusio | 8 | - |
 | IllusioSnowyMountain_Summit | 20 x 15 | a bell with a CHINGLING in it; one round top, white on every side | door IllusioSnowyMountain | 8 | - |
 | ThornwallEast_DiceHut | 9 x 8 | two dice on a drum, and who owes whom on the wall | door ThornwallEast | 8 | - |
@@ -359,6 +367,8 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | StackSound_RedGate | 10 x 10 | both shores at once, through one red gate; the flat top of one rock | door StackSoundWest | 8 | - |
 | FourWindsCross_Inn | 15 x 10 | four clocks over the desk, all of them wrong | door FourWindsCross_DiningHall, door FourWindsCross | 9 | - |
 | FourWindsCross_DiningHall | 17 x 12 | one long table with a guest from every side of the sky | door FourWindsCross_Inn | 9 | - |
+| MysteryRock | 32 x 32 | your own steps, which come after you a moment late; three broad slabs on a bent line, a hollow rock on the last | door MysteryRock_Inside, door IllusioFloatingRock | 19 | - |
+| MysteryRock_Inside | 20 x 20 | machines that nobody of this land built | door MysteryRock | 19 | - |
 
 ### CRAGSPUR
 
@@ -500,13 +510,13 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 ### VALORA
 
-32 maps, 17 under the sky.
+34 maps, 17 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | FoundryRoadWest | 108 x 20 | a cold furnace as tall as a house; heaps of slag on both sides of the rails, a roofed cutting with blue lights at the W end | E FoundryRoadEast, W Valora, door FoundryRoadWest_Furnace | 14 | - |
 | FoundryRoadWest_Furnace | 15 x 12 | one small violet flame where there was a white one | door FoundryRoadWest | 14 | - |
-| Valora | 40 x 40 | lines of blue light that beat in the walls like a heart; a quay along the W, streets of slabs at right angles, the great hall over the whole NE | E FoundryRoadWest, E ValoraPark, S CloudfootRoadNorth, W OldDocksQuay, N GildedGradeWest, door ValoraCastle_Hall, door Valora_Lodge, door Valora_Ponigiri, door Valora_GoldMine, door Valora_Bank, door Valora_MysterySprings, door Valora_Shipwright, door Valora_Foundry, door ValoraSnowyMountain | 14 | 16 `nixtorm` to GildedGradeWest; 15 `valora` to lift-stop |
+| Valora | 40 x 40 | lines of blue light that beat in the walls like a heart; a quay along the W, streets of slabs at right angles, the great hall over the whole NE | E FoundryRoadWest, E ValoraPark, S CloudfootRoadNorth, W OldDocksQuay, N GildedGradeWest, door ValoraCastle_Hall, door Valora_Lodge, door Valora_Ponigiri, door Valora_GoldMine, door Valora_Bank, door Valora_MysterySprings, door Valora_Shipwright, door Valora_Foundry, door ValoraSnowyMountain, door ShrineOfResolve_Corridor | 14 | 16 `nixtorm` to GildedGradeWest; 15 `valora` to lift-stop; 19 `tower` to deep-lift |
 | ValoraPark | 40 x 40 | a slide that is a conveyor and runs the wrong way; four floors of sheet metal joined by girders, a pit of balls in the middle | W Valora | 14 | - |
 | ValoraCastle_Hall | 15 x 14 | a gate hall with the colours of VALORA hung from its beams, a statue at either hand | door ValoraCastle_Court, door Valora | 14 | - |
 | ValoraCastle_Court | 30 x 24 | blue light that runs along the walls and stops when one stops; a yard of slabs between two bunkers, cogs in the floor | door ValoraCastle_Field, door ValoraCastle_Hall | 14 | - |
@@ -536,6 +546,8 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | RainbowShoalsMiddle | 67 x 60 | twelve pillars of rock that stand in a ring; a ring of pillars with one gap in it, lanes N and S of the ring | W RainbowShoalsWest, E RainbowShoalsEast, door RainbowShoals_Ring | 10 | - |
 | RainbowShoalsEast | 68 x 60 | a stripe of colours that stands on the spray; short reefs like steps, a bar with palms, then open water | E SouthsandMiddle, W RainbowShoalsMiddle | 10 | - |
 | RainbowShoals_Ring | 12 x 12 | old offerings that the tide leaves in the same order; a round floor of sand that is dry twice a day | door RainbowShoalsMiddle | 10 | - |
+| ShrineOfResolve_Corridor | 12 x 40 | a line of cold light that runs ahead of you | door ShrineOfResolve, door Valora | 19 | - |
+| ShrineOfResolve | 24 x 20 | seven dots in the floor, and one right way to press them | door ShrineOfResolve_Corridor | 19 | - |
 
 ### SPECTRA
 
@@ -562,7 +574,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 ### NIXTORM
 
-25 maps, 11 under the sky.
+27 maps, 13 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -580,7 +592,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | NixtormSkyGarden | 30 x 30 | a green light in the sky that points at one block; ten small blocks with ice on top, far apart, in a loose ring | door Nixtorm | 16 | - |
 | NixtormSnowyMountain | 30 x 40 | sledges that have been waiting for somebody; three shelves with long slides of ice between them, sledges at the head of each | door NixtormSnowyMountain_IceCave, door Nixtorm | 15 | - |
 | NixtormSnowyMountain_IceCave | 30 x 20 | a floor in which one sees oneself from below | door NixtormSnowyMountain_Shelf, door NixtormSnowyMountain | 15 | - |
-| NixtormSnowyMountain_Shelf | 25 x 20 | a bench, and the whole of RANSEI below it; one high shelf open to the S, a bench at its edge, a cleft in the N wall | door NixtormSnowyMountain_IceCave | 15 | - |
+| NixtormSnowyMountain_Shelf | 25 x 20 | a bench, and the whole of RANSEI below it; one high shelf open to the S, a bench at its edge, a cleft in the N wall | door IcyPeak, door NixtormSnowyMountain_IceCave | 15 | 19 `tower` to cleft |
 | SnowlineRoadWest | 103 x 20 | ponds of ice, and one skate beside each; a road of trodden snow over four frozen ponds, drifts on both sides | W Nixtorm, E SnowlineRoadMiddle | 16 | - |
 | SnowlineRoadMiddle | 102 x 20 | a hot spring with half of it frozen over; a roofed gallery under a steep wall, then a round hot pool exactly where the snow ends | W SnowlineRoadWest, E SnowlineRoadEast | 16 | - |
 | FrostbackTrailWest | 100 x 20 | a tent, and soup in it for anybody; a white ridge with the open sea N of it, two bridges of ice | E FrostbackTrailEast, S Nixtorm, door FrostbackTrailWest_Tent | 16 | - |
@@ -591,10 +603,12 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | BackboneCave_3F | 40 x 20 | seventeen niches with a sign in each | door RibbonRoad, door BackboneCave_2F | 16 | - |
 | RibbonRoad | 20 x 90 | a thousand ribbons, each with a wish on it; a strip of moor along a cliff, ropes of ribbons on both sides of the path | S Spectra, door RibbonRoad_RibbonHut, door BackboneCave_3F | 16 | - |
 | RibbonRoad_RibbonHut | 9 x 8 | spools in every colour, and ink | door RibbonRoad | 16 | - |
+| IcyPeak | 20 x 40 | two slides, one above the other, and the wind on both; a steep climb in three shelves between walls of blue needles | door IcyPeak_Top, door NixtormSnowyMountain_Shelf | 19 | - |
+| IcyPeak_Top | 20 x 16 | a crown of blue needles over the whole of the land; a small round top, needles all about it, open to the S | door IcyPeak | 19 | - |
 
 ### DRAGNOR
 
-22 maps, 11 under the sky.
+32 maps, 21 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -610,7 +624,7 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | DragnorCastle_Court | 30 x 24 | mouths of stone dragons with fire in them; a black yard with a gold road through it, teeth of rock on both sides | door DragnorCastle_Field, door DragnorCastle_Hall | 17 | - |
 | DragnorCastle_Field | 20 x 36 | pillars that light up, each in a colour of its own; a long hall with its roof open, five bands of round plates | door DragnorCastle_Lord, door DragnorCastle_Court | 17 | - |
 | DragnorCastle_Lord | 15 x 12 | a seat on seven steps, and the map of RANSEI cut into the floor before it | door DragnorCastle_Roof, door DragnorCastle_Field | 17 | - |
-| DragnorCastle_Roof | 16 x 14 | a mast, and nothing above it but sky; one bare round roof with a mast and teeth of gold along the edge | door DragnorCastle_Lord | 17 | - |
+| DragnorCastle_Roof | 16 x 14 | a mast, and nothing above it but sky; one bare round roof with a mast and teeth of gold along the edge | door InfiniteTower_1F, door DragnorCastle_Lord | 17 | 18 `dragnor` to beam-ring |
 | Dragnor_Lodge | 15 x 10 | red silk on every bed, and nobody who dares to sit on it | door Dragnor | 17 | - |
 | Dragnor_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Dragnor | 17 | - |
 | Dragnor_GoldMine | 20 x 15 | rails that end before three cracked walls | door Dragnor | 17 | - |
@@ -620,6 +634,16 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | DragnorSkyGarden | 32 x 32 | a clock that has stopped, on a block by itself; twelve blocks edged with gold round a middle one, like the hours on a dial | door Dragnor | 18 | - |
 | DragnorRavine | 40 x 40 | a fall that the wind blows back up; a deep blue river from a fall in the S to a pool, a path down yellow shelves on its W bank | N Dragnor, door DragnorRavine_Gate | 17 | - |
 | DragnorRavine_Gate | 14 x 12 | a gate with a dragon drawn on it in one line | door DragnorRavine | 17 | - |
+| InfiniteTower_1F | 20 x 20 | seventeen dark banners, and no wind that moves them; one broad floor with a row of banners down either side | door InfiniteTower_2F, door DragnorCastle_Roof | 18 | - |
+| InfiniteTower_2F | 20 x 20 | a stage whose slabs never lie twice in one place; a round stage in the middle, five small slabs round it | door InfiniteTower_3F, door InfiniteTower_1F | 18 | - |
+| InfiniteTower_3F | 20 x 20 | slabs in the dark, and one light that is always on the next; a crooked line of seven slabs, black on black | door InfiniteTower_4F, door InfiniteTower_2F | 18 | - |
+| InfiniteTower_4F | 20 x 20 | roofs with no house under them; four roofs of violet tiles at the corners, a fifth in the middle | door InfiniteTower_5F, door InfiniteTower_3F | 18 | - |
+| InfiniteTower_5F | 20 x 20 | water that falls upward and comes down warm; a quiet floor like a flower, a basin in its heart | door InfiniteTower_6F, door InfiniteTower_4F | 18 | - |
+| InfiniteTower_6F | 20 x 20 | a bridge of ice that hums in the wind; one long floor of ice between two small blocks | door InfiniteTower_7F, door InfiniteTower_5F | 18 | - |
+| InfiniteTower_7F | 20 x 20 | AURORA on the day you came, and nobody in it; a street, a field of rice, one house, sharp at the edges as a picture | door InfiniteTower_8F, door InfiniteTower_6F | 18 | - |
+| InfiniteTower_8F | 20 x 20 | seventeen doors that stand in the open air; three steps of slabs, a row of doors on each | door InfiniteTower_9F, door InfiniteTower_7F | 18 | - |
+| InfiniteTower_9F | 30 x 30 | a place so white that one casts no shadow; a great round of white and gold, pillars all about it | door InfiniteTower_Roof, door InfiniteTower_8F | 18 | - |
+| InfiniteTower_Roof | 32 x 24 | broken pillars, and the whole sky going round them; one broad bare roof with its edge broken off on three sides | door InfiniteTower_9F | 18 | - |
 
 ### Choices that are the owner's
 

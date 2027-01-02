@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_ILLUSIO_FLOATING_ROCK","spots":{"statue":[15,16]},"doors":{"way-out":{"at":[[16,29]],"from":"up"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_RANSEI_ILLUSIO_FLOATING_ROCK","spots":{"statue":[15,16],"choke-tower-mystery":[5,15]},"doors":{"edge-plate":{"at":[[5,15]],"from":"up"},"way-out":{"at":[[16,29]],"from":"up"}},"areas":{},"edges":{}}

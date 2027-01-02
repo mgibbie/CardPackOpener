@@ -1,0 +1,49 @@
+{
+ "name": "RanseiIcyPeak_Top",
+ "about": "the top of the ICY PEAK: a small round place in a crown of blue needles",
+ "kind": "wild place",
+ "sheet": ["hoenn", "RanseiFrostPeak"],
+ "stamps": [
+  {"what": "steps out", "x": 8, "y": 15, "name": "down"},
+  {"what": "great needle of ice", "x": 3, "y": 1},
+  {"what": "great needle of ice", "x": 6, "y": 0},
+  {"what": "great needle of ice", "x": 12, "y": 0},
+  {"what": "great needle of ice", "x": 15, "y": 1},
+  {"what": "great needle of ice", "x": 2, "y": 6},
+  {"what": "great needle of ice", "x": 16, "y": 7},
+  {"what": "great needle of ice", "x": 4, "y": 10},
+  {"what": "great needle of ice", "x": 14, "y": 11},
+  {"what": "needle of ice", "x": 9, "y": 1},
+  {"what": "needle of ice", "x": 5, "y": 5},
+  {"what": "needle of ice", "x": 14, "y": 5},
+  {"what": "needle of ice", "x": 3, "y": 11},
+  {"what": "needle of ice", "x": 17, "y": 3},
+  {"what": "small boulder", "x": 6, "y": 10},
+  {"what": "small boulder", "x": 13, "y": 9},
+  {"what": "pebbles", "x": 7, "y": 12},
+  {"what": "pebbles", "x": 12, "y": 13}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 4, "y": 8, "item": "NEVERMELTICE"}
+ ],
+ "marks": {"legend": [9, 5]},
+ "plan": [
+  "TT................TT",
+  "TT................TT",
+  "TT................TT",
+  "TT................TT",
+  "TT.......ddd......TT",
+  "TT...ddddddddd....TT",
+  "TT....ddddddddd...TT",
+  "TT....dddddddddd..TT",
+  "TT....dddddddddd..TT",
+  "TT....dddddddddd..TT",
+  "TT...dddddddddd...TT",
+  "TT......dddd......TT",
+  "TT......dddd......TT",
+  "TT......dddd......TT",
+  "TT......dddd......TT",
+  "TT......dddd......TT"
+ ]
+}

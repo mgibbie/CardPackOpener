@@ -1,0 +1,39 @@
+{
+ "name": "RanseiInfiniteTower_7F",
+ "about": "the INFINITE TOWER, the seventh floor: AURORA on the day you came, its street, its rice, one house, and nobody there",
+ "kind": "town",
+ "sheet": ["hoenn", "RanseiAurora"],
+ "stamps": [
+  {"what": "steps out", "x": 8, "y": 19, "name": "down"},
+  {"what": "house", "x": 8, "y": 4, "name": "up"},
+  {"what": "banner", "x": 6, "y": 5},
+  {"what": "banner", "x": 14, "y": 5},
+  {"what": "sign", "x": 12, "y": 10},
+  {"what": "bench", "x": 4, "y": 9},
+  {"what": "well", "x": 14, "y": 8},
+  {"what": "crate", "x": 7, "y": 8}
+ ],
+ "exits": [],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT............TT",
+  "TTTTTT............TT",
+  "TT..............TTTT",
+  "TT..............TTTT",
+  "TT................TT",
+  "TT................TT",
+  "TT.......ddd......TT",
+  "TT.......ddd......TT",
+  "TT.......dd.......TT",
+  "TT.dddddddddddddd.TT",
+  "TT.dddddddddddddd.TT",
+  "TT.......dd.......TT",
+  "TT.RRRR..dd..RRRR.TT",
+  "TT.RRRR..dd..RRRR.TT",
+  "TT.RRRR..dd..RRRR.TT",
+  "TT.RRRR..dd..RRRR.TT",
+  "TTTTTTTT.dd.TTTTTTTT",
+  "TTTTTTTT.dd.TTTTTTTT"
+ ]
+}

@@ -69,4 +69,6 @@ def make_igniscave(general):
     fire.put_fires(s, fall=False)
     import hisui_high
     s.thing('door of bronze', [Layer(hisui_high.stone_door('slab'), 'rock')], 0, on=True)
+    c = hisui_high.stone_door('slab')
+    s.thing('door of bronze that opens', [Layer(c, 'rock')], 0, door=(c.w // 32, c.h // 16 - 1), on=True)
     return s, 'the caves under IGNIS: pale rock, a lake of lava, hot springs'

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_INFINITE_TOWER_2F","spots":{"okuni":[9,8]},"doors":{"down":{"at":[[9,18]],"from":"up"},"up":{"at":[[17,2]],"from":"up"}},"areas":{},"edges":{}}

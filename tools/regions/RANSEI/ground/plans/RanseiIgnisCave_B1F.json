@@ -7,7 +7,7 @@
  "walls": false,
  "stamps": [
   {"what": "way out", "door": [12, 19], "name": "up"},
-  {"what": "door of bronze", "x": 10, "y": 1},
+  {"what": "door of bronze that opens", "x": 10, "y": 1, "name": "bronze"},
   {"what": "glowing cracks (~)", "x": 8, "y": 8},
   {"what": "boulder", "x": 15, "y": 7},
   {"what": "pebbles", "x": 9, "y": 14},
@@ -15,7 +15,7 @@
   {"what": "pebbles", "x": 16, "y": 10}
  ],
  "exits": [],
- "marks": {"bronze-door": [12, 8]},
+ "marks": {"bronze-door": [12, 8], "choke-tower-truth": [12, 4]},
  "height": [
   "                         ",
   "                         ",

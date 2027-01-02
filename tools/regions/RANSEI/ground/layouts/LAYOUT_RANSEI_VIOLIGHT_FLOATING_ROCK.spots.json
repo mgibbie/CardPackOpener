@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_VIOLIGHT_FLOATING_ROCK","spots":{"crystal":[15,15]},"doors":{"way-out":{"at":[[15,27]],"from":"up"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_RANSEI_VIOLIGHT_FLOATING_ROCK","spots":{"crystal":[15,15],"choke-tower-ideals":[3,10]},"doors":{"last-plate":{"at":[[3,10]],"from":"up"},"way-out":{"at":[[15,27]],"from":"up"}},"areas":{},"edges":{}}
