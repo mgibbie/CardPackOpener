@@ -85,7 +85,7 @@
   {"x": 29, "y": 33, "name": "kiln-sign"},
   {"x": 37, "y": 43, "name": "garden-sign"}
  ],
- "marks": {"center": [5, 27], "tulip": [22, 10], "kiln": [33, 40]},
+ "marks": {"center": [5, 27], "tulip": [22, 10], "kiln": [33, 40], "fly-landing": [5, 27]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

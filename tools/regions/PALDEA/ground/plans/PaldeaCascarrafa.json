@@ -113,7 +113,7 @@
   {"x": 51, "y": 5, "name": "north-sign"},
   {"x": 57, "y": 38, "name": "gym-sign"}
  ],
- "marks": {"center-north": [62, 9], "center-south": [6, 43], "kofu": [61, 46], "fountain": [31, 16]},
+ "marks": {"center-north": [62, 9], "center-south": [6, 43], "kofu": [61, 46], "fountain": [31, 16], "fly-landing": [6, 43]},
  "areas": {"choke-larry-west": [0, 21, 0, 23]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..ddd..TTTTTTTT.TT",

@@ -143,7 +143,7 @@ def check_maps():
                 bad.append('%s is a corridor: %d x %d' % (n, w, h))
         elif not any(n in (d[0], d[2]) for d in DOORS):
             bad.append('%s has no door' % n)
-        if m['kind'] != 'roof' and n in AT and not any(n in (j[0], j[2]) for j in JOINS) and not any(w['a'] == n for w in WAIT.values()):
+        if m['kind'] != 'roof' and n in AT and not any(n in (j[0], j[2]) for j in JOINS) and not any(w['a'] == n for w in WAIT.values()) and not any(n in (x['a'], x['b']) for x in LINKS):
             bad.append('%s joins nothing' % n)
         s = m['sheet']
         if (len(s) == 3) != (m['kind'] in ('house', 'shop', 'hall')):
@@ -317,7 +317,7 @@ def check_necks():
                 held = {frozenset(x[:2]) for x in SHUT if x[2] == s['id']} | {frozenset((d[0], d[2])) for d in DOORS for x in SHUT if x[2] == s['id'] and x[:2] in (d[:2], d[2:])}
                 if ma and mb and (not ways or not set(ways) <= held):
                     bad.append('the choke of %s (%s - %s) has no neck, and its ride does not shut every way there' % (s['id'], a, b))
-            elif (a in MAPS_OF or b in MAPS_OF) and not at and not any(x['step'] == s['id'] and x['a'] in MAPS_OF.get(a, []) + MAPS_OF.get(b, []) for x in LATER):
+            elif (a in MAPS_OF or b in MAPS_OF) and not at and not any(x['step'] == s['id'] and x['a'] in MAPS_OF.get(a, []) + MAPS_OF.get(b, []) for x in LATER) and not any(x['opens'] == s['id'] for x in LINKS):      # a ship's captain is her own gate
                 bad.append('the choke of %s (%s - %s) has no neck' % (s['id'], a, b))
     for x in SHUT:
         if not any({x[0], x[1]} == {j[0], j[2]} for j in JOINS) and not any((x[0], x[1]) in (d[:2], d[2:]) for d in DOORS) and x[1] not in WAIT:
@@ -432,12 +432,21 @@ CHECKS = (check_maps, check_grid, check_joins, check_doors, check_places, check_
 
 # ------------------------------------------------------------ what is written
 
+# where FLY sets one down (PALDEA.md, "Fly map: three pages"): a mark of the map, or a tile of its own where the mark belongs to a person
+FLY = {'CaboPoco': [17, 21], 'LosPlatos': 'center', 'Mesagoza': 'west-center', 'Cortondo': 'center', 'Artazon': 'center', 'Levincia': 'center-south', 'Cascarrafa': 'center-south', 'PortoMarinada': [19, 24],
+       'Medali': 'center', 'Montenevera': 'center', 'Alfornada': 'center', 'Zapapico': 'center', 'League': 'center',
+       'Mossui': 'center', 'LoyaltyPlaza': [20, 18], 'KitakamiHall': [25, 14],
+       'BlueberryDeck': [15, 12], 'TerariumPlaza': [19, 33], 'SavannaSouth': 'rest', 'CoastalNorth': 'rest', 'CanyonNorth': 'rest', 'PolarNorth': [10, 19]}
+
+
 def spots(n):
     s = {k['spot'] for k in NECKS if k['map'] == n} | set(SPOTS.get(short(n), []))
     s |= {x[p] for x in LINKS for e, p in (('a', 'spotA'), ('b', 'spotB')) if x[e] == n and x[p]}
     s |= {c[k] for c in CLIMBS if c['map'] == n for k in ('foot', 'top')}
     s |= {'choke-%s-river' % r['step'] for r in RIVERS if r['a'] == n and r['step']}
     s |= {'choke-%s-river' % x['step'] for x in WAIT.values() if x['a'] == n and x['water'] and not x['by']}
+    if short(n) in FLY:
+        s.add('fly-landing')
     return sorted(s)
 
 
@@ -459,6 +468,7 @@ def finish():
         d['holds'], d['spots'] = holds, spots(n)
         if 'fly-landing' in d['spots']:
             d['fly'] = True
+            d['flyAt'] = FLY[short(n)]
         seams = [dict(map=ident(b if a == n else a), what=w) for (a, b), w in SEAMS.items() if n in (a, b)]
         if seams:
             d['seams'] = seams
@@ -605,7 +615,7 @@ def plan_file(text):
 def files(maps, counts):
     """what is written: path -> text"""
     d, ch, body = lambda x: json.dumps(x, ensure_ascii=False), chokes_file(), []
-    head = dict(region='PALDEA', start=ident(START), within={}, leftOut=LEFT_OUT, owner=OWNER, sheets={kit.PRE + k: v['notes'] for k, v in SETS.items()}, counts=counts, waiting=waiting(), links=ch['links'])
+    head = dict(region='PALDEA', start=ident(START), within={}, leftOut=LEFT_OUT, owner=OWNER, sheets={kit.PRE + k: v['notes'] for k, v in SETS.items()}, counts=counts, waiting=waiting(), links=[dict(l, **{k: ident(full(l[e].split(' ')[0])) for k, e in (('a', 'from'), ('b', 'to')) if l[e] != 'KANTO'}) for l in ch['links']])
     batches = [dict(id=b['id'], title=b['title'], places=sorted({MAPS[m]['place'] for m in b['maps']}), maps=[ident(m) for m in b['maps']]) for b in order()]
     for k, v in ch.items():
         body.append(' %s: %s' % (d(k), '[\n  ' + ',\n  '.join(map(d, v)) + '\n ]' if isinstance(v, list) and v else d(v)))

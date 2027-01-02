@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-229 maps, 106 under the sky and 123 inside, on 164 plans; 135 joins, 137 doors, 80 necks for 34 chokes, 66 sets.
+299 maps, 143 under the sky and 156 inside, on 229 plans; 179 joins, 185 doors, 127 necks for 60 chokes, 89 sets.
 
 ## Chokes
 
@@ -39,7 +39,33 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 31 `station4`: CrystalCavern `choke-station4` (1 wide, door): the last wall of light
 - 32 `door`: ZeroHall `choke-door` (1 wide, door): the yellow door with six sides
 - 33 `copy`: Academy_Hall `choke-copy` (2 wide, door): ropes and book tables before the middle hall
+- 35 `carmine1`: KitakamiRoad `choke-carmine1` (3 wide, border): CARMINE in the lane between the paddies
+- 36 `kieran1`: KitakamiRoad `choke-kieran1-orchard` (3 wide, border): the same rope on the path into the orchards; Mossui `choke-kieran1` (3 wide, border): the caretaker's rope: only pairs go out; Mossui `choke-kieran1-hill` (3 wide, border): the same rope on the track over the hill
+- 37 `kieran2`: Mossui `choke-kieran2` (3 wide, border): the red bridge is shut; Mossui `choke-kieran2-mountain` (3 wide, border): a rope over the foot path; KitakamiRoad `choke-kieran2-east` (3 wide, border): the same rope on the E road; LoyaltyPlaza `choke-kieran2-plaza` (3 wide, border): a rope behind the statues
+- 38 `kieran3`: OniSouth `choke-kieran3-gate` (3 wide, border): the Hall's W gate, barred from inside; RevelersRoad `choke-kieran3` (3 wide, border): the festival men on the long stair: not before dark
+- 39 `festival`: WistfulNorth `choke-festival` (3 wide, border): a red gate with a bar at the foot of the Pass; ParadiseBarrens `choke-festival-barrens` (3 wide, border): the same red gate; OniSouth `choke-festival-high` (3 wide, border): a red gate over the high path
+- 40 `crystal`: LoyaltyPlaza `choke-crystal` (3 wide, border): the inner red gate, locked
+- 41 `kieran4`: WistfulSouth `choke-kieran4` (3 wide, border): a hedge of thorns
+- 42 `munkidori`: ParadiseBarrens `choke-munkidori` (3 wide, border): blue slag heaped over the ramp
+- 43 `okidogi`: ParadiseBarrens `choke-okidogi` (3 wide, border): a boulder between the GRACIOUS STONES; InfernalPass `choke-okidogi-pass` (3 wide, border): a boulder in the N mouth; OniNorth `choke-okidogi-north` (3 wide, border): a boulder on the N path; OniSouth `choke-okidogi-planks` (3 wide, border): the plank way is washed out; KitakamiHall `choke-okidogi-steps` (3 wide, border): the steps to the gorge are washed out; OniSouth `choke-okidogi-boards` (1 wide, door): boards over the mouth; KitakamiHall `choke-okidogi-shrine` (1 wide, door): boards over the mouth behind the shrine; CrystalPool `choke-okidogi-hole` (1 wide, door): boards over the hole
+- 44 `fezandipiti`: DreadedDen `choke-fezandipiti` (1 wide, door): a stone rolled before the cave
+- 45 `ogerpon`: RevelersRoad `choke-ogerpon` (3 wide, border): a straw rope and two watchmen on the slope; FellhornGorge `choke-ogerpon-gorge` (3 wide, border): the same rope at the foot of the gorge
+- 46 `carmine2`: AppleHills `choke-carmine2` (1 wide, door): a straw rope with an ogre mask
+- 47 `raikiri`: OniNorth `choke-raikiri` (1 wide, door): the clan's rope and mask over the red gate
+- 48 `kunitsuna`: ParadiseBarrens `choke-kunitsuna` (1 wide, door): the clan's rope and mask over the red gate
+- 49 `kanemitsu`: UnderPool `choke-kanemitsu` (1 wide, door): the clan's rope and mask
+- 50 `kotetsu`: OniSouth `choke-kotetsu` (1 wide, door): the clan's rope and mask over the red gate
+- 51 `munechika`: FellhornGorge `choke-munechika` (1 wide, door): the clan's rope and mask over the red gate
+- 52 `hasebe`: MossfellRiver `choke-hasebe` (1 wide, door): the clan's rope and mask over the red gate
+- 53 `masamune`: KitakamiHall `choke-masamune` (1 wide, door): the clan's rope and mask over the red gate
+- 55 `lacey1`: BlueberryHall `choke-lacey1` (2 wide, door): the TERARIUM gates read no pass of yours
+- 56 `crispin`: SavannaNorth `choke-crispin` (3 wide, border): the shutter to the coast: one seal
+- 57 `lacey2`: CoastalSouth `choke-lacey2` (3 wide, border): the shutter of the NE ramp: two seals; SavannaNorth `choke-lacey2-ramp` (3 wide, border): the same shutter on the SE ramp
+- 58 `carmine3`: TerariumPlaza `choke-carmine3` (3 wide, border): two club pupils keep the SW ramp; SavannaSouth `choke-carmine3-west` (3 wide, border): two club pupils before the gateway
+- 59 `amarys`: CoastalNorth `choke-amarys-coast` (3 wide, border): the shutter to the cold: three seals; TerariumPlaza `choke-amarys-ramp` (3 wide, border): the same shutter on the NW ramp; CanyonNorth `choke-amarys-seam` (3 wide, border): the same shutter in the seam; ChargestoneUpper `choke-amarys` (1 wide, door): a steel shutter at the cold end
+- 60 `drayton`: BlueberryHall `choke-drayton` (2 wide, door): KIERAN lets in no one but a challenger
 - 61 `kieran5`: ZeroLab_Machine `choke-kieran5` (2 wide, door): the lift goes no deeper without the disk
+- 62 `terapagos`: Mossui_KieransHouse `choke-terapagos` (2 wide, door): KIERAN's door is locked
 
 ## The sets
 
@@ -111,6 +137,29 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaZerocave`: the caves of AREA ZERO: blue-violet rock, trees of crystal, a glow on a floor like glass. On it: CrystalCavern.
 - `PaldeaZerohall`: the deep hall of AREA ZERO: blue-violet rock, and the laboratory that the crystal eats. On it: ZeroHall.
 - `PaldeaZerodeep`: the UNDERDEPTHS: night-blue rock under the laboratory, black hollows, crystal that no lamp ever reached. On it: Underdepths.
+- `PaldeaRicefield`: KITAKAMI, the S: rice and apples in the evening light, dark cedars, red gates, a shrine. On it: KitakamiRoad, AppleHills, LoyaltyPlaza, LoyaltyYard.
+- `PaldeaMossui`: MOSSUI TOWN: farms under straw, houses under teal tiles, radishes, a river. On it: Mossui.
+- `PaldeaWistful`: WISTFUL FIELDS: pale grass that runs like water, birches, violet wisteria over a pond. On it: WistfulNorth, WistfulSouth, WisteriaPond.
+- `PaldeaBarrens`: PARADISE BARRENS: an old quarry, grey-brown, ridges and pillars, slag as blue as a bruise. On it: ParadiseBarrens, BarrensPit, KanemitsuCrater.
+- `PaldeaOnimount`: ONI MOUNTAIN: cedars below, bare violet-grey rock above, steps with moss. On it: OniSouth, OniNorth, DreadedDen, KunitsunaPool, MunechikaCliff.
+- `PaldeaWhitepass`: INFERNAL PASS and CRYSTAL POOL: white rock that is warm, steam, red gates, water that shines from below. On it: InfernalPass, CrystalPool.
+- `PaldeaKitacave`: the caves of KITAKAMI: warm brown rock, teeth of stone. On it: OnisMaw, OgreCave, LowCaves, CanyonCave, RaikiriCave.
+- `PaldeaRevelers`: REVELER'S ROAD: cedars and bamboo, one red gate after the other, lanterns. On it: RevelersRoad, MasamuneBamboo.
+- `PaldeaKitahall`: KITAKAMI HALL: a paved yard, stalls with masks, lanterns, a tower with a drum, the shrine. On it: KitakamiHall, MuramasaLanding.
+- `PaldeaGorge`: FELLHORN GORGE and MOSSFELL CONFLUENCE: moss, a green river round tables of stone, the FALLEN HORN. On it: FellhornGorge, MossfellRiver, MossfellWaters, HasebePlatform.
+- `PaldeaKitawild`: KITAKAMI WILDS: wide windy grass, a lake with islets, the GRACIOUS STONES. On it: KitakamiWilds.
+- `PaldeaTimeless`: TIMELESS WOODS: blue dusk under black firs, trunks as thick as a house, pale flowers. On it: TimelessWoods.
+- `PaldeaColdhead`: CHILLING WATERHEAD: cold blue-green rock, a stream under the mountain. On it: ChillingWaterhead, UnderPool, FezandipitiCave, KotetsuFloor.
+- `PaldeaInKita`: the rooms of KITAKAMI: pale straw mats, dark wood, paper lamps, drums and masks. On it: Mossui_CommunityCenter, Mossui_GuestRoom, Mossui_Peachys, Mossui_KieransHouse, Mossui_KieransRoom, Mossui_RadishHouse, Mossui_WellHouse, Mossui_HillHouse, KitakamiHall_DrumHouse.
+- `PaldeaBluedeck`: the deck of the BLUEBERRY ACADEMY: steel in the open sea. On it: BlueberryDeck.
+- `PaldeaSavanna`: the SAVANNA BIOME: yellow grass, flat trees, green swamps, stacks of rock, behind glass. On it: SavannaNorth, SavannaSouth.
+- `PaldeaTerracoast`: the COASTAL BIOME: white sand, palms, a clear shallow sea, behind glass. On it: CoastalNorth, CoastalSouth.
+- `PaldeaTeraplaza`: the CENTRAL PLAZA: white steps, clean grass, and the great crystal over them. On it: TerariumPlaza.
+- `PaldeaTerracanyon`: the CANYON BIOME: red rock in steps, turquoise water, behind glass. On it: CanyonNorth, CanyonSouth.
+- `PaldeaTerrapolar`: the POLAR BIOME: snow with blue shade, a cold sea, tables of ice, behind glass. On it: PolarNorth, PolarSouth.
+- `PaldeaTorchlit`: the TORCHLIT LABYRINTH: yellow stone, torches nobody lit. On it: TorchlitUpper, TorchlitLower.
+- `PaldeaChargestone`: CHARGESTONE CAVERN: night-blue rock, stones that hum and glow. On it: ChargestoneUpper, ChargestoneLower.
+- `PaldeaInBlueberry`: the school under the sea: white walls with a blue band, round windows, fish going by. On it: BlueberryHall, BlueberryCorridor, Blueberry_ClubRoom, Blueberry_Cafeteria, Blueberry_Store, BlueberryCorridor_ClassOne, BlueberryCorridor_ClassThree, BlueberryCorridor_YourRoom, BlueberryCorridor_CarminesRoom, BlueberryCorridor_KieransRoom.
 
 ## Choices that are the owner's, and what stands here
 
@@ -130,7 +179,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: up to POCO_PATH, 33 to 35, offset 12, trodden earth; up to INLET_BEACH, 4 to 6, offset -20, pale sand; left to SOUTH_SEA_PALMS, 35 to 37, offset 0, water
   - doors: `your-house-1f-door` to CABO_POCO_YOUR_HOUSE_1F `mat`; `fishers-house-door` to CABO_POCO_FISHERS_HOUSE `mat`; `nemonas-house-door` to CABO_POCO_NEMONAS_HOUSE `mat`
   - holds: the lane of cobbles from the landlady's house in the SW past a small square to NEMONA's gate in the NE, two or three wide; SW: your lodging, a house with an upper floor (TM049 on its roof), a garden with a white fence; a second house; the square with a well of flowers, benches, lamps; NE: the villa (10 x 7) with a hedged garden, a pool, parasols, and on the beach side the battle court (10 x 6), whose S edge looks over the sea; the staff of the house at the gate; the beach along the S and up the W side: palms, parasols, boulders; a stair from the ledge; the captain; the S.S. ANNE is said to lie out of sight; GREAT BALL, POTION, ANTIDOTE; a rare thing on an islet with one palm, by SURF
-  - spots: `captain`, `choke-dondozo-sea`, `choke-grotto-canyon`, `choke-nemona1`, `clavell`, `court`, `gate-staff`, `islet`, `landlady`, `nemona`, `roof-tm`, `wake`
+  - spots: `captain`, `choke-dondozo-sea`, `choke-grotto-canyon`, `choke-nemona1`, `clavell`, `court`, `fly-landing`, `gate-staff`, `islet`, `landlady`, `nemona`, `roof-tm`, `wake`
 - **PaldeaInletBeach** (field, 32 x 30, `PaldeaHeadland`, opens after step 1). Remember: a black mouth in the cliff with the sea running into it. Shape: a cove between two heads, its beach drawn up to the cave like a tongue.
   - joins: down to CABO_POCO, 24 to 26, offset 20, pale sand; right to POCO_PATH, 18 to 22, offset 0, ledges one jumps down
   - doors: `grotto-mouth` to INLET_GROTTO `way-out`
@@ -190,7 +239,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to VALLEY, 12 to 15, offset -20, trodden earth; up to STAIR_ROAD, 17 to 20, offset -15, trodden earth
   - doors: `grandmothers-house-door` to LOS_PLATOS_GRANDMOTHERS_HOUSE `mat`; `bakers-house-door` to LOS_PLATOS_BAKERS_HOUSE `mat`; `potters-house-door` to LOS_PLATOS_POTTERS_HOUSE `mat`; `farmers-house-door` to LOS_PLATOS_FARMERS_HOUSE `mat`; `cafe-door` to LOS_PLATOS_CAFE `mat`; `study-house-door` to LOS_PLATOS_STUDY_HOUSE `mat`
   - holds: the street bent like a bow, 3 to 4 wide, from the S road to the N road; a square in the bend; the CENTER at the E end of the square, two free tiles before it; duck pond in the NW with benches, lily pads, a white fence; six cream houses, no two beside each other alike; the cafe with three parasols; orange trees, plane trees, pots, crates; the lookout wall in the N, towards the Academy; TM085
-  - spots: `center`, `lookout`, `nemona`
+  - spots: `center`, `fly-landing`, `lookout`, `nemona`
 
 ### S5. the lakes, the ruins, the stair road
 
@@ -244,7 +293,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to STAIR_ROAD, 39 to 41, offset 15, white stone stairs; up to MESAGOZA_STAIR, 37 to 42, offset 15, worn stone slabs; left to AREA_TWO, 24 to 26, offset 4, white stone stairs; right to AREA_THREE, 24 to 26, offset 0, white stone stairs
   - doors: `bakery-door` to MESAGOZA_BAKERY `mat`; `deli-door` to MESAGOZA_DELI `mat`; `delibird-presents-door` to MESAGOZA_DELIBIRD_PRESENTS `mat`; `chansey-supply-door` to MESAGOZA_CHANSEY_SUPPLY `mat`; `boutique-door` to MESAGOZA_BOUTIQUE `mat`; `hair-salon-door` to MESAGOZA_HAIR_SALON `mat`; `west-flat-door` to MESAGOZA_WEST_FLAT `mat`; `east-flat-door` to MESAGOZA_EAST_FLAT `mat`; `sandwich-bar-door` to MESAGOZA_SANDWICH_BAR `mat`; `court-door` to MESAGOZA_COURT `mat`
   - holds: a moat on three sides, a quay of white stone inside it; the south bridge, the west bridge, the east bridge; the avenue, six wide, from the south bridge over the fountain square to the foot of the stair; the long street from bridge to bridge; two CENTERs, one in the west quarter, one in the east; SE: the arcade that leads to the battle court, a star in the paving before it; market stalls in the SW, a park with a pond in the W; nine doors of shops and flats under awnings and balconies; TM128, TM019, NUGGET
-  - spots: `choke-giacomo-east`, `choke-league`, `choke-treasure-west`, `east-center`, `fountain`, `west-center`
+  - spots: `choke-giacomo-east`, `choke-league`, `choke-treasure-west`, `east-center`, `fly-landing`, `fountain`, `west-center`
   - seams: AREA_TWO_SOUTH: the moat of the city, a weir across it; STONY_CLIFFS: the moat of the city and the back of the cliffs
   - water over the border: left 6 to 23, water that runs on, beside an open road
 - **PaldeaMesagoza_Court** (roof, 24 x 20, `PaldeaMesagoza`, opens after step 24). Remember: a court for battles under the open sky, ringed by white balustrades and orange trees. Shape: a square with a balustrade in it, one gate in the S.
@@ -310,7 +359,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to AREA_TWO, 8 to 12, offset -15, trodden earth
   - doors: `league-door` to LEAGUE_HALL `mat`; `cave-mouth` to LEAGUE_CAVE `top`
   - holds: the avenue from the cave's mouth in the S to the vault in the N, hedges and cypresses on both sides, a ring in its middle; a CENTER in the SE; the red wall along the N; TM132 behind the hall's corner
-  - spots: `center`, `official`
+  - spots: `center`, `fly-landing`, `official`
 - **PaldeaLeague_Roof** (roof, 20 x 18, `PaldeaAcademy`, opens after step 23). Remember: a battle court under nothing but the sky. Shape: a square of white stone with a balustrade round it.
   - doors: `mat` to LEAGUE_BATTLE_ROOM `stairs-up`
   - holds: one floor, a balustrade, the steps down in the S
@@ -407,7 +456,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to AREA_TWO, 26 to 30, offset -10, grass; down to AREA_TWO_ORCHARD, 22 to 25, offset 5, trodden earth
   - doors: `gym-door` to CORTONDO_GYM `mat`; `bakery-door` to CORTONDO_BAKERY `mat`; `deli-door` to CORTONDO_DELI `mat`; `patisserie-door` to CORTONDO_PATISSERIE `mat`; `millers-house-door` to CORTONDO_MILLERS_HOUSE `mat`; `pickers-house-door` to CORTONDO_PICKERS_HOUSE `mat`; `coopers-house-door` to CORTONDO_COOPERS_HOUSE `mat`
   - holds: the GYM, the court, the mill and the cake shop above, the market and the CENTER below; yellow parasols, barrels, crates; BIG ROOT, TM037
-  - spots: `center`, `katy`
+  - spots: `center`, `fly-landing`, `katy`
   - seams: WEST_MILLS: trees on the corner of the village's hill; SEGIN_CAMP: the back of the village's hill, trees
 
 ### T2. the olives
@@ -532,7 +581,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to AREA_THREE, 22 to 24, offset 0, white stone stairs; up to EAST_SLOPES, 50 to 52, offset 20, white stone stairs
   - doors: `gym-door` to ARTAZON_GYM `mat`; `bakery-door` to ARTAZON_BAKERY `mat`; `deli-door` to ARTAZON_DELI `mat`; `mart-door` to ARTAZON_MART `mat`; `painters-house-door` to ARTAZON_PAINTERS_HOUSE `mat`; `gardeners-house-door` to ARTAZON_GARDENERS_HOUSE `mat`
   - holds: the round plaza with the great shell; the hedge maze N, TM026 in its heart; the GYM and the court S, the CENTER W of the plaza; a pool SW, sunflowers SE, statues; the north gate, 3 wide
-  - spots: `brassius`, `center`, `choke-brassius`
+  - spots: `brassius`, `center`, `choke-brassius`, `fly-landing`
   - seams: STONY_CLIFFS: the back of the cliffs, trees of the town; STONY_PLATEAU: the drop from the plateau, trees of the town under it; EAST_GULLY: the back of the gully, trees of the town
 
 ### V2. the STONY CLIFFS
@@ -631,7 +680,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to EAST_SHELF, 44 to 46, offset 20, trodden earth; up to SKYLINE_COAST, 20 to 22, offset 0, trodden earth; right to EAST_SEA_PIER, 30 to 32, offset 0, water
   - doors: `gym-door` to LEVINCIA_GYM `mat`; `supermarket-door` to LEVINCIA_SUPERMARKET `mat`; `deli-door` to LEVINCIA_DELI `mat`; `boutique-door` to LEVINCIA_BOUTIQUE `mat`; `north-tower-door` to LEVINCIA_NORTH_TOWER `mat`; `stream-tower-door` to LEVINCIA_STREAM_TOWER `mat`; `bolt-tower-door` to LEVINCIA_BOLT_TOWER `mat`; `south-tower-door` to LEVINCIA_SOUTH_TOWER `mat`
   - holds: the N quarter: a CENTER, two towers, shops, the gate to the cape; a canal with a bridge and an island in its middle; the S quarter: the GYM and its court, a CENTER, towers; the pier with five blue halls, the gap in the sea wall
-  - spots: `center-north`, `center-south`, `choke-dondozo-sea`, `choke-iono`, `iono`, `island`, `pier`
+  - spots: `center-north`, `center-south`, `choke-dondozo-sea`, `choke-iono`, `fly-landing`, `iono`, `island`, `pier`
   - seams: EAST_BEACH: the sea wall of the city; QUARRY: the wood behind the city; EAST_SEA_CAPE: the sea wall; EAST_SEA_BEACH: the sea wall
 - **PaldeaLevincia_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 11). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
   - doors: `field-door` to LEVINCIA_STUDIO `mat`; `mat` to LEVINCIA `gym-door`
@@ -691,7 +740,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to QUARRY, 19 to 24, offset -20, grass; left to DALIZAPA_EAST, 14 to 16, offset 0, trodden earth
   - doors: `mart-door` to ZAPAPICO_MART `mat`; `miners-house-door` to ZAPAPICO_MINERS_HOUSE `mat`; `collectors-house-door` to ZAPAPICO_COLLECTORS_HOUSE `mat`
   - holds: the pit wheel NW; a CENTER, a MART, two houses; coal heaps, trucks on rails; the fence across the road W, 3 wide
-  - spots: `center`, `choke-atticus`, `wheel`
+  - spots: `center`, `choke-atticus`, `fly-landing`, `wheel`
   - seams: TAGTREE_THICKET: the thicket, no way through
 - **PaldeaZapapico_Mart** (shop, 13 x 10, `PaldeaInShop`, opens after step 12). Remember: boxes to the ceiling, and in the window the thing everybody wants.
   - doors: `mat` to ZAPAPICO `mart-door`
@@ -750,7 +799,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to WEST_CANYON, 15 to 17, offset -15, trodden earth; up to MOOR_SOUTH, 53 to 58, offset 45, grass; left to ASADO_EAST, 21 to 23, offset 0, trodden earth
   - doors: `gym-door` to CASCARRAFA_GYM `mat`; `mart-door` to CASCARRAFA_MART `mat`; `deli-door` to CASCARRAFA_DELI `mat`; `boutique-door` to CASCARRAFA_BOUTIQUE `mat`; `tilers-house-door` to CASCARRAFA_TILERS_HOUSE `mat`; `ribbon-house-door` to CASCARRAFA_RIBBON_HOUSE `mat`
   - holds: a fountain on the top terrace, two falls, a round pool; a CENTER N, a CENTER SW; the GYM SE and its court; a MART, a deli, a boutique, two houses; three gates: S, W (a warden) and N
-  - spots: `center-north`, `center-south`, `choke-larry-west`, `fountain`, `kofu`
+  - spots: `center-north`, `center-south`, `choke-larry-west`, `fly-landing`, `fountain`, `kofu`
   - seams: CLIFFS: the city wall, trees along it
 - **PaldeaCascarrafa_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 14). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
   - doors: `field-door` to CASCARRAFA_BASIN `mat`; `mat` to CASCARRAFA `gym-door`
@@ -801,7 +850,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to DALIZAPA_WEST, 31 to 33, offset 20, trodden earth; left to RIVER_MOOR, 20 to 22, offset -10, trodden earth; up to GLASEADO_WEST, 46 to 48, offset 0, trodden earth
   - doors: `gym-door` to MEDALI_GYM `mat`; `eatery-door` to MEDALI_EATERY `mat`; `mart-door` to MEDALI_MART `mat`; `deli-door` to MEDALI_DELI `mat`; `north-flat-door` to MEDALI_NORTH_FLAT `mat`; `south-flat-door` to MEDALI_SOUTH_FLAT `mat`; `cooks-house-door` to MEDALI_COOKS_HOUSE `mat`
   - holds: the TREASURE EATERY in the middle; a CENTER E, the GYM W, a court, a park; a MART, a deli, three houses; three gates: W, E and N, a neck at each
-  - spots: `center`, `choke-tulip`, `court`, `eatery`
+  - spots: `center`, `choke-tulip`, `court`, `eatery`, `fly-landing`
   - seams: TERRACES: the edge of the plateau, trees on it; MOOR_SOUTH: the edge of the plateau, trees on it; SNOW_STAIR: the edge of the plateau
 - **PaldeaMedali_Yard** (roof, 24 x 20, `PaldeaMedali`, opens after step 15). Remember: the yard behind the eatery and the GYM, where the tables are pushed aside and a court comes out. Shape: a paved yard in a hedge, tables along both sides, the way in S.
   - doors: `mat` to MEDALI_GYM `field-door`
@@ -842,7 +891,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to ROUND_BAY, 17 to 22, offset -10, grass; down to ASADO_WEST, 18 to 20, offset -25, trodden earth; left to WEST_SEA_PORT, 22 to 24, offset 0, water
   - doors: `auction-door` to PORTO_MARINADA_AUCTION `mat`; `deli-door` to PORTO_MARINADA_DELI `mat`; `supply-door` to PORTO_MARINADA_SUPPLY `mat`; `quay-flat-door` to PORTO_MARINADA_QUAY_FLAT `mat`; `fishers-house-door` to PORTO_MARINADA_FISHERS_HOUSE `mat`
   - holds: the auction hall; the lighthouse N; a quay with boats and cranes; a deli, a shop, two houses; two gates: E, and S with a warden, 3 wide
-  - spots: `choke-dondozo-harbour`, `choke-larry-port`, `kofu`, `quay`
+  - spots: `choke-dondozo-harbour`, `choke-larry-port`, `fly-landing`, `kofu`, `quay`
   - seams: ASADO_EAST: the red cliff behind the port; WEST_SEA_BAY: the mole of the port and a reef
 - **PaldeaPortoMarinada_Auction** (roof, 24 x 20, `PaldeaMarinada`, opens after step 14). Remember: a stone floor wet from ice, a desk, a hammer, and hands in the air. Shape: a stone floor with stalls on both sides and the block N, the way in S.
   - doors: `mat` to PORTO_MARINADA `auction-door`
@@ -901,7 +950,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to SIX_TOWER, 26 to 31, offset 0, grass; left to SIX_COAST, 26 to 31, offset 10, grass
   - doors: `gym-door` to ALFORNADA_GYM `mat`; `mart-door` to ALFORNADA_MART `mat`; `bakery-door` to ALFORNADA_BAKERY `mat`; `potters-house-door` to ALFORNADA_POTTERS_HOUSE `mat`; `glazers-house-door` to ALFORNADA_GLAZERS_HOUSE `mat`; `shepherds-house-door` to ALFORNADA_SHEPHERDS_HOUSE `mat`
   - holds: three shelves of white rock, steps between them; the CENTER at the W end, the GYM in the NE, the court and a pillar at the top; a kiln with its jars, a pool, a children's corner E; the way W to the coast, the way E to the heath
-  - spots: `center`, `kiln`, `tulip`
+  - spots: `center`, `fly-landing`, `kiln`, `tulip`
   - seams: WEST_ROAD: the cliff over the town, trees at its foot
 
 ### X2. the coast of the heath
@@ -972,7 +1021,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: down to GLASEADO_WEST, 20 to 25, offset -10, trodden snow; right to GLASEADO_SOUTH, 28 to 30, offset 20, trodden earth; right to GLASEADO_PEAK, 8 to 10, offset -40, trodden earth
   - doors: `gym-door` to MONTENEVERA_GYM `mat`; `deli-door` to MONTENEVERA_DELI `mat`; `supply-door` to MONTENEVERA_SUPPLY `mat`; `singers-house-door` to MONTENEVERA_SINGERS_HOUSE `mat`; `lantern-house-door` to MONTENEVERA_LANTERN_HOUSE `mat`
   - holds: the stage; the GYM SE, a CENTER N; a hill of graves; a deli, a shop, two houses; COVERT CLOAK, DUSK STONE, TM095
-  - spots: `center`, `choke-ryme`, `choke-ryme-peak`, `graves`, `stage`
+  - spots: `center`, `choke-ryme`, `choke-ryme-peak`, `fly-landing`, `graves`, `stage`
   - seams: GLASEADO_ICE_LAKE: firs on the ridge; BLOOM_BAY: the ridge behind the village, trees
 - **PaldeaMontenevera_Graves** (roof, 24 x 20, `PaldeaMontenevera`, opens after step 18). Remember: a court between old graves, lit by paper. Shape: a paved court, graves in rows on both sides, the way in S.
   - doors: `mat` to MONTENEVERA_GYM `field-door`
@@ -1296,6 +1345,367 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `shaft` to UNDERDEPTHS `shaft`; `mat` to ZERO_LAB `machine-door`
   - holds: the time machine; the lift that goes deeper
   - spots: `choke-kieran5`, `professor`, `you`
+
+### K1. the road and the plaza
+
+- **PaldeaKitakamiRoad** (field, 70 x 50, `PaldeaRicefield`, opens after step 34). Remember: the sky upside down in the rice. Shape: two paddies E, a loop for the coach W, the road between them.
+  - joins: up to MOSSUI, 30 to 32, offset 0, trodden earth; left to APPLE_HILLS, 14 to 16, offset -20, trodden earth; up to REVELERS_ROAD, 64 to 66, offset 60, trodden earth
+  - doors: `low-caves` to LOW_CAVES `south`
+  - holds: the bus stop with the captain and BRIAR; two paddies; the low caves; TM137, TM109, TM014, TM105; wild: EKANS, PIKACHU, POLIWAG, BELLSPROUT, WOOPER, VOLBEAT, ILLUMISE, CORPHISH, APPLIN, MUNCHLAX; rare MOUSKROW, TRICWE
+  - spots: `briar`, `captain`, `choke-carmine1`, `choke-kieran1-orchard`, `choke-kieran2-east`
+- **PaldeaLoyaltyPlaza** (field, 40 x 30, `PaldeaRicefield`, opens after step 36). Remember: three stone heroes with their backs to the mountain. Shape: a paved terrace with a ring path, red gates on every side.
+  - joins: right to MOSSUI, 14 to 16, offset 0, trodden earth; down to APPLE_HILLS, 16 to 21, offset -20, trodden earth; left to WISTFUL_SOUTH, 3 to 8, offset -50, trodden earth; up to LOYALTY_YARD, 10 to 12, offset 0, trodden earth; up to ONI_SOUTH, 34 to 36, offset 30, trodden earth
+  - holds: the three statues; the first signboard; TM175
+  - spots: `choke-crystal`, `choke-kieran2-plaza`, `fly-landing`, `statues`
+- **PaldeaLoyaltyYard** (field, 24 x 20, `PaldeaRicefield`, opens after step 40). Remember: a small shrine in the shadow of a wall. Shape: a small court, the shrine at its N end.
+  - joins: down to LOYALTY_PLAZA, 10 to 12, offset 0, trodden earth
+  - holds: the small shrine
+  - spots: `shrine`
+  - seams: CRYSTAL_POOL: a face without hand-holds; WISTFUL_SOUTH: cedars
+- **PaldeaLowCaves** (cave, 30 x 30, `PaldeaKitacave`, opens after step 34). Remember: a cellar for radishes. Shape: two low rooms and a bend.
+  - doors: `south` to KITAKAMI_ROAD `low-caves`
+  - holds: two rooms; TM140; wild: GEODUDE, SANDSHREW, SPINARAK, WOOPER; rare TRICWE
+
+### K2. MOSSUI TOWN
+
+- **PaldeaMossui** (town, 60 x 50, `PaldeaMossui`, opens after step 35). Remember: thatch, smoke, and eyes behind every paper window. Shape: one crooked lane S to N and one W to E, a river down the E side.
+  - joins: down to KITAKAMI_ROAD, 30 to 32, offset 0, trodden earth; left to APPLE_HILLS, 38 to 40, offset 30, trodden earth; left to LOYALTY_PLAZA, 14 to 16, offset 0, trodden earth; right to REVELERS_ROAD, 26 to 28, offset 0, trodden earth; up to ONI_SOUTH, 22 to 24, offset -10, trodden earth
+  - doors: `center-door` to MOSSUI_COMMUNITY_CENTER `mat`; `peachys-door` to MOSSUI_PEACHYS `mat`; `kieran-door` to MOSSUI_KIERANS_HOUSE `mat`; `radish-house-door` to MOSSUI_RADISH_HOUSE `mat`; `well-house-door` to MOSSUI_WELL_HOUSE `mat`; `hill-house-door` to MOSSUI_HILL_HOUSE `mat`
+  - holds: a CENTER; the COMMUNITY CENTER, PEACHY'S, the farm of KIERAN and CARMINE; three farms; TM173, TM128, TM036, TM177
+  - spots: `center`, `choke-kieran1`, `choke-kieran1-hill`, `choke-kieran2`, `choke-kieran2-mountain`, `fly-landing`
+  - seams: KITAKAMI_HALL: the hill behind the town, cedars
+- **PaldeaMossui_CommunityCenter** (hall, 21 x 13, `PaldeaInKita`, opens after step 35). Remember: a hall of old wood that smells of tea.
+  - doors: `guest-door` to MOSSUI_GUEST_ROOM `mat`; `mat` to MOSSUI `center-door`
+  - holds: a desk, low tables; the door to the beds
+- **PaldeaMossui_GuestRoom** (hall, 13 x 10, `PaldeaInKita`, opens after step 35). Remember: six beds on straw mats.
+  - doors: `mat` to MOSSUI_COMMUNITY_CENTER `guest-door`
+  - holds: six beds
+- **PaldeaMossui_Peachys** (shop, 13 x 9, `PaldeaInKita`, opens after step 35). Remember: sweets in jars, and bean curd.
+  - doors: `mat` to MOSSUI `peachys-door`
+  - holds: a counter, jars
+- **PaldeaMossui_KieransHouse** (house, 15 x 11, `PaldeaInKita`, opens after step 35). Remember: a hearth in the floor, a mask too high on the wall.
+  - doors: `room-door` to MOSSUI_KIERANS_ROOM `mat`; `mat` to MOSSUI `kieran-door`
+  - holds: a hearth, a mask on the wall; the locked room
+  - spots: `choke-terapagos`
+- **PaldeaMossui_KieransRoom** (house, 11 x 9, `PaldeaInKita`, opens after step 62). Remember: an ogre drawn by a child, again and again.
+  - doors: `mat` to MOSSUI_KIERANS_HOUSE `room-door`
+  - holds: a bed, drawings
+- **PaldeaMossui_RadishHouse** (house, 11 x 9, `PaldeaInKita`, opens after step 35). Remember: mats, a low table, a kettle.
+  - doors: `mat` to MOSSUI `radish-house-door`
+  - holds: the shared room of the farms
+
+### L1. the Wilds
+
+- **PaldeaKitakamiWilds** (field, 88 x 50, `PaldeaKitawild`, opens after step 43). Remember: a ring of stones that somebody thanked. Shape: wide grass, a lake with islets in the middle, standing stones W.
+  - joins: left to PARADISE_BARRENS, 24 to 26, offset 0, trodden earth; down to INFERNAL_PASS, 24 to 26, offset -10, trodden earth; down to ONI_NORTH, 60 to 62, offset 40, trodden earth; right to TIMELESS_WOODS, 24 to 29, offset -10, trodden earth
+  - holds: the GRACIOUS STONES; a lake with islets; TM121, TM161, TM141, TM115; wild: STARAPTOR, LUXRAY, TAUROS, STANTLER, SWANNA, VIKAVOLT, DUNSPARCE, LEAVANNY; rare FELENG, FORTOG
+  - spots: `stones`
+- **PaldeaMossui_WellHouse** (house, 11 x 9, `PaldeaInKita`, opens after step 35). Remember: mats, a low table, a kettle.
+  - doors: `mat` to MOSSUI `well-house-door`
+  - holds: the shared room of the farms
+
+### L2. the woods
+
+- **PaldeaTimelessWoods** (field, 60 x 60, `PaldeaTimeless`, opens after step 43). Remember: the same tree, for the third time. Shape: a maze of trees with one way through, a dark lake W.
+  - joins: left to KITAKAMI_WILDS, 34 to 39, offset 10, trodden earth; down to FELLHORN_GORGE, 28 to 33, offset 2, trodden earth
+  - doors: `waterhead` to CHILLING_WATERHEAD `north`
+  - holds: a maze; a dark lake; TM099, TM166, TM078, TM135; wild: ARIADOS, TREVENANT, DUSCLOPS, QUAGSIRE, NOCTOWL, MIGHTYENA, SHIFTRY, MIMIKYU; rare MUMBAO, NUPIN, CIGUAPO
+  - spots: `beast`
+  - seams: ONI_NORTH: the cliff under the woods
+- **PaldeaMossui_HillHouse** (house, 11 x 9, `PaldeaInKita`, opens after step 35). Remember: mats, a low table, a kettle.
+  - doors: `mat` to MOSSUI `hill-house-door`
+  - holds: the shared room of the farms
+
+### K3. the orchards, the N fields
+
+- **PaldeaAppleHills** (field, 60 x 50, `PaldeaRicefield`, opens after step 36). Remember: rows and rows of red apples. Shape: two orchards on low steps, N and S, the track between them.
+  - joins: right to KITAKAMI_ROAD, 34 to 36, offset 20, trodden earth; right to MOSSUI, 8 to 10, offset -30, trodden earth; up to LOYALTY_PLAZA, 36 to 41, offset 20, trodden earth
+  - doors: `raikiri-cave` to RAIKIRI_CAVE `south`
+  - holds: two orchards; a fall, and RAIKIRI's cave left of it; TM055, TM085, TM049, TM194; wild: APPLIN, VULPIX, BELLSPROUT, SPINARAK, SEWADDLE, CUTIEFLY, MORPEKO, POLTCHAGEIST; rare CUBBLFLY, BERRYUM
+  - spots: `choke-carmine2`, `orchard`
+- **PaldeaRaikiriCave** (cave, 24 x 20, `PaldeaKitacave`, opens after step 46). Remember: a room that smells of thunder. Shape: an oval floor, a stone seat N.
+  - doors: `south` to APPLE_HILLS `raikiri-cave`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+- **PaldeaWistfulNorth** (field, 50 x 60, `PaldeaWistful`, opens after step 36). Remember: pale grass that runs like water. Shape: a slope in three long ledges, birches, the road down the middle.
+  - joins: down to WISTFUL_SOUTH, 22 to 27, offset 0, trodden earth; up to PARADISE_BARRENS, 20 to 25, offset 0, trodden earth; right to INFERNAL_PASS, 46 to 48, offset 0, trodden earth
+  - holds: three long ledges; TM068, TM069, TM067, TM072; wild: YANMA, GLIGAR, SHINX, PETILIL, MIENFOO, RIBOMBEE, ORICORIO, JANGMO-O; rare FAWNLORA
+  - spots: `choke-festival`, `ledge`
+
+### K4. the S fields and the pond
+
+- **PaldeaWistfulSouth** (field, 70 x 62, `PaldeaWistful`, opens after step 36). Remember: an island of steps in a sea of grass. Shape: a hill of three steps in the E, a pond W of it, the road round both.
+  - joins: right to LOYALTY_PLAZA, 53 to 58, offset 50, trodden earth; up to WISTFUL_NORTH, 22 to 27, offset 0, trodden earth; down to WISTERIA_POND, 10 to 12, offset 0, trodden earth
+  - holds: the hill of steps; a pond; TM026, TM168, TM138, TM097; wild: YANMA, LOMBRE, RALTS, AIPOM, LEAVANNY, MUDBRAY, TANDEMAUS, GURDURR; rare LUNAPUP
+  - spots: `choke-kieran4`, `hill`
+  - seams: CRYSTAL_POOL: the mountain's foot, trees; INFERNAL_PASS: the mountain's foot, trees; LOYALTY_YARD: cedars
+- **PaldeaWisteriaPond** (field, 24 x 20, `PaldeaWistful`, opens after step 41). Remember: violet flowers that hang to the water. Shape: a round pond in a ring of violet trees.
+  - joins: up to WISTFUL_SOUTH, 10 to 12, offset 0, trodden earth
+  - holds: the pond of MUNKIDORI
+  - spots: `munkidori`
+
+### K5. the quarry
+
+- **PaldeaParadiseBarrens** (field, 60 x 50, `PaldeaBarrens`, opens after step 36). Remember: an old quarry where nothing was ever put back. Shape: curved ridges round an empty crater, pillars of rock.
+  - joins: down to WISTFUL_NORTH, 20 to 25, offset 0, trodden earth; down to INFERNAL_PASS, 54 to 56, offset 50, trodden earth; left to BARRENS_PIT, 20 to 22, offset 10, trodden earth; right to KITAKAMI_WILDS, 24 to 26, offset 0, trodden earth
+  - doors: `ring-gate` to KANEMITSU_CRATER `steps`
+  - holds: the third signboard; the crater; TM044, TM112, TM150, TM013; wild: SANDSLASH, GRAVELER, GLIGAR, HOUNDOUR, NOSEPASS, GIBLE, VULLABY, ROCKRUFF, MUDBRAY; rare GROZARD, COSTRAW
+  - spots: `choke-festival-barrens`, `choke-kunitsuna`, `choke-munkidori`, `choke-okidogi`, `sign`
+- **PaldeaBarrensPit** (field, 30 x 24, `PaldeaBarrens`, opens after step 42). Remember: a pit with slag as blue as a bruise. Shape: a round floor between sheer walls, a ramp E.
+  - joins: right to PARADISE_BARRENS, 10 to 12, offset -10, trodden earth
+  - holds: the pit of OKIDOGI
+  - spots: `okidogi`
+- **PaldeaKanemitsuCrater** (roof, 24 x 20, `PaldeaBarrens`, opens after step 48). Remember: a pillar and a scorched floor. Shape: a round crater with one pillar.
+  - doors: `steps` to PARADISE_BARRENS `ring-gate`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+
+### K6. the road of red gates
+
+- **PaldeaRevelersRoad** (field, 80 x 50, `PaldeaRevelers`, opens after step 37). Remember: red gates, one after the other, and drums far off. Shape: a winding road under red gates, a canyon N, a slope E.
+  - joins: left to MOSSUI, 26 to 28, offset 0, trodden earth; down to KITAKAMI_ROAD, 4 to 6, offset -60, trodden earth; up to KITAKAMI_HALL, 10 to 12, offset -20, trodden earth; up to MOSSFELL_RIVER, 54 to 56, offset 30, trodden earth
+  - doors: `canyon-cave` to CANYON_CAVE `south`
+  - holds: seven red gates; the second signboard; the canyon with a cave; TM081, TM119, TM084, TM198; wild: GROWLITHE, CLEFAIRY, FURRET, HOOTHOOT, STANTLER, PHANTUMP, SKWOVET, HATENNA, TOEDSCOOL; rare COCARAN, BAASHAUN
+  - spots: `choke-kieran3`, `choke-ogerpon`, `sign`
+  - seams: MOSSFELL_WATERS: a wall of rock over the river
+- **PaldeaCanyonCave** (cave, 30 x 30, `PaldeaKitacave`, opens after step 37). Remember: sand that was a river once. Shape: a long room that turns twice.
+  - doors: `south` to REVELERS_ROAD `canyon-cave`
+  - holds: a long room; TM185; wild: SANDSLASH, GEODUDE, NOIBAT, SALANDIT, ORTHWORM; rare BAASHAUN
+
+### K7. the Hall and the S face
+
+- **PaldeaKitakamiHall** (field, 50 x 40, `PaldeaKitahall`, opens after step 38). Remember: paper lights, sweet smoke, a hundred masks. Shape: a yard with stalls on both sides, the shrine N, the stair S.
+  - joins: left to ONI_SOUTH, 14 to 16, offset -20, trodden earth; up to FELLHORN_GORGE, 34 to 36, offset 0, trodden earth; down to REVELERS_ROAD, 30 to 32, offset 20, trodden earth
+  - doors: `waterhead` to CHILLING_WATERHEAD `east`; `ring-gate` to MURAMASA_LANDING `steps`; `drum-door` to KITAKAMI_HALL_DRUM_HOUSE `mat`
+  - holds: the shrine of the TEAL MASK; stalls; the drum house; TM130, TM003; wild: behind the shrine HOOTHOOT, MORPEKO, VOLBEAT, ILLUMISE; rare SKOWL
+  - spots: `choke-masamune`, `choke-okidogi-shrine`, `choke-okidogi-steps`, `fly-landing`, `shrine`
+  - seams: MOSSUI: the hill behind the town, cedars; MOSSFELL_RIVER: bamboo on a wall of rock
+- **PaldeaKitakamiHall_DrumHouse** (hall, 15 x 11, `PaldeaInKita`, opens after step 38). Remember: drums as high as a man.
+  - doors: `mat` to KITAKAMI_HALL `drum-door`
+  - holds: drums; the table of OGRE OUSTIN'
+- **PaldeaMuramasaLanding** (roof, 24 x 20, `PaldeaKitahall`, opens after step 53). Remember: the last lantern. Shape: a paved landing between lanterns.
+  - doors: `steps` to KITAKAMI_HALL `ring-gate`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+- **PaldeaOniSouth** (field, 50 x 60, `PaldeaOnimount`, opens after step 37). Remember: cedars below, bare rock above, and no straight way up. Shape: four shelves with a stair each, the path in hairpins.
+  - joins: down to MOSSUI, 32 to 34, offset 10, trodden earth; down to LOYALTY_PLAZA, 4 to 6, offset -30, trodden earth; up to ONI_NORTH, 16 to 18, offset 0, trodden earth; right to FELLHORN_GORGE, 10 to 12, offset -50, trodden earth; right to KITAKAMI_HALL, 34 to 36, offset 20, trodden earth
+  - doors: `maw` to ONIS_MAW `south`; `den-path` to DREADED_DEN `path`; `waterhead` to CHILLING_WATERHEAD `south`; `ring-gate` to MUNECHIKA_CLIFF `steps`
+  - holds: four shelves; the mouth of ONI'S MAW; the path to the den; a boarded cave; TM116, TM142, TM191, TM190; wild: NOCTOWL, SUDOWOODO, HERACROSS, STANTLER, STARAPTOR, PACHIRISU, INDEEDEE, TOEDSCOOL; rare SKOWL
+  - spots: `choke-festival-high`, `choke-kieran3-gate`, `choke-kotetsu`, `choke-okidogi-boards`, `choke-okidogi-planks`, `shelf`
+  - seams: INFERNAL_PASS: sheer rock; CRYSTAL_POOL: the rim of the summit
+- **PaldeaMunechikaCliff** (roof, 24 x 20, `PaldeaOnimount`, opens after step 50). Remember: the whole basin under one foot. Shape: a ledge with a drop E.
+  - doors: `steps` to ONI_SOUTH `ring-gate`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+
+### K8. the den and the N face
+
+- **PaldeaOnisMaw** (cave, 50 x 50, `PaldeaKitacave`, opens after step 37). Remember: a mouth with teeth. Shape: a hall with a river down its middle, teeth of rock at the S.
+  - doors: `north` to DREADED_DEN `maw`; `south` to ONI_SOUTH `maw`
+  - holds: a river and a bridge of rock; the N mouth to the den; TM059, TM125, TM183, TM065; wild: ARBOK, VULPIX, GEODUDE, SWINUB, NOSEPASS, RIOLU, NOIBAT, SALANDIT; rare SWABONE, REBBLE
+  - spots: `teeth`
+- **PaldeaDreadedDen** (roof, 30 x 25, `PaldeaOnimount`, opens after step 37). Remember: a hearth, a bed of straw, and nobody. Shape: a green ledge with a small pool, drop on three sides.
+  - doors: `ogre-cave` to OGRE_CAVE `south`; `path` to ONI_SOUTH `den-path`; `maw` to ONIS_MAW `north`
+  - holds: a hearth, a bed of straw; the ogre's cave, shut; TM010
+  - spots: `choke-fezandipiti`, `ogerpon`
+- **PaldeaOgreCave** (cave, 20 x 16, `PaldeaKitacave`, opens after step 44). Remember: a bed for two. Shape: one small round room.
+  - doors: `south` to DREADED_DEN `ogre-cave`
+  - holds: a bed for two
+  - spots: `bed`
+- **PaldeaOniNorth** (field, 50 x 50, `PaldeaOnimount`, opens after step 39). Remember: the cold side, where moss grows on the steps. Shape: a broad shelf W, a stream under a fall E.
+  - joins: left to INFERNAL_PASS, 20 to 25, offset 0, trodden earth; up to KITAKAMI_WILDS, 20 to 22, offset -40, trodden earth; down to ONI_SOUTH, 16 to 18, offset 0, trodden earth
+  - doors: `ring-gate` to KUNITSUNA_POOL `steps`
+  - holds: a broad shelf; a stream; TM160, TM149, TM009; wild: SANDSLASH, GLIGAR, NOSEPASS, LUCARIO, HAKAMO-O, BOMBIRDIER, GABITE; rare MOUNTAM
+  - spots: `choke-okidogi-north`, `choke-raikiri`, `shelf`
+  - seams: TIMELESS_WOODS: the cliff under the woods; FELLHORN_GORGE: the mountain's E wall
+
+### K9. the Pass and the pool
+
+- **PaldeaInfernalPass** (field, 50 x 60, `PaldeaWhitepass`, opens after step 39). Remember: white rock that is warm to the hand. Shape: a hook: up the W side, round the N, down to the S under red gates.
+  - joins: left to WISTFUL_NORTH, 46 to 48, offset 0, trodden earth; up to PARADISE_BARRENS, 4 to 6, offset -50, trodden earth; up to KITAKAMI_WILDS, 34 to 36, offset 10, trodden earth; right to ONI_NORTH, 20 to 25, offset 0, trodden earth; down to CRYSTAL_POOL, 32 to 37, offset 20, trodden earth
+  - holds: steam vents; three red gates; TM082, TM107, TM184, TM180; wild: SLUGMA, HOUNDOOM, KOFFING, GROWLITHE, LAMPENT, GRAVELER, VULLABY, GLIMMET; rare DEVIMP, CHARFOAL
+  - spots: `choke-okidogi-pass`, `sign`
+  - seams: ONI_SOUTH: sheer rock; WISTFUL_SOUTH: the mountain's foot, trees
+- **PaldeaCrystalPool** (field, 30 x 30, `PaldeaWhitepass`, opens after step 39). Remember: a pool that shines from below. Shape: a round pool in a white rim, a walk round it.
+  - joins: up to INFERNAL_PASS, 12 to 17, offset -20, trodden earth
+  - doors: `hole` to UNDER_POOL `top`
+  - holds: the pool; the sign of the wonder; a boarded hole SE; TM101, TM098; wild: CLEFAIRY, FEEBAS, CARBINK, CHIMECHO, BRONZOR, GLIMMORA; rare COMETEOR, LUXI
+  - spots: `choke-okidogi-hole`, `sign`
+  - seams: ONI_SOUTH: the rim of the summit; LOYALTY_YARD: a face without hand-holds; WISTFUL_SOUTH: the mountain's foot, trees
+- **PaldeaKunitsunaPool** (roof, 24 x 20, `PaldeaOnimount`, opens after step 47). Remember: a small pool no wind ever touches. Shape: a court round a small pool.
+  - doors: `steps` to ONI_NORTH `ring-gate`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+- **PaldeaUnderPool** (cave, 30 x 30, `PaldeaColdhead`, opens after step 43). Remember: green light from the water overhead. Shape: a shaft that winds down round a pillar.
+  - doors: `ring` to KOTETSU_FLOOR `south`; `south` to CHILLING_WATERHEAD `deep`; `top` to CRYSTAL_POOL `hole`
+  - holds: a shaft round a pillar; the rope of KOTETSU; TM165; wild: CARBINK, BRONZONG, CHINGLING, DUSKULL, GLIMMORA; rare LUXI
+  - spots: `choke-kanemitsu`, `pillar`
+- **PaldeaKotetsuFloor** (cave, 24 x 20, `PaldeaColdhead`, opens after step 49). Remember: a floor worn flat by feet. Shape: a square floor at the bottom of everything.
+  - doors: `south` to UNDER_POOL `ring`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+
+### L3. the gorge
+
+- **PaldeaFellhornGorge** (field, 50 x 70, `PaldeaGorge`, opens after step 43). Remember: stone tables in a river, and a horn on the largest. Shape: a river that spreads round tall platforms, falls W.
+  - joins: left to ONI_SOUTH, 60 to 62, offset 50, trodden earth; down to KITAKAMI_HALL, 34 to 36, offset 0, trodden earth; right to MOSSFELL_RIVER, 58 to 60, offset 50, trodden earth; up to TIMELESS_WOODS, 26 to 31, offset -2, trodden earth
+  - doors: `waterhead` to CHILLING_WATERHEAD `gorge`; `fezandipiti-cave` to FEZANDIPITI_CAVE `south`; `ring-gate` to HASEBE_PLATFORM `steps`
+  - holds: the FALLEN HORN; the cave of FEZANDIPITI; TM042, TM174, TM094, TM050; wild: DRATINI, GOLDUCK, POLIWHIRL, LUDICOLO, BASCULIN, SWANNA, JANGMO-O; rare GREMLEAF, FELOAM
+  - spots: `choke-munechika`, `choke-ogerpon-gorge`, `horn`
+  - seams: ONI_NORTH: the mountain's E wall
+- **PaldeaHasebePlatform** (roof, 24 x 20, `PaldeaGorge`, opens after step 51). Remember: water on every side and no rail. Shape: a stone table in the river, one causeway.
+  - doors: `steps` to FELLHORN_GORGE `ring-gate`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+- **PaldeaFezandipitiCave** (cave, 24 x 24, `PaldeaColdhead`, opens after step 43). Remember: a feather on a stone. Shape: a round hall behind a short neck.
+  - doors: `south` to FELLHORN_GORGE `fezandipiti-cave`
+  - holds: a feather on a stone
+  - spots: `fezandipiti`
+
+### L4. the cold hall
+
+- **PaldeaChillingWaterhead** (cave, 60 x 50, `PaldeaColdhead`, opens after step 43). Remember: a fall inside the mountain. Shape: one huge hall, a stream across it, five mouths.
+  - doors: `deep` to UNDER_POOL `south`; `south` to ONI_SOUTH `waterhead`; `east` to KITAKAMI_HALL `waterhead`; `north` to TIMELESS_WOODS `waterhead`; `gorge` to FELLHORN_GORGE `waterhead`
+  - holds: a fall inside; a stream; TM196, TM106, TM040, TM187; wild: SNEASEL, PILOSWINE, SNORUNT, TYNAMO, GOOMY, CARBINK, BARRASKEWDA; rare GLASLUG, LINKITE
+  - spots: `fall`
+
+### L5. the two rivers
+
+- **PaldeaMossfellRiver** (field, 50 x 60, `PaldeaGorge`, opens after step 45). Remember: moss that drinks every sound. Shape: one river from N to S, bamboo on its E bank.
+  - joins: down to REVELERS_ROAD, 24 to 26, offset -30, trodden earth; left to FELLHORN_GORGE, 8 to 10, offset -50, trodden earth; right to MOSSFELL_WATERS, 50 to 55, offset 40, trodden earth
+  - doors: `ring-gate` to MASAMUNE_BAMBOO `steps`
+  - holds: a river; bamboo; TM066, TM018, TM027, TM111; wild: POLIWHIRL, LOMBRE, CORPHISH, QUAGSIRE, PHANTUMP, TOEDSCOOL; rare COLARVA
+  - spots: `bank`, `choke-hasebe`
+  - seams: KITAKAMI_HALL: bamboo on a wall of rock
+- **PaldeaMossfellWaters** (field, 40 x 60, `PaldeaGorge`, opens after step 45). Remember: two rivers that run side by side and do not mix. Shape: a Y of two rivers, a hut on the E bank.
+  - joins: left to MOSSFELL_RIVER, 10 to 15, offset -40, trodden earth
+  - holds: the Y; a hut and a plot; the stall with SYRUPY APPLEs; TM071, TM076, TM061; wild: HYDRAPPLE, LUDICOLO, WHISCASH, BARBOACH, DUCKLETT; rare CAIMANOE
+  - spots: `sign`
+  - seams: REVELERS_ROAD: a wall of rock over the river
+- **PaldeaMasamuneBamboo** (roof, 24 x 20, `PaldeaRevelers`, opens after step 52). Remember: light in stripes. Shape: a clearing in the bamboo.
+  - doors: `steps` to MOSSFELL_RIVER `ring-gate`
+  - holds: a floor to fight on; a gate back
+  - spots: `master`
+
+### N1. the deck and the school
+
+- **PaldeaBlueberryDeck** (field, 30 x 22, `PaldeaBluedeck`, opens after step 54). Remember: steel, gulls, and sea on every side. Shape: a round steel deck in the sea, a lift house in its middle, a pier S.
+  - doors: `lift-door` to BLUEBERRY_HALL `mat`
+  - holds: the lift; the pier with the captain
+  - spots: `captain`, `fly-landing`
+- **PaldeaBlueberryHall** (hall, 31 x 19, `PaldeaInBlueberry`, opens after step 54). Remember: a round floor, blue and white, and fish behind the glass.
+  - doors: `gates` to SAVANNA_SOUTH `school-gate`; `terminal-door` to BLUEBERRY_CORRIDOR `mat`; `club-door` to BLUEBERRY_CLUB_ROOM `mat`; `mat` to BLUEBERRY_DECK `lift-door`
+  - holds: a desk; the TERARIUM gates; the club room's door
+  - spots: `choke-drayton`, `choke-lacey1`, `desk`
+- **PaldeaBlueberryCorridor** (hall, 31 x 11, `PaldeaInBlueberry`, opens after step 54). Remember: a tube of glass, and a whale going by.
+  - doors: `cafeteria-door` to BLUEBERRY_CAFETERIA `mat`; `store-door` to BLUEBERRY_STORE `mat`; `class-one-door` to BLUEBERRY_CORRIDOR_CLASS_ONE `mat`; `class-three-door` to BLUEBERRY_CORRIDOR_CLASS_THREE `mat`; `your-room-door` to BLUEBERRY_CORRIDOR_YOUR_ROOM `mat`; `carmines-room-door` to BLUEBERRY_CORRIDOR_CARMINES_ROOM `mat`; `kierans-room-door` to BLUEBERRY_CORRIDOR_KIERANS_ROOM `mat`; `mat` to BLUEBERRY_HALL `terminal-door`
+  - holds: a tube of glass, seven doors
+- **PaldeaBlueberry_ClubRoom** (hall, 21 x 15, `PaldeaInBlueberry`, opens after step 60). Remember: sofas nobody dares to sit on.
+  - doors: `mat` to BLUEBERRY_HALL `club-door`
+  - holds: sofas, a computer
+  - spots: `kieran`
+- **PaldeaBlueberry_Cafeteria** (hall, 21 x 15, `PaldeaInBlueberry`, opens after step 54). Remember: plum pizza, and it is good.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `cafeteria-door`
+  - holds: tables, a counter
+- **PaldeaBlueberry_Store** (shop, 11 x 9, `PaldeaInBlueberry`, opens after step 54). Remember: the one shop under the sea.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `store-door`
+  - holds: a counter, shelves
+- **PaldeaBlueberryCorridor_ClassOne** (hall, 15 x 12, `PaldeaInBlueberry`, opens after step 54). Remember: rows of desks, and squid at the window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `class-one-door`
+  - holds: desks, a board
+
+### N2. the savanna
+
+- **PaldeaSavannaNorth** (field, 80 x 30, `PaldeaSavanna`, opens after step 55). Remember: yellow grass, and a sky that is a lamp. Shape: a valley between two curved cliffs, a swamp E.
+  - joins: left to TERARIUM_PLAZA, 14 to 16, offset -30, trodden earth; up to COASTAL_SOUTH, 50 to 52, offset 0, trodden earth; down to SAVANNA_SOUTH, 30 to 35, offset -20, trodden earth
+  - holds: the outdoor classroom; a rest stop; TM221, TM204, TM218, TM181; wild: VENONAT, DODUO, EXEGGCUTE, RHYHORN, SCYTHER, TAUROS, GIRAFARIG, TRAPINCH, SANDILE, BLITZLE; rare KANGALOOP
+  - spots: `choke-crispin`, `choke-lacey2-ramp`, `classroom`, `rest`
+- **PaldeaSavannaSouth** (field, 100 x 40, `PaldeaSavanna`, opens after step 55). Remember: flat trees, and the gate of the school in the glass. Shape: three swamps, stacks of rock W, a plaza W of the middle, the gate SE.
+  - joins: up to SAVANNA_NORTH, 50 to 55, offset 20, trodden earth; left to CANYON_SOUTH, 16 to 18, offset 0, trodden earth
+  - doors: `school-gate` to BLUEBERRY_HALL `gates`
+  - holds: the plaza of CRISPIN; the gate of the school; a rest stop; TM067, TM069, TM074, TM229; wild: CHANSEY, ELECTABUZZ, MAGMAR, SMEARGLE, DEERLING, LITLEO, VULLABY, RUFFLET, RELLOR, DEWPIDER; rare RAITORA
+  - spots: `choke-carmine3-west`, `fly-landing`, `plaza`, `rest`
+  - seams: TERARIUM_PLAZA: glass and steel
+- **PaldeaBlueberryCorridor_YourRoom** (house, 9 x 8, `PaldeaInBlueberry`, opens after step 54). Remember: a bed under a round window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `your-room-door`
+  - holds: a bed, a desk
+
+### N4. the labyrinth, the plaza
+
+- **PaldeaTorchlitUpper** (cave, 50 x 40, `PaldeaTorchlit`, opens after step 56). Remember: torches nobody lit. Shape: a maze of halls round a stair.
+  - doors: `stair` to TORCHLIT_LOWER `stair`; `south` to COASTAL_SOUTH `labyrinth`
+  - holds: a maze; a stair down; TM144, TM145; wild: DIGLETT, MAGMAR, SMEARGLE, NUMEL, CAMERUPT, TORKOAL, INKAY, FLETCHLING; rare DIALITH
+  - spots: `maze`
+- **PaldeaTorchlitLower** (cave, 50 x 50, `PaldeaTorchlit`, opens after step 56). Remember: four square stones and a crack overhead. Shape: four pillars in a hall, a water path E, a way out S.
+  - doors: `stair` to TORCHLIT_UPPER `stair`; `south` to COASTAL_NORTH `labyrinth`
+  - holds: four square stones; a water path; TM146, TM223, TM106; wild: DUGTRIO, SLOWPOKE, BLISSEY, SLAKOTH, ROTOM, ARAQUANID, MINIOR; rare TACTITE
+  - spots: `stones`
+- **PaldeaBlueberryCorridor_ClassThree** (hall, 15 x 12, `PaldeaInBlueberry`, opens after step 54). Remember: rows of desks, and squid at the window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `class-three-door`
+  - holds: desks, a board
+
+### N6. the plaza, the cavern
+
+- **PaldeaTerariumPlaza** (field, 40 x 60, `PaldeaTeraplaza`, opens after step 57). Remember: a crystal as big as a house hangs over everything. Shape: a round court on white steps, a ramp to each corner.
+  - joins: left to POLAR_SOUTH, 12 to 14, offset 0, trodden earth; right to COASTAL_SOUTH, 12 to 14, offset 0, trodden earth; left to CANYON_NORTH, 44 to 46, offset 30, trodden earth; right to SAVANNA_NORTH, 44 to 46, offset 30, trodden earth
+  - holds: the great crystal; SYNCLAIRE's corner; TM171, TM074, TM053
+  - spots: `choke-amarys-ramp`, `choke-carmine3`, `core`, `fly-landing`
+  - seams: POLAR_NORTH: glass and steel; COASTAL_NORTH: glass and steel; CANYON_SOUTH: glass and steel; SAVANNA_SOUTH: glass and steel
+- **PaldeaChargestoneUpper** (cave, 50 x 40, `PaldeaChargestone`, opens after step 58). Remember: stones as big as houses that hum. Shape: one great stone in the middle, a way round it on both sides.
+  - doors: `stair` to CHARGESTONE_LOWER `stair`; `cold-end` to POLAR_SOUTH `cavern`; `south` to CANYON_NORTH `cavern`
+  - holds: the giant stone; the steel shutter; TM136, TM086; wild: MAGNEMITE, ELECTABUZZ, PLUSLE, MINUN, JOLTIK, TYNAMO, GOLETT, DRILBUR; rare SLOTHOHM
+  - spots: `choke-amarys`, `stone`
+- **PaldeaChargestoneLower** (cave, 50 x 40, `PaldeaChargestone`, opens after step 58). Remember: sparks in the dark. Shape: three rooms on a bent corridor.
+  - doors: `south` to CANYON_SOUTH `cavern`; `stair` to CHARGESTONE_UPPER `stair`
+  - holds: three rooms; TM126, TM210; wild: MAGNETON, PORYGON, SCIZOR, BELDUM, ROTOM, GALVANTULA, EELEKTRIK, MINIOR; rare MONOHM
+  - spots: `room`
+- **PaldeaBlueberryCorridor_CarminesRoom** (house, 9 x 8, `PaldeaInBlueberry`, opens after step 54). Remember: a bed under a round window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `carmines-room-door`
+  - holds: a bed, a desk
+
+### N7. the cold
+
+- **PaldeaPolarNorth** (field, 100 x 40, `PaldeaTerrapolar`, opens after step 59). Remember: a cold sea under a painted sky. Shape: a sea with ice islands in the middle, a shore round it.
+  - joins: right to COASTAL_NORTH, 12 to 14, offset 0, trodden earth; down to POLAR_SOUTH, 60 to 65, offset 0, trodden earth
+  - holds: the plaza of DRAYTON; ice islands; TM222, TM209, TM212, TM087; wild: SEEL, LAPRAS, QWILFISH, SNOVER, CUBCHOO, SNUBBULL, HORSEA, CRABOMINABLE, SOLOSIS, DURALUDON; rare PUFLUFF
+  - spots: `fly-landing`, `plaza`
+  - seams: TERARIUM_PLAZA: glass and steel
+- **PaldeaPolarSouth** (field, 80 x 30, `PaldeaTerrapolar`, opens after step 59). Remember: a round mountain of snow. Shape: a mountain in three rings W, a valley E.
+  - joins: up to POLAR_NORTH, 60 to 65, offset 0, trodden earth; right to TERARIUM_PLAZA, 12 to 14, offset 0, trodden earth; down to CANYON_NORTH, 50 to 52, offset 0, trodden earth
+  - doors: `cavern` to CHARGESTONE_UPPER `cold-end`
+  - holds: a mountain in rings; the outdoor classroom; the cavern's cold mouth; TM013, TM135, TM078, TM143; wild: SANDSHREW, VULPIX, PORYGON, RHYDON, NUMEL, BELDUM, GOLETT, AXEW, MILCERY, SINISTEA; rare TITANICE
+  - spots: `classroom`
+- **PaldeaBlueberryCorridor_KieransRoom** (house, 9 x 8, `PaldeaInBlueberry`, opens after step 54). Remember: a bed under a round window.
+  - doors: `mat` to BLUEBERRY_CORRIDOR `kierans-room-door`
+  - holds: a bed, a desk
+
+### N3. the coast
+
+- **PaldeaCoastalNorth** (field, 100 x 40, `PaldeaTerracoast`, opens after step 56). Remember: a beach with a wall behind the sea. Shape: a long island W, another E, shallow sea between and a bar of sand.
+  - joins: left to POLAR_NORTH, 12 to 14, offset 0, trodden earth; down to COASTAL_SOUTH, 50 to 55, offset 20, pale sand
+  - doors: `labyrinth` to TORCHLIT_LOWER `south`
+  - holds: the plaza of LACEY; a rest stop on the E land; a bar of sand; TM206, TM214, TM215, TM075; wild: TENTACOOL, SLOWPOKE, HORSEA, FINNEON, LUVDISC, EXEGGUTOR, CRABRAWLER, BRUXISH, ALOMOMOLA, PIKIPEK; rare CORSOREEF
+  - spots: `choke-amarys-coast`, `fly-landing`, `plaza`, `rest`
+  - seams: TERARIUM_PLAZA: glass and steel
+- **PaldeaCoastalSouth** (field, 80 x 30, `PaldeaTerracoast`, opens after step 56). Remember: a lake as clear as the glass over it. Shape: a lake in a bowl of cliffs, palms, a way round it.
+  - joins: up to COASTAL_NORTH, 30 to 35, offset -20, pale sand; left to TERARIUM_PLAZA, 12 to 14, offset 0, trodden earth; down to SAVANNA_NORTH, 50 to 52, offset 0, trodden earth
+  - doors: `labyrinth` to TORCHLIT_UPPER `south`
+  - holds: the outdoor classroom; a lake in a bowl; the mouth of the labyrinth; TM063, TM154, TM058, TM190; wild: ODDISH, GRIMER, SLAKOTH, TORKOAL, ZANGOOSE, SEVIPER, COTTONEE, GOTHITA, ORICORIO, COMFEY; rare CORIBALIS
+  - spots: `choke-lacey2`, `classroom`
+
+### N5. the canyon
+
+- **PaldeaCanyonNorth** (field, 80 x 30, `PaldeaTerracanyon`, opens after step 58). Remember: black stone N, red stone S. Shape: a river gorge W to E with one bridge of rock.
+  - joins: right to TERARIUM_PLAZA, 14 to 16, offset -30, trodden earth; up to POLAR_SOUTH, 50 to 52, offset 0, trodden earth; down to CANYON_SOUTH, 30 to 35, offset 0, trodden earth
+  - doors: `cavern` to CHARGESTONE_UPPER `south`
+  - holds: a bridge of rock; a rest stop; a mouth of the cavern; TM219, TM210, TM220, TM216; wild: MAGNEMITE, HITMONLEE, HITMONCHAN, SKARMORY, BELDUM, AXEW, GOLETT, DRILBUR, KLEAVOR, MINIOR; rare JUNGORE
+  - spots: `choke-amarys-seam`, `fly-landing`, `rest`
+- **PaldeaCanyonSouth** (field, 100 x 40, `PaldeaTerracanyon`, opens after step 58). Remember: a round green hill between red walls. Shape: water W with the plaza on an island, a raised round lawn in the middle, mesas E.
+  - joins: up to CANYON_NORTH, 30 to 35, offset 0, trodden earth; right to SAVANNA_SOUTH, 16 to 18, offset 0, trodden earth
+  - doors: `cavern` to CHARGESTONE_LOWER `south`
+  - holds: the plaza of AMARYS; the NATURE PRESERVE; the outdoor classroom; TM049, TM165, TM117, TM089; wild: PLUSLE, MINUN, SWABLU, SCRAGGY, MINCCINO, JOLTIK, ESPURR, CHINCHOU, CRANIDOS, SHIELDON; rare SHARMOR
+  - spots: `plaza`, `preserve`
+  - seams: TERARIUM_PLAZA: glass and steel
 
 ### H4. the UNDERDEPTHS
 

@@ -49,16 +49,10 @@
   {"what": "bush", "x": 0, "y": 33},
   {"what": "bush", "x": 59, "y": 35},
   {"what": "small boulder", "x": 1, "y": 0},
-  {"what": "small boulder", "x": 2, "y": 0},
-  {"what": "small boulder", "x": 3, "y": 0},
   {"what": "small boulder", "x": 4, "y": 0},
   {"what": "small boulder", "x": 5, "y": 0},
-  {"what": "small boulder", "x": 6, "y": 0},
-  {"what": "small boulder", "x": 7, "y": 0},
   {"what": "small boulder", "x": 8, "y": 0},
   {"what": "small boulder", "x": 9, "y": 0},
-  {"what": "small boulder", "x": 10, "y": 0},
-  {"what": "small boulder", "x": 11, "y": 0},
   {"what": "small boulder", "x": 12, "y": 0},
   {"what": "bush", "x": 13, "y": 0},
   {"what": "bush", "x": 18, "y": 0},
@@ -80,7 +74,10 @@
   {"what": "bush", "x": 47, "y": 0},
   {"what": "bush", "x": 48, "y": 0},
   {"what": "bush", "x": 49, "y": 0},
-  {"what": "bush", "x": 50, "y": 0}
+  {"what": "bush", "x": 50, "y": 0},
+  {"what": "boulder", "x": 2, "y": 0},
+  {"what": "boulder", "x": 6, "y": 0},
+  {"what": "boulder", "x": 10, "y": 0}
  ],
  "exits": [
   {"side": "right", "from": 14, "to": 16},

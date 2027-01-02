@@ -47,21 +47,7 @@
   {"what": "great olive", "x": 44, "y": 11},
   {"what": "small boulder", "x": 49, "y": 22},
   {"what": "small boulder", "x": 49, "y": 23},
-  {"what": "small boulder", "x": 49, "y": 37},
-  {"what": "small boulder", "x": 8, "y": 39},
-  {"what": "small boulder", "x": 9, "y": 39},
-  {"what": "small boulder", "x": 10, "y": 39},
-  {"what": "small boulder", "x": 11, "y": 39},
-  {"what": "small boulder", "x": 12, "y": 39},
-  {"what": "small boulder", "x": 13, "y": 39},
-  {"what": "small boulder", "x": 14, "y": 39},
-  {"what": "small boulder", "x": 15, "y": 39},
-  {"what": "small boulder", "x": 16, "y": 39},
-  {"what": "small boulder", "x": 17, "y": 39},
-  {"what": "small boulder", "x": 18, "y": 39},
-  {"what": "small boulder", "x": 19, "y": 39},
-  {"what": "small boulder", "x": 20, "y": 39},
-  {"what": "small boulder", "x": 21, "y": 39}
+  {"what": "small boulder", "x": 49, "y": 37}
  ],
  "exits": [
   {"side": "right", "from": 26, "to": 30},
@@ -84,7 +70,7 @@
   {"x": 28, "y": 10, "name": "gym-sign"},
   {"x": 27, "y": 31, "name": "town-sign"}
  ],
- "marks": {"center": [31, 26], "katy": [37, 13]},
+ "marks": {"center": [31, 26], "katy": [37, 13], "fly-landing": [31, 26]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -124,8 +110,8 @@
   "TT....................####.................fffffTT",
   "TTTT..................####......TT..TT..........TT",
   "TTTT....##################......TT..TT............",
-  "TTTTTTTT##################TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT..............####TTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTT####TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT####TTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "height": [
   "00000000000000000000000000000000000000000000000000",

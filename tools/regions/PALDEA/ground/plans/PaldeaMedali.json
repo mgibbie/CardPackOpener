@@ -91,7 +91,7 @@
   {"x": 35, "y": 21, "name": "menu"},
   {"x": 25, "y": 29, "name": "court-sign"}
  ],
- "marks": {"center": [52, 19], "eatery": [29, 21], "court": [18, 31]},
+ "marks": {"center": [52, 19], "eatery": [29, 21], "court": [18, 31], "fly-landing": [52, 19]},
  "areas": {"choke-tulip": [46, 0, 48, 0]},
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTT.TT",

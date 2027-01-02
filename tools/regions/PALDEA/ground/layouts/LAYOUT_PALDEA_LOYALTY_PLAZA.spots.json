@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_LOYALTY_PLAZA","spots":{"statues":[20,17],"fly-landing":[20,18],"old-tale-1":[24,16]},"doors":{},"areas":{"choke-crystal":[10,0,12,0],"choke-kieran2-plaza":[34,0,36,0]},"edges":{"east":{"from":14,"to":16},"south":{"from":16,"to":21},"west":{"from":3,"to":8},"north":{"from":10,"to":12},"north-2":{"from":34,"to":36}}}

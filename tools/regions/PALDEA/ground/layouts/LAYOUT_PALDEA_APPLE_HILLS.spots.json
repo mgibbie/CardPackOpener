@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_APPLE_HILLS","spots":{"orchard":[19,11]},"doors":{"raikiri-cave":{"at":[[46,4]],"from":"up"}},"areas":{"choke-carmine2":[46,5,46,5]},"edges":{"east":{"from":34,"to":36},"east-2":{"from":8,"to":10},"north":{"from":36,"to":41}}}

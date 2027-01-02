@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_KITAKAMI_ROAD","spots":{"captain":[20,38],"briar":[23,37]},"doors":{"low-caves":{"at":[[5,26]],"from":"up"}},"areas":{"choke-carmine1":[30,0,32,0],"choke-kieran1-orchard":[0,14,0,16],"choke-kieran2-east":[64,0,66,0]},"edges":{"north":{"from":30,"to":32},"west":{"from":14,"to":16},"north-2":{"from":64,"to":66}}}

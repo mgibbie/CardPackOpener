@@ -8,8 +8,8 @@
   [[29, -4], [29, 5], [46, 5], [46, 7], [54, 7], [54, -4]],
   [[29, -4], [29, 4], [46, 4], [46, 6], [54, 6], [54, -4]],
   [[29, -4], [29, 3], [46, 3], [46, 5], [54, 5], [54, -4]],
-  [[-4, 25], [-4, 34], [16, 34], [16, 28], [12, 28], [12, 25]],
-  [[-4, 25], [-4, 33], [16, 33], [16, 28], [12, 28], [12, 25]]
+  [[-4, 25], [-4, 34], [12, 34], [12, 25]],
+  [[-4, 25], [-4, 33], [12, 33], [12, 25]]
  ],
  "stamps": [
   {"what": "old door", "x": 34, "y": 3, "name": "grasswither-shrine-door"},
@@ -62,8 +62,7 @@
   {"what": "bush", "x": 49, "y": 8},
   {"what": "bush", "x": 49, "y": 9},
   {"what": "bush", "x": 49, "y": 14},
-  {"what": "small boulder", "x": 49, "y": 15},
-  {"what": "bush", "x": 4, "y": 29}
+  {"what": "small boulder", "x": 49, "y": 15}
  ],
  "exits": [
   {"side": "left", "from": 11, "to": 16},
@@ -115,10 +114,10 @@
   "ppppppppppppppppppppppppwwwwwwwwwwwwwwwwwwwwwwwwww",
   "TT...............bbb~~~wwwwwwwwwwwwwwwwwwwwwwwwwww",
   "TT.............bbbbb~~~wwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "TTTTTTTTTT....bbbb~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "TTTTTTTTTT...bbb~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "TTTT.TTTTTT..~~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "TTTT.TTTTTT..~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  "TT.TTTTTTTT...bbbb~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "TT.TTTTTTTT..bbb~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "TTTTTTTTTTTT~~~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "TTTTTTTTTTTT~~~~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
  "height": [
   "00000000000000000000000000000 00000000000000000000",
@@ -149,7 +148,7 @@
   "             0000000000000000000000000000000000000",
   "000000000000 0000000000000000000000000000000000000",
   "000000000000 0000000000000000000000000000000000000",
-  "000000000000     000000000000000000000000000000000",
-  "0000000000000000 000000000000000000000000000000000"
+  "000000000000 0000000000000000000000000000000000000",
+  "000000000000 0000000000000000000000000000000000000"
  ]
 }
