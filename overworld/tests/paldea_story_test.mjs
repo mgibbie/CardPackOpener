@@ -85,7 +85,7 @@ say(barred.every(s => s.tiles.length), `each that shuts something has its choke 
 // ---------- somebody walks it ----------
 /** A walker who has not done the step of `bar` yet, with the moves a visitor may use by then. */
 class Walker extends World {
-	constructor(c) { super(c); this.bar = new Set(); this.tried = new Set(); this.moves = new Set(); this.drop = new Set(); this.via = new Map(); }
+	constructor(c) { super(c); this.bar = new Set(); this.tried = new Set(); this.moves = new Set(); this.drop = new Set(); this.ahead = new Set(); this.via = new Map(); }
 	/** From which map you first come to each, and where a flag is set: for the message when something leaks. */
 	walk(u, ...a) { this.cur = u; return super.walk(u, ...a); }
 	come(u, x, y) { const fresh = super.come(u, x, y); if (fresh && this.cur && this.cur !== u && !this.via.has(u)) this.via.set(u, this.cur); return fresh; }
@@ -98,14 +98,15 @@ class Walker extends World {
 	}
 	run(u, label, known) {
 		const r = super.run(u, label, known);
-		for (const f of this.bar) if (r.sets.delete(f)) this.tried.add(f);
+		let won = false; for (const f of this.bar) if (r.sets.delete(f)) { this.tried.add(f); won = true; }
+		if (won) r.warps = [...r.warps].filter(([to]) => !this.ahead.has(to));   // (the scene that does the step may carry you on itself: the ride jumps the cleft with you)
 		for (const f of r.sets) if (!this.via.has(f)) this.via.set(f, u);
 		return r;
 	}
 	/** The same walker at the same point, to try something on. */
 	twin() {
 		const w = new Walker(this.ctx); w.kept = this.kept; w.can = new Set(this.can); w.done = new Set(this.done); w.reached = new Map(this.reached);
-		w.starts = new Map([...this.starts].map(([u, m]) => [u, new Map(m)])); w.bar = new Set(this.bar); w.tried = new Set(this.tried); w.moves = this.moves; w.via = new Map(this.via); return w;
+		w.starts = new Map([...this.starts].map(([u, m]) => [u, new Map(m)])); w.bar = new Set(this.bar); w.tried = new Set(this.tried); w.moves = this.moves; w.ahead = this.ahead; w.via = new Map(this.via); return w;
 	}
 	/** Is it reached: the tile itself, or for `beside` one next to it (or across a counter) too. */
 	at({ u, p }, beside = false) { const at = this.reached.get(u); return !!at && (p ? at.has(k(...p)) || (beside && near(u.ground, at, ...p).length > 0) : at.size > 0); }
@@ -145,7 +146,7 @@ if (PART !== 'rest') {
 if (!ALL) console.log(`only steps ${FROM} to ${TO} are looked at closely`);
 for (let i = 0; i < steps.length; i++) {
 	const s = steps[i], n = i + 1, name = `step ${n} ${s.id}`, close = PART !== 'after' && n >= FROM && n <= TO;
-	w.bar = new Set(s.flags); w.moves = moves(i);
+	w.bar = new Set(s.flags); w.ahead = new Set(s.beyond.map(b => spot(b).u)); w.moves = moves(i);
 	w.rounds();
 	for (const [m] of OPEN) if (!first.has(m) && w.at(spot(m))) first.set(m, i);
 	A(s.flags.some(f => w.tried.has(f)), `${name}: it can be played`, `nothing you can come to sets ${typeof s.done === 'number' ? ctx.region.badges[s.done - 1].name : s.done}`);
