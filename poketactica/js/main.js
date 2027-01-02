@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { buildBoard, surfaceDrop } from './terrain3d.js';
 import { buildScenery } from './scenery3d.js';
+import { buildSurround } from './surround3d.js';
 import { makeRenderer, SpriteBatch, loadSheet, frameAt, footLift, spriteQuad, Shadows, setFog } from '../../micasurvivor/m3d/render.js';
 import { makeRoom, setCell, CELL, facingRow } from '../../micasurvivor/m3d/sim.js';
 import { startInput } from '/site/input.js';
@@ -113,10 +114,11 @@ function buildScene(map) {
 	const S = P.S, bases = S && S.map === map && S.pvp ? Object.values(S.pvp.bases).map((b) => [b.x, b.y]) : map.bases ? map.bases.map((b) => [b.x, b.y]) : map.base ? [[map.base.x, map.base.y]] : [];
 	board = buildBoard(map, { bases, over: P.groundOver ? P.groundOver(map) : null });   // (groundOver: Tower Defense's Maze Builder draws its blocks, tdmode.js)
 	scene.add(board.group);
-	// what stands round a Tower Defense board (scenery3d.js): built once a map, kept while its blocks are re-laid
-	const sk = P.sceneryKind || null, skey = sk + ':' + map.w + 'x' + map.h;   // (tdmode.js names it: the map's own scenery)
+	// what stands round the board, built once a map and kept while its blocks are re-laid: a Tower Defense map names its own
+	// (scenery3d.js); any other board stands in the country of its theme (surround3d.js); a Mystery Maze floor is `bare`
+	const own = P.sceneryKind || null, sk = own || (map.bare ? null : 'theme:' + (map.theme || 'meadow')), skey = sk + ':' + map.w + 'x' + map.h;
 	if (scenery && (!sk || scenery.key !== skey)) { scene.remove(scenery.group); scenery.dispose(); scenery = null; }
-	if (sk && !scenery) { scenery = buildScenery(map, sk); scenery.key = skey; scene.add(scenery.group); }
+	if (sk && !scenery) { scenery = own ? buildScenery(map, own) : buildSurround(map); scenery.key = skey; scene.add(scenery.group); }
 	P.scenery = scenery ? { kind: scenery.kind, count: scenery.count } : null;
 	if (!overlay) {
 		overlay = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.62, depthWrite: false, side: THREE.DoubleSide }));
@@ -221,16 +223,20 @@ const FACE = { n: Math.PI, e: Math.PI / 2, s: 0, w: -Math.PI / 2, ne: Math.PI * 
 // ---------------------------------------------------------------- the camera: isometric, turned in 90° steps
 const camYaw = () => Math.PI / 4 + P.yawK * Math.PI / 2;
 const PITCH = 0.62;
+/** How high a map's highest tile stands (levels): a flat board is seen from nearer than one with a tower on it. */
+const topOf = (map) => map.height.reduce((m, h) => (h > m ? h : m), 0);
 function placeCam() {
 	const S = P.S, w = S.map.w * CELL, h = S.map.h * CELL, cx = w / 2 + P.pan.x, cz = h / 2 + P.pan.z;
 	// fit the whole board's diamond on any screen: seen at 45°, it is (w + h)·√½ wide and that times sin(pitch) (+ its heights) tall
 	// (zoomed in, the view centres on the board's middle moved by P.pan: a drag, or the cursor followed by the keys)
 	const yaw = camYaw(), pitch = PITCH, d = 60;
-	const aspect = innerWidth / innerHeight, halfW = (w + h) * Math.SQRT1_2 / 2, halfH = halfW * Math.sin(pitch) + 4 * LV;
-	const span = Math.max(halfH, halfW / aspect) * 1.12 / P.zoom;
+	const aspect = innerWidth / innerHeight, halfW = (w + h) * Math.SQRT1_2 / 2, own = P.sceneryKind || S.map.bare || innerHeight < 480;   // (Tower Defense, Mystery Maze and a phone on its side keep the wider view: their panels need the room)
+	const halfH = halfW * Math.sin(pitch) + (own ? 4 : Math.min(4, 2.2 + 0.8 * topOf(S.map))) * LV;
+	const span = (own ? Math.max(halfH, halfW / aspect) * 1.12 : Math.max(halfH * 1.08, halfW / aspect * 1.05)) / P.zoom;
 	camera.left = -span * aspect; camera.right = span * aspect; camera.top = span; camera.bottom = -span; camera.updateProjectionMatrix();
 	camera.position.set(cx - Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, cz - Math.cos(yaw) * Math.cos(pitch) * d);
 	camera.lookAt(cx, 1, cz);
+	if (scenery && scenery.face) scenery.face(new THREE.Vector3(-Math.cos(yaw), 0, Math.sin(yaw)));
 }
 /** Screen directions turned into grid steps for the current camera, as Disgaea maps them on its diamond: up = up-right on
  *  screen, right = down-right, down = down-left, left = up-left. From the camera's own forward f and right r on the ground
@@ -2268,12 +2274,14 @@ async function boot() {
 		}
 		if (drag.moved) { drag.x = ev.clientX; drag.y = ev.clientY; }   // (the first pan takes the whole way from where the finger came down)
 	});
+	let boardTap = null;   // (where a tap on the board just landed)
 	const up = (ev) => {
 		if (!pts.has(ev.pointerId)) return;
 		pts.delete(ev.pointerId);
 		if (pinch) { if (!pts.size) pinch = null; drag = null; return; }
 		const d = drag; drag = null;
 		if (!d || d.moved || ev.type === 'pointercancel') return;
+		boardTap = { x: ev.clientX, y: ev.clientY, at: performance.now() };
 		if (P.screen === 'editor' && editor) { const t = pickTile(ev.clientX, ev.clientY, ray, ndc); if (t) editor.tap(t[0], t[1]); return; }
 		if (P.screen === 'td' && td) { const t = pickTile(ev.clientX, ev.clientY, ray, ndc); if (t) td.tap(t[0], t[1]); return; }
 		if (P.screen === 'mm' && mm) { if (!$('result').hidden) return; const t = pickTile(ev.clientX, ev.clientY, ray, ndc); if (t) mm.tap(t[0], t[1]); return; }
@@ -2286,7 +2294,11 @@ async function boot() {
 	canvas.addEventListener('pointercancel', up);
 	canvas.addEventListener('wheel', (ev) => { if (!P.S || P.screen === 'camp') return; ev.preventDefault(); setZoom(P.zoom * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive: false });
 	$('tip').addEventListener('click', hideTip);
-	$('menu-items').addEventListener('click', (ev) => { const b = ev.target.closest('[data-i]'); if (b) menuPick(+b.dataset.i); });
+	$('menu-items').addEventListener('click', (ev) => { const b = ev.target.closest('[data-i]');
+		// a touch's click comes after its pointerup: a tap on a tile near the edge opened a list under the finger and pressed it too
+		if (b && boardTap && ev.detail && performance.now() - boardTap.at < 400 && Math.hypot(ev.clientX - boardTap.x, ev.clientY - boardTap.y) < 2) { boardTap = null; return; }
+		if (b) menuPick(+b.dataset.i);
+	});
 	$('b-exec').addEventListener('click', () => onAction('context'));
 	$('b-end').addEventListener('click', () => onAction('menu'));
 	$('b-back').addEventListener('click', () => { if (!P.busy && (P.mode !== 'idle' || P.menu)) back(); });
