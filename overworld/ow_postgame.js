@@ -13,7 +13,7 @@ import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { SINNOH_ROSTER } from './ow_sinnoh.js';
 import { UNOVA_THIRTEEN, openHints, unovaLegendsCaught } from './ow_unova_legends.js';
 import * as Dex from './pokedex.js';
-import { EXTRA_REGIONS } from './regions_extra.js';
+import { regionOpen, EXTRA_REGIONS } from './regions_extra.js';
 
 // ---------- the postgame arc, as guidance ----------
 // The content exists (JohKanto's 8 gyms, the Mt Silver league, SINNOH, then the legendaries); this is the layer that TELLS the player so. Lives here rather
@@ -23,7 +23,7 @@ const JOHKANTO_GYMS = GYM_LINE.JOHKANTO;
 // the first of them still unbeaten: whatever a save took out of turn, the guards leave this one open
 const nextJohkanto = () => JOHKANTO_GYMS.find(([, , badge]) => !Badges.has('JOHKANTO', badge));
 // every legendary the game holds: the placed ones (a map may hold several: an array), and SINNOH's, UNOVA's, KALOS's and ALOLA's, met there
-const paldeaHome = () => (EXTRA_REGIONS.some(r => r.region === 'PALDEA') ? PALDEA_HOME : []);   // (they count once it can be reached)
+const paldeaHome = () => (regionOpen('PALDEA') ? PALDEA_HOME : []);   // (they count once it can be reached)
 export function legendRoster() {
 	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER, ...UNOVA_THIRTEEN.map(e => e.species), ...KALOS_FIVE.map(e => e.species), ...ALOLA_HOME.map(e => e.species), ...GALAR_HOME.map(e => e.species), ...HISUI_HOME.map(e => e.species), ...paldeaHome().map(e => e.species)])];
 }
