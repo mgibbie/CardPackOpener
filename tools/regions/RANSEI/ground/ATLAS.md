@@ -60,20 +60,20 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiFontaineRavine`: the ravine of FONTAINE: five pools one under the other, a cave by the sea. On it: FontaineRavine.
 - `RanseiInFontaine`: the castle of FONTAINE inside. On it: FontaineCastle_Hall, FontaineCastle_Lord.
 - `RanseiFontaineField`: the court with the long basin and the battlefield with the river of FONTAINE. On it: FontaineCastle_Court, FontaineCastle_Field.
-- `RanseiViolight`: NOT DRAWN YET. On it: Violight.
-- `RanseiPylonGap`: NOT DRAWN YET. On it: PylonGap.
-- `RanseiLanternGrade`: NOT DRAWN YET. On it: LanternGrade.
-- `RanseiInViolight`: NOT DRAWN YET. On it: ViolightCastle_Hall, ViolightCastle_Lord.
-- `RanseiViolightField`: NOT DRAWN YET. On it: ViolightCastle_Court, ViolightCastle_Field.
-- `RanseiInWest`: NOT DRAWN YET. On it: Violight_Lodge, Violight_Arcade, Violight_LampKeepersFlat, Violight_NightSchool, Violight_CableHouse, LanternGrade_CandleMaker, Chrysalia_Lodge, Chrysalia_Alchemist, Chrysalia_SilkHouse, Chrysalia_TeaHouse, MulberryRoad_DryersHouse, Pugilis_Lodge, Pugilis_Arena, Pugilis_OldMansHouse, Pugilis_DrumHouse, Pugilis_Bath, PugilisFarm_SleepingHall, AshBridge_PoetsNiche.
-- `RanseiInPlant`: NOT DRAWN YET. On it: Violight_PowerPlant, Violight_CoilHall, Violight_BreakerRoom.
-- `RanseiSkyGarden`: NOT DRAWN YET. On it: ViolightSkyGarden, ChrysaliaSkyGarden.
+- `RanseiViolight`: VIOLIGHT: the keep with its globes, houses under lightning signs, lamp towers, the power plant, the glass lift, white crystals on a shore that glows. On it: Violight.
+- `RanseiPylonGap`: the cut E of VIOLIGHT: violet rock, three iron pylons and the wires between, a nest. On it: PylonGap.
+- `RanseiLanternGrade`: the slope N of VIOLIGHT: hairpins in violet rock, lanterns in four colours, a candle maker's house. On it: LanternGrade.
+- `RanseiInViolight`: the castle of VIOLIGHT inside. On it: ViolightCastle_Hall, ViolightCastle_Lord.
+- `RanseiViolightField`: the court with two rows of lamps and the battlefield with the pillar of lightning of VIOLIGHT. On it: ViolightCastle_Court, ViolightCastle_Field.
+- `RanseiInWest`: homes and lodges of the west: game machines, switches, looms, vats, a drum, a ring. On it: Violight_Lodge, Violight_Arcade, Violight_LampKeepersFlat, Violight_NightSchool, Violight_CableHouse, LanternGrade_CandleMaker, Chrysalia_Lodge, Chrysalia_Alchemist, Chrysalia_SilkHouse, Chrysalia_TeaHouse, MulberryRoad_DryersHouse, Pugilis_Lodge, Pugilis_Arena, Pugilis_OldMansHouse, Pugilis_DrumHouse, Pugilis_Bath, PugilisFarm_SleepingHall, AshBridge_PoetsNiche.
+- `RanseiInPlant`: the power plant of VIOLIGHT: coils, dials, a floor of bars, the lever. On it: Violight_PowerPlant, Violight_CoilHall, Violight_BreakerRoom.
+- `RanseiSkyGarden`: the sky gardens: blocks of turf in a blue sky, ways of light between them, lamps. On it: ViolightSkyGarden, ChrysaliaSkyGarden.
 - `RanseiChrysalia`: NOT DRAWN YET. On it: Chrysalia.
 - `RanseiMulberryRoad`: NOT DRAWN YET. On it: MulberryRoad.
 - `RanseiThornwall`: NOT DRAWN YET. On it: ThornwallWest.
 - `RanseiCocoonPass`: NOT DRAWN YET. On it: CocoonPass.
 - `RanseiChrysaliaRavine`: NOT DRAWN YET. On it: ChrysaliaRavine.
-- `RanseiInChrysalia`: NOT DRAWN YET. On it: ChrysaliaCastle_Hall, ChrysaliaCastle_Lord.
+- `RanseiInChrysalia`: the castle of CHRYSALIA inside. On it: ChrysaliaCastle_Hall, ChrysaliaCastle_Lord.
 - `RanseiChrysaliaField`: NOT DRAWN YET. On it: ChrysaliaCastle_Court, ChrysaliaCastle_Field.
 - `RanseiGlowCave`: NOT DRAWN YET. On it: ChrysaliaRavine_Hollow.
 - `RanseiPugilis`: NOT DRAWN YET. On it: Pugilis.
@@ -82,7 +82,7 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiBannerRoad`: NOT DRAWN YET. On it: BannerRoadWest.
 - `RanseiPugilisPark`: NOT DRAWN YET. On it: PugilisPark.
 - `RanseiPugilisFarm`: NOT DRAWN YET. On it: PugilisFarm.
-- `RanseiInPugilis`: NOT DRAWN YET. On it: PugilisCastle_Hall, PugilisCastle_Lord.
+- `RanseiInPugilis`: the castle of PUGILIS inside. On it: PugilisCastle_Hall, PugilisCastle_Lord.
 - `RanseiPugilisField`: NOT DRAWN YET. On it: PugilisCastle_Court, PugilisCastle_Field.
 
 ## Choices that are the owner's, and what stands here

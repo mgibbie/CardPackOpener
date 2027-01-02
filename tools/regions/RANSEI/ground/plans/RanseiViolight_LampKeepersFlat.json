@@ -1,0 +1,66 @@
+{
+ "name": "RanseiViolight_LampKeepersFlat",
+ "about": "the lamp keeper's: seven switches on one board",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "seven switches",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "blue futon",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "low table",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "bookcase with things",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

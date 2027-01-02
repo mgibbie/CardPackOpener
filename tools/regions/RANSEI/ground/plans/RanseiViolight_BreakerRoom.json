@@ -1,0 +1,62 @@
+{
+ "name": "RanseiViolight_BreakerRoom",
+ "about": "the breaker room: one lever and a red lamp",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInPlant",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWW",
+  "WWWWWWWWWWWW",
+  "............",
+  "............",
+  "....mmmm....",
+  "....mmmm....",
+  "....mmmm....",
+  "....mmmm....",
+  "....mmmm....",
+  "............"
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 4,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "lever",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "dials",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "dials",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "coil (~)",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "coil (~)",
+   "x": 9,
+   "y": 3
+  }
+ ],
+ "exits": [],
+ "marks": {
+  "lever": [
+   5,
+   4
+  ]
+ }
+}

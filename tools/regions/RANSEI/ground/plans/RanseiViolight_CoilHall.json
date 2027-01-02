@@ -1,0 +1,169 @@
+{
+ "name": "RanseiViolight_CoilHall",
+ "about": "the coil hall: a floor of bars with lightning under it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInPlant",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWW",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "...................."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 9,
+   "y": 15,
+   "name": "mat"
+  },
+  {
+   "what": "door",
+   "x": 2,
+   "y": 0,
+   "name": "breaker-door"
+  },
+  {
+   "what": "humming cabinet",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "humming cabinet",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "humming cabinet",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "humming cabinet",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "dials",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "coil (~)",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "what": "coil (~)",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "floor of bars",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "floor of bars",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "what": "floor of bars",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "what": "floor of bars",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "floor of bars",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "floor of bars",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "what": "floor of bars",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "floor of bars",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "floor of bars",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "what": "floor of bars",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "what": "floor of bars",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "floor of bars",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "what": "iron pillar",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "iron pillar",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "what": "iron pillar",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "what": "iron pillar",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "yellow rail",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "what": "yellow rail",
+   "x": 12,
+   "y": 11
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

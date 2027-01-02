@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_LANTERN_GRADE","spots":{},"doors":{"candle-door":{"at":[[12,82]],"from":"up"}},"areas":{},"edges":{"south":{"from":3,"to":5},"north":{"from":10,"to":14}}}

@@ -1,0 +1,82 @@
+{
+ "name": "RanseiViolight_Arcade",
+ "about": "the arcade of VIOLIGHT: three machines in a row",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  ".....mmm.....",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 5,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "counter",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "neon sign",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "game machine",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "another game machine",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "what": "game machine",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "what": "another game machine",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "game machine",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "red cushion",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 11,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

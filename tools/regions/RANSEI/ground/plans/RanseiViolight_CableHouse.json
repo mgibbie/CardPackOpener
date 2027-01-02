@@ -1,0 +1,55 @@
+{
+ "name": "RanseiViolight_CableHouse",
+ "about": "the cable house: a wheel in the ceiling",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "great wheel",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "ladder",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "log",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

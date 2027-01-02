@@ -1,0 +1,137 @@
+{
+ "name": "RanseiViolight_PowerPlant",
+ "about": "the power plant: three coils behind a rail",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInPlant",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWW",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "........mmm.........",
+  "........mmm.........",
+  "........mmm.........",
+  "........mmm.........",
+  "...................."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 8,
+   "y": 13,
+   "name": "mat"
+  },
+  {
+   "what": "door",
+   "x": 15,
+   "y": 0,
+   "name": "coil-door"
+  },
+  {
+   "what": "coil (~)",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "coil (~)",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "coil (~)",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "dials",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "dials",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "dials",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "humming cabinet",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "what": "stool",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "what": "iron pillar",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "what": "iron pillar",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "what": "yellow rail",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "yellow rail",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "yellow rail",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "what": "yellow rail",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "what": "yellow rail",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "what": "yellow rail",
+   "x": 11,
+   "y": 7
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

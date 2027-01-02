@@ -1,0 +1,65 @@
+{
+ "name": "RanseiLanternGrade_CandleMaker",
+ "about": "the candle maker's: candles hung up by their wicks",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWest",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "candles on wicks",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "candles on wicks",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "vat of wax",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "vat of red",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "blue cushion",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
