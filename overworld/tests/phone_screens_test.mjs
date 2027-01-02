@@ -153,7 +153,7 @@ await eachSize('descent', '/descent/?seed=7', async ({ page, F, look, press }) =
 
 // ---------------------------------------------------------------- b333ps: everything its HUD can say at once
 const B3 = ['#b3-hud > *', '#b3-wheel', '.b3-tb', '#b3-tips', '#b3-task', '#b3-sky', '#b3-pop', '#b3-map', '#b3-menu-btn', '#b3-back-btn', '#b3-out-btn', '#b3-phone-btn', '#b3-room-btn'];
-await eachSize('b333ps', '/b333ps/city.html', async ({ page, F, look }) => {
+await eachSize('b333ps', '/b333ps/city.html', async ({ page, F, look, size }) => {
 	await page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 2, { timeout: 120000 });
 	await look('menu', [...BAR, '.b3-overlay:not([hidden]) .b3-panel'], { bell: true });
 	await F(() => { const C = window.__b333psCity; C.calm(); const b = document.getElementById('b3-close'); if (b && b.offsetWidth) b.click(); document.body.classList.add('b3-touch-on');
@@ -163,6 +163,11 @@ await eachSize('b333ps', '/b333ps/city.html', async ({ page, F, look }) => {
 		setInterval(() => { document.getElementById('b3-sky').textContent = 'Rain · Dinner rush: tips x1.5'; document.getElementById('b3-tips').textContent = '$1,234.50'; pop.textContent = 'Cancelled! You eat it  -$3.50'; pop.classList.add('b3-on'); }, 1); });
 	await sleep(500);
 	await look('driving', [...BAR, ...B3]); await look('driving, signed in', [...BAR, ...B3], { bell: true });
+	// (the order phone, with a fresh offer: what you answer it with is on the screen without scrolling)
+	const yes = await F(async () => { const C = window.__b333psCity, O = C.orders, q = C.car.pose(); O.now = null; for (let i = 0; i < 4000 && !O.offers.length; i++) O.tick({ x: q.x, z: q.z }); document.getElementById('b3-phone-btn').click(); await new Promise((r) => setTimeout(r, 500));
+		const box = document.getElementById('b3-phone').getBoundingClientRect(), b = [...document.querySelectorAll('#b3-phone button')].find((e) => /^Accept/.test(e.textContent.trim())), r = b && b.getBoundingClientRect(); return { box: [box.left, box.top, box.right, box.bottom].map(Math.round), b: r && [r.top, r.bottom].map(Math.round), ok: !!r && r.top >= box.top && r.bottom <= Math.min(box.bottom, innerHeight) }; });
+	A(yes.ok, `b333ps, ${size}: the order phone shows Accept without scrolling`, JSON.stringify(yes));
+	await look('order phone', [...BAR, '#b3-phone', '#b3-back-btn', '#b3-phone-btn'], { bell: true });
 });
 
 await browser.close(); server.close();
