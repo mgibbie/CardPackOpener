@@ -2,5 +2,5 @@
 // (?spectate=<user>). Only that one is loaded. (There are no replays: a link to one, from before, opens the game.)
 const params = new URLSearchParams(location.search);
 const mode = params.get('spectate') ? 'spectate' : 'play';
-if (mode === 'play') import('./main.js?v=19');
-else import('./watch.js?v=6').then((W) => W.start(mode, params));
+if (mode === 'play') import('./main.js?v=20');
+else import('./watch.js?v=7').then((W) => W.start(mode, params));

@@ -90,6 +90,21 @@ itself: a field that a hundred creatures cross may be calmer than a route, if it
 - **Test**: `python tools/pixel_art.py film <out.png> <strip.png> 2,3,3,4,5` shows every frame on grass and on dark and checks
   it; the same with `out.gif` plays it. Look at the still row: can each frame be told from the next? Then see it in play, with twenty at once.
 
+## Filling an empty place in a live game
+Learned on six games in January 2027 (MicaSurvivor 3D, Marblefall, Flatlands, Battlecards, Poketactica, b333ps).
+- **First ask what is empty**: a flat colour behind the play, a void round a board, a blank face (a shop window). Fill that, leave the rest.
+- **The place where play happens stays the brightest and the sharpest.** What is round it is darker beside it (its shade) and dimmer
+  with distance. Lift a piece's own colour before you darken the whole scene for it.
+- **Never hide play.** Work out how tall a thing may be from how far off it stands and the camera's angle, and test it from every
+  side the camera turns to (`poketactica/js/surround.js` `tallest`).
+- **Groups and clearings**: one random number for a patch of ground, one for each thing in it. Even scatter looks like wallpaper.
+- **Repeats in 3D ground**: the near sheet, then the same kind of noise read again at 20 and 60 m wide to tint it. That hides the tile.
+- **A window or sign says what the place is.** Take its kind from the data (the map's trade for a shop), not from chance, where there is data.
+- **One sheet and one mesh for all of it** (an atlas of cells, instanced cards that face the camera). Three draw calls are enough.
+- **Text that lay on a flat colour needs its own dark plate** once there is a picture behind it. Try it on the lightest scene (snow).
+- **If you move the camera nearer, play it again**: taps land under panels that used to be clear of the board.
+- **Look at the first thing a player sees** last of all. In b333ps every shop was filled but the one beside the starting point.
+
 ## The review: say yes, mend, or start again
 Judge at true size first, then large. Give each line a yes or a no and write down the worst no.
 1. **First look, two seconds**: what is it, and where does the eye go? If it goes to the ground, no.

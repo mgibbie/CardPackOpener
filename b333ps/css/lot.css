@@ -327,3 +327,46 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 #b3-locker[hidden] { display: none; }
 .b3-locker { width: min(560px, calc(100vw - 16px)); }
 .b3-locker-how { font-size: 14px; margin-top: 10px; }
+
+/* ---------------------------------------------------------------- a phone
+   Upright: the money and Tune, then a row of three buttons, then the line, the map, and what the game says, each below the
+   last. On its side: the money over the map on the left, the buttons in two rows on the right, the line between them.
+   The words stand on a dark plate (they were white on the sky). --corner is the site's gear and, signed in, its bell. */
+.b3-page { --corner: 48px; }
+.b3-page:has(#tb-bell) { --corner: 93px; }
+@media (orientation: portrait) and (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
+	#b3-tips, #b3-task:not(:empty), #b3-sky:not(:empty) { background: rgba(11, 15, 21, 0.72); border-radius: 8px; padding: 4px 8px; }
+	#b3-tips { left: 12px; top: 10px; font-size: 30px; line-height: 1; }
+	#b3-credit { text-shadow: 0 1px 2px #000, 0 0 3px #000; opacity: 1; }
+	#b3-menu-btn, #b3-back-btn, #b3-out-btn, #b3-phone-btn, #b3-room-btn { min-height: 40px; }
+	.b3-page .b3-panel { box-sizing: border-box; }
+}
+@media (orientation: portrait) and (max-width: 480px) {
+	.b3-bar #b3-menu-btn { right: calc(var(--corner) + 16px); top: 8px; }
+	#b3-out-btn, #b3-phone-btn, .b3-bar #b3-back-btn { top: 55px; }
+	#b3-task { top: 103px; left: 12px; right: 12px; }
+	#b3-map { top: 212px; }
+	#b3-sky { top: 342px; left: 14px; font-size: 18px; max-width: calc(100vw - 44px); }
+	#b3-room-btn { top: 252px; }
+	#b3-pop, #b3-pop.b3-long { top: 378px; }
+	#b3-phone { top: 103px; max-height: calc(100vh - 117px); }
+	/* (the wheel gives way to the pedals on a narrow one) */
+	#b3-wheel { width: min(128px, calc(100vw - 250px)); }
+	.b3-overlay { padding-top: 58px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+	.b3-bar #b3-menu-btn { right: calc(var(--corner) + 16px); top: 8px; }
+	#b3-phone-btn { right: calc(var(--corner) + 86px); top: 8px; }
+	#b3-out-btn { right: 12px; top: 55px; }
+	.b3-bar #b3-back-btn { right: 86px; top: 55px; }
+	#b3-room-btn { left: auto; right: 12px; top: 102px; }
+	#b3-task { left: 150px; right: calc(var(--corner) + 194px); transform: none; max-width: none; width: fit-content; text-align: left; font-size: 16px; line-height: 1.15; top: 8px; }
+	#b3-map { width: 120px; height: 120px; top: 56px; }
+	#b3-sky { top: 184px; left: 14px; font-size: 16px; max-width: 220px; }
+	#b3-pop, #b3-pop.b3-long { left: 150px; right: 196px; width: auto; transform: none; top: 142px; white-space: normal; font-size: 26px; line-height: 1.1; }
+	body.b3-touch-on #b3-speed { bottom: 142px; font-size: 36px; }
+	body.b3-touch-on #b3-meter { bottom: 184px; height: 12px; }
+	#b3-phone { right: calc(var(--corner) + 194px); top: 8px; max-height: calc(100vh - 20px); }   /* beside the buttons, the whole height: Accept is in sight */
+	.b3-overlay { padding: 8px calc(var(--corner) + 14px) 8px 12px; }
+	.b3-page .b3-panel { width: min(620px, 100%); }
+}

@@ -14,6 +14,7 @@ import { fileURLToPath } from 'url';
 import { readPng, writePng, encodePng } from './png.mjs';
 import { packCreature, pmdHeight, speciesByNum } from './pack.mjs';
 import { cleanCell, shadowMap, applyMap } from './polish.mjs';
+import { MENDS } from './mends.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -54,10 +55,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	if (!set) { console.log('usage: --set <id> [--nums a,b] [--out <id>]'); process.exit(1); }
 	const SP = speciesByNum(), srcMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'spritelab/sets', set, 'meta.json'), 'utf8'));
 	const only = opt('nums') ? new Set(opt('nums').split(',')) : null, dst = path.join(ROOT, 'spritelab/sets', outId);
-	const metaFile = path.join(dst, 'meta.json'), meta = only && fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : {};
+	const metaFile = path.join(dst, 'meta.json'), was = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : {}, meta = only ? was : {};
 	let n = 0, bad = 0;
 	for (const [num, m] of Object.entries(srcMeta)) {
 		if (only && !only.has(num)) continue;
+		if (MENDS[num] && outId === set + '-polished') { if (was[num]) meta[num] = was[num]; console.log(num, 'mended by hand: node tools/sprites/mend.mjs --nums', num); continue; }
 		const sp = SP.get(Number(num)) || SP.get(num), rawDir = path.join(ROOT, 'tools/sprites/raw', set, num);
 		const bf = sp && path.join(ROOT, 'overworld/data/pokemon', sp.sprite);
 		if (!fs.existsSync(rawDir) || !bf || !fs.existsSync(bf)) { console.log(num, 'no raw drawings or battle sprite: kept out'); bad++; continue; }

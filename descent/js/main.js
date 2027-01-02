@@ -24,7 +24,7 @@ import * as SP from './starpay.js';   // stars are earned on the account: the se
 import { keepReplay, listReplays } from './replay.js';
 import { freshSeed } from '/site/plat/rng.js';
 import * as E from './engine.js';
-import { makeRenderer } from './draw.js';
+import { makeRenderer, held as howHeld } from './draw.js';
 import { thingToPick } from './things.js';
 import { TD } from './trade.js';
 import { loadCamp, saveCamp, countRun, digWith, digNext, cleanCamp, mergeCamp } from './camp.js';
@@ -476,8 +476,9 @@ $('ds-menu-btn').addEventListener('click', () => { sfx.play('button'); if (pause
 
 // ---------------------------------------------------------------- the loop
 function fit() {
-	const upright = innerHeight > innerWidth && document.body.classList.contains('ds-touch-on');
-	R.resize(innerWidth, upright ? Math.floor(innerHeight * 0.5) : innerHeight, devicePixelRatio || 1);
+	const how = howHeld(document.body.classList.contains('ds-touch-on'));
+	document.body.classList.toggle('ds-up', how === 'up'); document.body.classList.toggle('ds-side', how === 'side');
+	R.resize(innerWidth, how === 'up' ? Math.floor((innerHeight - 56) * 0.6) : innerHeight, devicePixelRatio || 1, how);
 }
 addEventListener('resize', fit);
 function promptText() {

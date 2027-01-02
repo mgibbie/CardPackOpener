@@ -54,7 +54,6 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 
 /* upright phone: the view on top, the controls under it */
 @media (orientation: portrait) {
-	body.fl-touch-on #fl-view { align-items: flex-start; padding-top: 44px; }
 	#fl-stick { bottom: max(70px, env(safe-area-inset-bottom)); }
 	#fl-buttons { bottom: max(64px, env(safe-area-inset-bottom)); }
 }
@@ -104,3 +103,36 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 .fl-coop-who { color: #ffffff; margin: 4px 0; }
 .fl-coop-note { color: #ffd86b; }
 #fl-coop .fl-note { overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- a phone (main.js fit: fl-up held upright, fl-side held sideways)
+   The corner is the site's gear, and beside it the bell of someone signed in: everything else keeps clear of both. */
+body { --corner: 48px; }
+body:has(#tb-bell) { --corner: 93px; }
+body.fl-touch-on #fl-menu-btn { right: calc(max(10px, env(safe-area-inset-right)) + var(--corner) + 4px); }
+body.fl-touch-on #fl-pack-btn { right: calc(max(10px, env(safe-area-inset-right)) + var(--corner) + 56px); }
+:is(.fl-up, .fl-side) .fl-tb-hook { right: 160px; }   /* (clear of Use) */
+body.fl-up #fl-view { align-items: flex-start; padding-top: max(56px, calc(env(safe-area-inset-top) + 50px)); }
+body.fl-up .fl-overlay { padding-top: max(58px, calc(env(safe-area-inset-top) + 50px)); }
+body.fl-side .fl-overlay { padding: 8px calc(max(10px, env(safe-area-inset-right)) + var(--corner)) 8px max(10px, env(safe-area-inset-left)); }
+/* (the lines that come and go: under the strip, or under the health) */
+body.fl-up .fl-toast { top: calc(62px + 84vw); }
+body.fl-side .fl-toast { top: 104px; }
+body.fl-up .fl-coop-status { top: 8px; left: 8px; transform: none; max-width: calc(100vw - var(--corner) - 122px); padding: 4px 8px; }
+body.fl-side .fl-coop-status { top: auto; bottom: 34px; max-width: calc(100vw - 400px); }
+@media (max-width: 380px) { body.fl-up #fl-stick { width: 116px; height: 116px; } }
+@media (max-width: 350px) { body.fl-up #fl-stick { width: 92px; height: 92px; } }
+/* (the list of controls: each name over what does it, in place of the menu's buttons) */
+:is(.fl-up, .fl-side) #fl-pause-main[hidden] { display: none; }
+.fl-up .fl-keys :is(tbody, tr, th, td) { display: block; } .fl-up .fl-keys th { padding: 8px 0 0; } .fl-up .fl-keys td { padding: 0; }
+:is(.fl-up, .fl-side) .fl-panel { box-sizing: border-box; }
+.fl-side #fl-pause .fl-panel { width: min(560px, 100%); }
+.fl-side #fl-pause-main { display: grid; grid-template-columns: 1fr 1fr; } .fl-side #fl-pause-main #fl-resume { grid-column: 1 / -1; }
+/* (the pack: the buttons over the grid, where they are never under the fold; slots as large as the screen lets them be) */
+:is(.fl-up, .fl-side) .fl-pack-bar .bal-btn { min-height: 40px; }
+:is(.fl-up, .fl-side) .fl-rec-need { font-size: 15px; }
+.fl-up #fl-pack { padding-left: 4px; padding-right: 4px; }
+.fl-up .fl-pack-panel { flex-direction: column; --slot: min(44px, calc((100vw - 68px) / 10)); } .fl-up .fl-recs { max-height: none; }
+.fl-side .fl-pack-panel { flex-direction: row; width: 100%; height: 100%; overflow: hidden; align-items: stretch; --slot: min(46px, calc((100vh - 130px) / 8), calc((100vw - var(--corner) - 232px) / 10 - 3px)); }
+.fl-side .fl-pack-col { overflow: hidden auto; padding: 0 4px; } .fl-side .fl-pack-col > * { flex: none; } .fl-side .fl-pack-side { flex: 1; width: auto; }
+.fl-side .fl-pack-col:first-child > .fl-pack-title { display: none; } .fl-side .fl-pack-bar { order: -1; flex-wrap: nowrap; } .fl-side .fl-recs { max-height: none; overflow: visible; }
+.fl-side #fl-map-canvas { max-height: calc(100vh - 170px); object-fit: contain; }

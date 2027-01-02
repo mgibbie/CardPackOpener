@@ -50,6 +50,7 @@ export function shaper(kit, b, k = 1) {
 	const S = {
 		P,
 		paint(colour) { col.set(colour); return S; },
+		show(x0, x1, y0, y1, out, opts) { if (kit.show) kit.show(b, x0, x1, y0, y1, out, opts); return S; },   // (shop windows with things in them: shopwindows.js)
 		block(x, y0, z, hx, h, hz, win) { skin(rect(x, y0, z, hx, hz), rect(x, y0 + h, z, hx, hz), true, win === true ? {} : win || null); return S; },
 		slab(x, y0, z, hx, h, hz) { skin(rect(x, y0, z, hx, hz), rect(x, y0 + h, z, hx, hz), true, null); return S; },
 		taper(x, y0, z, hx0, hz0, h, hx1, hz1, win) { skin(rect(x, y0, z, hx0, hz0), rect(x, y0 + h, z, hx1, hz1), true, win === true ? {} : win || null); return S; },

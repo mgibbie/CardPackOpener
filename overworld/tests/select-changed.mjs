@@ -125,6 +125,7 @@ export const laneOfPath = f => (LANES.find(l => l.paths.test(f)) || {}).name || 
 // does a server change whose diff (its lines or its hunk headers) touches the MicaSurvivor / msurv actions. DLC D0b adds
 // the same runs with the Expedition code force-loaded and the Expedition plumbing test.
 export const BY_PATH = [
+	{ re: /^(pocketenhanced|flatlands|descent|b333ps)\/|^site\/topbar\.js$|^site\/ui\/balatro\.css$/, suites: ['phone_screens_test.mjs'], why: 'these games on a phone: nothing overlaps' },
 	{ re: /^micasurvivor\//, suites: ['micasurvivor_dlc_base_unchanged_test.mjs', 'micasurvivor_expedition_forceload_test.mjs', 'micasurvivor_expedition_plumbing_test.mjs'], why: 'MicaSurvivor changed: the DLC base-unchanged golden runs (also with the Expedition code loaded) and the Expedition plumbing' },
 	// (DLC D2: the Expedition's own code, and the base files it hooks into, select its terrain and movement suites)
 	{ re: /^micasurvivor\/js\/(expedition\/|world\/world\.js|entities\/player\.js|systems\/combat\.js|core\/pad\.js|ui\/hud\.js|ui\/watch-ui\.js|net\/coop\.js|mica\/replay\.js)/, suites: ['micasurvivor_expedition_terrain_test.mjs', 'micasurvivor_expedition_movement_test.mjs'], why: 'the Expedition code (or a base file it hooks into) changed: its terrain layers and movement verbs' },
