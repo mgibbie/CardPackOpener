@@ -8,6 +8,7 @@
 //   * fog and a flat light tint on the sprites, the same fog as the terrain's
 import * as THREE from 'three';
 import { CELL, groundAt, facingRow } from './sim.js';
+import { TILE, SPAN, BIG, GAIN, AT, LIP_H, LIP_Y, shadeSheet, overSheet, earthPoints, noise } from './ground.js';
 
 // colours are authored for the screen (pixel art, flat tints): three.js is told not to convert them
 THREE.ColorManagement.enabled = false;
@@ -46,39 +47,86 @@ function cornerHeights(room, cx, cz) {
 	if (!s) return [base, base, base, base];
 	return s.ax === 'x' ? [base, base + s.rise, base, base + s.rise] : [base, base, base + s.rise, base + s.rise];
 }
+// the two sheets ground.js draws, as textures (made once, kept for the page's life). Near: hard pixels, as the sprites'. Far: blended
+// down to the plain colour, so the ground does not crawl as the camera moves.
+const sheetTexture = (sheet, far) => {
+	const t = new THREE.DataTexture(new Uint8Array(sheet.data.buffer), sheet.w, sheet.h, THREE.RGBAFormat);
+	t.magFilter = THREE.NearestFilter; t.minFilter = far ? THREE.NearestMipmapLinearFilter : THREE.NearestFilter; t.generateMipmaps = far; t.anisotropy = far ? 2 : 1;
+	t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
+	return t;
+};
+let shadeTex = null, overTex = null;
+const EARTH = 0xcdb684, LIP_DEEP = LIP_H * CELL / TILE;   // (a bare patch's colour: pale, never mud's brown, which slows you)
 export function buildTerrain(room) {
-	const pos = [], col = [], c = new THREE.Color();
-	const tri = (a, b, d, hex, shade = 1) => { c.setHex(hex).multiplyScalar(shade); for (const p of [a, b, d]) { pos.push(p[0], p[1], p[2]); col.push(c.r, c.g, c.b); } };
-	const quad = (a, b, d, e, hex, shade) => { tri(a, b, d, hex, shade); tri(a, d, e, hex, shade); };
-	const inside = (x, z) => x >= 0 && z >= 0 && x < room.w && z < room.h;
+	const sheet = shadeSheet(), over = overSheet();
+	const A = { pos: [], col: [], uv: [] }, O = { pos: [], col: [], uv: [] }, c = new THREE.Color();
+	// a quad of a, b, d, e. hex: its colour; sh: each corner's shade; uv: each corner's place on the sheet, in pixels
+	const quad = (to, w, h, pts, hex, sh, uv) => {
+		const mu = (uv[0][0] + uv[2][0]) / 2, mv = (uv[0][1] + uv[2][1]) / 2;
+		for (const k of [0, 1, 2, 0, 2, 3]) {
+			const p = pts[k], u = uv[k][0] + Math.sign(mu - uv[k][0]) * 0.02, v = uv[k][1] + Math.sign(mv - uv[k][1]) * 0.02;   // (a hair inside, so an edge never takes its neighbour's pixel)
+			c.setHex(typeof hex === 'number' ? hex : hex[k]).multiplyScalar(sh[k] * GAIN);
+			to.pos.push(p[0], p[1], p[2]); to.col.push(c.r, c.g, c.b); to.uv.push(u / w, v / h);
+		}
+	};
+	const inside = (x, z) => x >= 0 && z >= 0 && x < room.w && z < room.h, rimH = room.rimH || 8;
 	const LK = room.look || {}, cTop = LK.top || TOP, cSlope = LK.slope || SLOPE, cBed = LK.bed || BED, cSide = LK.side != null ? LK.side : SIDE, cRim = LK.rim != null ? LK.rim : RIM;   // (a Dive route's own floor: divelight.js LOOK)
+	// between a colour's two shades by a slow noise, the same at a point for every cell round it: broad soft patches, no checker
+	const ca = new THREE.Color(), cb = new THREE.Color();
+	const tone = (two, gx, gz) => { const k = Math.max(0, Math.min(1, noise(gx * 0.27, gz * 0.27, 3) * 1.5 - 0.25)); ca.setHex(two[0]); cb.setHex(two[1]).lerp(ca, -0.35); return ca.lerp(cb, k).getHex(); };
+	// the shade in a corner: the ground is darker at the foot of whatever stands beside it
+	const foot = (gx, gz, y) => { let k = 1; for (let j = -1; j < 1; j++) for (let i = -1; i < 1; i++) if (inside(gx + i, gz + j)) { const d = room.cells[(gz + j) * room.w + gx + i] - y; if (d > 0.5) k = Math.min(k, 0.9 - 0.12 * Math.min(1, d / 3)); } return k; };
+	const bare = room.look ? null : earthPoints(room);
 	for (let cz = 0; cz < room.h; cz++) for (let cx = 0; cx < room.w; cx++) {
-		const [nw, ne, sw, se] = cornerHeights(room, cx, cz), x0 = cx * CELL, x1 = x0 + CELL, z0 = cz * CELL, z1 = z0 + CELL;
-		const rim = nw >= (room.rimH || 8) && !room.slopes.has(cz * room.w + cx), sl = room.slopes.has(cz * room.w + cx), k = (cx + cz) & 1;
-		const ci = cz * room.w + cx, m = room.mats && room.mats.get(ci), wet = room.water && room.water.has(ci);
+		const ci = cz * room.w + cx, hs = cornerHeights(room, cx, cz), [nw, ne, sw, se] = hs, x0 = cx * CELL, x1 = x0 + CELL, z0 = cz * CELL, z1 = z0 + CELL;
+		const sl = room.slopes.has(ci), rim = nw >= rimH && !sl, m = room.mats && room.mats.get(ci), wet = room.water && room.water.has(ci);
 		// (P2) a generated level has height levels: higher floor is drawn lighter, so the lie of the land reads at a glance
 		const lit = rim || !room.maxH ? 1 : 0.84 + 0.2 * Math.max(0, Math.min(1.2, (nw + se) / 2 / room.maxH));
-		quad([x0, nw, z0], [x0, sw, z1], [x1, se, z1], [x1, ne, z0], rim ? cRim : (m ? MAT[m] : wet ? cBed : sl ? cSlope : cTop)[k], lit);
+		const two = rim ? [cRim, cRim] : m ? MAT[m] : wet ? cBed : sl ? cSlope : cTop, kind = rim ? 'rock' : m === 'ice' || m === 'bounce' ? 'smooth' : m || wet || sl ? 'earth' : room.look ? 'rock' : 'grass';
+		const u0 = AT[kind][0] + (cx % SPAN) * TILE, v0 = AT[kind][1] + (cz % SPAN) * TILE, grid = [[cx, cz], [cx, cz + 1], [cx + 1, cz + 1], [cx + 1, cz]], pts = [[x0, nw, z0], [x0, sw, z1], [x1, se, z1], [x1, ne, z0]];
+		const sh = grid.map(([gx, gz], k) => lit * (rim ? 1 : foot(gx, gz, pts[k][1])));
+		quad(A, sheet.w, sheet.h, pts, m && m !== 'mud' ? two[(cx + cz) & 1] : grid.map(([gx, gz]) => tone(two, gx, gz)), sh, [[u0, v0], [u0, v0 + TILE], [u0 + TILE, v0 + TILE], [u0 + TILE, v0]]);
+		if (bare) {   // a patch of bare earth, where its corners say so
+			const W = room.w + 1, mask = bare[cz * W + cx] | bare[cz * W + cx + 1] << 1 | bare[(cz + 1) * W + cx] << 2 | bare[(cz + 1) * W + cx + 1] << 3;
+			if (mask) { const pu = mask * TILE, pv = ((cx * 7 + cz * 3) & 1) * TILE; quad(O, over.w, over.h, pts, EARTH, sh, [[pu, pv], [pu, pv + TILE], [pu + TILE, pv + TILE], [pu + TILE, pv]]); }
+		}
 		// a wall on each side where this cell's edge stands above the neighbour's
-		const side = (ax, az, bx, bz, ha, hb, nx, nz, shade) => {
+		const side = (ax, az, bx, bz, ha, hb, nx, nz, shade, along) => {
 			if (!inside(nx, nz)) return;
 			const n = cornerHeights(room, nx, nz);
 			// the neighbour's heights at the same two points of the shared edge
 			const pick = (x, z) => { const ex = x === nx * CELL ? 0 : 1, ez = z === nz * CELL ? 0 : 2; return n[ex + ez]; };
-			const la = pick(ax, az), lb = pick(bx, bz);
+			const la = Math.min(pick(ax, az), ha), lb = Math.min(pick(bx, bz), hb);
 			if (ha <= la + 1e-6 && hb <= lb + 1e-6) return;
-			quad([ax, ha, az], [ax, Math.min(la, ha), az], [bx, Math.min(lb, hb), bz], [bx, hb, bz], rim ? cRim : cSide, shade);
+			// the face, eight metres at a time (one repeat of the sheet), its courses level from cell to cell
+			const at = AT[rim ? 'crag' : 'side'], M = Math.max(ha, hb), low = Math.min(la, lb), deep = CELL * SPAN, fu = at[0] + (along % SPAN) * TILE, dark = (y) => shade * (0.8 + 0.2 * Math.min(1, (y - low) / 2.5));
+			for (let top = M; top > low + 1e-6; top -= deep) {
+				const cut = (y) => Math.max(top - deep, Math.min(top, y)), y1 = [cut(ha), cut(la), cut(lb), cut(hb)], from = (((-top / CELL * TILE) % BIG) + BIG) % BIG, v = (y) => at[1] + from + (top - y) / CELL * TILE;
+				quad(A, sheet.w, sheet.h, [[ax, y1[0], az], [ax, y1[1], az], [bx, y1[2], bz], [bx, y1[3], bz]], rim ? cRim : cSide, y1.map(dark), [[fu, v(y1[0])], [fu, v(y1[1])], [fu + TILE, v(y1[2])], [fu + TILE, v(y1[3])]]);
+			}
+			// grass hangs over the edge (only where it grows, and not over a step too low to show it)
+			if (kind !== 'grass' || ha - la < 0.25 || hb - lb < 0.25) return;
+			const ox = (nx - cx) * 0.03, oz = (nz - cz) * 0.03, d = Math.min(LIP_DEEP, ha - la, hb - lb), lu = (along % SPAN) * TILE, lv = d / LIP_DEEP * LIP_H;
+			quad(O, over.w, over.h, [[ax + ox, ha, az + oz], [ax + ox, ha - d, az + oz], [bx + ox, hb - d, bz + oz], [bx + ox, hb, bz + oz]], tone(cTop, cx, cz), [0, 0, 0, 0].map(() => lit * (0.25 + 0.75 * shade)), [[lu, LIP_Y], [lu, LIP_Y + lv], [lu + TILE, LIP_Y + lv], [lu + TILE, LIP_Y]]);
 		};
-		side(x0, z0, x1, z0, nw, ne, cx, cz - 1, 0.82);   // north
-		side(x1, z1, x0, z1, se, sw, cx, cz + 1, 0.92);   // south
-		side(x0, z1, x0, z0, sw, nw, cx - 1, cz, 0.74);   // west
-		side(x1, z0, x1, z1, ne, se, cx + 1, cz, 1.0);    // east
+		side(x0, z0, x1, z0, nw, ne, cx, cz - 1, 0.82, cx);   // north
+		side(x1, z1, x0, z1, se, sw, cx, cz + 1, 0.92, cx);   // south
+		side(x0, z1, x0, z0, sw, nw, cx - 1, cz, 0.74, cz);   // west
+		side(x1, z0, x1, z1, ne, se, cx + 1, cz, 1.0, cz);    // east
 	}
-	const g = new THREE.BufferGeometry();
-	g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-	g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-	const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-	mesh.matrixAutoUpdate = false;
+	const made = (q, mat) => {
+		const g = new THREE.BufferGeometry();
+		g.setAttribute('position', new THREE.Float32BufferAttribute(q.pos, 3));
+		g.setAttribute('color', new THREE.Float32BufferAttribute(q.col, 3));
+		g.setAttribute('uv', new THREE.Float32BufferAttribute(q.uv, 2));
+		const mesh = new THREE.Mesh(g, mat);
+		mesh.matrixAutoUpdate = false;
+		return mesh;
+	};
+	shadeTex = shadeTex || sheetTexture(sheet, true); overTex = overTex || sheetTexture(over, false);
+	const mesh = made(A, new THREE.MeshBasicMaterial({ vertexColors: true, map: shadeTex, side: THREE.DoubleSide }));
+	// (the patches lie on the floor itself: pulled a hair toward the camera, so the two do not fight)
+	if (O.pos.length) mesh.add(made(O, new THREE.MeshBasicMaterial({ vertexColors: true, map: overTex, alphaTest: 0.5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 })));
 	return mesh;
 }
 

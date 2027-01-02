@@ -1445,6 +1445,7 @@ window.__m3d = {
 	fxSettings: () => ({ mode: fxSet.mode, slow: fxSet.slow, q: fx ? fx.q : null, label: fxLabel() }), cycleFx, setFxSlow: (v) => { fxSet.slow = !!v; applyFx(); },
 	get fxlab() { return fxlab; },
 	get hitShown() { return hitShown; },
+	ground: () => { const g = roomMeshes[0]; return { textured: !!(g && g.material.map), sheet: g && g.material.map ? [g.material.map.image.width, g.material.map.image.height] : null, tris: g ? g.geometry.getAttribute('position').count / 3 : 0, over: g && g.children[0] ? g.children[0].geometry.getAttribute('position').count / 3 : 0 }; },   // (what the floor is drawn with: ground.js)
 	hitFeel: () => ({ on: hitFeel.on, stops: hitFeel.stops, kicks: hitFeel.kicks, stopped: performance.now() < hitFeel.until, K: HF }), setHitFeel,
 	setWeather: (kind, dur = 30) => (world ? setWeather(world, kind, dur) : false), applyState: (e, kind) => (world ? applyState(world, e, kind) : 0),   // (for the tests: a weather, a state on an enemy)
 	matchup, walled: () => (world ? world.enemies.filter((e) => !e.dead && GG.Types.noAnswer(world.pl.moves, e.types, e.dex)).length : 0),   // (how many enemies wear the grey bead)
