@@ -605,7 +605,7 @@ def plan_file(text):
 def files(maps, counts):
     """what is written: path -> text"""
     d, ch, body = lambda x: json.dumps(x, ensure_ascii=False), chokes_file(), []
-    head = dict(region='PALDEA', start=ident(START), within={}, leftOut=LEFT_OUT, owner=OWNER, sheets={kit.PRE + k: v['notes'] for k, v in SETS.items()}, counts=counts, waiting=waiting(), links=ch['links'])
+    head = dict(region='PALDEA', start=ident(START), within={}, leftOut=LEFT_OUT, owner=OWNER, sheets={kit.PRE + k: v['notes'] for k, v in SETS.items()}, counts=counts, waiting=waiting(), links=[dict(l, **{k: ident(full(l[e].split(' ')[0])) for k, e in (('a', 'from'), ('b', 'to')) if l[e] != 'KANTO'}) for l in ch['links']])
     batches = [dict(id=b['id'], title=b['title'], places=sorted({MAPS[m]['place'] for m in b['maps']}), maps=[ident(m) for m in b['maps']]) for b in order()]
     for k, v in ch.items():
         body.append(' %s: %s' % (d(k), '[\n  ' + ',\n  '.join(map(d, v)) + '\n ]' if isinstance(v, list) and v else d(v)))
