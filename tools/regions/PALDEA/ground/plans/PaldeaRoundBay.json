@@ -40,8 +40,6 @@
   {"what": "bush", "x": 0, "y": 18},
   {"what": "bush", "x": 0, "y": 47},
   {"what": "small boulder", "x": 15, "y": 0},
-  {"what": "small boulder", "x": 16, "y": 0},
-  {"what": "small boulder", "x": 17, "y": 0},
   {"what": "small boulder", "x": 18, "y": 0},
   {"what": "small boulder", "x": 19, "y": 0},
   {"what": "small boulder", "x": 20, "y": 0},
@@ -49,7 +47,8 @@
   {"what": "bush", "x": 22, "y": 0},
   {"what": "bush", "x": 23, "y": 0},
   {"what": "bush", "x": 28, "y": 0},
-  {"what": "bush", "x": 31, "y": 0}
+  {"what": "bush", "x": 31, "y": 0},
+  {"what": "boulder", "x": 16, "y": 0}
  ],
  "exits": [
   {"side": "right", "from": 30, "to": 35},

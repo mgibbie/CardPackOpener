@@ -322,6 +322,22 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                     continue
                 if M.g[y][x] in clear: M.g[y][x] = under(x, y)
                 s.append(st('bush' if plug == 'small boulder' and 'bush' in big and M.g[y][x] in '.,f' else plug, x, y)); cover.add((x, y))
+    # five small boulders in a row along an edge are a dotted line: every third pair becomes one that is two by two
+    if 'boulder' in big and big['boulder'][:2] == (2, 2):
+        small = {(q['x'], q['y']): q for q in s if q['what'] == 'small boulder' and 'x' in q}
+        taken = {tuple(v[:2]) for v in (marks or {}).values()} | {(p[0], p[1]) for g in (people, items, hidden, signs) for p in g}
+        for side, n in (('left', M.h), ('right', M.h), ('up', M.w), ('down', M.w)):
+            at = lambda i, d=0: {'left': (d, i), 'right': (M.w - 1 - d, i), 'up': (i, d), 'down': (i, M.h - 1 - d)}[side]
+            run = []
+            for i in range(n + 1):
+                if i < n and at(i) in small: run.append(i); continue
+                if len(run) > 4:
+                    for k in range(1, len(run) - 1, 4):
+                        four = [at(run[k]), at(run[k + 1]), at(run[k], 1), at(run[k + 1], 1)]
+                        if all(c not in cover and c not in taken and M.g[c[1]][c[0]] in '.,fdbs#' for c in four[2:]):
+                            for c in four[:2]: s.remove(small.pop(c))
+                            s.append(st('boulder', min(c[0] for c in four), min(c[1] for c in four))); cover.update(four)
+                run = []
     for y in range(1, M.h):                                               # a crown has its picture over plain ground only
         for x in range(M.w):
             if M.g[y][x] in crowns and M.g[y - 1][x] in clear.replace(',', '').replace('f', ''): M.g[y - 1][x] = under(x, y - 1)
