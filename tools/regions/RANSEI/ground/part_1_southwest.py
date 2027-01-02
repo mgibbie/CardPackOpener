@@ -18,23 +18,46 @@ common('MINE', 20, 15, 'cave', 'Mine', 'rails that end before three cracked wall
 
 # ------------------------------------------------------------ AURORA
 
-out('Aurora', A, 'village', 40, 40, 'Aurora', 'a white castle under blue-black roofs, and rice up to its walls', at=(140, 540), places=['Aurora'],
+out('Aurora', A, 'village', 40, 40, 'Aurora', 'a white castle under blue-black roofs, and rice up to its walls', at=sp('Aurora'), places=['Aurora'],
     shape='a yard with a well below the castle, four lanes from it over the dykes; a round green hill in the NW, shingle in the SW')
-out('AuroraFarm', A, 'field', 40, 40, 'AuroraFarm', 'a scarecrow in a lord\'s armour', at=(120, 500), places=['Aurora Farm'],
+out('AuroraFarm', A, 'field', 40, 40, 'AuroraFarm', 'a scarecrow in a lord\'s armour', at=sp('Aurora Farm'), places=['Aurora Farm'],
     shape='a loop round a barn, four plots in its corners, a pond in the NE')
-out('AuroraRavine', A, 'field', 20, 60, 'AuroraRavine', 'two falls into one green pool between steps of rock', at=(180, 520), places=['Aurora Ravine'],
+out('AuroraRavine', A, 'field', 20, 60, 'AuroraRavine', 'two falls into one green pool between steps of rock', at=sp('Aurora Ravine'), places=['Aurora Ravine'],
     shape='a crack in the hills that climbs N on three ledges, a stream down its middle, a pool at the head')
-out('PaddyRoad', A, 'field', 20, 60, 'PaddyRoad', 'a bridge of red posts, one end of it burnt black', at=(160, 480), places=['R01 Paddy Road'],
+out('PaddyRoad', A, 'field', 20, 60, 'PaddyRoad', 'a bridge of red posts, one end of it burnt black', at=sp('R01'), places=['R01 Paddy Road'],
     shape='dykes between rice in the S, a strait with a bridge, ash and warm rock in the N')
-out('HedgerowRoad', A, 'field', 60, 20, 'HedgerowRoad', 'a hedge cut like a SNIVY', at=(80, 540), places=['R02 Hedgerow Road'],
+out('HedgerowRoad', A, 'field', 60, 20, 'HedgerowRoad', 'a hedge cut like a SNIVY', at=sp('R02'), places=['R02 Hedgerow Road'],
     shape='an S round two square hedges, a brook with a bridge between them')
-out('WeirRoad', A, 'field', 20, 40, 'WeirRoad', 'seven stone OSHAWOTT in a row, the water pouring over their feet', at=(160, 580), places=['R03 Weir Road'],
+out('WeirRoad', A, 'field', 20, 40, 'WeirRoad', 'seven stone OSHAWOTT in a row, the water pouring over their feet', at=sp('R03'), places=['R03 Weir Road'],
     shape='a stone weir one walks along, a gravel bank half way')
-grid('Aurora', 'up', 'AuroraFarm', 147, 3, EARTH)
-grid('Aurora', 'up', 'PaddyRoad', 169, 3, EARTH)
-grid('Aurora', 'right', 'AuroraRavine', 561, 3, EARTH)
-grid('Aurora', 'left', 'HedgerowRoad', 549, 3, EARTH)
-grid('Aurora', 'down', 'WeirRoad', 169, 3, EARTH)
+# the roads grew to twice the length of other regions' (spread.py): each old road has a new stretch at one end
+out('AshenPaddies', I, 'field', 20, 60, 'PaddyRoad', 'a field where rice stands on the left and ash lies on the right', at=sp('R01n'), places=['R01 Paddy Road'],
+    shape='a way that swings from side to side round burnt fields, a pond in the middle')
+out('HedgerowWest', G, 'field', 60, 20, 'HedgerowRoad', 'a hedge with a window cut in it, and a bench before the window', at=sp('R02w'), places=['R02 Hedgerow Road'],
+    shape='three lanes side by side between hedges, a gap from each to the next at opposite ends')
+out('WeirMeadow', A, 'field', 20, 60, 'WeirRoad', 'a stream that crosses the road four times, as if it liked it', at=sp('R03n'), places=['R03 Weir Road'],
+    shape='a straight road and a winding stream, four crossings, a pool with an island')
+out('CinderFields', I, 'field', 53, 20, 'CinderCauseway', 'a row of black chimneys of lava with nothing under them', at=sp('R04e'), places=['R04 Cinder Causeway'],
+    shape='a path round three pools of cooled lava, steam between them')
+out('PearOrchard', G, 'field', 20, 60, 'OrchardRoad', 'one pear tree with a rope round it that nobody will explain', at=sp('R05s'), places=[TOLL5S],
+    shape='an orchard in rows cut by a road that bends twice, a well in a clearing')
+out('EveningOrchard', G, 'field', 20, 64, 'OrchardRoad', 'the first lamp of VIOLIGHT, standing alone among pear trees', at=sp('R05n'), places=[TOLL5N],
+    shape='a long S between old trees, the fruit growing fewer to the N')
+out('CoastWood', G, 'field', 40, 52, 'OldCoast', 'a wood that ends in the middle of a beach', at=sp('R06n'), places=['R06 Old Coast Road'],
+    shape='a path down through trees in two loops, the first sand at its foot')
+out('OldCoastPoint', F, 'field', 45, 60, 'OldCoast', 'a point of white sand where three currents meet', at=sp('R06e'), places=['R06 Old Coast Road'],
+    shape='a spit that bends out into the sea and comes back, a green hill behind')
+out('SeaMeadows', F, 'field', 36, 120, 'FallsRoad', 'a meadow as wide as the wind, and the sea along one side of it', at=sp('R07n'), places=['R07 Falls Road'],
+    shape='a long green shelf over the sea, two low falls, three headlands')
+out('ChampionsMile', F, 'field', 40, 61, 'ReedRoad', 'twelve stone champions in two rows, each looking at the one across', at=sp('R08n'), places=[TOLL8N],
+    shape='a causeway between two lagoons, a hut on each, islands of reed')
+meet('Aurora', 'up', 'AuroraFarm', 7, 3, EARTH)
+meet('Aurora', 'up', 'PaddyRoad', 29, 3, EARTH)
+meet('Aurora', 'right', 'AuroraRavine', 21, 3, EARTH)
+meet('Aurora', 'left', 'HedgerowRoad', 9, 3, EARTH)
+meet('HedgerowRoad', 'left', 'HedgerowWest', 7, 5, EARTH)
+meet('Aurora', 'down', 'WeirMeadow', 29, 3, EARTH)
+meet('WeirMeadow', 'down', 'WeirRoad', 6, 5, EARTH)
 seam('AuroraFarm', 'PaddyRoad', 'a ditch with pines on both banks')
 seam('AuroraFarm', 'HedgerowRoad', 'pines')
 seam('AuroraRavine', 'PaddyRoad', 'the wall of the ravine')
@@ -42,7 +65,7 @@ neck('raid', 'Aurora', 'PaddyRoad', 'AURORA\'s own guards bar the north gate whi
 neck('raid', 'Aurora', 'AuroraFarm', 'the same guards at the farm gate', more='farm', width=3)
 neck('ignis', 'Aurora', 'HedgerowRoad', 'the west gate, barred until the IGNIS CREST', more='west', width=3)
 neck('ignis', 'Aurora', 'AuroraRavine', 'the gate to the ravine, barred until the IGNIS CREST', more='ravine', width=3)
-neck('greenleaf', 'Aurora', 'WeirRoad', 'the south gate, barred until the GREENLEAF CREST', more='south', width=3)
+neck('greenleaf', 'Aurora', 'WeirMeadow', 'the south gate, barred until the GREENLEAF CREST', more='south', width=3)
 link('ship', 'Aurora', 'captain', None, None, None, 'the captain on the bench by the upturned boat; to and from VERMILION HARBOR in KANTO')
 
 castle('Aurora', A, ('a zigzag of white wall round a yard of raked sand', 'a yard the wall folds round three times, the keep\'s foot along its N side'),
@@ -59,13 +82,15 @@ door('AuroraRavine', 'fall-cave', 'AuroraRavine_FallCave', 'way-out')
 
 # ------------------------------------------------------------ IGNIS
 
-out('Ignis', I, 'village', 40, 40, 'Ignis', 'a red carpet up twelve broad steps to a keep of black wood and gold', at=(160, 440), places=['Ignis'],
+out('Ignis', I, 'village', 40, 40, 'Ignis', 'a red carpet up twelve broad steps to a keep of black wood and gold', at=sp('Ignis'), places=['Ignis'],
     shape='a terrace with torches half way up, the keep over it in the NW, a river of lava from the cone in the NE')
-out('CinderCauseway', I, 'field', 100, 20, 'CinderCauseway', 'the Half Tree, green on one side and burnt on the other', at=(60, 460), places=['R04 Cinder Causeway'],
+out('CinderCauseway', I, 'field', 100, 20, 'CinderCauseway', 'the Half Tree, green on one side and burnt on the other', at=sp('R04'), places=['R04 Cinder Causeway'],
     shape='three wide bends of cooled black lava across the sea')
-grid('Ignis', 'down', 'PaddyRoad', 168, 3, ROCK)
-grid('Ignis', 'left', 'CinderCauseway', 469, 3, ROCK)
-neck('ignis', 'Ignis', 'CinderCauseway', 'HIDEYOSHI\'s spearmen in the west gatehouse', width=3)
+meet('Ignis', 'down', 'AshenPaddies', 8, 3, ROCK)
+meet('PaddyRoad', 'up', 'AshenPaddies', 7, 5, ROCK)
+meet('Ignis', 'left', 'CinderFields', 29, 3, ROCK)
+meet('CinderCauseway', 'right', 'CinderFields', 8, 5, ROCK)
+neck('ignis', 'Ignis', 'CinderFields', 'HIDEYOSHI\'s spearmen in the west gatehouse', width=3)
 castle('Ignis', I, ('flame in iron bowls along a red bridge', 'a bridge over a moat of lava between two terraces'),
        ('pillars of lava that rise and sink on a cross of rock', 'a cross of black rock in a lake of lava, a terrace at its far end'),
        'a wall of gourds, one for every battle won', (30, 24))
@@ -81,38 +106,38 @@ door('IgnisCave_1F', 'down', 'IgnisCave_B1F', 'up')
 out('IgnisFloatingRock', I, 'roof', 30, 30, 'SkyRock', 'a pink crystal that hangs in a red sky', places=['Ignis Floating Rock'], shape='five slabs in the air, joined by nothing but light')
 door('Ignis', 'chain-lift', 'IgnisFloatingRock', 'way-out')
 neck('ignis', 'Ignis', 'chain-lift', 'the chain lift, locked until the crest is held', more='lift', width=1)
-wait('ash-bridge', 'Ignis', 'R09 Ash Bridge', 'pugilis', 'up', 29, 3, STONE, 'the north gate, along the crater\'s side')
+wait('ash-bridge', 'Ignis', 'R09 Ash Bridge', 'pugilis', 'up', 29, 3, EARTH, 'the north gate, along the crater\'s side')
 neck('pugilis', 'Ignis', 'ash-bridge', 'the north gate, barred until the PUGILIS CREST', more='north', width=3)
 
 # ------------------------------------------------------------ GREENLEAF
 
-out('Greenleaf', G, 'village', 40, 40, 'Greenleaf', 'a castle inside a dome of glass, and a maze of hedges round it', at=(40, 540), places=['Greenleaf'],
+out('Greenleaf', G, 'village', 40, 40, 'Greenleaf', 'a castle inside a dome of glass, and a maze of hedges round it', at=sp('Greenleaf'), places=['Greenleaf'],
     shape='a square maze in the middle, a ring path with the houses outside it, a hollow stump in the SW')
-out('OrchardRoad', G, 'field', 20, 80, 'OrchardRoad', 'pears in rows, and a ladder in every third tree', at=(40, 460), places=[TOLL5S],
+out('OrchardRoad', G, 'field', 20, 80, 'OrchardRoad', 'pears in rows, and a ladder in every third tree', at=sp('R05', 0, 40), places=[TOLL5S],
     shape='a path between orchard rows, then under trees that stand closer with every step N')
-out('OrchardBridge', G, 'field', 20, 40, 'OrchardBridge', 'a long bridge that one enters by day and leaves in the evening', at=(40, 420), places=[TOLL5N],
+out('OrchardBridge', G, 'field', 20, 40, 'OrchardBridge', 'a long bridge that one enters by day and leaves in the evening', at=sp('R05'), places=[TOLL5N],
     shape='a wood, a bridge of forty lamps, asphalt with yellow studs')
-out('OldCoastWest', G, 'field', 50, 60, 'OldCoast', 'a square rock with a hole, and the sun in it', at=(60, 580), places=['R06 Old Coast Road'],
+out('OldCoastWest', G, 'field', 50, 60, 'OldCoast', 'a square rock with a hole, and the sun in it', at=sp('R06'), places=['R06 Old Coast Road'],
     shape='two ways one over the other, a cliff with bent pines and the beach under it')
-out('OldCoastEast', F, 'field', 50, 60, 'OldCoast', 'the ribs of a ship in the sand', at=(110, 580), places=['R06 Old Coast Road'],
+out('OldCoastEast', F, 'field', 50, 60, 'OldCoast', 'the ribs of a ship in the sand', at=sp('R06', 50, 0), places=['R06 Old Coast Road'],
     shape='three huts in the middle where cliff and beach meet, a bay, boulders with runnels in the E')
-out('GreenleafFarm', G, 'field', 40, 40, 'GreenleafFarm', 'three curved steps of tea down to white sand', at=(0, 540), places=['Greenleaf Farm'],
+out('GreenleafFarm', G, 'field', 40, 40, 'GreenleafFarm', 'three curved steps of tea down to white sand', at=sp('Greenleaf Farm'), places=['Greenleaf Farm'],
     shape='three curved terraces that fall W to a beach, a glass house on the middle one')
-out('GreenleafRavine', G, 'field', 40, 40, 'GreenleafRavine', 'a rope bridge over a gorge full of fern', at=(20, 580), places=['Greenleaf Ravine'],
+out('GreenleafRavine', G, 'field', 40, 40, 'GreenleafRavine', 'a rope bridge over a gorge full of fern', at=sp('Greenleaf Ravine'), places=['Greenleaf Ravine'],
     shape='two rims and a bottom, a stream from the fall in the S between them')
-grid('OrchardRoad', 'right', 'CinderCauseway', 466, 5, ROCK)
-grid('OrchardRoad', 'up', 'OrchardBridge', 48, 3, EARTH)
-grid('OrchardRoad', 'down', 'Greenleaf', 48, 3, EARTH)
-grid('Greenleaf', 'right', 'HedgerowRoad', 548, 3, EARTH)
-grid('Greenleaf', 'down', 'OldCoastWest', 69, 3, EARTH)
-grid('Greenleaf', 'down', 'GreenleafRavine', 47, 3, EARTH)
-grid('Greenleaf', 'left', 'GreenleafFarm', 559, 5, EARTH)
-grid('OldCoastWest', 'right', 'OldCoastEast', 590, 6, GRASS)
+meet('OrchardRoad', 'right', 'CinderCauseway', 6, 5, ROCK)
+meet('OrchardRoad', 'up', 'OrchardBridge', 8, 3, EARTH)
+meet('OrchardRoad', 'down', 'PearOrchard', 7, 5, EARTH)
+meet('Greenleaf', 'up', 'PearOrchard', 8, 3, EARTH)
+meet('OrchardBridge', 'up', 'EveningOrchard', 7, 5, EARTH)
+meet('Greenleaf', 'right', 'HedgerowWest', 8, 3, EARTH)
+meet('Greenleaf', 'down', 'CoastWood', 29, 3, EARTH)
+meet('OldCoastWest', 'up', 'CoastWood', 8, 5, EARTH)
+meet('Greenleaf', 'down', 'GreenleafRavine', 7, 3, EARTH)
+meet('Greenleaf', 'left', 'GreenleafFarm', 19, 5, EARTH)
+meet('OldCoastWest', 'right', 'OldCoastEast', 10, 6, GRASS)
 seam('GreenleafFarm', 'GreenleafRavine', 'thick wood on the gorge\'s rim')
-seam('GreenleafRavine', 'OldCoastWest', 'the gorge\'s east wall, trees on top')
-seam('Aurora', 'OldCoastEast', 'the sea off AURORA\'s shingle')
-seam('WeirRoad', 'OldCoastEast', 'reeds, and deep water without a landing')
-neck('greenleaf', 'Greenleaf', 'OldCoastWest', 'a hedge grown shut over the arch; MOTONARI\'s gardener has the only shears', width=3)
+neck('greenleaf', 'Greenleaf', 'CoastWood', 'a hedge grown shut over the arch; MOTONARI\'s gardener has the only shears', width=3)
 neck('fontaine', 'OrchardRoad', 'OrchardBridge', 'the toll gate: a tame ONIX lies across the road', width=3)
 castle('Greenleaf', G, ('pale blue flags under a roof of glass, palms in tubs', 'a round court under the dome, a pool in its middle'),
        ('a vine that folds and unfolds over a pit', 'three knolls with a banner each, grass tunnels between them'),
@@ -135,32 +160,37 @@ own('OldCoastEast', F, 'OldLadysHut', 'house', 9, 8, 'InGardens', 'cotton in eve
 
 # ------------------------------------------------------------ FONTAINE
 
-out('Fontaine', F, 'village', 40, 40, 'Fontaine', 'stone figures that pour the river over a white castle', at=(160, 620), places=['Fontaine'],
+out('Fontaine', F, 'village', 40, 40, 'Fontaine', 'stone figures that pour the river over a white castle', at=sp('Fontaine'), places=['Fontaine'],
     shape='a round place with eight jets in the middle, causeways from it over shallow water, the keep in the SE')
-out('FallsRoadNorth', F, 'field', 40, 60, 'FallsRoad', 'a bench behind the widest fall', at=(200, 520), places=['R07 Falls Road'],
+out('FallsRoadNorth', F, 'field', 40, 60, 'FallsRoad', 'a bench behind the widest fall', at=sp('R07'), places=['R07 Falls Road'],
     shape='a high ledge road over the sea, five falls that cross it as fords')
-out('FallsRoadSouth', F, 'field', 40, 60, 'FallsRoad', 'a red shrine on a rock out at sea', at=(200, 580), places=['R07 Falls Road'],
+out('FallsRoadSouth', F, 'field', 40, 60, 'FallsRoad', 'a red shrine on a rock out at sea', at=sp('R07', 0, 60), places=['R07 Falls Road'],
     shape='three ramps up from an arch of water, ledges back down')
-out('ReedRoadNorth', F, 'field', 40, 40, 'ReedRoad', 'stone champions along a causeway, one plinth empty', at=(200, 400), places=[TOLL8N],
+out('ReedRoadNorth', F, 'field', 40, 40, 'ReedRoad', 'stone champions along a causeway, one plinth empty', at=sp('R08'), places=[TOLL8N],
     shape='a straight causeway over water, reeds to its W')
-out('ReedRoadSouth', F, 'field', 40, 80, 'ReedRoad', 'a hut on stilts where somebody counts STARLY', at=(200, 440), places=[TOLL8S],
+out('ReedRoadSouth', F, 'field', 40, 80, 'ReedRoad', 'a hut on stilts where somebody counts STARLY', at=sp('R08', 0, 40), places=[TOLL8S],
     shape='boardwalks in zigzag through reeds, a reef along the E')
-out('FontaineFarm', F, 'field', 40, 40, 'FontaineFarm', 'a chequer of water with one dry tile in its heart', at=(120, 640), places=['Fontaine Farm'],
+out('FontaineFarm', F, 'field', 40, 40, 'FontaineFarm', 'a chequer of water with one dry tile in its heart', at=sp('Fontaine Farm'), places=['Fontaine Farm'],
     shape='dykes one tile wide in squares, a sluice house in the NE')
-out('FontaineRavine', F, 'field', 40, 40, 'FontaineRavine', 'five pools, each spilling into the next', at=(160, 660), places=['Fontaine Ravine'],
+out('FontaineRavine', F, 'field', 40, 40, 'FontaineRavine', 'five pools, each spilling into the next', at=sp('Fontaine Ravine'), places=['Fontaine Ravine'],
     shape='a stair of five pools down to the sea, the path over every lip')
-grid('Fontaine', 'up', 'WeirRoad', 168, 3, STONE)
-grid('Fontaine', 'left', 'OldCoastEast', 627, 3, EARTH)
-grid('Fontaine', 'right', 'FallsRoadSouth', 628, 3, STONE)
-grid('Fontaine', 'left', 'FontaineFarm', 648, 3, EARTH)
-grid('Fontaine', 'down', 'FontaineRavine', 169, 3, EARTH)
-grid('FallsRoadSouth', 'up', 'FallsRoadNorth', 212, 6, GRASS)
-grid('FallsRoadNorth', 'up', 'ReedRoadSouth', 210, 6, GRASS)
-grid('ReedRoadSouth', 'up', 'ReedRoadNorth', 218, 3, PLANKS)
-grid('Ignis', 'right', 'ReedRoadSouth', 459, 3, EARTH)
-seam('FontaineFarm', 'OldCoastEast', 'reeds and deep water')
+meet('Fontaine', 'up', 'WeirRoad', 8, 3, STONE)
+meet('Fontaine', 'left', 'OldCoastPoint', 7, 3, EARTH)
+meet('OldCoastEast', 'right', 'OldCoastPoint', 46, 5, EARTH)
+meet('Fontaine', 'right', 'FallsRoadSouth', 8, 3, STONE)
+meet('Fontaine', 'left', 'FontaineFarm', 28, 3, EARTH)
+meet('Fontaine', 'down', 'FontaineRavine', 9, 3, EARTH)
+meet('FallsRoadSouth', 'up', 'FallsRoadNorth', 12, 6, GRASS)
+meet('FallsRoadNorth', 'up', 'SeaMeadows', 10, 6, GRASS)
+meet('ReedRoadSouth', 'down', 'SeaMeadows', 10, 6, GRASS)
+meet('ReedRoadNorth', 'up', 'ChampionsMile', 10, 5, STONE)
+meet('ReedRoadSouth', 'up', 'ReedRoadNorth', 18, 3, PLANKS)
+meet('Ignis', 'right', 'ReedRoadSouth', 19, 3, EARTH)
+seam('AuroraRavine', 'FallsRoadNorth', 'the green cliff, its top wooded')
+seam('AuroraRavine', 'SeaMeadows', 'the wall of the ravine, trees on top')
+seam('GreenleafFarm', 'PearOrchard', 'the corner of a wood')
+seam('OldCoastPoint', 'WeirRoad', 'a wood behind the hill')
 seam('FontaineFarm', 'FontaineRavine', 'the ravine\'s wall')
-seam('FallsRoadNorth', 'AuroraRavine', 'the green cliff, its top wooded')
 neck('fontaine', 'Fontaine', 'FallsRoadSouth', 'the arch of falling water, too strong to pass', more='arch', width=3)
 neck('fontaine', 'Ignis', 'ReedRoadSouth', 'the east gate beyond the lava bridge, barred until the FONTAINE CREST', more='ignis', width=3)
 neck('pugilis', 'ReedRoadSouth', 'ReedRoadNorth', 'the toll gate on the boardwalk, stakes through the water to both banks', more='toll', width=3)
@@ -174,10 +204,10 @@ own('Fontaine', F, 'InstrumentMaker', 'house', 11, 9, 'InGardens', 'a WOOPER tha
 own('FontaineFarm', F, 'SluiceHouse', 'house', 9, 8, 'InGardens', 'one great wheel, and a chart of every dyke', da='sluice-door')
 out('FontaineRavine_SeaCave', F, 'cave', 20, 15, 'Mine', 'a door with a tide mark higher than your head')
 door('FontaineRavine', 'sea-cave', 'FontaineRavine_SeaCave', 'way-out')
-wait('pugilis-south', 'ReedRoadNorth', 'Pugilis', None, 'up', 11, 3, STONE, 'the causeway into PUGILIS')
+wait('pugilis-south', 'ChampionsMile', 'Pugilis', None, 'up', 11, 3, STONE, 'the causeway into PUGILIS')
 wait('shoals', 'ReedRoadSouth', 'R49 Rainbow Shoals', 'cragspur', 'right', 9, 3, WATER, 'the boat stage, the one gap in the reef')
 neck('cragspur', 'ReedRoadSouth', 'shoals', 'a chain across the boat stage, the one gap in the reef', more='stage', width=3)
-wait('violight-south', 'OrchardBridge', 'Violight', None, 'up', 8, 3, STONE, 'asphalt with yellow studs, the first lamps of VIOLIGHT')
+wait('violight-south', 'EveningOrchard', 'Violight', None, 'up', 8, 3, EARTH, 'asphalt with yellow studs, the first lamps of VIOLIGHT')
 later('Fontaine', 'R27 Southsand', 'cragspur', 'the boatbuilder\'s ferry to the southern sands')
 later('AuroraRavine_FallCave', 'Mysterious Ruins', 'tower', 'the wall behind the fall opens')
 later('IgnisCave_B1F', 'Shrine of Truth', 'tower', 'the bronze door opens')
@@ -203,6 +233,12 @@ batch('D3', 'the falls road', 'FallsRoadNorth', 'FallsRoadSouth')
 batch('D4', 'the reed road', 'ReedRoadNorth', 'ReedRoadSouth')
 batch('D5', 'the rooms of FONTAINE', 'FontaineCastle_Hall', 'FontaineCastle_Lord', 'Fontaine_Lodge', 'Fontaine_Boatbuilder', 'Fontaine_InstrumentMaker', 'FontaineFarm_SluiceHouse')
 
+batch('W1', 'the longer roads round AURORA', 'AshenPaddies', 'HedgerowWest', 'WeirMeadow', 'CinderFields')
+batch('W4', 'the longer orchard', 'PearOrchard', 'EveningOrchard')
+batch('W2', 'the longer coast', 'CoastWood', 'OldCoastPoint')
+batch('W3', 'the sea meadows', 'SeaMeadows')
+batch('W5', 'the mile of champions', 'ChampionsMile')
+
 # ------------------------------------------------------------ what each must hold
 
 OVER = {}
@@ -210,6 +246,11 @@ QUIET = {'Aurora': 'a castle town', 'Ignis': 'a castle town', 'Greenleaf': 'a ca
          'OldCoast_WreckHold': 'only the MEOWTH that lives there', 'FontaineRavine_SeaCave': 'an empty cave with a door', 'Greenleaf_GoldMine': 'people work here', **{k + 'Castle_Court': 'inside a castle' for k in ('Aurora', 'Ignis', 'Greenleaf', 'Fontaine')},
          **{k + 'Castle_Field': 'a castle\'s battlefield' for k in ('Aurora', 'Ignis', 'Greenleaf', 'Fontaine')}}
 HOLDS = {
+    'AshenPaddies': ['fields half green and half burnt', 'the pond in the middle', 'two trainers\' clearings', 'wild: grass and crops'], 'HedgerowWest': ['three lanes between hedges', 'the bench at the window', 'wild: grass in the lanes'],
+    'WeirMeadow': ['four crossings by stepping stones or planks', 'the pool with its island', 'wild: grass on both banks'], 'CinderFields': ['three pools of cooled lava', 'glowing cracks', 'wild: ash'],
+    'PearOrchard': ['pears in rows', 'the well in its clearing', 'wild: grass between the rows'], 'EveningOrchard': ['old trees, the fruit growing fewer', 'an item in a dead end', 'wild: grass at the bends'],
+    'CoastWood': ['the path in two loops', 'the first sand in the S', 'wild: grass in the wood'], 'OldCoastPoint': ['the spit, a hidden item at its end', 'the green hill', 'wild: grass on the hill, the sea'],
+    'SeaMeadows': ['three headlands', 'two fords under low falls', 'a bench at every headland', 'wild: wide grass, the sea'], 'ChampionsMile': ['two rows of stone champions', 'two lagoons with reeds', 'huts on the water', 'wild: reeds and grass'],
     'Aurora': ['the castle on its low terrace in the NE, a white wall and a gatehouse before it', 'the yard with the well and the red banner (18-24, 16-21)', 'lodge, shop, rice-ball shop, smith, bank, the mill with its wheel, a farmhouse, the old soldier\'s house',
                'paddies between the lanes, ditches one tile wide; the round hill with one pine and a bench in the NW', 'the shingle beach in the SW: an upturned boat, the captain on his bench', 'RARE CANDY on the hill, GREAT BALL x3 behind the mill; hidden LUCKY COIN, SILK SCARF'],
     'AuroraFarm': ['the barn in the middle, a loop round it, four plots', 'the scarecrow in armour in the W plot', 'MIRACLE SEED in the loft, ORAN trees; hidden BIG MUSHROOM', 'wild: two plots of tall crops, tall grass by the pond; the pond for SURF'],

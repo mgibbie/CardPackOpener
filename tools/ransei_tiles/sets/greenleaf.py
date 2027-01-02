@@ -12,6 +12,7 @@ import paldea_lake as lake
 import paldea_plants
 import ransei
 import ransei_castle as castles
+import ransei_houses as homes
 import ransei_green as green
 import ransei_themes as themes
 import ransei_towns as towns
@@ -36,7 +37,7 @@ def make_greenleaf(general):
         s.thing('flat stone', [Layer(green.glade_stone(), 'rock')], 0, on=True)
         hisui_kit.put(s, 'cave mouth', hisui_kit.mouth(1), 0, 'rock', door=(1, 1))
         plants.in_water(s, 'lotus', plants.pads(), 'leaf', 'water')
-    s = towns.town('Greenleaf', general, OAK, before=lambda s: green.put_hedge(s), fit=fit, shops=('ooDw',), well=False, small=('sign', 'bush'), stones=(1,))
+    s = towns.town('Greenleaf', general, OAK, before=lambda s: green.put_hedge(s), fit=fit, well=False, small=('sign', 'bush'), stones=(1,))
     return s, 'GREENLEAF: the keep under its green dome, clipped hedges, pale flags, the hollow stump, a pool with lotus'
 
 
@@ -53,8 +54,8 @@ def make_orchardroad(general):
     s = ransei.kingdom('OrchardRoad', T, OAK, general, {'house': R}, water=True, rocks=True)
     s.shown = '.d'
     plants.species(s, 'o', lambda: plants.fruit_tree('y', 'round') if False else plants.cherry(), 'leaf')
-    castles.houses.put(s, 'house', '.wdw.', bank='house')
-    castles.houses.put(s, 'small house', '.dw.', bank='house')
+    homes.put(s, 'Greenleaf', 'house')
+    homes.put(s, 'Greenleaf', 'small house')
     s.squeeze(3)
     s.thing('pear tree', [Layer(plants.fruit_tree('y'), 'leaf')], 1)
     s.thing('toll beam', [Layer(green.barrier(), 'house')], 0, on=True)

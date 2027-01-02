@@ -21,7 +21,7 @@
   {"what": "bush", "x": 24, "y": 7},
   {"what": "bush", "x": 9, "y": 12},
   {"what": "bush", "x": 0, "y": 3},
-  {"what": "bush", "x": 99, "y": 8},
+  {"what": "bush", "x": 99, "y": 13},
   {"what": "bush", "x": 45, "y": 0},
   {"what": "bush", "x": 46, "y": 0},
   {"what": "bush", "x": 47, "y": 0},
@@ -44,7 +44,7 @@
   {"what": "bush", "x": 92, "y": 19}
  ],
  "exits": [
-  {"side": "right", "from": 9, "to": 11},
+  {"side": "right", "from": 8, "to": 12},
   {"side": "left", "from": 6, "to": 10}
  ],
  "items": [
@@ -67,8 +67,8 @@
   "dddddddddddd,,,,,,......ffffffdddddddddddd,,.....mmmmmmmmmmmmmmmmddddddddddmmmmmmmlllmmmmmmmmmmddddd",
   "dddddddddddddddd,,.....ddddddddddddddd..,,,.......mmmmmmmmmmmmmlmmmddddddddddddmmmmmmmdddddddddddddd",
   "TT..ddddddddddddddddddddddddddddd.............................mmmmmmmddddddddddddddddddddddddddddddd",
-  "TT.........dddddddddddddddddd......................pppppppppp...mmlmmmmmmmddddddddddddddddddddmm..TT",
-  "TT.............ddddddd...........................pppppppppppppp..mmmmmmmmmmmmmdddddddmmmmmmmmmm...TT",
+  "TT.........dddddddddddddddddd......................pppppppppp...mmlmmmmmmmddddddddddddddddddddmm....",
+  "TT.............ddddddd...........................pppppppppppppp..mmmmmmmmmmmmmdddddddmmmmmmmmmm.....",
   "TT.............,,,,,,,,,,.........pp.....ppppppppppppppppppppppp..mmmmmmmmmmmmmmmmmmmmmmmmmmmm...TTT",
   "TT....ppp.....,,,,,,,,,,,.......ppppppppppppppppppppppppppppppppp.......mmmmmmmmmmmmmmmmmmmmmmmm.TTT",
   "TT..pppppp.....,,,,,,,,,,,,....pppppppppppppppppppppppppppppppppppppppp...m........mmmmmmmmmmmm...TT",

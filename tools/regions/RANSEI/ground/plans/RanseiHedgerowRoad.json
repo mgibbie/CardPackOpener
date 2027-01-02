@@ -22,7 +22,7 @@
   {"what": "small boulder", "x": 43, "y": 4},
   {"what": "pebbles", "x": 50, "y": 7},
   {"what": "boulder", "x": 55, "y": 15},
-  {"what": "bush", "x": 0, "y": 17},
+  {"what": "bush", "x": 0, "y": 6},
   {"what": "bush", "x": 59, "y": 4},
   {"what": "bush", "x": 59, "y": 5},
   {"what": "bush", "x": 59, "y": 6},
@@ -31,7 +31,7 @@
  ],
  "exits": [
   {"side": "right", "from": 9, "to": 11},
-  {"side": "left", "from": 8, "to": 10}
+  {"side": "left", "from": 7, "to": 11}
  ],
  "items": [
   {"x": 30, "y": 14, "item": "SUPER POTION"},
@@ -48,18 +48,18 @@
   "TT............TT..TTTT........TTTT..TTppp....ggggggggg..ggTT",
   "TT.......########.fffff.........,,,,,pppp...fggggggggg..ggg.",
   "TT.......#......#.fffff.........,,,,,pppp...fgggggggggggggg.",
-  "TT.......#ffff..#.fff...........,,,,.pppp..ffggggggggggggg..",
-  "TT........fffff.#....................pppp.....ggggggggggggTT",
+  ".........#ffff..#.fff...........,,,,.pppp..ffggggggggggggg..",
+  "..........fffff.#....................pppp.....ggggggggggggTT",
   "ddddddd..#ffff..#........dddddd......pppp.................TT",
   "dddddddd.#......#...dddddddddddddddddppppdddddddd.......dddd",
   "ddddddddd###..###...dddd......dddddddpppppdddddddddddddddddd",
-  "TT.....dd...........ddd..............ppppp.ddddddddddddddddd",
+  ".......dd...........ddd..............ppppp.ddddddddddddddddd",
   "TT.....ddd..........dd...####.###....ppppp.......dddddd...TT",
   "TT.,,,..dddddd.....ddd...#......#....ppppp....,,..........TT",
   "TT.,,,...ddddddddddddd...#,,,,..#....ppppp....gggggg......TT",
   "TT,,,,,,.ddddddddddddd...#,,,,........pppp,,ggggggggggg...TT",
   "TT,,,,,,....TTddddd......#,,,,..#...TTppppp,ggggggggggg...TT",
-  "............TT...........########...TTppppp...............TT",
+  "TT..........TT...........########...TTppppp...............TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.pppp.TTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.pppp.TTTTTTTTTTTTTTTT"
  ]

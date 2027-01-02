@@ -28,11 +28,10 @@
   {"what": "bush", "x": 0, "y": 35},
   {"what": "bush", "x": 19, "y": 4},
   {"what": "bush", "x": 19, "y": 22},
-  {"what": "bush", "x": 19, "y": 35},
-  {"what": "bush", "x": 8, "y": 0}
+  {"what": "bush", "x": 19, "y": 35}
  ],
  "exits": [
-  {"side": "up", "from": 9, "to": 11},
+  {"side": "up", "from": 8, "to": 12},
   {"side": "down", "from": 8, "to": 10}
  ],
  "items": [
@@ -42,10 +41,10 @@
   {"x": 8, "y": 20, "item": "PEARL"}
  ],
  "plan": [
-  "TTTTTTTT.dddTTTTTTTT",
-  "TTTTTTTT.dddTTTTTTTT",
-  "TTTT.....ddd......TT",
-  "TTTT.....ddd......TT",
+  "TTTTTTTT.ddd.TTTTTTT",
+  "TTTTTTTT.ddd.TTTTTTT",
+  "TTTT.....ddd.......T",
+  "TTTT.....ddd.......T",
   ".........ddd........",
   "pppppppppkkkpppppppp",
   "pppppppppkkkpppppppp",

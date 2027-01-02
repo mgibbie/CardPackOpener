@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_RANSEI_ORCHARD_ROAD","spots":{},"doors":{"keeper-door":{"at":[[5,38]],"from":"up"},"toll-door":{"at":[[13,5]],"from":"up"}},"areas":{"choke-fontaine":[8,0,10,0]},"edges":{"east":{"from":6,"to":10},"north":{"from":8,"to":10},"south":{"from":8,"to":10}}}
+{"layout":"LAYOUT_RANSEI_ORCHARD_ROAD","spots":{},"doors":{"keeper-door":{"at":[[5,38]],"from":"up"},"toll-door":{"at":[[13,5]],"from":"up"}},"areas":{"choke-fontaine":[8,0,10,0]},"edges":{"east":{"from":6,"to":10},"north":{"from":8,"to":10},"south":{"from":7,"to":11}}}

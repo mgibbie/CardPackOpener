@@ -39,12 +39,11 @@
   {"what": "small boulder", "x": 49, "y": 26},
   {"what": "small boulder", "x": 49, "y": 27},
   {"what": "bush", "x": 49, "y": 44},
-  {"what": "small boulder", "x": 49, "y": 45},
-  {"what": "small boulder", "x": 49, "y": 46}
+  {"what": "small boulder", "x": 49, "y": 45}
  ],
  "exits": [
   {"side": "left", "from": 10, "to": 15},
-  {"side": "right", "from": 47, "to": 49}
+  {"side": "right", "from": 46, "to": 50}
  ],
  "items": [
   {"x": 40, "y": 7, "item": "REVIVE"}

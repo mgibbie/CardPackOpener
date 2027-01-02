@@ -33,10 +33,11 @@
   {"what": "rock in the sea", "x": 14, "y": 56},
   {"what": "rock in the sea", "x": 31, "y": 57},
   {"what": "bush", "x": 0, "y": 28},
-  {"what": "bush", "x": 8, "y": 0}
+  {"what": "bush", "x": 49, "y": 2},
+  {"what": "bush", "x": 49, "y": 3}
  ],
  "exits": [
-  {"side": "up", "from": 9, "to": 11},
+  {"side": "up", "from": 8, "to": 12},
   {"side": "right", "from": 10, "to": 15}
  ],
  "items": [
@@ -47,10 +48,10 @@
   {"x": 38, "y": 35, "item": "HEART SCALE"}
  ],
  "plan": [
-  "TTTTTTTT.dddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.dddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT..TT.dddTTTTTT..TTTT....TTTTTTTTTT..TTTTTTTTTT",
-  "TTTT..TT.dddTTTTTT..TTTT....TTTTTTTTTT..TTTTTTTTTT",
+  "TTTTTTTT.ddd.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT.ddd.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TT.ddd.TTTTTT..TTTT....TTTTTTTTTT..TTTTTTTT.",
+  "TTTT..TT.ddd.TTTTTT..TTTT....TTTTTTTTTT..TTTTTTTT.",
   "TTTT.....ddd..................................TTTT",
   "TTTT.....ddd.........,,,,,,...................TTTT",
   "TTTT.....ddd........,,,,,,,,.............TT.....TT",

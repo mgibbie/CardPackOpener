@@ -8,6 +8,7 @@ import paldea_kita as kita
 import paldea_ruins as ruins
 import ransei
 import ransei_castle as castles
+import ransei_houses as homes
 import ransei_green as green
 import ransei_themes as themes
 import ransei_towns as towns
@@ -85,7 +86,7 @@ def make_fontainefarm(general):
     s = ransei.kingdom('FontaineFarm', T, OAK, general, {'house': R}, rocks=False)
     s.shown = '.d'
     ransei.rice(s)
-    castles.houses.put(s, 'house', '.wdw.', bank='house')
+    homes.put(s, 'Fontaine', 'house')
     s.squeeze(3)
     plants.in_water(s, 'lotus', plants.pads(), 'leaf', 'water')
     for k in (0, 1):

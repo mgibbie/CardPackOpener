@@ -27,12 +27,13 @@ def hot(s, cone=True, others='db.'):
 def make_ignis(general):
     def fit(s):
         own.put_bowl(s)
-        s.squeeze(4)
+        s.squeeze(6)
         own.put_cone(s, 6, 5)
         own.put_fall(s)
         own.put_mouth(s)
         own.put_lift(s)
-    s = towns.town('Ignis', general, OLIVE, {'lava': fire.FIRE}, before=lambda s: (hot(s), own.put_stair(s), own.put_bridge(s)), fit=fit, water=False, well=False, small=('sign', 'bush', 'crate'), stones=(1, 2))
+        s.squeeze(6)
+    s = towns.town('Ignis', general, OLIVE, {'lava': fire.FIRE}, before=lambda s: (hot(s), own.put_stair(s), own.put_bridge(s)), fit=fit, water=False, well=False, small=('sign', 'bush', 'crate'), stones=(1,))
     return s, 'IGNIS: the keep of black wood and gold, the stair with the red carpet, a cone that runs over, the black bridge, olives'
 
 

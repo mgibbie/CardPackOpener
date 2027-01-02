@@ -2,14 +2,14 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-81 maps, 32 under the sky and 49 inside, on 73 plans; 24 joins, 59 doors, 14 necks for 6 chokes, 33 sets.
+151 maps, 65 under the sky and 86 inside, on 134 plans; 51 joins, 105 doors, 22 necks for 9 chokes, 57 sets.
 
 ## Ways that wait for land without maps
 
-- `ash-bridge`: RanseiIgnis, up 29 to 31, worn stone slabs; after `pugilis` to R09 Ash Bridge. the north gate, along the crater's side
-- `pugilis-south`: RanseiReedRoadNorth, up 11 to 13, worn stone slabs; after `None` to Pugilis. the causeway into PUGILIS
 - `shoals`: RanseiReedRoadSouth, right 9 to 11, water; after `cragspur` to R49 Rainbow Shoals. the boat stage, the one gap in the reef
-- `violight-south`: RanseiOrchardBridge, up 8 to 10, worn stone slabs; after `None` to Violight. asphalt with yellow studs, the first lamps of VIOLIGHT
+- `chrysalia-stage`: RanseiChrysalia, right 12 to 14, water; after `illusio` to R47 Stack Sound. the boat stage on the E shore
+- `palisade`: RanseiThornwallWest, right 14 to 16, trodden earth; after `illusio` to R15 Thornwall Road (east of the palisade). the gate in the palisade
+- `shingens-gate`: RanseiBannerRoadWest, right 18 to 20, trodden earth; after `pugilis` to R23 Banner Road (east of SHINGEN's gate). SHINGEN's red gate
 
 ## Chokes
 
@@ -17,7 +17,10 @@ Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and p
 - 2 `ignis`: Aurora `choke-ignis-west` (3 wide, border): the west gate, barred until the IGNIS CREST; Aurora `choke-ignis-ravine` (3 wide, border): the gate to the ravine, barred until the IGNIS CREST; Ignis `choke-ignis` (3 wide, border): HIDEYOSHI's spearmen in the west gatehouse; Ignis `choke-ignis-lift` (1 wide, door): the chain lift, locked until the crest is held
 - 3 `greenleaf`: Aurora `choke-greenleaf-south` (3 wide, border): the south gate, barred until the GREENLEAF CREST; Greenleaf `choke-greenleaf` (3 wide, border): a hedge grown shut over the arch; MOTONARI's gardener has the only shears
 - 4 `fontaine`: OrchardRoad `choke-fontaine` (3 wide, border): the toll gate: a tame ONIX lies across the road; Fontaine `choke-fontaine-arch` (3 wide, border): the arch of falling water, too strong to pass; Ignis `choke-fontaine-ignis` (3 wide, border): the east gate beyond the lava bridge, barred until the FONTAINE CREST
-- 7 `pugilis`: Ignis `choke-pugilis-north` (3 wide, border): the north gate, barred until the PUGILIS CREST; ReedRoadSouth `choke-pugilis-toll` (3 wide, border): the toll gate on the boardwalk, stakes through the water to both banks
+- 5 `violight`: Violight `choke-violight` (3 wide, border): a fence with current in it across the foot of the grade; Violight `choke-violight-cable` (1 wide, door): the cable car, which runs for nobody without the crest
+- 6 `chrysalia`: MulberryRoad `choke-chrysalia` (3 wide, border): YOSHIMOTO's giant ball, stuck fast between the ridge and the sea wall; Chrysalia `choke-chrysalia-stalk` (1 wide, door): the beanstalk, whose gardener lets up nobody without the crest
+- 7 `pugilis`: Ignis `choke-pugilis-north` (3 wide, border): the north gate, barred until the PUGILIS CREST; ReedRoadSouth `choke-pugilis-toll` (3 wide, border): the toll gate on the boardwalk, stakes through the water to both banks; Violight `choke-pugilis-pylon` (3 wide, border): a pylon fallen across the cut, until YOSHIHIRO's wrestlers lift it; BannerRoadWest `choke-pugilis-gate` (3 wide, border): SHINGEN's red gate, with his men on it
+- 9 `illusio`: Chrysalia `choke-illusio-stage` (3 wide, border): a chain, and KENSHIN's boats on patrol behind it; ThornwallWest `choke-illusio-palisade` (3 wide, border): the palisade, half SHINGEN's and half KENSHIN's
 - 10 `cragspur`: ReedRoadSouth `choke-cragspur-stage` (3 wide, border): a chain across the boat stage, the one gap in the reef
 
 ## The sets
@@ -27,36 +30,60 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiAurora`: AURORA: the white castle with its wall and gates, houses under slate and straw, rice in water, rows of crops, pines. On it: Aurora, AuroraCastle_Court.
 - `RanseiAuroraFarm`: the farms of AURORA: a red barn, rows of crops, rice in water, log fences, hay. On it: AuroraFarm.
 - `RanseiAuroraRavine`: the ravine of AURORA: steps of warm rock, falls, red flowers, flat stones over the stream. On it: AuroraRavine.
-- `RanseiPaddyRoad`: the road from AURORA to IGNIS: rice and dykes, a bridge of red posts, ash and warm rock. On it: PaddyRoad.
-- `RanseiHedgerowRoad`: the road between AURORA and GREENLEAF: gold grass, clipped hedges, figures cut from them, a brook. On it: HedgerowRoad.
-- `RanseiWeirRoad`: the weir between AURORA and FONTAINE: slabs in shallow water, seven stone beasts. On it: WeirRoad.
+- `RanseiPaddyRoad`: the road from AURORA to IGNIS: rice and dykes, a bridge of red posts, ash and warm rock. On it: PaddyRoad, AshenPaddies.
+- `RanseiHedgerowRoad`: the road between AURORA and GREENLEAF: gold grass, clipped hedges, figures cut from them, a brook. On it: HedgerowRoad, HedgerowWest.
+- `RanseiWeirRoad`: the weir between AURORA and FONTAINE: slabs in shallow water, seven stone beasts. On it: WeirRoad, WeirMeadow.
+- `RanseiCinderCauseway`: the causeway of cooled lava between IGNIS and GREENLEAF: black pillows, cracks with fire in them, the Half Tree. On it: CinderFields, CinderCauseway.
+- `RanseiOrchardRoad`: the road N from GREENLEAF: pears in rows, a keeper's house, a wood, the toll gate. On it: PearOrchard, EveningOrchard, OrchardRoad.
+- `RanseiOldCoast`: the old coast: a cliff with pines, sand, three huts, a ship's ribs, a square rock with a hole. On it: CoastWood, OldCoastPoint, OldCoastWest, OldCoastEast.
+- `RanseiFallsRoad`: the road of falls N of FONTAINE: a green cliff, fords, the sea, a red gate on a rock. On it: SeaMeadows, FallsRoadNorth, FallsRoadSouth.
+- `RanseiReedRoad`: the road through the reeds: boardwalks over brackish water, a causeway with champions of stone. On it: ChampionsMile, ReedRoadNorth, ReedRoadSouth.
 - `RanseiInAurora`: the castle of AURORA inside: white plaster, pale boards, red and gold. On it: AuroraCastle_Hall, AuroraCastle_Lord.
 - `RanseiAuroraField`: the hay field before AURORA's keep: mown grass, ploughed earth, log fences. On it: AuroraCastle_Field.
 - `RanseiInHomes`: homes and lodges: straw mats, dark posts, paper lamps, hearths. On it: Aurora_Lodge, Aurora_Mill, Aurora_Farmhouse, Aurora_SoldiersHouse, AuroraFarm_Hayloft, Ignis_Lodge, Ignis_MysterySprings, Ignis_PagesHouse, Ignis_Glassblower.
-- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank.
-- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave.
+- `RanseiInShops`: what every kingdom has: a shop, a bank, a smith, PONIGIRI. On it: Aurora_Shop, Aurora_Ponigiri, Aurora_Smith, Aurora_Bank, Ignis_Shop, Ignis_Ponigiri, Ignis_Bank, Greenleaf_Ponigiri, Greenleaf_Bank, Fontaine_Shop, Fontaine_Ponigiri, Fontaine_Bank, Violight_Shop, Violight_Ponigiri, Violight_Bank, Chrysalia_Shop, Chrysalia_Bank, Pugilis_Shop, Pugilis_Bank.
+- `RanseiMine`: plain caves: old diggings, hollows behind falls, a ship's hold. On it: AuroraRavine_FallCave, Greenleaf_GoldMine, OldCoast_WreckHold, FontaineRavine_SeaCave, Chrysalia_GoldMine, Pugilis_GoldMine.
 - `RanseiIgnis`: IGNIS: the keep of black wood and gold, the stair with the red carpet, a cone that runs over, the black bridge, olives. On it: Ignis.
-- `RanseiCinderCauseway`: the causeway of cooled lava between IGNIS and GREENLEAF: black pillows, cracks with fire in them, the Half Tree. On it: CinderCauseway.
 - `RanseiInIgnis`: the castle of IGNIS inside. On it: IgnisCastle_Hall, IgnisCastle_Lord.
 - `RanseiIgnisField`: the battlefield of IGNIS: a cross of black rock in a lake of lava. On it: IgnisCastle_Court, IgnisCastle_Field.
 - `RanseiIgnisCave`: the caves under IGNIS: pale rock, a lake of lava, hot springs. On it: IgnisCave_1F, IgnisCave_B1F.
-- `RanseiSkyRock`: slabs in a red sky round a pink crystal, ways of light. On it: IgnisFloatingRock.
+- `RanseiSkyRock`: slabs in a red sky round a pink crystal, ways of light. On it: IgnisFloatingRock, ViolightFloatingRock.
 - `RanseiGreenleaf`: GREENLEAF: the keep under its green dome, clipped hedges, pale flags, the hollow stump, a pool with lotus. On it: Greenleaf, Greenleaf_Woodlands.
-- `RanseiOrchardRoad`: the road N from GREENLEAF: pears in rows, a keeper's house, a wood, the toll gate. On it: OrchardRoad.
 - `RanseiOrchardBridge`: the long bridge between GREENLEAF's wood and VIOLIGHT: lamps, grey road. On it: OrchardBridge.
-- `RanseiOldCoast`: the old coast: a cliff with pines, sand, three huts, a ship's ribs, a square rock with a hole. On it: OldCoastWest, OldCoastEast.
 - `RanseiGreenleafFarm`: the farm of GREENLEAF: tea on three steps, a house of glass, white sand and palms. On it: GreenleafFarm.
 - `RanseiGreenleafRavine`: the ravine of GREENLEAF: fern, moss, a stream, a rope bridge. On it: GreenleafRavine.
 - `RanseiInGreenleaf`: the castle of GREENLEAF inside. On it: GreenleafCastle_Hall, GreenleafCastle_Lord.
 - `RanseiGreenleafField`: the court under the dome and the battlefield of GREENLEAF: pale flags, palms, knolls, a bridge of vine. On it: GreenleafCastle_Court, GreenleafCastle_Field.
 - `RanseiInGardens`: homes of GREENLEAF, FONTAINE and the coast between: flowers, pages, nets, a ship. On it: Greenleaf_Lodge, Greenleaf_GardenersHouse, Greenleaf_Bookbinder, Greenleaf_Stump, GreenleafFarm_SeedHouse, OrchardRoad_KeepersHouse, OrchardRoad_TollHouse, OldCoastEast_NetLoft, OldCoastEast_CooksHut, OldCoastEast_OldLadysHut, Fontaine_Lodge, Fontaine_Boatbuilder, Fontaine_InstrumentMaker, FontaineFarm_SluiceHouse.
 - `RanseiFontaine`: FONTAINE: the white keep with two falls, slabs over shallow water, red bridges, the round fountain. On it: Fontaine.
-- `RanseiFallsRoad`: the road of falls N of FONTAINE: a green cliff, fords, the sea, a red gate on a rock. On it: FallsRoadNorth, FallsRoadSouth.
-- `RanseiReedRoad`: the road through the reeds: boardwalks over brackish water, a causeway with champions of stone. On it: ReedRoadNorth, ReedRoadSouth.
 - `RanseiFontaineFarm`: the farm of FONTAINE: a chequer of water, rice and lotus, dykes between. On it: FontaineFarm.
 - `RanseiFontaineRavine`: the ravine of FONTAINE: five pools one under the other, a cave by the sea. On it: FontaineRavine.
 - `RanseiInFontaine`: the castle of FONTAINE inside. On it: FontaineCastle_Hall, FontaineCastle_Lord.
 - `RanseiFontaineField`: the court with the long basin and the battlefield with the river of FONTAINE. On it: FontaineCastle_Court, FontaineCastle_Field.
+- `RanseiViolight`: NOT DRAWN YET. On it: Violight.
+- `RanseiPylonGap`: NOT DRAWN YET. On it: PylonGap.
+- `RanseiLanternGrade`: NOT DRAWN YET. On it: LanternGrade.
+- `RanseiInViolight`: NOT DRAWN YET. On it: ViolightCastle_Hall, ViolightCastle_Lord.
+- `RanseiViolightField`: NOT DRAWN YET. On it: ViolightCastle_Court, ViolightCastle_Field.
+- `RanseiInWest`: NOT DRAWN YET. On it: Violight_Lodge, Violight_Arcade, Violight_LampKeepersFlat, Violight_NightSchool, Violight_CableHouse, LanternGrade_CandleMaker, Chrysalia_Lodge, Chrysalia_Alchemist, Chrysalia_SilkHouse, Chrysalia_TeaHouse, MulberryRoad_DryersHouse, Pugilis_Lodge, Pugilis_Arena, Pugilis_OldMansHouse, Pugilis_DrumHouse, Pugilis_Bath, PugilisFarm_SleepingHall, AshBridge_PoetsNiche.
+- `RanseiInPlant`: NOT DRAWN YET. On it: Violight_PowerPlant, Violight_CoilHall, Violight_BreakerRoom.
+- `RanseiSkyGarden`: NOT DRAWN YET. On it: ViolightSkyGarden, ChrysaliaSkyGarden.
+- `RanseiChrysalia`: NOT DRAWN YET. On it: Chrysalia.
+- `RanseiMulberryRoad`: NOT DRAWN YET. On it: MulberryRoad.
+- `RanseiThornwall`: NOT DRAWN YET. On it: ThornwallWest.
+- `RanseiCocoonPass`: NOT DRAWN YET. On it: CocoonPass.
+- `RanseiChrysaliaRavine`: NOT DRAWN YET. On it: ChrysaliaRavine.
+- `RanseiInChrysalia`: NOT DRAWN YET. On it: ChrysaliaCastle_Hall, ChrysaliaCastle_Lord.
+- `RanseiChrysaliaField`: NOT DRAWN YET. On it: ChrysaliaCastle_Court, ChrysaliaCastle_Field.
+- `RanseiGlowCave`: NOT DRAWN YET. On it: ChrysaliaRavine_Hollow.
+- `RanseiPugilis`: NOT DRAWN YET. On it: Pugilis.
+- `RanseiWrestlersMeadow`: NOT DRAWN YET. On it: WrestlersMeadow.
+- `RanseiAshBridge`: NOT DRAWN YET. On it: AshBridge.
+- `RanseiBannerRoad`: NOT DRAWN YET. On it: BannerRoadWest.
+- `RanseiPugilisPark`: NOT DRAWN YET. On it: PugilisPark.
+- `RanseiPugilisFarm`: NOT DRAWN YET. On it: PugilisFarm.
+- `RanseiInPugilis`: NOT DRAWN YET. On it: PugilisCastle_Hall, PugilisCastle_Lord.
+- `RanseiPugilisField`: NOT DRAWN YET. On it: PugilisCastle_Court, PugilisCastle_Field.
 
 ## Choices that are the owner's, and what stands here
 
@@ -73,11 +100,10 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### A1. AURORA
 
 - **RanseiAurora** (village, 40 x 40, `RanseiAurora`). Remember: a white castle under blue-black roofs, and rice up to its walls. Shape: a yard with a well below the castle, four lanes from it over the dykes; a round green hill in the NW, shingle in the SW.
-  - joins: up to AURORA_FARM, 7 to 9, offset -20, trodden earth; up to PADDY_ROAD, 29 to 31, offset 20, trodden earth; right to AURORA_RAVINE, 21 to 23, offset -20, trodden earth; left to HEDGEROW_ROAD, 9 to 11, offset 0, trodden earth; down to WEIR_ROAD, 29 to 31, offset 20, trodden earth
+  - joins: up to AURORA_FARM, 7 to 9, offset -20, trodden earth; up to PADDY_ROAD, 29 to 31, offset 20, trodden earth; right to AURORA_RAVINE, 21 to 23, offset -20, trodden earth; left to HEDGEROW_ROAD, 9 to 11, offset 0, trodden earth; down to WEIR_MEADOW, 29 to 31, offset 20, trodden earth
   - doors: `castle-door` to AURORA_CASTLE_HALL `mat`; `lodge-door` to AURORA_LODGE `mat`; `shop-door` to AURORA_SHOP `mat`; `ponigiri-door` to AURORA_PONIGIRI `mat`; `smith-door` to AURORA_SMITH `mat`; `bank-door` to AURORA_BANK `mat`; `mill-door` to AURORA_MILL `mat`; `farmhouse-door` to AURORA_FARMHOUSE `mat`; `soldiers-house-door` to AURORA_SOLDIERS_HOUSE `mat`
   - holds: the castle on its low terrace in the NE, a white wall and a gatehouse before it; the yard with the well and the red banner (18-24, 16-21); lodge, shop, rice-ball shop, smith, bank, the mill with its wheel, a farmhouse, the old soldier's house; paddies between the lanes, ditches one tile wide; the round hill with one pine and a bench in the NW; the shingle beach in the SW: an upturned boat, the captain on his bench; RARE CANDY on the hill, GREAT BALL x3 behind the mill; hidden LUCKY COIN, SILK SCARF
   - spots: `captain`, `choke-greenleaf-south`, `choke-ignis-ravine`, `choke-ignis-west`, `choke-raid`, `choke-raid-farm`, `fly-landing`, `lodge`, `oichi`, `scholar`, `wake`
-  - seams: OLD_COAST_EAST: the sea off AURORA's shingle
 - **RanseiAuroraCastle_Court** (roof, 30 x 24, `RanseiAurora`). Remember: a zigzag of white wall round a yard of raked sand. Shape: a yard the wall folds round three times, the keep's foot along its N side.
   - doors: `field-door` to AURORA_CASTLE_FIELD `way-in`; `hall-door` to AURORA_CASTLE_HALL `court-door`
   - holds: the gate of the hall in the S, the way to the field in the W; raked sand, the folded wall, pines, two banners
@@ -137,9 +163,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: left to AURORA, 41 to 43, offset 20, trodden earth
   - doors: `fall-cave` to AURORA_RAVINE_FALL_CAVE `way-out`
   - holds: in from the W at row 42, the path N on three ledges, over the stream twice on flat stones; the pool (5-14, 8-16) under two falls, the cave behind the larger; MYSTIC WATER, HYPER POTION; hidden HEART SCALE; wild: grass on every ledge, water
-  - seams: PADDY_ROAD: the wall of the ravine; FALLS_ROAD_NORTH: the green cliff, its top wooded
+  - seams: PADDY_ROAD: the wall of the ravine; FALLS_ROAD_NORTH: the green cliff, its top wooded; SEA_MEADOWS: the wall of the ravine, trees on top
 - **RanseiPaddyRoad** (field, 20 x 60, `RanseiPaddyRoad`, opens after step 1). Remember: a bridge of red posts, one end of it burnt black. Shape: dykes between rice in the S, a strait with a bridge, ash and warm rock in the N.
-  - joins: down to AURORA, 9 to 11, offset -20, trodden earth; up to IGNIS, 8 to 10, offset 0, cream rock
+  - joins: down to AURORA, 9 to 11, offset -20, trodden earth; up to ASHEN_PADDIES, 7 to 11, offset -5, cream rock
   - holds: rice with dykes in the S third, the strait and the bridge (rows 26-32), ash and rock in the N; the soldiers' tent with a fire; POTION x2, POKé BALL x5; hidden ORAN BERRY in the haystack, BURN HEAL; wild: grass on both banks, water
   - spots: `koroku`, `nagayasu`, `naoshige`
   - seams: AURORA_FARM: a ditch with pines on both banks; AURORA_RAVINE: the wall of the ravine
@@ -151,12 +177,12 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### B1. IGNIS
 
 - **RanseiIgnis** (village, 40 x 40, `RanseiIgnis`, opens after step 1). Remember: a red carpet up twelve broad steps to a keep of black wood and gold. Shape: a terrace with torches half way up, the keep over it in the NW, a river of lava from the cone in the NE.
-  - joins: down to PADDY_ROAD, 8 to 10, offset 0, cream rock; left to CINDER_CAUSEWAY, 29 to 31, offset 20, cream rock; right to REED_ROAD_SOUTH, 19 to 21, offset 0, trodden earth
+  - joins: down to ASHEN_PADDIES, 8 to 10, offset 4, cream rock; left to CINDER_FIELDS, 29 to 31, offset 20, cream rock; right to REED_ROAD_SOUTH, 19 to 21, offset 0, trodden earth; up to ASH_BRIDGE, 29 to 31, offset 3, trodden earth
   - doors: `castle-door` to IGNIS_CASTLE_HALL `mat`; `lodge-door` to IGNIS_LODGE `mat`; `shop-door` to IGNIS_SHOP `mat`; `ponigiri-door` to IGNIS_PONIGIRI `mat`; `bank-door` to IGNIS_BANK `mat`; `mystery-springs-door` to IGNIS_MYSTERY_SPRINGS `mat`; `pages-house-door` to IGNIS_PAGES_HOUSE `mat`; `glassblower-door` to IGNIS_GLASSBLOWER `mat`; `cave-mouth` to IGNIS_CAVE_1F `way-out`; `chain-lift` to IGNIS_FLOATING_ROCK `way-out`
   - holds: the stair of twelve steps with the red carpet, the terrace with torches, the keep in the NW; the cone in the NE, the lava river, one black bridge (22-25, 18-20); lodge, shop, rice-ball shop, bathhouse, bank, the pages' house, the glassblower; the olive wood in the SE; FIRE STONE, CHARCOAL; hidden RAWST BERRY, SOFT CLAY
   - spots: `choke-fontaine-ignis`, `choke-ignis`, `choke-ignis-lift`, `choke-pugilis-north`, `fly-landing`, `lodge`
 - **RanseiCinderCauseway** (field, 100 x 20, `RanseiCinderCauseway`, opens after step 2). Remember: the Half Tree, green on one side and burnt on the other. Shape: three wide bends of cooled black lava across the sea.
-  - joins: right to IGNIS, 9 to 11, offset -20, cream rock; left to ORCHARD_ROAD, 6 to 10, offset 0, cream rock
+  - joins: right to CINDER_FIELDS, 8 to 12, offset 0, cream rock; left to ORCHARD_ROAD, 6 to 10, offset 0, cream rock
   - holds: cooled lava between rock stacks, steam from cracks; the Half Tree with the border stone; grass from the W; RED SHARD, HYPER POTION; hidden STARDUST; wild: grass in the W half, water
 - **RanseiIgnisCastle_Court** (roof, 30 x 24, `RanseiIgnisField`, opens after step 1). Remember: flame in iron bowls along a red bridge. Shape: a bridge over a moat of lava between two terraces.
   - doors: `field-door` to IGNIS_CASTLE_FIELD `way-in`; `hall-door` to IGNIS_CASTLE_HALL `court-door`
@@ -227,21 +253,36 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `mat` to FONTAINE `bank-door`
   - holds: counter
 
+### W1. the longer roads round AURORA
+
+- **RanseiAshenPaddies** (field, 20 x 60, `RanseiPaddyRoad`, opens after step 1). Remember: a field where rice stands on the left and ash lies on the right. Shape: a way that swings from side to side round burnt fields, a pond in the middle.
+  - joins: up to IGNIS, 4 to 6, offset -4, cream rock; down to PADDY_ROAD, 12 to 16, offset 5, cream rock
+  - holds: fields half green and half burnt; the pond in the middle; two trainers' clearings; wild: grass and crops
+- **RanseiHedgerowWest** (field, 60 x 20, `RanseiHedgerowRoad`, opens after step 2). Remember: a hedge with a window cut in it, and a bench before the window. Shape: three lanes side by side between hedges, a gap from each to the next at opposite ends.
+  - joins: right to HEDGEROW_ROAD, 8 to 12, offset 1, trodden earth; left to GREENLEAF, 9 to 11, offset 1, trodden earth
+  - holds: three lanes between hedges; the bench at the window; wild: grass in the lanes
+- **RanseiWeirMeadow** (field, 20 x 60, `RanseiWeirRoad`, opens after step 3). Remember: a stream that crosses the road four times, as if it liked it. Shape: a straight road and a winding stream, four crossings, a pool with an island.
+  - joins: up to AURORA, 9 to 11, offset -20, trodden earth; down to WEIR_ROAD, 6 to 10, offset -2, trodden earth
+  - holds: four crossings by stepping stones or planks; the pool with its island; wild: grass on both banks
+- **RanseiCinderFields** (field, 53 x 20, `RanseiCinderCauseway`, opens after step 2). Remember: a row of black chimneys of lava with nothing under them. Shape: a path round three pools of cooled lava, steam between them.
+  - joins: right to IGNIS, 9 to 11, offset -20, cream rock; left to CINDER_CAUSEWAY, 8 to 12, offset 0, cream rock
+  - holds: three pools of cooled lava; glowing cracks; wild: ash
+
 ### A5. west and south of AURORA
 
 - **RanseiHedgerowRoad** (field, 60 x 20, `RanseiHedgerowRoad`, opens after step 2). Remember: a hedge cut like a SNIVY. Shape: an S round two square hedges, a brook with a bridge between them.
-  - joins: right to AURORA, 9 to 11, offset 0, trodden earth; left to GREENLEAF, 8 to 10, offset 0, trodden earth
+  - joins: right to AURORA, 9 to 11, offset 0, trodden earth; left to HEDGEROW_WEST, 7 to 11, offset -1, trodden earth
   - holds: two square hedges, each with a gap; the hedge cut like a SNIVY; the pedlar's cart (24, 5); the brook with a bridge at columns 36 to 42; SUPER POTION, CHERI trees; hidden TINYMUSHROOM; wild: grass round the hedges
   - seams: AURORA_FARM: pines
 - **RanseiWeirRoad** (field, 20 x 40, `RanseiWeirRoad`, opens after step 3). Remember: seven stone OSHAWOTT in a row, the water pouring over their feet. Shape: a stone weir one walks along, a gravel bank half way.
-  - joins: up to AURORA, 9 to 11, offset -20, trodden earth; down to FONTAINE, 8 to 10, offset 0, worn stone slabs
+  - joins: up to WEIR_MEADOW, 8 to 12, offset 2, trodden earth; down to FONTAINE, 8 to 10, offset 0, worn stone slabs
   - holds: the weir of stone from N to S, water over it on the W; seven stone OSHAWOTT; the gravel bank with the broken sluice, the red bridge in the S; FRESH WATER; hidden PEARL; wild: grass on the bank, water
-  - seams: OLD_COAST_EAST: reeds, and deep water without a landing
+  - seams: OLD_COAST_POINT: a wood behind the hill
 
 ### C1. GREENLEAF
 
 - **RanseiGreenleaf** (village, 40 x 40, `RanseiGreenleaf`, opens after step 2). Remember: a castle inside a dome of glass, and a maze of hedges round it. Shape: a square maze in the middle, a ring path with the houses outside it, a hollow stump in the SW.
-  - joins: up to ORCHARD_ROAD, 8 to 10, offset 0, trodden earth; right to HEDGEROW_ROAD, 8 to 10, offset 0, trodden earth; down to OLD_COAST_WEST, 29 to 31, offset 20, trodden earth; down to GREENLEAF_RAVINE, 7 to 9, offset -20, trodden earth; left to GREENLEAF_FARM, 19 to 23, offset 0, trodden earth
+  - joins: up to PEAR_ORCHARD, 8 to 10, offset -1, trodden earth; right to HEDGEROW_WEST, 8 to 10, offset -1, trodden earth; down to COAST_WOOD, 29 to 31, offset 24, trodden earth; down to GREENLEAF_RAVINE, 7 to 9, offset -20, trodden earth; left to GREENLEAF_FARM, 19 to 23, offset 0, trodden earth
   - doors: `castle-door` to GREENLEAF_CASTLE_HALL `mat`; `lodge-door` to GREENLEAF_LODGE `mat`; `ponigiri-door` to GREENLEAF_PONIGIRI `mat`; `bank-door` to GREENLEAF_BANK `mat`; `gold-mine-door` to GREENLEAF_GOLD_MINE `mat`; `gardeners-house-door` to GREENLEAF_GARDENERS_HOUSE `mat`; `bookbinder-door` to GREENLEAF_BOOKBINDER `mat`; `stump-door` to GREENLEAF_STUMP `mat`; `woodlands` to GREENLEAF_WOODLANDS `way-out`
   - holds: the maze (12-29, 10-29) with four gaps, the dome and the castle in its middle; the ring path with lodge, rice-ball shop, bank, gold mine, gardener, bookbinder; the stump (3-8, 28-33), the pool with lotus, the grove in the SE; LEAF STONE, MIRACLE SEED; hidden SUN STONE, ENERGYPOWDER
   - spots: `choke-greenleaf`, `fly-landing`, `lodge`
@@ -261,18 +302,18 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to GREENLEAF, 19 to 23, offset 0, trodden earth
   - doors: `seed-house-door` to GREENLEAF_FARM_SEED_HOUSE `mat`
   - holds: tea in three curved steps; the glass house (14-22, 10-15); palms and white sand in the W; BIG ROOT, SITRUS x2; hidden PEARL; wild: grass between the tea
-  - seams: GREENLEAF_RAVINE: thick wood on the gorge's rim
+  - seams: GREENLEAF_RAVINE: thick wood on the gorge's rim; PEAR_ORCHARD: the corner of a wood
 - **RanseiGreenleafRavine** (field, 40 x 40, `RanseiGreenleafRavine`, opens after step 2). Remember: a rope bridge over a gorge full of fern. Shape: two rims and a bottom, a stream from the fall in the S between them.
   - joins: up to GREENLEAF, 27 to 29, offset 20, trodden earth
   - holds: the rope bridge (10-28, 18), a path below and one above; the fall in the S, the hollow log; GREEN SHARD, TINYMUSHROOM x2; hidden HEAL POWDER; wild: fern on both banks, water
-  - seams: GREENLEAF_FARM: thick wood on the gorge's rim; OLD_COAST_WEST: the gorge's east wall, trees on top
+  - seams: GREENLEAF_FARM: thick wood on the gorge's rim
 - **RanseiOrchardRoad** (field, 20 x 80, `RanseiOrchardRoad`, opens after step 2). Remember: pears in rows, and a ladder in every third tree. Shape: a path between orchard rows, then under trees that stand closer with every step N.
-  - joins: right to CINDER_CAUSEWAY, 6 to 10, offset 0, cream rock; up to ORCHARD_BRIDGE, 8 to 10, offset 0, trodden earth; down to GREENLEAF, 8 to 10, offset 0, trodden earth
+  - joins: right to CINDER_CAUSEWAY, 6 to 10, offset 0, cream rock; up to ORCHARD_BRIDGE, 8 to 10, offset 0, trodden earth; down to PEAR_ORCHARD, 7 to 11, offset 1, trodden earth
   - doors: `keeper-door` to ORCHARD_ROAD_KEEPERS_HOUSE `mat`; `toll-door` to ORCHARD_ROAD_TOLL_HOUSE `mat`
   - holds: pear trees in rows with ladders and baskets (rows 40-79), the keeper's house; the join with the causeway in the E; a wood with a fallen tree, the toll house and the toll gate in the N; GREEN SHARD, SITRUS x3; hidden BIG ROOT; wild: grass between the rows and in the wood
   - spots: `choke-fontaine`
 - **RanseiOrchardBridge** (field, 20 x 40, `RanseiOrchardBridge`, opens after step 4). Remember: a long bridge that one enters by day and leaves in the evening. Shape: a wood, a bridge of forty lamps, asphalt with yellow studs.
-  - joins: down to ORCHARD_ROAD, 8 to 10, offset 0, trodden earth
+  - joins: down to ORCHARD_ROAD, 8 to 10, offset 0, trodden earth; up to EVENING_ORCHARD, 7 to 11, offset -7, trodden earth
   - holds: the bridge (rows 22-34) with its lamps; the wood gives way to asphalt; ETHER; hidden PARLYZ HEAL; wild: grass at both ends
 
 ### C3. the rooms of GREENLEAF
@@ -321,17 +362,25 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `mat` to OLD_COAST_EAST `old-lady-door`
   - holds: cotton, COTTONEE
 
+### W4. the longer orchard
+
+- **RanseiPearOrchard** (field, 20 x 60, `RanseiOrchardRoad`, opens after step 2). Remember: one pear tree with a rope round it that nobody will explain. Shape: an orchard in rows cut by a road that bends twice, a well in a clearing.
+  - joins: up to ORCHARD_ROAD, 6 to 10, offset -1, trodden earth; down to GREENLEAF, 9 to 11, offset 1, trodden earth
+  - holds: pears in rows; the well in its clearing; wild: grass between the rows
+  - seams: GREENLEAF_FARM: the corner of a wood
+- **RanseiEveningOrchard** (field, 20 x 64, `RanseiOrchardRoad`, opens after step 4). Remember: the first lamp of VIOLIGHT, standing alone among pear trees. Shape: a long S between old trees, the fruit growing fewer to the N.
+  - joins: down to ORCHARD_BRIDGE, 14 to 18, offset 7, trodden earth; up to VIOLIGHT, 8 to 10, offset -24, trodden earth
+  - holds: old trees, the fruit growing fewer; an item in a dead end; wild: grass at the bends
+
 ### C4. the old coast
 
 - **RanseiOldCoastWest** (field, 50 x 60, `RanseiOldCoast`, opens after step 3). Remember: a square rock with a hole, and the sun in it. Shape: two ways one over the other, a cliff with bent pines and the beach under it.
-  - joins: up to GREENLEAF, 9 to 11, offset -20, trodden earth; right to OLD_COAST_EAST, 10 to 15, offset 0, grass
+  - joins: up to COAST_WOOD, 8 to 12, offset -9, trodden earth; right to OLD_COAST_EAST, 10 to 15, offset 0, grass
   - holds: the cliff way and the beach way; the square rock with the hole; PEARL; hidden HEART SCALE x2; wild: grass on the cliff, water
-  - seams: GREENLEAF_RAVINE: the gorge's east wall, trees on top
 - **RanseiOldCoastEast** (field, 50 x 60, `RanseiOldCoast`, opens after step 3). Remember: the ribs of a ship in the sand. Shape: three huts in the middle where cliff and beach meet, a bay, boulders with runnels in the E.
-  - joins: left to OLD_COAST_WEST, 10 to 15, offset 0, grass; right to FONTAINE, 47 to 49, offset 40, trodden earth
+  - joins: left to OLD_COAST_WEST, 10 to 15, offset 0, grass; right to OLD_COAST_POINT, 46 to 50, offset 3, trodden earth
   - doors: `wreck` to OLD_COAST_WRECK_HOLD `way-out`; `net-loft-door` to OLD_COAST_EAST_NET_LOFT `mat`; `cook-door` to OLD_COAST_EAST_COOKS_HUT `mat`; `old-lady-door` to OLD_COAST_EAST_OLD_LADYS_HUT `mat`
   - holds: three huts (1-20, 24-36); the ribs (20-32, 44-52), the hold's way in on the sea side; boulders with runnels in the E; REVIVE; hidden BIG PEARL, RED SHARD; wild: grass above the beach, water
-  - seams: AURORA: the sea off AURORA's shingle; WEIR_ROAD: reeds, and deep water without a landing; FONTAINE_FARM: reeds and deep water
 - **RanseiOldCoast_WreckHold** (cave, 12 x 10, `RanseiMine`, opens after step 3). Remember: a ship's lantern still lit, and a MEOWTH that sees to it.
   - doors: `way-out` to OLD_COAST_EAST `wreck`
   - holds: WATER STONE, the diary, the lantern
@@ -339,7 +388,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### D1. FONTAINE
 
 - **RanseiFontaine** (village, 40 x 40, `RanseiFontaine`, opens after step 3). Remember: stone figures that pour the river over a white castle. Shape: a round place with eight jets in the middle, causeways from it over shallow water, the keep in the SE.
-  - joins: up to WEIR_ROAD, 8 to 10, offset 0, worn stone slabs; left to OLD_COAST_EAST, 7 to 9, offset -40, trodden earth; right to FALLS_ROAD_SOUTH, 8 to 10, offset -40, worn stone slabs; left to FONTAINE_FARM, 28 to 30, offset 20, trodden earth; down to FONTAINE_RAVINE, 9 to 11, offset 0, trodden earth
+  - joins: up to WEIR_ROAD, 8 to 10, offset 0, worn stone slabs; left to OLD_COAST_POINT, 7 to 9, offset -45, trodden earth; right to FALLS_ROAD_SOUTH, 8 to 10, offset -40, worn stone slabs; left to FONTAINE_FARM, 28 to 30, offset 20, trodden earth; down to FONTAINE_RAVINE, 9 to 11, offset 0, trodden earth
   - doors: `castle-door` to FONTAINE_CASTLE_HALL `mat`; `lodge-door` to FONTAINE_LODGE `mat`; `shop-door` to FONTAINE_SHOP `mat`; `ponigiri-door` to FONTAINE_PONIGIRI `mat`; `bank-door` to FONTAINE_BANK `mat`; `boatbuilder-door` to FONTAINE_BOATBUILDER `mat`; `instrument-maker-door` to FONTAINE_INSTRUMENT_MAKER `mat`
   - holds: the round place (12-24, 14-24) with the fountain of eight jets; the keep in the SE with water down its front into a moat; the arch of water in the E; red bridges; two OSHAWOTT of stone; lodge, two shops on stilts, the panning shallows, bank, boatbuilder, instrument maker; WATER STONE; hidden BIG PEARL, SEA INCENSE
   - spots: `choke-fontaine-arch`, `fly-landing`, `lodge`
@@ -356,7 +405,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to FONTAINE, 8 to 10, offset -20, trodden earth
   - doors: `sluice-door` to FONTAINE_FARM_SLUICE_HOUSE `mat`
   - holds: dykes in a chequer, lotus ponds; the sluice house (28-32, 6-10); WAVE INCENSE, FRESH WATER x3; hidden RARE CANDY (17, 23); wild: reeds on the dykes, water
-  - seams: OLD_COAST_EAST: reeds and deep water; FONTAINE_RAVINE: the ravine's wall
+  - seams: FONTAINE_RAVINE: the ravine's wall
 - **RanseiFontaineRavine** (field, 40 x 40, `RanseiFontaineRavine`, opens after step 3). Remember: five pools, each spilling into the next. Shape: a stair of five pools down to the sea, the path over every lip.
   - joins: up to FONTAINE, 9 to 11, offset 0, trodden earth
   - doors: `sea-cave` to FONTAINE_RAVINE_SEA_CAVE `way-out`
@@ -389,10 +438,20 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `mat` to FONTAINE_FARM `sluice-door`
   - holds: the wheel, the chart
 
+### W2. the longer coast
+
+- **RanseiCoastWood** (field, 40 x 52, `RanseiOldCoast`, opens after step 3). Remember: a wood that ends in the middle of a beach. Shape: a path down through trees in two loops, the first sand at its foot.
+  - joins: up to GREENLEAF, 5 to 7, offset -24, trodden earth; down to OLD_COAST_WEST, 17 to 21, offset 9, trodden earth
+  - holds: the path in two loops; the first sand in the S; wild: grass in the wood
+- **RanseiOldCoastPoint** (field, 45 x 60, `RanseiOldCoast`, opens after step 3). Remember: a point of white sand where three currents meet. Shape: a spit that bends out into the sea and comes back, a green hill behind.
+  - joins: right to FONTAINE, 52 to 54, offset 45, trodden earth; left to OLD_COAST_EAST, 43 to 47, offset -3, trodden earth
+  - holds: the spit, a hidden item at its end; the green hill; wild: grass on the hill, the sea
+  - seams: WEIR_ROAD: a wood behind the hill
+
 ### D3. the falls road
 
 - **RanseiFallsRoadNorth** (field, 40 x 60, `RanseiFallsRoad`, opens after step 4). Remember: a bench behind the widest fall. Shape: a high ledge road over the sea, five falls that cross it as fords.
-  - joins: down to FALLS_ROAD_SOUTH, 12 to 17, offset 0, grass; up to REED_ROAD_SOUTH, 10 to 15, offset 0, grass
+  - joins: down to FALLS_ROAD_SOUTH, 12 to 17, offset 0, grass; up to SEA_MEADOWS, 10 to 15, offset 2, grass
   - holds: five falls that cross the road as fords, the bench behind the widest; MYSTIC WATER; hidden RARE CANDY; wild: grass on the ledge, water
   - seams: AURORA_RAVINE: the green cliff, its top wooded
 - **RanseiFallsRoadSouth** (field, 40 x 60, `RanseiFallsRoad`, opens after step 4). Remember: a red shrine on a rock out at sea. Shape: three ramps up from an arch of water, ledges back down.
@@ -402,10 +461,278 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 
 ### D4. the reed road
 
-- **RanseiReedRoadNorth** (field, 40 x 40, `RanseiReedRoad`, opens after step 7). Remember: stone champions along a causeway, one plinth empty. Shape: a straight causeway over water, reeds to its W.
-  - joins: down to REED_ROAD_SOUTH, 18 to 20, offset 0, logs and planks
+- **RanseiReedRoadNorth** (field, 40 x 40, `RanseiReedRoad`, opens after step 6). Remember: stone champions along a causeway, one plinth empty. Shape: a straight causeway over water, reeds to its W.
+  - joins: up to CHAMPIONS_MILE, 10 to 14, offset -7, worn stone slabs; down to REED_ROAD_SOUTH, 18 to 20, offset 0, logs and planks
   - holds: the causeway with stone champions, one plinth empty; HYPER POTION; hidden IRON; wild: reeds, water
 - **RanseiReedRoadSouth** (field, 40 x 80, `RanseiReedRoad`, opens after step 4). Remember: a hut on stilts where somebody counts STARLY. Shape: boardwalks in zigzag through reeds, a reef along the E.
-  - joins: down to FALLS_ROAD_NORTH, 10 to 15, offset 0, grass; up to REED_ROAD_NORTH, 18 to 20, offset 0, logs and planks; left to IGNIS, 19 to 21, offset 0, trodden earth
+  - joins: down to SEA_MEADOWS, 10 to 15, offset 9, grass; up to REED_ROAD_NORTH, 18 to 20, offset 0, logs and planks; left to IGNIS, 19 to 21, offset 0, trodden earth
   - holds: boardwalks on two levels, the watch hut on stilts; the boat stage in the E at row 10, the reef; the toll gate in the N; MAX REPEL; hidden DIVE BALL; wild: reeds, water
   - spots: `choke-cragspur-stage`, `choke-pugilis-toll`
+
+### W3. the sea meadows
+
+- **RanseiSeaMeadows** (field, 36 x 120, `RanseiFallsRoad`, opens after step 4). Remember: a meadow as wide as the wind, and the sea along one side of it. Shape: a long green shelf over the sea, two low falls, three headlands.
+  - joins: down to FALLS_ROAD_NORTH, 8 to 13, offset -2, grass; up to REED_ROAD_SOUTH, 1 to 6, offset -9, grass
+  - holds: three headlands; two fords under low falls; a bench at every headland; wild: wide grass, the sea
+  - seams: AURORA_RAVINE: the wall of the ravine, trees on top
+
+### E1. VIOLIGHT
+
+- **RanseiViolight** (village, 40 x 40, `RanseiViolight`, opens after step 4). Remember: globes as big as houses that dim and flare over a street that never sees the sun. Shape: a main street from S to N with a crossing in its middle, the keep in the SW, a glowing shore along the whole W side.
+  - joins: down to EVENING_ORCHARD, 32 to 34, offset 24, trodden earth; up to LANTERN_GRADE, 13 to 15, offset 10, trodden earth; right to PYLON_GAP, 8 to 10, offset -6, trodden earth
+  - doors: `castle-door` to VIOLIGHT_CASTLE_HALL `mat`; `lodge-door` to VIOLIGHT_LODGE `mat`; `shop-door` to VIOLIGHT_SHOP `mat`; `ponigiri-door` to VIOLIGHT_PONIGIRI `mat`; `bank-door` to VIOLIGHT_BANK `mat`; `power-plant-door` to VIOLIGHT_POWER_PLANT `mat`; `arcade-door` to VIOLIGHT_ARCADE `mat`; `lamp-keepers-flat-door` to VIOLIGHT_LAMP_KEEPERS_FLAT `mat`; `night-school-door` to VIOLIGHT_NIGHT_SCHOOL `mat`; `glass-lift` to VIOLIGHT_SKY_GARDEN `way-out`; `cable-door` to VIOLIGHT_CABLE_HOUSE `mat`; `cable-car` to VIOLIGHT_FLOATING_ROCK `way-out`
+  - holds: the keep in the SW with its globes, the square of coloured lamps before it; the main street from S to N, the crossing, yellow studs; the glowing shore along the W with crystals, its water ending at a cliff in the N and in the S; seven lamp towers, one at each bend; lodge, shop, rice-ball shop, power plant with its yard and the glass lift, bank, arcade, lamp keeper, night school, cable house; MAGNET by the pylon in the NE; hidden YELLOW SHARD, STAR PIECE
+  - spots: `choke-pugilis-pylon`, `choke-violight`, `choke-violight-cable`, `fly-landing`, `lodge`
+- **RanseiViolightCastle_Court** (roof, 30 x 24, `RanseiViolightField`, opens after step 4). Remember: two rows of lamps that light up one after the other as one walks. Shape: a yard of dark flags, a long way between lamps to a keep of brass.
+  - doors: `field-door` to VIOLIGHT_CASTLE_FIELD `way-in`; `hall-door` to VIOLIGHT_CASTLE_HALL `court-door`
+  - holds: two rows of lamps, dark flags
+- **RanseiViolightCastle_Field** (roof, 30 x 30, `RanseiViolightField`, opens after step 4). Remember: a great pillar that throws lightning where it likes. Shape: four quarters of coloured floor round one pillar, a button at each corner of the middle.
+  - doors: `lord-door` to VIOLIGHT_CASTLE_LORD `mat`; `way-in` to VIOLIGHT_CASTLE_COURT `field-door`
+  - holds: four coloured quarters, the pillar, four buttons
+
+### E5. over VIOLIGHT
+
+- **RanseiViolightSkyGarden** (roof, 30 x 30, `RanseiSkyGarden`, opens after step 4). Remember: lamps that light the turf from below. Shape: blocks of turf in a chequer, way of light from one to the next, falls off two edges.
+  - doors: `way-out` to VIOLIGHT `glass-lift`
+  - holds: blocks of turf, lamps; GENERATOR; hidden YELLOW SHARD; wild: turf
+- **RanseiViolightFloatingRock** (roof, 30 x 30, `RanseiSkyRock`, opens after step 5). Remember: a crystal that flashes, and all ways change. Shape: six slabs in a ring round a seventh with the crystal.
+  - doors: `way-out` to VIOLIGHT `cable-car`
+  - holds: six slabs round the crystal; HYPER POTION; hidden LIGHT BALL; wild: the slabs
+  - spots: `crystal`
+
+### E3. the rooms of VIOLIGHT
+
+- **RanseiViolightCastle_Hall** (hall, 15 x 14, `RanseiInViolight`, opens after step 4). Remember: a gate hall with the colours of VIOLIGHT hung from its beams, a statue at either hand.
+  - doors: `court-door` to VIOLIGHT_CASTLE_COURT `hall-door`; `mat` to VIOLIGHT `castle-door`
+  - holds: guards, lamps, the door to the court
+- **RanseiViolightCastle_Lord** (hall, 15 x 12, `RanseiInViolight`, opens after step 4). Remember: a sword over the seat, and sparks that walk along its edge.
+  - doors: `mat` to VIOLIGHT_CASTLE_FIELD `lord-door`
+  - holds: the dais, the sword
+  - spots: `lord`
+- **RanseiViolight_Lodge** (house, 15 x 10, `RanseiInWest`, opens after step 4). Remember: a sign of blue light in the window that says GOOD MORNING at every hour.
+  - doors: `mat` to VIOLIGHT `lodge-door`
+  - holds: counter, sign, PC
+- **RanseiViolight_Arcade** (house, 13 x 10, `RanseiInWest`, opens after step 4). Remember: a PIKACHU that will not give up its machine.
+  - doors: `mat` to VIOLIGHT `arcade-door`
+  - holds: three machines, a counter
+- **RanseiViolight_LampKeepersFlat** (house, 9 x 9, `RanseiInWest`, opens after step 4). Remember: seven switches on one board, each rubbed bright by one thumb.
+  - doors: `mat` to VIOLIGHT `lamp-keepers-flat-door`
+  - holds: the board of switches, a bed
+- **RanseiViolight_NightSchool** (house, 11 x 9, `RanseiInWest`, opens after step 4). Remember: a painted sun on the wall, for those who have never seen it.
+  - doors: `mat` to VIOLIGHT `night-school-door`
+  - holds: the painted sun, desks
+- **RanseiViolight_CableHouse** (house, 9 x 8, `RanseiInWest`, opens after step 4). Remember: a wheel in the ceiling that is wider than the room.
+  - doors: `mat` to VIOLIGHT `cable-door`
+  - holds: the wheel, the car
+
+### E4. the power plant
+
+- **RanseiViolight_PowerPlant** (hall, 20 x 14, `RanseiInPlant`, opens after step 4). Remember: three coils twice as high as a man that turn and hum.
+  - doors: `coil-door` to VIOLIGHT_COIL_HALL `mat`; `mat` to VIOLIGHT `power-plant-door`
+  - holds: three coils, a rail, a clerk
+- **RanseiViolight_CoilHall** (hall, 20 x 16, `RanseiInPlant`, opens after step 4). Remember: a floor of grating with lightning under it.
+  - doors: `breaker-door` to VIOLIGHT_BREAKER_ROOM `mat`; `mat` to VIOLIGHT_POWER_PLANT `coil-door`
+  - holds: the grating, pillars, a way round
+- **RanseiViolight_BreakerRoom** (hall, 12 x 10, `RanseiInPlant`, opens after step 4). Remember: one lever as tall as a child, and a red lamp.
+  - doors: `mat` to VIOLIGHT_COIL_HALL `breaker-door`
+  - holds: the lever, the lamp
+  - spots: `lever`
+- **RanseiLanternGrade_CandleMaker** (house, 9 x 8, `RanseiInWest`, opens after step 5). Remember: candles in every colour hung up by their wicks.
+  - doors: `mat` to LANTERN_GRADE `candle-door`
+  - holds: candles, a vat
+
+### G6. the shops of the west
+
+- **RanseiViolight_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 4). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to VIOLIGHT `shop-door`
+  - holds: counter
+- **RanseiViolight_Ponigiri** (house, 11 x 9, `RanseiInShops`, opens after step 4). Remember: a rice ball as big as a child under a glass bell.
+  - doors: `mat` to VIOLIGHT `ponigiri-door`
+  - holds: counter
+- **RanseiViolight_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 4). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to VIOLIGHT `bank-door`
+  - holds: counter
+- **RanseiChrysalia_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 5). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to CHRYSALIA `shop-door`
+  - holds: counter
+- **RanseiChrysalia_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 5). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to CHRYSALIA `bank-door`
+  - holds: counter
+- **RanseiChrysalia_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 5). Remember: rails that end before three cracked walls.
+  - doors: `mat` to CHRYSALIA `gold-mine-door`
+  - holds: rails, three walls
+
+### E2. the roads of VIOLIGHT
+
+- **RanseiPylonGap** (field, 90 x 40, `RanseiPylonGap`, opens after step 6). Remember: three iron pylons, and an EMOLGA's nest in the middle one. Shape: a cut in brown rock that winds round the feet of three pylons, night at its W end and dawn at its E.
+  - joins: left to VIOLIGHT, 14 to 16, offset 6, trodden earth; right to WRESTLERS_MEADOW, 17 to 21, offset 0, trodden earth
+  - holds: three pylons to go round, steps up and down; the nest; IRON, SUPER REPEL; hidden YELLOW SHARD; wild: grass between the pylons
+- **RanseiLanternGrade** (field, 20 x 96, `RanseiLanternGrade`, opens after step 5). Remember: a hundred lanterns, and a girl who counts them. Shape: four hairpins up a slope, a ledge to jump between each two.
+  - joins: down to VIOLIGHT, 3 to 5, offset -10, trodden earth; up to MULBERRY_ROAD, 10 to 14, offset 6, trodden earth
+  - doors: `candle-door` to LANTERN_GRADE_CANDLE_MAKER `mat`
+  - holds: four hairpins, ledges between; lanterns along the way, the candle maker; an item on each of two ledges; wild: grass on the slopes
+
+### F1. CHRYSALIA
+
+- **RanseiChrysalia** (village, 40 x 40, `RanseiChrysalia`, opens after step 5). Remember: nine stone lanterns in raked white gravel. Shape: a path of stepping stones from the S gate to a pond with a red bridge, the keep N on the headland, gravel in the W and lanes in the E.
+  - joins: down to MULBERRY_ROAD, 18 to 20, offset -41, trodden earth; left to CHRYSALIA_RAVINE, 19 to 21, offset 0, trodden earth
+  - doors: `castle-door` to CHRYSALIA_CASTLE_HALL `mat`; `lodge-door` to CHRYSALIA_LODGE `mat`; `shop-door` to CHRYSALIA_SHOP `mat`; `bank-door` to CHRYSALIA_BANK `mat`; `gold-mine-door` to CHRYSALIA_GOLD_MINE `mat`; `alchemist-door` to CHRYSALIA_ALCHEMIST `mat`; `silk-house-door` to CHRYSALIA_SILK_HOUSE `mat`; `tea-house-door` to CHRYSALIA_TEA_HOUSE `mat`; `beanstalk` to CHRYSALIA_SKY_GARDEN `way-out`
+  - holds: the keep on the headland in the N; the pond with the red bridge, the path of stepping stones from the S gate; the gravel garden in the W with nine lanterns and a mulberry tree; lodge, shop, alchemist's tent, gold mine, bank, silk house, tea house in the lanes; the boat stage in the E, the beanstalk behind the keep; hidden HONEY, NUGGET
+  - spots: `choke-chrysalia-stalk`, `choke-illusio-stage`, `fly-landing`, `lodge`
+- **RanseiChrysaliaCastle_Court** (roof, 30 x 24, `RanseiChrysaliaField`, opens after step 5). Remember: white gravel raked in rings round three rocks. Shape: a walk of stepping stones over raked gravel, a pond on one side.
+  - doors: `field-door` to CHRYSALIA_CASTLE_FIELD `way-in`; `hall-door` to CHRYSALIA_CASTLE_HALL `court-door`
+  - holds: raked gravel, rocks, a pond
+- **RanseiChrysaliaCastle_Field** (roof, 26 x 30, `RanseiChrysaliaField`, opens after step 5). Remember: a ball taller than the lord, and a bamboo pipe that tips. Shape: three lanes for balls side by side, a paper screen at the end of each.
+  - doors: `lord-door` to CHRYSALIA_CASTLE_LORD `mat`; `way-in` to CHRYSALIA_CASTLE_COURT `field-door`
+  - holds: three lanes, screens, a pipe
+- **RanseiChrysaliaSkyGarden** (roof, 30 x 30, `RanseiSkyGarden`, opens after step 6). Remember: a LARVESTA asleep in the one patch of sun. Shape: seven blocks of turf set like a honeycomb, flowers on each.
+  - doors: `way-out` to CHRYSALIA `beanstalk`
+  - holds: seven blocks with flowers, the nest in the middle; BRIGHTPOWDER; hidden HONEY x2; wild: turf
+
+### F2. the silk coast
+
+- **RanseiMulberryRoad** (field, 101 x 40, `RanseiMulberryRoad`, opens after step 5). Remember: purple silk on lines, as high as two men, for half a mile. Shape: orchards in rows with the curtains of silk set across the way, a spur N to the castle.
+  - joins: down to LANTERN_GRADE, 4 to 8, offset -6, trodden earth; up to CHRYSALIA, 59 to 61, offset 41, trodden earth; right to THORNWALL_WEST, 17 to 19, offset 10, trodden earth
+  - doors: `dryers-door` to MULBERRY_ROAD_DRYERS_HOUSE `mat`
+  - holds: mulberries in rows, curtains of silk across the way; the spur to the castle, the dryers' long house; the giant ball at the E end; two berries; hidden SILK SCARF; wild: grass between the rows
+  - spots: `choke-chrysalia`
+  - seams: CHRYSALIA_RAVINE: the ridge, trees on top
+- **RanseiThornwallWest** (field, 74 x 30, `RanseiThornwall`, opens after step 6). Remember: a palisade half red and half white, and dice rolling through a hole in it. Shape: a way woven between walls of bramble, two dead ends, an opening S in the mountain wall.
+  - joins: left to MULBERRY_ROAD, 7 to 9, offset -10, trodden earth; down to COCOON_PASS, 50 to 54, offset 38, trodden earth
+  - holds: walls of bramble, two dead ends with items; the opening S to the pass; the palisade at the E end; wild: grass in the bends
+  - spots: `choke-illusio-palisade`
+
+### F3. the ravine of CHRYSALIA
+
+- **RanseiChrysaliaRavine** (field, 40 x 40, `RanseiChrysaliaRavine`, opens after step 5). Remember: cocoons that sway although there is no wind. Shape: a wooded cleft with a stream that bends three times, a fall in the W, a high ledge in the N.
+  - joins: right to CHRYSALIA, 19 to 21, offset 0, trodden earth
+  - doors: `hollow` to CHRYSALIA_RAVINE_HOLLOW `way-out`
+  - holds: the stream with three fords, the fall in the W; webs, hanging cocoons, METAL COAT on the ledge in the N; wild: fern on both banks, water
+  - seams: MULBERRY_ROAD: the ridge, trees on top
+- **RanseiChrysaliaRavine_Hollow** (cave, 20 x 16, `RanseiGlowCave`, opens after step 5). Remember: mushrooms that light the rock green and blue.
+  - doors: `way-out` to CHRYSALIA_RAVINE `hollow`
+  - holds: glowing mushrooms, TINYMUSHROOM x3; hidden BIG MUSHROOM; wild: the floor
+
+### F4. the rooms of CHRYSALIA
+
+- **RanseiChrysaliaCastle_Hall** (hall, 15 x 14, `RanseiInChrysalia`, opens after step 5). Remember: a gate hall with the colours of CHRYSALIA hung from its beams, a statue at either hand.
+  - doors: `court-door` to CHRYSALIA_CASTLE_COURT `hall-door`; `mat` to CHRYSALIA `castle-door`
+  - holds: guards, purple cloth, the door to the court
+- **RanseiChrysaliaCastle_Lord** (hall, 15 x 12, `RanseiInChrysalia`, opens after step 5). Remember: seven fans, and a ball on a cushion of its own.
+  - doors: `mat` to CHRYSALIA_CASTLE_FIELD `lord-door`
+  - holds: the dais, fans, the ball
+  - spots: `lord`
+- **RanseiChrysalia_Lodge** (house, 15 x 10, `RanseiInWest`, opens after step 5). Remember: butterflies cut in the paper of every wall, and some that are not cut.
+  - doors: `mat` to CHRYSALIA `lodge-door`
+  - holds: counter, paper walls, PC
+- **RanseiChrysalia_Alchemist** (house, 11 x 9, `RanseiInWest`, opens after step 5). Remember: two pots that bubble in turn, one red and one blue.
+  - doors: `mat` to CHRYSALIA `alchemist-door`
+  - holds: two pots, shelves
+- **RanseiChrysalia_SilkHouse** (house, 13 x 10, `RanseiInWest`, opens after step 5). Remember: a loom with a SWADLOON asleep on the cloth.
+  - doors: `mat` to CHRYSALIA `silk-house-door`
+  - holds: a loom, baskets
+- **RanseiChrysalia_TeaHouse** (house, 11 x 9, `RanseiInWest`, opens after step 5). Remember: one cup, one flower, and a monk who waits for an answer.
+  - doors: `mat` to CHRYSALIA `tea-house-door`
+  - holds: a kettle, mats
+- **RanseiMulberryRoad_DryersHouse** (house, 15 x 9, `RanseiInWest`, opens after step 5). Remember: women who sing at the vats, each a different line.
+  - doors: `mat` to MULBERRY_ROAD `dryers-door`
+  - holds: vats, silk on lines
+
+### W5. the mile of champions
+
+- **RanseiChampionsMile** (field, 40 x 61, `RanseiReedRoad`, opens after step 6). Remember: twelve stone champions in two rows, each looking at the one across. Shape: a causeway between two lagoons, a hut on each, islands of reed.
+  - joins: down to REED_ROAD_NORTH, 17 to 21, offset 7, worn stone slabs; up to PUGILIS, 11 to 13, offset -17, worn stone slabs
+  - holds: two rows of stone champions; two lagoons with reeds; huts on the water; wild: reeds and grass
+  - seams: ASH_BRIDGE: cliffs, and deep water under the bridge; PUGILIS_FARM: a wood down to the reeds
+
+### F5. the pass
+
+- **RanseiCocoonPass** (field, 37 x 90, `RanseiCocoonPass`, opens after step 6). Remember: a cocoon as big as a man, and a page on guard before it. Shape: a deep green notch with three curtains of web across it, a way round each between the rocks.
+  - joins: up to THORNWALL_WEST, 12 to 16, offset -38, trodden earth; down to WRESTLERS_MEADOW, 12 to 16, offset -25, trodden earth
+  - holds: three curtains of web, a way round each; the great cocoon; SILVERPOWDER; hidden NET BALL x2; wild: fern
+
+### G1. PUGILIS
+
+- **RanseiPugilis** (village, 40 x 40, `RanseiPugilis`, opens after step 6). Remember: a gold and white ring in a pool of blue water, and stands all round it. Shape: an oval of stands in the middle with one street round it, a causeway from the S.
+  - joins: down to CHAMPIONS_MILE, 28 to 30, offset 17, worn stone slabs; left to WRESTLERS_MEADOW, 30 to 32, offset 11, trodden earth; up to PUGILIS_PARK, 7 to 9, offset -23, trodden earth; right to BANNER_ROAD_WEST, 8 to 10, offset -20, trodden earth
+  - doors: `castle-door` to PUGILIS_CASTLE_HALL `mat`; `lodge-door` to PUGILIS_LODGE `mat`; `shop-door` to PUGILIS_SHOP `mat`; `gold-mine-door` to PUGILIS_GOLD_MINE `mat`; `bank-door` to PUGILIS_BANK `mat`; `arena-door` to PUGILIS_ARENA `mat`; `old-mans-house-door` to PUGILIS_OLD_MANS_HOUSE `mat`; `drum-house-door` to PUGILIS_DRUM_HOUSE `mat`; `bath-door` to PUGILIS_BATH `mat`
+  - holds: the stands in an oval round the pool with the ring; the street round it with lodge, shop, arena, gold mine, bank, old man, drum house, bath; the causeway from the S with the stone champions, one plinth empty; BLACK BELT in the stands; hidden PROTEIN
+  - spots: `fly-landing`, `lodge`
+- **RanseiPugilisCastle_Court** (roof, 30 x 24, `RanseiPugilisField`, opens after step 6). Remember: a row of dented bells under the stands. Shape: a yard with eight corners between two banks of seats.
+  - doors: `field-door` to PUGILIS_CASTLE_FIELD `way-in`; `hall-door` to PUGILIS_CASTLE_HALL `court-door`
+  - holds: seats on both sides, bells
+- **RanseiPugilisCastle_Field** (roof, 24 x 24, `RanseiPugilisField`, opens after step 6). Remember: a raised ring in the water with a blue bell at either end. Shape: an eight sided ring in a pool, four banners, a bridge to it from the S.
+  - doors: `lord-door` to PUGILIS_CASTLE_LORD `mat`; `way-in` to PUGILIS_CASTLE_COURT `field-door`
+  - holds: the ring in the pool, two bells, four banners
+
+### G2. the downs
+
+- **RanseiWrestlersMeadow** (field, 90 x 40, `RanseiWrestlersMeadow`, opens after step 6). Remember: seven rings worn in the grass. Shape: green downs with a fork in the middle, a brook, rises to go round.
+  - joins: left to PYLON_GAP, 17 to 21, offset 0, trodden earth; right to PUGILIS, 19 to 21, offset -11, trodden earth; up to COCOON_PASS, 37 to 41, offset 25, trodden earth; down to ASH_BRIDGE, 80 to 84, offset 77, trodden earth
+  - holds: the fork in the middle, ways to all four sides; seven worn rings; the refreshment tent (40-46, 16-20); the brook, low rises; PROTEIN, two berries; hidden BLACK BELT; wild: grass on the downs
+- **RanseiAshBridge** (field, 30 x 90, `RanseiAshBridge`, opens after step 6). Remember: a poet who lives in the middle pier and sells bad verses. Shape: one long bridge of black stone from cliff to cliff, a ledge far under it.
+  - joins: down to IGNIS, 26 to 28, offset -3, trodden earth; up to WRESTLERS_MEADOW, 3 to 7, offset -77, trodden earth
+  - doors: `niche-door` to ASH_BRIDGE_POETS_NICHE `mat`
+  - holds: the bridge of black stone, 30 tiles; the niche in the middle pier; the ledge below with RED SHARD; hidden CHARCOAL; wild: grass on the ledge
+  - seams: CHAMPIONS_MILE: cliffs, and deep water under the bridge
+
+### G3. park, farm and banners
+
+- **RanseiPugilisPark** (field, 40 x 40, `RanseiPugilisPark`, opens after step 6). Remember: a red beam across the whole lawn, and a slide at its end. Shape: a flat lawn cut in two by the beam, logs of three heights to climb it, a sandpit.
+  - joins: down to PUGILIS, 30 to 32, offset 23, trodden earth
+  - holds: the beam with its logs, a sandpit, a slide, balls; SOFT SAND; hidden MACHO BRACE; wild: grass on both sides
+- **RanseiPugilisFarm** (field, 40 x 40, `RanseiPugilisFarm`, opens after step 6). Remember: haystacks with the print of a fist in each. Shape: a field ploughed in rings, a barn beside it, haystacks round both.
+  - joins: up to BANNER_ROAD_WEST, 7 to 11, offset -17, trodden earth
+  - doors: `barn-door` to PUGILIS_FARM_SLEEPING_HALL `mat`
+  - holds: haystacks, log piles, the field in rings, the barn; LEPPA trees x2, CARBOS; hidden POWER WRISTBAND; wild: grass round the field
+  - seams: CHAMPIONS_MILE: a wood down to the reeds
+- **RanseiBannerRoadWest** (field, 57 x 40, `RanseiBannerRoad`, opens after step 6). Remember: twenty banners in rows, every one of them SHINGEN's. Shape: a slalom between rows of banners to a red gate.
+  - joins: left to PUGILIS, 28 to 30, offset 20, trodden earth; down to PUGILIS_FARM, 24 to 28, offset 17, trodden earth
+  - holds: rows of banners, low red cliffs; SHINGEN's gate; the gate of the farm in the S; wild: grass between the rows
+  - spots: `choke-pugilis-gate`
+
+### G4. the rooms of PUGILIS
+
+- **RanseiPugilisCastle_Hall** (hall, 15 x 14, `RanseiInPugilis`, opens after step 6). Remember: a gate hall with the colours of PUGILIS hung from its beams, a statue at either hand.
+  - doors: `court-door` to PUGILIS_CASTLE_COURT `hall-door`; `mat` to PUGILIS `castle-door`
+  - holds: guards, bells, the door to the court
+- **RanseiPugilisCastle_Lord** (hall, 15 x 12, `RanseiInPugilis`, opens after step 6). Remember: a dent in the floor where the lord sits down.
+  - doors: `mat` to PUGILIS_CASTLE_FIELD `lord-door`
+  - holds: the dais, the dent
+  - spots: `lord`
+- **RanseiPugilis_Lodge** (house, 15 x 10, `RanseiInWest`, opens after step 6). Remember: the smell of liniment, and eight sleepers who all snore in time.
+  - doors: `mat` to PUGILIS `lodge-door`
+  - holds: counter, beds, PC
+- **RanseiPugilis_Arena** (hall, 17 x 14, `RanseiInWest`, opens after step 6). Remember: a rope round a square of sand, and sixty hooks for sixty belts.
+  - doors: `mat` to PUGILIS `arena-door`
+  - holds: the roped square, belts on hooks
+- **RanseiPugilis_OldMansHouse** (house, 11 x 9, `RanseiInWest`, opens after step 6). Remember: a hundred paper slips, each with one move on it.
+  - doors: `mat` to PUGILIS `old-mans-house-door`
+  - holds: slips of paper, a low table
+- **RanseiPugilis_DrumHouse** (house, 9 x 9, `RanseiInWest`, opens after step 6). Remember: a drum one could sleep in.
+  - doors: `mat` to PUGILIS `drum-house-door`
+  - holds: the great drum
+- **RanseiPugilis_Bath** (house, 11 x 9, `RanseiInWest`, opens after step 6). Remember: a tub for twelve wrestlers, and a list of who has to scrub it.
+  - doors: `mat` to PUGILIS `bath-door`
+  - holds: the tub, a stove
+
+### G5. two small rooms
+
+- **RanseiPugilisFarm_SleepingHall** (house, 13 x 9, `RanseiInWest`, opens after step 6). Remember: four cots, and a TIMBURR who uses its log for a pillow.
+  - doors: `mat` to PUGILIS_FARM `barn-door`
+  - holds: four cots
+- **RanseiAshBridge_PoetsNiche** (house, 8 x 8, `RanseiInWest`, opens after step 6). Remember: verses from the floor to the ceiling, all about ash.
+  - doors: `mat` to ASH_BRIDGE `niche-door`
+  - holds: verses, a desk
+
+### G7. the shops of PUGILIS
+
+- **RanseiPugilis_Shop** (house, 11 x 9, `RanseiInShops`, opens after step 6). Remember: a clerk, and a sack beside him bigger than he is.
+  - doors: `mat` to PUGILIS `shop-door`
+  - holds: counter
+- **RanseiPugilis_GoldMine** (cave, 20 x 15, `RanseiMine`, opens after step 6). Remember: rails that end before three cracked walls.
+  - doors: `mat` to PUGILIS `gold-mine-door`
+  - holds: rails, three walls
+- **RanseiPugilis_Bank** (house, 11 x 9, `RanseiInShops`, opens after step 6). Remember: a strongbox behind bars, and two scales that never quite agree.
+  - doors: `mat` to PUGILIS `bank-door`
+  - holds: counter

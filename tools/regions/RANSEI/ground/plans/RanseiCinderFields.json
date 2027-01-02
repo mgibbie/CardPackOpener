@@ -1,0 +1,65 @@
+{
+ "name": "RanseiCinderFields",
+ "about": "CINDER CAUSEWAY, the E stretch: three pools of fire with a way round each, chimneys of lava",
+ "kind": "route",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiCinderCauseway"],
+ "stamps": [
+  {"what": "low standing stone", "x": 24, "y": 11},
+  {"what": "low standing stone", "x": 26, "y": 12},
+  {"what": "low standing stone", "x": 28, "y": 11},
+  {"what": "low standing stone", "x": 30, "y": 10},
+  {"what": "low standing stone", "x": 41, "y": 6},
+  {"what": "low standing stone", "x": 43, "y": 7},
+  {"what": "glowing cracks (~)", "x": 6, "y": 12},
+  {"what": "short glowing crack (~)", "x": 34, "y": 10},
+  {"what": "cooled lava", "x": 44, "y": 11},
+  {"what": "small cooled lava", "x": 15, "y": 5},
+  {"what": "small cooled lava", "x": 36, "y": 6},
+  {"what": "pebbles", "x": 20, "y": 9},
+  {"what": "sign", "x": 48, "y": 8},
+  {"what": "boulder", "x": 8, "y": 5},
+  {"what": "small boulder", "x": 25, "y": 15},
+  {"what": "small boulder", "x": 3, "y": 13},
+  {"what": "pebbles", "x": 31, "y": 15},
+  {"what": "bush", "x": 46, "y": 5},
+  {"what": "bush", "x": 52, "y": 8},
+  {"what": "bush", "x": 52, "y": 12},
+  {"what": "bush", "x": 49, "y": 0},
+  {"what": "bush", "x": 49, "y": 19},
+  {"what": "bush", "x": 50, "y": 19}
+ ],
+ "exits": [
+  {"side": "right", "from": 9, "to": 11},
+  {"side": "left", "from": 8, "to": 12}
+ ],
+ "items": [
+  {"x": 10, "y": 6, "item": "BURN HEAL"},
+  {"x": 29, "y": 15, "item": "HARD STONE"}
+ ],
+ "hidden": [
+  {"x": 42, "y": 14, "item": "STARDUST"}
+ ],
+ "plan": [
+  "pppppppppppppp.......pppppppppppppppppppppppppppp.TTT",
+  "pppppppppppppp.mmmmm.pppppppppppppppppppppppppppp.TTT",
+  "......pppppppp.mmmmm.pppppppp........pppppppp......TT",
+  "mmmmm..........mmmmm..........mmmmmm.pppppppp...m..TT",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm..............TTT",
+  "mmmmmmmmmmmmmmmmmmmmmmddddddddddddmmmmmmmmmm......TTT",
+  "mmmmmuummmmmmmuummmmddddddddddddddmmmmmmmmmm.......TT",
+  "mmmmmuummmmmmmuummmmddddddmmmmmmdddmmmmmmm.........TT",
+  "dddmmmmmllllllmmmmmmdmmmmmmllllmdddmmmmmmmmmmmmmm....",
+  "dddddmmlllllllllmmmddmmmlllllllmmddmmmlllmmmmmmdddddd",
+  "ddddddmmllllllllmmmddmmmllllllllmddmllllllmmmmddddddd",
+  "dddddddmmmlllllllmmddmmmmmmmmmmmmddmmlllllmmmmddddddd",
+  "ddmmmddddmmmmmmmmmddmmmmmmmmmmmmmdddmlllllmmmdmmm....",
+  "mmmmmmddddmmmmmmmmddmmmmmmmmmmuummddmmmmmmmmdmmmm.TTT",
+  "mmmmmmmdddddddddddddmmmmmmmmmmuummdddddddddddm....TTT",
+  "mmmmmmmmmdddddddddddmmmmmmmmmmmmmmddddddddddm......TT",
+  "mmmmmmm......mmmmmmmmmm......mmmmmmm....pp.........TT",
+  "........pppp...mmmmm....pppp..m......pppppp.......TTT",
+  "pppp..pppppppp.mmmmm.pppppppp.m.pppp.pppppppp.....TTT",
+  "pppp..pppppppp.m.....pppppppp...pppp.pppppppp......TT"
+ ]
+}

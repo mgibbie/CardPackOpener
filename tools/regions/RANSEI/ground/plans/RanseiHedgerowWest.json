@@ -1,0 +1,59 @@
+{
+ "name": "RanseiHedgerowWest",
+ "about": "HEDGEROW ROAD, the W stretch: two ways round a garden of clipped hedges, a bench at its window",
+ "kind": "route",
+ "sheet": ["hoenn", "RanseiHedgerowRoad"],
+ "stamps": [
+  {"what": "bench", "x": 30, "y": 7},
+  {"what": "hedge cut like a round beast", "x": 30, "y": 9},
+  {"what": "hedge cut like a beast", "x": 10, "y": 14},
+  {"what": "hedge cut like a round beast", "x": 50, "y": 13},
+  {"what": "hedge cut like a beast", "x": 42, "y": 1},
+  {"what": "cherry tree", "x": 56, "y": 4},
+  {"what": "cherry tree", "x": 5, "y": 14},
+  {"what": "bush", "x": 23, "y": 7},
+  {"what": "sign", "x": 4, "y": 8},
+  {"what": "sign", "x": 55, "y": 7},
+  {"what": "bush", "x": 41, "y": 7},
+  {"what": "small boulder", "x": 12, "y": 8},
+  {"what": "pebbles", "x": 49, "y": 7},
+  {"what": "crate", "x": 44, "y": 13},
+  {"what": "bush", "x": 0, "y": 8},
+  {"what": "bush", "x": 59, "y": 17},
+  {"what": "bush", "x": 42, "y": 0},
+  {"what": "bush", "x": 43, "y": 0}
+ ],
+ "exits": [
+  {"side": "right", "from": 8, "to": 12},
+  {"side": "left", "from": 9, "to": 11}
+ ],
+ "items": [
+  {"x": 16, "y": 10, "item": "MIRACLE SEED"},
+  {"x": 41, "y": 10, "item": "PECHA BERRY"}
+ ],
+ "hidden": [
+  {"x": 30, "y": 12, "item": "TINYMUSHROOM"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "TTTT....TT..TT..........TT............TT......TTTT....TTTTTT",
+  "TTTT....TT..TT..........TT............TT......TTTT.,,,TTTTTT",
+  "TT...fff.....dddddddddddddddddddddddddddddddddddd,,,,,,,..TT",
+  "TT...fff....ddddddddddddddddddddddddddddddddddddd,,,,,....TT",
+  "TT..ffff...ddddddddd.................dddddddddddd,,,,,....TT",
+  "TT........dd..................................ddd.........TT",
+  ".........dd...######.########....#####.#####..ddd........ddd",
+  "dddddddddd....#..fffff,,,,.........,fffff..#.ddddddddddddddd",
+  "dddddddddd....#..fffff,,,,.........ffffff..#.ddddddddddddddd",
+  "ddddddddddd...#...ffff.,,,.......,,,,ffff..#.ddddddddddddddd",
+  "TT.......ddd..#####.####...######.#####.####..dd........dddd",
+  "TT........dddd................................dd....,,,...TT",
+  "TTTT.......dddddddddddd...............dddddddddd.,..,,,,,.TT",
+  "TTTT.........ddddddddddddddddddddddddddddddddddd.,..,,,,,,TT",
+  "TTTT............TT.,,dddddddddddddddd.fff.........TT,,,,,.TT",
+  "TTTT............TT,,,,,,.............fffff........TT........",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

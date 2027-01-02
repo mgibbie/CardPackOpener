@@ -77,6 +77,19 @@ def grid(a, side, b, lo, width, road=GRASS):
     JOINS.append((a, side, b, lo - x[k], lo - y[k], width, road))
 
 
+SPREAD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'spread.json'), encoding='utf8'))
+
+
+def sp(place, dx=0, dy=0):
+    """where a place lies, from spread.py (roads twice as long as elsewhere); dx, dy: a later map of the same road"""
+    return SPREAD[place][0] + dx, SPREAD[place][1] + dy
+
+
+def meet(a, side, b, lo, width, road=GRASS):
+    """grid() with the opening counted from a's own corner"""
+    grid(a, side, b, AT[full(a)][0 if side in ('up', 'down') else 1] + lo, width, road)
+
+
 def door(a, da, b, db='mat'):
     DOORS.append((full(a), da, full(b), db))
 

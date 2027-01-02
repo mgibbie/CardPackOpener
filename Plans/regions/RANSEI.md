@@ -80,22 +80,23 @@ the strongest or 1 or 2 above it, and that the full story is told. Proposal, use
 <!-- 1c: written by tools/regions/RANSEI/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-81 maps, 32 under the sky and 49 inside, on 73 plans; 14 necks for 6 chokes. Sizes in tiles, a screen is 15 x 10.
+151 maps, 65 under the sky and 86 inside, on 134 plans; 22 necks for 9 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/ATLAS.md`.
 
 ### AURORA
 
-20 maps, 8 under the sky.
+21 maps, 9 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Aurora | 40 x 40 | a white castle under blue-black roofs, and rice up to its walls; a yard with a well below the castle, four lanes from it over the dykes; a round green hill in the NW, shingle in the SW | N AuroraFarm, N PaddyRoad, E AuroraRavine, W HedgerowRoad, S WeirRoad, door AuroraCastle_Hall, door Aurora_Lodge, door Aurora_Shop, door Aurora_Ponigiri, door Aurora_Smith, door Aurora_Bank, door Aurora_Mill, door Aurora_Farmhouse, door Aurora_SoldiersHouse, ship to KANTO | start | 1 `raid` to PaddyRoad; 1 `raid` to AuroraFarm; 2 `ignis` to HedgerowRoad; 2 `ignis` to AuroraRavine; 3 `greenleaf` to WeirRoad |
+| Aurora | 40 x 40 | a white castle under blue-black roofs, and rice up to its walls; a yard with a well below the castle, four lanes from it over the dykes; a round green hill in the NW, shingle in the SW | N AuroraFarm, N PaddyRoad, E AuroraRavine, W HedgerowRoad, S WeirMeadow, door AuroraCastle_Hall, door Aurora_Lodge, door Aurora_Shop, door Aurora_Ponigiri, door Aurora_Smith, door Aurora_Bank, door Aurora_Mill, door Aurora_Farmhouse, door Aurora_SoldiersHouse, ship to KANTO | start | 1 `raid` to PaddyRoad; 1 `raid` to AuroraFarm; 2 `ignis` to HedgerowRoad; 2 `ignis` to AuroraRavine; 3 `greenleaf` to WeirMeadow |
 | AuroraFarm | 40 x 40 | a scarecrow in a lord's armour; a loop round a barn, four plots in its corners, a pond in the NE | S Aurora, door AuroraFarm_Hayloft | 1 | - |
 | AuroraRavine | 20 x 60 | two falls into one green pool between steps of rock; a crack in the hills that climbs N on three ledges, a stream down its middle, a pool at the head | W Aurora, door AuroraRavine_FallCave | 2 | - |
-| PaddyRoad | 20 x 60 | a bridge of red posts, one end of it burnt black; dykes between rice in the S, a strait with a bridge, ash and warm rock in the N | S Aurora, N Ignis | 1 | - |
-| HedgerowRoad | 60 x 20 | a hedge cut like a SNIVY; an S round two square hedges, a brook with a bridge between them | E Aurora, W Greenleaf | 2 | - |
-| WeirRoad | 20 x 40 | seven stone OSHAWOTT in a row, the water pouring over their feet; a stone weir one walks along, a gravel bank half way | N Aurora, S Fontaine | 3 | - |
+| PaddyRoad | 20 x 60 | a bridge of red posts, one end of it burnt black; dykes between rice in the S, a strait with a bridge, ash and warm rock in the N | S Aurora, N AshenPaddies | 1 | - |
+| HedgerowRoad | 60 x 20 | a hedge cut like a SNIVY; an S round two square hedges, a brook with a bridge between them | E Aurora, W HedgerowWest | 2 | - |
+| WeirRoad | 20 x 40 | seven stone OSHAWOTT in a row, the water pouring over their feet; a stone weir one walks along, a gravel bank half way | N WeirMeadow, S Fontaine | 3 | - |
+| WeirMeadow | 20 x 60 | a stream that crosses the road four times, as if it liked it; a straight road and a winding stream, four crossings, a pool with an island | N Aurora, S WeirRoad | 3 | - |
 | AuroraCastle_Hall | 15 x 14 | a gate hall with the colours of AURORA hung from its beams, a statue at either hand | door AuroraCastle_Court, door Aurora | start | - |
 | AuroraCastle_Court | 30 x 24 | a zigzag of white wall round a yard of raked sand; a yard the wall folds round three times, the keep's foot along its N side | door AuroraCastle_Field, door AuroraCastle_Hall | start | - |
 | AuroraCastle_Field | 24 x 20 | hay stacked as high as a house, and nobody's side yet; a mown field between log fences, hay in heaps | door AuroraCastle_Lord, door AuroraCastle_Court | start | - |
@@ -113,12 +114,14 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 ### IGNIS
 
-16 maps, 5 under the sky.
+18 maps, 7 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Ignis | 40 x 40 | a red carpet up twelve broad steps to a keep of black wood and gold; a terrace with torches half way up, the keep over it in the NW, a river of lava from the cone in the NE | S PaddyRoad, W CinderCauseway, E ReedRoadSouth, door IgnisCastle_Hall, door Ignis_Lodge, door Ignis_Shop, door Ignis_Ponigiri, door Ignis_Bank, door Ignis_MysterySprings, door Ignis_PagesHouse, door Ignis_Glassblower, door IgnisCave_1F, door IgnisFloatingRock | 1 | 2 `ignis` to CinderCauseway; 2 `ignis` to chain-lift; 7 `pugilis` to ash-bridge; 4 `fontaine` to ReedRoadSouth |
-| CinderCauseway | 100 x 20 | the Half Tree, green on one side and burnt on the other; three wide bends of cooled black lava across the sea | E Ignis, W OrchardRoad | 2 | - |
+| AshenPaddies | 20 x 60 | a field where rice stands on the left and ash lies on the right; a way that swings from side to side round burnt fields, a pond in the middle | N Ignis, S PaddyRoad | 1 | - |
+| CinderFields | 53 x 20 | a row of black chimneys of lava with nothing under them; a path round three pools of cooled lava, steam between them | E Ignis, W CinderCauseway | 2 | - |
+| Ignis | 40 x 40 | a red carpet up twelve broad steps to a keep of black wood and gold; a terrace with torches half way up, the keep over it in the NW, a river of lava from the cone in the NE | S AshenPaddies, W CinderFields, E ReedRoadSouth, N AshBridge, door IgnisCastle_Hall, door Ignis_Lodge, door Ignis_Shop, door Ignis_Ponigiri, door Ignis_Bank, door Ignis_MysterySprings, door Ignis_PagesHouse, door Ignis_Glassblower, door IgnisCave_1F, door IgnisFloatingRock | 1 | 2 `ignis` to CinderFields; 2 `ignis` to chain-lift; 7 `pugilis` to AshBridge; 4 `fontaine` to ReedRoadSouth |
+| CinderCauseway | 100 x 20 | the Half Tree, green on one side and burnt on the other; three wide bends of cooled black lava across the sea | E CinderFields, W OrchardRoad | 2 | - |
 | IgnisCastle_Hall | 15 x 14 | a gate hall with the colours of IGNIS hung from its beams, a statue at either hand | door IgnisCastle_Court, door Ignis | 1 | - |
 | IgnisCastle_Court | 30 x 24 | flame in iron bowls along a red bridge; a bridge over a moat of lava between two terraces | door IgnisCastle_Field, door IgnisCastle_Hall | 1 | - |
 | IgnisCastle_Field | 30 x 24 | pillars of lava that rise and sink on a cross of rock; a cross of black rock in a lake of lava, a terrace at its far end | door IgnisCastle_Lord, door IgnisCastle_Court | 1 | - |
@@ -136,14 +139,18 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 ### GREENLEAF
 
-21 maps, 9 under the sky.
+25 maps, 13 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Greenleaf | 40 x 40 | a castle inside a dome of glass, and a maze of hedges round it; a square maze in the middle, a ring path with the houses outside it, a hollow stump in the SW | N OrchardRoad, E HedgerowRoad, S OldCoastWest, S GreenleafRavine, W GreenleafFarm, door GreenleafCastle_Hall, door Greenleaf_Lodge, door Greenleaf_Ponigiri, door Greenleaf_Bank, door Greenleaf_GoldMine, door Greenleaf_GardenersHouse, door Greenleaf_Bookbinder, door Greenleaf_Stump, door Greenleaf_Woodlands | 2 | 3 `greenleaf` to OldCoastWest |
-| OrchardRoad | 20 x 80 | pears in rows, and a ladder in every third tree; a path between orchard rows, then under trees that stand closer with every step N | E CinderCauseway, N OrchardBridge, S Greenleaf, door OrchardRoad_KeepersHouse, door OrchardRoad_TollHouse | 2 | 4 `fontaine` to OrchardBridge |
-| OrchardBridge | 20 x 40 | a long bridge that one enters by day and leaves in the evening; a wood, a bridge of forty lamps, asphalt with yellow studs | S OrchardRoad | 4 | - |
-| OldCoastWest | 50 x 60 | a square rock with a hole, and the sun in it; two ways one over the other, a cliff with bent pines and the beach under it | N Greenleaf, E OldCoastEast | 3 | - |
+| HedgerowWest | 60 x 20 | a hedge with a window cut in it, and a bench before the window; three lanes side by side between hedges, a gap from each to the next at opposite ends | E HedgerowRoad, W Greenleaf | 2 | - |
+| PearOrchard | 20 x 60 | one pear tree with a rope round it that nobody will explain; an orchard in rows cut by a road that bends twice, a well in a clearing | N OrchardRoad, S Greenleaf | 2 | - |
+| EveningOrchard | 20 x 64 | the first lamp of VIOLIGHT, standing alone among pear trees; a long S between old trees, the fruit growing fewer to the N | S OrchardBridge, N Violight | 4 | - |
+| CoastWood | 40 x 52 | a wood that ends in the middle of a beach; a path down through trees in two loops, the first sand at its foot | N Greenleaf, S OldCoastWest | 3 | - |
+| Greenleaf | 40 x 40 | a castle inside a dome of glass, and a maze of hedges round it; a square maze in the middle, a ring path with the houses outside it, a hollow stump in the SW | N PearOrchard, E HedgerowWest, S CoastWood, S GreenleafRavine, W GreenleafFarm, door GreenleafCastle_Hall, door Greenleaf_Lodge, door Greenleaf_Ponigiri, door Greenleaf_Bank, door Greenleaf_GoldMine, door Greenleaf_GardenersHouse, door Greenleaf_Bookbinder, door Greenleaf_Stump, door Greenleaf_Woodlands | 2 | 3 `greenleaf` to CoastWood |
+| OrchardRoad | 20 x 80 | pears in rows, and a ladder in every third tree; a path between orchard rows, then under trees that stand closer with every step N | E CinderCauseway, N OrchardBridge, S PearOrchard, door OrchardRoad_KeepersHouse, door OrchardRoad_TollHouse | 2 | 4 `fontaine` to OrchardBridge |
+| OrchardBridge | 20 x 40 | a long bridge that one enters by day and leaves in the evening; a wood, a bridge of forty lamps, asphalt with yellow studs | S OrchardRoad, N EveningOrchard | 4 | - |
+| OldCoastWest | 50 x 60 | a square rock with a hole, and the sun in it; two ways one over the other, a cliff with bent pines and the beach under it | N CoastWood, E OldCoastEast | 3 | - |
 | GreenleafFarm | 40 x 40 | three curved steps of tea down to white sand; three curved terraces that fall W to a beach, a glass house on the middle one | E Greenleaf, door GreenleafFarm_SeedHouse | 2 | - |
 | GreenleafRavine | 40 x 40 | a rope bridge over a gorge full of fern; two rims and a bottom, a stream from the fall in the S between them | N Greenleaf | 2 | - |
 | GreenleafCastle_Hall | 15 x 14 | a gate hall with the colours of GREENLEAF hung from its beams, a statue at either hand | door GreenleafCastle_Court, door Greenleaf | 2 | - |
@@ -164,20 +171,23 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 
 ### FONTAINE
 
-24 maps, 10 under the sky.
+27 maps, 13 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| OldCoastEast | 50 x 60 | the ribs of a ship in the sand; three huts in the middle where cliff and beach meet, a bay, boulders with runnels in the E | W OldCoastWest, E Fontaine, door OldCoast_WreckHold, door OldCoastEast_NetLoft, door OldCoastEast_CooksHut, door OldCoastEast_OldLadysHut | 3 | - |
+| OldCoastPoint | 45 x 60 | a point of white sand where three currents meet; a spit that bends out into the sea and comes back, a green hill behind | E Fontaine, W OldCoastEast | 3 | - |
+| SeaMeadows | 36 x 120 | a meadow as wide as the wind, and the sea along one side of it; a long green shelf over the sea, two low falls, three headlands | S FallsRoadNorth, N ReedRoadSouth | 4 | - |
+| ChampionsMile | 40 x 61 | twelve stone champions in two rows, each looking at the one across; a causeway between two lagoons, a hut on each, islands of reed | S ReedRoadNorth, N Pugilis | 6 | - |
+| OldCoastEast | 50 x 60 | the ribs of a ship in the sand; three huts in the middle where cliff and beach meet, a bay, boulders with runnels in the E | W OldCoastWest, E OldCoastPoint, door OldCoast_WreckHold, door OldCoastEast_NetLoft, door OldCoastEast_CooksHut, door OldCoastEast_OldLadysHut | 3 | - |
 | OldCoast_WreckHold | 12 x 10 | a ship's lantern still lit, and a MEOWTH that sees to it | door OldCoastEast | 3 | - |
 | OldCoastEast_NetLoft | 9 x 8 | a net so long that it goes three times round the room | door OldCoastEast | 3 | - |
 | OldCoastEast_CooksHut | 9 x 8 | a pan wide enough for a MAGIKARP | door OldCoastEast | 3 | - |
 | OldCoastEast_OldLadysHut | 9 x 8 | cotton in every corner, and two eyes in one heap of it | door OldCoastEast | 3 | - |
-| Fontaine | 40 x 40 | stone figures that pour the river over a white castle; a round place with eight jets in the middle, causeways from it over shallow water, the keep in the SE | N WeirRoad, W OldCoastEast, E FallsRoadSouth, W FontaineFarm, S FontaineRavine, door FontaineCastle_Hall, door Fontaine_Lodge, door Fontaine_Shop, door Fontaine_Ponigiri, door Fontaine_Bank, door Fontaine_Boatbuilder, door Fontaine_InstrumentMaker | 3 | 4 `fontaine` to FallsRoadSouth |
-| FallsRoadNorth | 40 x 60 | a bench behind the widest fall; a high ledge road over the sea, five falls that cross it as fords | S FallsRoadSouth, N ReedRoadSouth | 4 | - |
+| Fontaine | 40 x 40 | stone figures that pour the river over a white castle; a round place with eight jets in the middle, causeways from it over shallow water, the keep in the SE | N WeirRoad, W OldCoastPoint, E FallsRoadSouth, W FontaineFarm, S FontaineRavine, door FontaineCastle_Hall, door Fontaine_Lodge, door Fontaine_Shop, door Fontaine_Ponigiri, door Fontaine_Bank, door Fontaine_Boatbuilder, door Fontaine_InstrumentMaker | 3 | 4 `fontaine` to FallsRoadSouth |
+| FallsRoadNorth | 40 x 60 | a bench behind the widest fall; a high ledge road over the sea, five falls that cross it as fords | S FallsRoadSouth, N SeaMeadows | 4 | - |
 | FallsRoadSouth | 40 x 60 | a red shrine on a rock out at sea; three ramps up from an arch of water, ledges back down | W Fontaine, N FallsRoadNorth | 4 | - |
-| ReedRoadNorth | 40 x 40 | stone champions along a causeway, one plinth empty; a straight causeway over water, reeds to its W | S ReedRoadSouth | 7 | - |
-| ReedRoadSouth | 40 x 80 | a hut on stilts where somebody counts STARLY; boardwalks in zigzag through reeds, a reef along the E | S FallsRoadNorth, N ReedRoadNorth, W Ignis | 4 | 7 `pugilis` to ReedRoadNorth; 10 `cragspur` to shoals |
+| ReedRoadNorth | 40 x 40 | stone champions along a causeway, one plinth empty; a straight causeway over water, reeds to its W | N ChampionsMile, S ReedRoadSouth | 6 | - |
+| ReedRoadSouth | 40 x 80 | a hut on stilts where somebody counts STARLY; boardwalks in zigzag through reeds, a reef along the E | S SeaMeadows, N ReedRoadNorth, W Ignis | 4 | 7 `pugilis` to ReedRoadNorth; 10 `cragspur` to shoals |
 | FontaineFarm | 40 x 40 | a chequer of water with one dry tile in its heart; dykes one tile wide in squares, a sluice house in the NE | E Fontaine, door FontaineFarm_SluiceHouse | 3 | - |
 | FontaineRavine | 40 x 40 | five pools, each spilling into the next; a stair of five pools down to the sea, the path over every lip | N Fontaine, door FontaineRavine_SeaCave | 3 | - |
 | FontaineCastle_Hall | 15 x 14 | a gate hall with the colours of FONTAINE hung from its beams, a statue at either hand | door FontaineCastle_Court, door Fontaine | 3 | - |
@@ -192,6 +202,87 @@ What each map holds, its marks, doors and borders: `tools/regions/RANSEI/ground/
 | Fontaine_InstrumentMaker | 11 x 9 | a WOOPER that holds one note | door Fontaine | 3 | - |
 | FontaineFarm_SluiceHouse | 9 x 8 | one great wheel, and a chart of every dyke | door FontaineFarm | 3 | - |
 | FontaineRavine_SeaCave | 20 x 15 | a door with a tide mark higher than your head | door FontaineRavine | 3 | - |
+
+### VIOLIGHT
+
+21 maps, 7 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Violight | 40 x 40 | globes as big as houses that dim and flare over a street that never sees the sun; a main street from S to N with a crossing in its middle, the keep in the SW, a glowing shore along the whole W side | S EveningOrchard, N LanternGrade, E PylonGap, door ViolightCastle_Hall, door Violight_Lodge, door Violight_Shop, door Violight_Ponigiri, door Violight_Bank, door Violight_PowerPlant, door Violight_Arcade, door Violight_LampKeepersFlat, door Violight_NightSchool, door ViolightSkyGarden, door Violight_CableHouse, door ViolightFloatingRock | 4 | 5 `violight` to LanternGrade; 7 `pugilis` to PylonGap; 5 `violight` to cable-car |
+| PylonGap | 90 x 40 | three iron pylons, and an EMOLGA's nest in the middle one; a cut in brown rock that winds round the feet of three pylons, night at its W end and dawn at its E | W Violight, E WrestlersMeadow | 6 | - |
+| LanternGrade | 20 x 96 | a hundred lanterns, and a girl who counts them; four hairpins up a slope, a ledge to jump between each two | S Violight, N MulberryRoad, door LanternGrade_CandleMaker | 5 | - |
+| ViolightCastle_Hall | 15 x 14 | a gate hall with the colours of VIOLIGHT hung from its beams, a statue at either hand | door ViolightCastle_Court, door Violight | 4 | - |
+| ViolightCastle_Court | 30 x 24 | two rows of lamps that light up one after the other as one walks; a yard of dark flags, a long way between lamps to a keep of brass | door ViolightCastle_Field, door ViolightCastle_Hall | 4 | - |
+| ViolightCastle_Field | 30 x 30 | a great pillar that throws lightning where it likes; four quarters of coloured floor round one pillar, a button at each corner of the middle | door ViolightCastle_Lord, door ViolightCastle_Court | 4 | - |
+| ViolightCastle_Lord | 15 x 12 | a sword over the seat, and sparks that walk along its edge | door ViolightCastle_Field | 4 | - |
+| Violight_Lodge | 15 x 10 | a sign of blue light in the window that says GOOD MORNING at every hour | door Violight | 4 | - |
+| Violight_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Violight | 4 | - |
+| Violight_Ponigiri | 11 x 9 | a rice ball as big as a child under a glass bell | door Violight | 4 | - |
+| Violight_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Violight | 4 | - |
+| Violight_PowerPlant | 20 x 14 | three coils twice as high as a man that turn and hum | door Violight_CoilHall, door Violight | 4 | - |
+| Violight_Arcade | 13 x 10 | a PIKACHU that will not give up its machine | door Violight | 4 | - |
+| Violight_LampKeepersFlat | 9 x 9 | seven switches on one board, each rubbed bright by one thumb | door Violight | 4 | - |
+| Violight_NightSchool | 11 x 9 | a painted sun on the wall, for those who have never seen it | door Violight | 4 | - |
+| Violight_CoilHall | 20 x 16 | a floor of grating with lightning under it | door Violight_BreakerRoom, door Violight_PowerPlant | 4 | - |
+| Violight_BreakerRoom | 12 x 10 | one lever as tall as a child, and a red lamp | door Violight_CoilHall | 4 | - |
+| ViolightSkyGarden | 30 x 30 | lamps that light the turf from below; blocks of turf in a chequer, way of light from one to the next, falls off two edges | door Violight | 4 | - |
+| Violight_CableHouse | 9 x 8 | a wheel in the ceiling that is wider than the room | door Violight | 4 | - |
+| ViolightFloatingRock | 30 x 30 | a crystal that flashes, and all ways change; six slabs in a ring round a seventh with the crystal | door Violight | 5 | - |
+| LanternGrade_CandleMaker | 9 x 8 | candles in every colour hung up by their wicks | door LanternGrade | 5 | - |
+
+### CHRYSALIA
+
+19 maps, 8 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Chrysalia | 40 x 40 | nine stone lanterns in raked white gravel; a path of stepping stones from the S gate to a pond with a red bridge, the keep N on the headland, gravel in the W and lanes in the E | S MulberryRoad, W ChrysaliaRavine, door ChrysaliaCastle_Hall, door Chrysalia_Lodge, door Chrysalia_Shop, door Chrysalia_Bank, door Chrysalia_GoldMine, door Chrysalia_Alchemist, door Chrysalia_SilkHouse, door Chrysalia_TeaHouse, door ChrysaliaSkyGarden | 5 | 9 `illusio` to chrysalia-stage; 6 `chrysalia` to beanstalk |
+| MulberryRoad | 101 x 40 | purple silk on lines, as high as two men, for half a mile; orchards in rows with the curtains of silk set across the way, a spur N to the castle | S LanternGrade, N Chrysalia, E ThornwallWest, door MulberryRoad_DryersHouse | 5 | 6 `chrysalia` to ThornwallWest |
+| ThornwallWest | 74 x 30 | a palisade half red and half white, and dice rolling through a hole in it; a way woven between walls of bramble, two dead ends, an opening S in the mountain wall | W MulberryRoad, S CocoonPass | 6 | 9 `illusio` to palisade |
+| CocoonPass | 37 x 90 | a cocoon as big as a man, and a page on guard before it; a deep green notch with three curtains of web across it, a way round each between the rocks | N ThornwallWest, S WrestlersMeadow | 6 | - |
+| ChrysaliaRavine | 40 x 40 | cocoons that sway although there is no wind; a wooded cleft with a stream that bends three times, a fall in the W, a high ledge in the N | E Chrysalia, door ChrysaliaRavine_Hollow | 5 | - |
+| ChrysaliaCastle_Hall | 15 x 14 | a gate hall with the colours of CHRYSALIA hung from its beams, a statue at either hand | door ChrysaliaCastle_Court, door Chrysalia | 5 | - |
+| ChrysaliaCastle_Court | 30 x 24 | white gravel raked in rings round three rocks; a walk of stepping stones over raked gravel, a pond on one side | door ChrysaliaCastle_Field, door ChrysaliaCastle_Hall | 5 | - |
+| ChrysaliaCastle_Field | 26 x 30 | a ball taller than the lord, and a bamboo pipe that tips; three lanes for balls side by side, a paper screen at the end of each | door ChrysaliaCastle_Lord, door ChrysaliaCastle_Court | 5 | - |
+| ChrysaliaCastle_Lord | 15 x 12 | seven fans, and a ball on a cushion of its own | door ChrysaliaCastle_Field | 5 | - |
+| Chrysalia_Lodge | 15 x 10 | butterflies cut in the paper of every wall, and some that are not cut | door Chrysalia | 5 | - |
+| Chrysalia_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Chrysalia | 5 | - |
+| Chrysalia_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Chrysalia | 5 | - |
+| Chrysalia_GoldMine | 20 x 15 | rails that end before three cracked walls | door Chrysalia | 5 | - |
+| Chrysalia_Alchemist | 11 x 9 | two pots that bubble in turn, one red and one blue | door Chrysalia | 5 | - |
+| Chrysalia_SilkHouse | 13 x 10 | a loom with a SWADLOON asleep on the cloth | door Chrysalia | 5 | - |
+| Chrysalia_TeaHouse | 11 x 9 | one cup, one flower, and a monk who waits for an answer | door Chrysalia | 5 | - |
+| MulberryRoad_DryersHouse | 15 x 9 | women who sing at the vats, each a different line | door MulberryRoad | 5 | - |
+| ChrysaliaRavine_Hollow | 20 x 16 | mushrooms that light the rock green and blue | door ChrysaliaRavine | 5 | - |
+| ChrysaliaSkyGarden | 30 x 30 | a LARVESTA asleep in the one patch of sun; seven blocks of turf set like a honeycomb, flowers on each | door Chrysalia | 6 | - |
+
+### PUGILIS
+
+20 maps, 8 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Pugilis | 40 x 40 | a gold and white ring in a pool of blue water, and stands all round it; an oval of stands in the middle with one street round it, a causeway from the S | S ChampionsMile, W WrestlersMeadow, N PugilisPark, E BannerRoadWest, door PugilisCastle_Hall, door Pugilis_Lodge, door Pugilis_Shop, door Pugilis_GoldMine, door Pugilis_Bank, door Pugilis_Arena, door Pugilis_OldMansHouse, door Pugilis_DrumHouse, door Pugilis_Bath | 6 | - |
+| WrestlersMeadow | 90 x 40 | seven rings worn in the grass; green downs with a fork in the middle, a brook, rises to go round | W PylonGap, E Pugilis, N CocoonPass, S AshBridge | 6 | - |
+| AshBridge | 30 x 90 | a poet who lives in the middle pier and sells bad verses; one long bridge of black stone from cliff to cliff, a ledge far under it | S Ignis, N WrestlersMeadow, door AshBridge_PoetsNiche | 6 | - |
+| BannerRoadWest | 57 x 40 | twenty banners in rows, every one of them SHINGEN's; a slalom between rows of banners to a red gate | W Pugilis, S PugilisFarm | 6 | 7 `pugilis` to shingens-gate |
+| PugilisPark | 40 x 40 | a red beam across the whole lawn, and a slide at its end; a flat lawn cut in two by the beam, logs of three heights to climb it, a sandpit | S Pugilis | 6 | - |
+| PugilisFarm | 40 x 40 | haystacks with the print of a fist in each; a field ploughed in rings, a barn beside it, haystacks round both | N BannerRoadWest, door PugilisFarm_SleepingHall | 6 | - |
+| PugilisCastle_Hall | 15 x 14 | a gate hall with the colours of PUGILIS hung from its beams, a statue at either hand | door PugilisCastle_Court, door Pugilis | 6 | - |
+| PugilisCastle_Court | 30 x 24 | a row of dented bells under the stands; a yard with eight corners between two banks of seats | door PugilisCastle_Field, door PugilisCastle_Hall | 6 | - |
+| PugilisCastle_Field | 24 x 24 | a raised ring in the water with a blue bell at either end; an eight sided ring in a pool, four banners, a bridge to it from the S | door PugilisCastle_Lord, door PugilisCastle_Court | 6 | - |
+| PugilisCastle_Lord | 15 x 12 | a dent in the floor where the lord sits down | door PugilisCastle_Field | 6 | - |
+| Pugilis_Lodge | 15 x 10 | the smell of liniment, and eight sleepers who all snore in time | door Pugilis | 6 | - |
+| Pugilis_Shop | 11 x 9 | a clerk, and a sack beside him bigger than he is | door Pugilis | 6 | - |
+| Pugilis_GoldMine | 20 x 15 | rails that end before three cracked walls | door Pugilis | 6 | - |
+| Pugilis_Bank | 11 x 9 | a strongbox behind bars, and two scales that never quite agree | door Pugilis | 6 | - |
+| Pugilis_Arena | 17 x 14 | a rope round a square of sand, and sixty hooks for sixty belts | door Pugilis | 6 | - |
+| Pugilis_OldMansHouse | 11 x 9 | a hundred paper slips, each with one move on it | door Pugilis | 6 | - |
+| Pugilis_DrumHouse | 9 x 9 | a drum one could sleep in | door Pugilis | 6 | - |
+| Pugilis_Bath | 11 x 9 | a tub for twelve wrestlers, and a list of who has to scrub it | door Pugilis | 6 | - |
+| PugilisFarm_SleepingHall | 13 x 9 | four cots, and a TIMBURR who uses its log for a pillow | door PugilisFarm | 6 | - |
+| AshBridge_PoetsNiche | 8 x 8 | verses from the floor to the ceiling, all about ash | door AshBridge | 6 | - |
 
 ### Choices that are the owner's
 

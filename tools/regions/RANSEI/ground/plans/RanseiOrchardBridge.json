@@ -25,10 +25,11 @@
   {"what": "bush", "x": 0, "y": 18},
   {"what": "bush", "x": 19, "y": 18},
   {"what": "bush", "x": 19, "y": 33},
-  {"what": "bush", "x": 11, "y": 0}
+  {"what": "bush", "x": 6, "y": 0}
  ],
  "exits": [
-  {"side": "down", "from": 8, "to": 10}
+  {"side": "down", "from": 8, "to": 10},
+  {"side": "up", "from": 7, "to": 11}
  ],
  "items": [
   {"x": 16, "y": 11, "item": "ETHER"}
@@ -37,24 +38,24 @@
   {"x": 5, "y": 33, "item": "PARLYZ HEAL"}
  ],
  "plan": [
-  "TTTTTTTTddd.TTTTTTTT",
-  "TTTTTTTTddd.TTTTTTTT",
-  "TTTT..TTddd.....TTTT",
-  "TTTT..TTddd.....TTTT",
+  "TTTTTT..ddd.TTTTTTTT",
+  "TTTTTT..ddd.TTTTTTTT",
+  "TT......ddd...TTTTTT",
+  "TT......ddd...TTTTTT",
   "TTTT....ddd.......TT",
   "TTTTff..ddd...,,,.TT",
-  "TT..fff.ddd..,,,TTTT",
-  "TTfffff.ddd...,,TTTT",
-  "TTfff...ddd...,,TTTT",
-  "TT......dddd..,,TTTT",
+  "TT..fff.ddd..,,,,,TT",
+  "TTfffff.ddd...,,,,TT",
+  "TTTTf...ddd...,,TTTT",
+  "TTTT....dddd..,,TTTT",
   "TTTT.....ddd..,,,,TT",
   "TTTT.....ddd......TT",
-  "TTTT.....ddd......TT",
-  "TTTT,,...ddd......TT",
-  "TTTT,,...ddd....TTTT",
-  "TTTT,,...ddd....TTTT",
-  "TTTT,,.,dddd....TTTT",
-  "TTTT,,,,dddd....TTTT",
+  "TT.......ddd....TTTT",
+  "TT,,,,...ddd....TTTT",
+  "TT,,,,...ddd....TTTT",
+  "TT,,,,...ddd....TTTT",
+  "TTTT,,.,dddd......TT",
+  "TTTT,,,,dddd......TT",
   "........dddd........",
   "pppp....dddd.....ppp",
   "pppppppppppppppppppp",
@@ -71,10 +72,10 @@
   "pppppppppppppppppppp",
   "TT.pppppdddd....pppp",
   "TT......dddd..,,,...",
-  "TT......dddd,,,,,.TT",
-  "TT..fff..ddd..,,,.TT",
-  "TTffTTTT.ddd.TTTT..T",
-  "TT..TTTT.ddd.TTTT..T",
+  "TTTT....dddd,,,,,.TT",
+  "TTTTfff..ddd..,,,.TT",
+  "TTTTTTf..ddd.TTTTTTT",
+  "TTTTTT...ddd.TTTTTTT",
   "TTTTTTTTdddTTTTTTTTT",
   "TTTTTTTTdddTTTTTTTTT"
  ]

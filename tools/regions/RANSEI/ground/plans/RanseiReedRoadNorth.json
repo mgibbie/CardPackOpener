@@ -59,6 +59,7 @@
   {"what": "low banner", "x": 26, "y": 12}
  ],
  "exits": [
+  {"side": "up", "from": 10, "to": 14},
   {"side": "down", "from": 18, "to": 20}
  ],
  "items": [
@@ -94,8 +95,8 @@
   "TT......ppp.......ddd........ppppppppppp",
   "TT......ppp.,,,...ddd..........ppppppppp",
   "TT......pp.,,,,...ddd...,,,,,...pppppppp",
-  "TTTT...ppp..,,,...ddd...,,,,,....ppppppp",
-  "TTTT...ppp..,,,...ddd...,,,,,....ppppppp",
+  "TT.....ppp..,,,...ddd...,,,,,....ppppppp",
+  "TT.....ppp..,,,...ddd...,,,,,....ppppppp",
   "TT....pp.....fff..ddd....,,,,,,...pppppp",
   "TT...pppp....ffff.ddd.....,,,,,..ppppppp",
   "ppppppppp.........ddd...........pppppppp",
