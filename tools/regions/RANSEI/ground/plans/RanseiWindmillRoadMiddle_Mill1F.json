@@ -1,0 +1,57 @@
+{
+ "name": "RanseiWindmillRoadMiddle_Mill1F",
+ "about": "the mill on the road, ground floor: sacks, and a cat on one of them",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "great sack",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "sacks",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "great sack",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "stair up",
+   "x": 6,
+   "y": 5,
+   "name": "up"
+  },
+  {
+   "what": "window on the clouds",
+   "x": 3,
+   "y": 0
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

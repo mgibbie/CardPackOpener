@@ -1,0 +1,47 @@
+{
+ "name": "RanseiWindmillRoadMiddle_Mill2F",
+ "about": "the mill on the road, first floor: a wind from below that lifts the flour",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "stair down",
+   "x": 6,
+   "y": 5,
+   "name": "down"
+  },
+  {
+   "what": "cogs",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "stair up",
+   "x": 1,
+   "y": 5,
+   "name": "up"
+  },
+  {
+   "what": "window on the clouds",
+   "x": 6,
+   "y": 0
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

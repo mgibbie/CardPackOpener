@@ -1,0 +1,46 @@
+{
+ "name": "RanseiWindmillRoadMiddle_Mill3F",
+ "about": "the mill on the road, the top: a hole in the roof, and the whole sky in it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "stair down",
+   "x": 1,
+   "y": 5,
+   "name": "down"
+  },
+  {
+   "what": "hole in the roof",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "sacks",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "great sack",
+   "x": 7,
+   "y": 5
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

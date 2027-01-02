@@ -59,7 +59,7 @@ def make_viperia(general):
         venom.put_palisade(s)
 
     def fit(s):
-        ransei.plank_bridge(s, 5, 6, 'drawbridge', bank='venom', draw=venom.drawbridge)
+        ransei.plank_bridge(s, 5, 5, 'drawbridge', bank='venom', draw=venom.drawbridge)
         venom.put(s, 'vat of brass', 'great purple flower', 'grey cone with a mouth', 'violet lantern')
         s.squeeze(3)
         import hisui_kit

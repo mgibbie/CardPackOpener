@@ -1,0 +1,102 @@
+{
+ "name": "RanseiAvia_Lodge",
+ "about": "the LODGE of AVIA: windows on every side, and cloud in all of them",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "healer's desk",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "window on the clouds",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "window on the clouds",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "window on the clouds",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "blue futon",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "what": "red futon",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "red futon",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "what": "low table",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "blue cushion",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "paper lamp",
+   "x": 2,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

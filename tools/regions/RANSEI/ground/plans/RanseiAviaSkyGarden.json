@@ -1,0 +1,69 @@
+{
+ "name": "RanseiAviaSkyGarden",
+ "about": "AVIA SKY GARDEN: eight blocks of turf on the cloud round a ninth with a pond in it; only a springboard goes there",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "RanseiAviaGarden"],
+ "stamps": [
+  {"what": "springboard that leads away", "x": 14, "y": 27, "name": "way-out"},
+  {"what": "springboard", "x": 15, "y": 6},
+  {"what": "springboard", "x": 15, "y": 18},
+  {"what": "fruit tree", "x": 6, "y": 2},
+  {"what": "fruit tree", "x": 24, "y": 28},
+  {"what": "fruit tree", "x": 24, "y": 14},
+  {"what": "fruit tree", "x": 13, "y": 1},
+  {"what": "white pillar", "x": 29, "y": 1},
+  {"what": "white pillar", "x": 6, "y": 24},
+  {"what": "broken pillar", "x": 7, "y": 16},
+  {"what": "broken pillar", "x": 18, "y": 28},
+  {"what": "bush", "x": 7, "y": 7},
+  {"what": "bush", "x": 23, "y": 17},
+  {"what": "bench", "x": 15, "y": 12},
+  {"what": "small boulder", "x": 6, "y": 29},
+  {"what": "small boulder", "x": 25, "y": 2}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 18, "y": 13, "item": "SYLPH WINGS"}
+ ],
+ "hidden": [
+  {"x": 29, "y": 24, "item": "RARE CANDY"}
+ ],
+ "reasons": [
+  {"what": "item cannot be reached", "why": "the block in the middle is meant to be reached by a springboard"}
+ ],
+ "plan": [
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OO......OOOOO.ffff.OOOOO......OO",
+  "O,,,.....OOO..fffff.OOO........O",
+  "O,,,,....OOO........OOO........O",
+  "O,,,....BBBBB......BBBBB.......O",
+  "O.......BBBBB......BBBBB..,,,,.O",
+  "O........OOO........OOO...,,,,.O",
+  "O........OOO........OOO....,,,.O",
+  "OO..YY..OOOOO......OOOOO..YY..OO",
+  "OOOOYYOOOOOOOOOOOOOOOOOOOOYYOOOO",
+  "OOOOYYOOOOOOOOOOOOOOOOOOOOYYOOOO",
+  "OOOOYYOOOOOOOOOOOOOOOOOOOOYYOOOO",
+  "OO..YY..OOOOOfff...OOOOO..YY..OO",
+  "O.,,,....OOO.ppppp..OOO....,,,.O",
+  "O,,,.....OOOppppppp.OOO.....,,,O",
+  "O.,,,....OOO..ppppp.OOO..,,,,,,O",
+  "O.,,,....OOO..ppppppOOO..,,,,..O",
+  "O........OOO..ppppppOOO........O",
+  "O........OOO...ffff.OOO........O",
+  "OO..YY..OOOOO......OOOOO..YY..OO",
+  "OOOOYYOOOOOOOOOOOOOOOOOOOOYYOOOO",
+  "OOOOYYOOOOOOOOOOOOOOOOOOOOYYOOOO",
+  "OOOOYYOOOOOOOOOOOOOOOOOOOOYYOOOO",
+  "OO..YY..OOOOO......OOOOO..YY..OO",
+  "O........OOO........OOO........O",
+  "O........OOO........OOO........O",
+  "O.......BBBBB......BBBBB.......O",
+  "O.......BBBBB......BBBBB.......O",
+  "O..,,,...OOO........OOO....,,,,O",
+  "O,,,,,...OOO........OOO....,,,.O",
+  "OO,,,,..OOOOO......OOOOO...,,,OO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+ ]
+}

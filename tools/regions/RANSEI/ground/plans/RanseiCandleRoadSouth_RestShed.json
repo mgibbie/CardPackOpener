@@ -1,0 +1,70 @@
+{
+ "name": "RanseiCandleRoadSouth_RestShed",
+ "about": "the rest shed on the candle road: a long table, five cups, and all of them steam",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "table with five cups",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "red cushion",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "blue cushion",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "red cushion",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "window on the clouds",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "paper lamp",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 6
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

@@ -2,7 +2,7 @@
 
 Written by `tools/regions/RANSEI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-323 maps, 146 under the sky and 177 inside, on 287 plans; 120 joins, 221 doors, 42 necks for 14 chokes, 118 sets.
+323 maps, 146 under the sky and 177 inside, on 287 plans; 120 joins, 221 doors, 42 necks for 14 chokes, 119 sets.
 
 ## Ways that wait for land without maps
 
@@ -73,7 +73,7 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiViolightField`: the court with two rows of lamps and the battlefield with the pillar of lightning of VIOLIGHT. On it: ViolightCastle_Court, ViolightCastle_Field.
 - `RanseiInWest`: homes and lodges of the west: game machines, switches, looms, vats, a drum, a ring. On it: Violight_Lodge, Violight_Arcade, Violight_LampKeepersFlat, Violight_NightSchool, Violight_CableHouse, LanternGrade_CandleMaker, Chrysalia_Lodge, Chrysalia_Alchemist, Chrysalia_SilkHouse, Chrysalia_TeaHouse, MulberryRoad_DryersHouse, Pugilis_Lodge, Pugilis_Arena, Pugilis_OldMansHouse, Pugilis_DrumHouse, Pugilis_Bath, PugilisFarm_SleepingHall, AshBridge_PoetsNiche.
 - `RanseiInPlant`: the power plant of VIOLIGHT: coils, dials, a floor of bars, the lever. On it: Violight_PowerPlant, Violight_CoilHall, Violight_BreakerRoom.
-- `RanseiSkyGarden`: the sky gardens: blocks of turf in a blue sky, ways of light between them, lamps. On it: ViolightSkyGarden, ChrysaliaSkyGarden, AviaSkyGarden.
+- `RanseiSkyGarden`: the sky gardens: blocks of turf in a blue sky, ways of light between them, lamps. On it: ViolightSkyGarden, ChrysaliaSkyGarden.
 - `RanseiChrysalia`: CHRYSALIA: the violet keep, white gravel raked in rings, a pond under a red bridge, the alchemist's tent, the beanstalk. On it: Chrysalia.
 - `RanseiMulberryRoad`: the road S of CHRYSALIA: mulberries in rows, curtains of silk, the dryers' house, the giant ball. On it: MulberryRoad.
 - `RanseiThornwall`: the thorn wall: walls of bramble, a palisade half red and half white. On it: ThornwallWest, ThornwallEast.
@@ -144,13 +144,14 @@ All drawn by tools/ransei_tiles, which also writes their tables, tools/mapkit/sh
 - `RanseiPoisonCave`: the caves of VIPERIA: mauve rock, violet pools, stones that sink, an old store behind bars. On it: ViperiaCave_1F, ViperiaCave_B1F.
 - `RanseiFogbankRoad`: the fogbank road: a black beach, banks of thorns, bells on posts, the figurehead of a wreck. On it: FogbankRoadSouth, FogbankRoadNorth.
 - `RanseiCandleRoad`: the candle road: black firs, a pale path, candles on stones, a wall of ice. On it: CandleRoadSouth, CandleRoadNorth.
-- `RanseiInWind`: NOT DRAWN YET. On it: CandleRoadSouth_RestShed, Avia_Lodge, Avia_KiteMaker, Avia_Windmill1F, Avia_Windmill2F, Avia_Windmill3F, Avia_Windmill4F, WindmillRoadMiddle_Mill1F, WindmillRoadMiddle_Mill2F, WindmillRoadMiddle_Mill3F.
-- `RanseiAvia`: NOT DRAWN YET. On it: Avia.
-- `RanseiCloudfoot`: NOT DRAWN YET. On it: CloudfootRoadSouth, CloudfootRoadNorth, CloudStair.
-- `RanseiFeatherRoad`: NOT DRAWN YET. On it: SummitRoadNorth, FeatherRoad.
-- `RanseiWindmillRoad`: NOT DRAWN YET. On it: WindmillRoadWest, WindmillRoadMiddle, WindmillRoadEast.
-- `RanseiInAvia`: NOT DRAWN YET. On it: AviaCastle_Hall, AviaCastle_Lord.
-- `RanseiAviaField`: NOT DRAWN YET. On it: AviaCastle_Court, AviaCastle_Field.
+- `RanseiInWind`: homes in the sky: windows on the clouds, kites, millstones, the axle of the sails. On it: CandleRoadSouth_RestShed, Avia_Lodge, Avia_KiteMaker, Avia_Windmill1F, Avia_Windmill2F, Avia_Windmill3F, Avia_Windmill4F, WindmillRoadMiddle_Mill1F, WindmillRoadMiddle_Mill2F, WindmillRoadMiddle_Mill3F.
+- `RanseiAvia`: AVIA: islets on a sea of cloud, rope bridges, a white keep, a needle with a rainbow, a mill. On it: Avia.
+- `RanseiCloudfoot`: under the green wall: firs, cloud that pours down, a bird in the rock, an iron bridge, the gate with wings. On it: CloudfootRoadSouth, CloudfootRoadNorth, CloudStair.
+- `RanseiFeatherRoad`: the ridge over the clouds: pale turf, kites on strings, and one that carries a page. On it: SummitRoadNorth, FeatherRoad.
+- `RanseiWindmillRoad`: the mills on the down: bright grass, white buckwheat, six mills, and one of them stands still. On it: WindmillRoadWest, WindmillRoadMiddle, WindmillRoadEast.
+- `RanseiInAvia`: the castle of AVIA inside. On it: AviaCastle_Hall, AviaCastle_Lord.
+- `RanseiAviaField`: the court and the nine islets of AVIA castle: white pillars, springboards, a lever. On it: AviaCastle_Court, AviaCastle_Field.
+- `RanseiAviaGarden`: the sky garden: blocks of turf on cloud, a pond on top of it, springboards. On it: AviaSkyGarden.
 
 ## Choices that are the owner's, and what stands here
 
@@ -1482,7 +1483,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **RanseiAviaCastle_Field** (roof, 30 x 34, `RanseiAviaField`, opens after step 12). Remember: arrows on springboards, and a lever that turns them all. Shape: nine islets in three rows with cloud between them, the lord's door on the last.
   - doors: `lord-door` to AVIA_CASTLE_LORD `mat`; `way-in` to AVIA_CASTLE_COURT `field-door`
   - holds: nine islets, springboards, a lever
-- **RanseiAviaSkyGarden** (roof, 32 x 32, `RanseiSkyGarden`, opens after step 12). Remember: a pond that lies on top of a cloud. Shape: nine blocks of turf on cloud round one with a pond in it.
+- **RanseiAviaSkyGarden** (roof, 32 x 32, `RanseiAviaGarden`, opens after step 12). Remember: a pond that lies on top of a cloud. Shape: nine blocks of turf on cloud round one with a pond in it.
   - doors: `way-out` to AVIA `springboard`
   - holds: nine blocks, springboards, the pond; SYLPH WINGS; hidden RARE CANDY; wild: grass, water
 

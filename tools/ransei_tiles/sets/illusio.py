@@ -106,10 +106,11 @@ def make_dreamrock(general):
 
 
 def make_snowslope(general):
+    import ransei_wind as wind
     import hisui_frost as frost
     N = themes.T['Nixtorm']
     t = {**N, 'rock': [*T['rock'][:5], *N['rock'][5:]]}
-    s = ransei.kingdom('SnowSlope', t, (plants.snow_fir, 'firs under snow'), general, {**BANKS, 'ice': frost.ICE_COLOURS}, water=False, rocks=True)
+    s = ransei.kingdom('SnowSlope', t, (plants.snow_fir, 'firs under snow'), general, {**BANKS, 'ice': frost.ICE_COLOURS, 'air': wind.AIR_COLOURS}, water=False, rocks=True)
     s.shown = '.d'
     s.letters['.']['name'] = 'snow'
     glacier.snow_sheet(s, name='the frozen stream', behaviour=0)
@@ -118,6 +119,8 @@ def make_snowslope(general):
     mist.put(s, 'bell in its shrine', 'pink crystal', 'pink crystals', 'great pink crystal', 'steps up')
     city.put_steps_out(s, 4, 'earth')
     s.squeeze(3)
+    wind.put_walls(s)
+    wind.put(s, 'eyrie')
     kita.put(s, 'sign', 'low standing stone')
     plants.boulders(s, (0, 1, 2))
     return s, 'the snowy mountain of ILLUSIO: a zigzag under the peak, a frozen stream, crystals under the snow, a bell'

@@ -1,0 +1,69 @@
+{
+ "name": "RanseiAvia_Windmill2F",
+ "about": "the mill of AVIA, first floor: a great upright wheel with wooden teeth",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "stair down",
+   "x": 1,
+   "y": 6,
+   "name": "down"
+  },
+  {
+   "what": "cogs",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "stair up",
+   "x": 10,
+   "y": 6,
+   "name": "up"
+  },
+  {
+   "what": "sacks",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "great sack",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "what": "window on the clouds",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "window on the clouds",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "sacks",
+   "x": 5,
+   "y": 8
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

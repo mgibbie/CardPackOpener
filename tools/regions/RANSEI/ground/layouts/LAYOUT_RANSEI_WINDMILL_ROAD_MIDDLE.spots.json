@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_WINDMILL_ROAD_MIDDLE","spots":{},"doors":{"mill-door":{"at":[[50,34]],"from":"up"}},"areas":{},"edges":{"west":{"from":20,"to":24},"east":{"from":12,"to":16}}}

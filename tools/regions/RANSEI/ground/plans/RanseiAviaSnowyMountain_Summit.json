@@ -1,0 +1,45 @@
+{
+ "name": "RanseiAviaSnowyMountain_Summit",
+ "about": "the round top: an eyrie with one stone in it that is shaped like an egg",
+ "kind": "wild place",
+ "sheet": ["hoenn", "RanseiSnowSlope"],
+ "stamps": [
+  {"what": "steps out", "x": 8, "y": 19, "name": "way-down"},
+  {"what": "eyrie", "x": 8, "y": 7},
+  {"what": "low standing stone", "x": 14, "y": 9},
+  {"what": "small boulder", "x": 6, "y": 17},
+  {"what": "small boulder", "x": 13, "y": 4},
+  {"what": "boulder", "x": 6, "y": 3},
+  {"what": "pebbles", "x": 13, "y": 12},
+  {"what": "sign", "x": 7, "y": 15}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 10, "y": 11, "item": "OVAL STONE"}
+ ],
+ "hidden": [
+  {"x": 6, "y": 10, "item": "NUGGET"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TT............TT..TT",
+  "TT............TT..TT",
+  "TTTT........,.,,..TT",
+  "TTTT.........,,,,.TT",
+  "TTTThhh......,,,,.TT",
+  "TTTTh.ddddddd,,,,,TT",
+  "TT..hddddddddd,,,,TT",
+  "TT..hdddddddddd...TT",
+  "TT..hdddddddddddd.TT",
+  "TT..h.ddddddddddd.TT",
+  "TT..h..dddddddddd.TT",
+  "TT..h...ddddddd,,,TT",
+  "TT..hhh.dddd..,,,,TT",
+  "TT......dddd..,,,,TT",
+  "TT......ddddTTTTTTTT",
+  "TT......ddddTTTTTTTT",
+  "TTTTTTTTddddTTTTTTTT",
+  "TTTTTTTTddddTTTTTTTT"
+ ]
+}

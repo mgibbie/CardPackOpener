@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_RANSEI_SUMMIT_ROAD_NORTH","spots":{},"doors":{"side-stair":{"at":[[24,6]],"from":"up"}},"areas":{"choke-avia-side":[24,7,24,7]},"edges":{"south":{"from":14,"to":16},"west":{"from":3,"to":5}}}

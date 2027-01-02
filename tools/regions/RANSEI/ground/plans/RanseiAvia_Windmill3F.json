@@ -1,0 +1,62 @@
+{
+ "name": "RanseiAvia_Windmill3F",
+ "about": "the mill of AVIA, second floor: sacks that go up through the floor",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "stair down",
+   "x": 8,
+   "y": 4,
+   "name": "down"
+  },
+  {
+   "what": "stair up",
+   "x": 1,
+   "y": 4,
+   "name": "up"
+  },
+  {
+   "what": "great sack",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "sacks",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "sacks",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "window on the clouds",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "window on the clouds",
+   "x": 7,
+   "y": 0
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}

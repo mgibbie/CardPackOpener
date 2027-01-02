@@ -11,7 +11,7 @@
  ],
  "stamps": [
   {"what": "castle", "x": 14, "y": 12, "name": "castle-door"},
-  {"what": "drawbridge", "x": 18, "y": 24},
+  {"what": "drawbridge", "x": 18, "y": 25},
   {"what": "shop", "x": 5, "y": 12, "name": "bank-door"},
   {"what": "shop", "x": 5, "y": 19, "name": "shop-door"},
   {"what": "house", "x": 31, "y": 11, "name": "alchemist-door"},
@@ -90,7 +90,7 @@
   "TT.Z.....ddpp.bbbbbbbbbbbb.ppddddddddddd",
   "TT.Z.....ddpp.bbbbbbbbbbbb.ppdd.....Z.TT",
   "...Z.ddddddpp.bbbbbbbbbbbb.ppdd.....Z.TT",
-  "dddddddddddppppppppppppppppppdd.....Z.TT",
+  "dddddddddddpp.bbbbbbbbbbbb.ppdd.....Z.TT",
   "dddddddddddppppppppppppppppppdd.....Z.TT",
   "dddddddddddppppppppppppppppppdd.....Z.TT",
   "TT.Z.....ddppppppppppppppppppdddddd.Z.TT",

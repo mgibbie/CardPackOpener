@@ -1,0 +1,76 @@
+{
+ "name": "RanseiAvia_KiteMaker",
+ "about": "the kite maker of AVIA: kites under the whole ceiling",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "RanseiInWind",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "kites under the ceiling",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "kites under the ceiling",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "low table",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "red cushion",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "sacks",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "blue futon",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "paper lamp",
+   "x": 0,
+   "y": 3
+  }
+ ],
+ "exits": [],
+ "marks": {}
+}
