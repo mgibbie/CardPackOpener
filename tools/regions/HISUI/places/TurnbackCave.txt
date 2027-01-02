@@ -1,0 +1,17 @@
+place Turnback Cave   kind cave, ground LAYOUT_HISUI_TURNBACK_CAVE, music sinnoh_MUS_DPP_OLD_CHATEAU
+	door @mat -> Spring Path@turnback-mouth
+	person GIRATINA GIRATINA#spring @giratina, faces down, here if giratina asked and not giratina met
+		"Six wings, six legs, and a gold mask with two red eyes. It is standing quite still. It has been here the whole time. You only could not see it."
+	scene Where the spring comes back to itself   once, talk to GIRATINA#spring, if giratina asked and not giratina met
+		"You have seen it once before. Up there, in the anger of another."
+		"Today nobody has called it. Today it is only at home."
+		cry GIRATINA
+		battle wild GIRATINA, boss, no catching
+			gone: "It bends its long neck down to you, until your whole face is in its eye. Then it nods, and the shadow closes behind it like a door."
+			ran: "It waits. Time does not pass here, so it does not mind." ; end for now
+		"Where it stood lies a grey stone, and in it, very small, a place that stands on its head."
+		give Spell Tag ; give Dusk Stone ; give Rare Candy 3
+		set giratina met
+		black
+		GIRATINA vanishes
+		light

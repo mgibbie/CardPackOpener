@@ -1,0 +1,26 @@
+place Seaside Hollow   kind cave, ground LAYOUT_HISUI_SEASIDE_HOLLOW, music sinnoh_MUS_DPP_ROUTE213
+	door @mat -> Seagrass Haven@hollow-mouth
+	person PHIONE PHIONE#door @11,16, faces down, here if sea legend read and not manaphy met
+		"A small blue thing, half drop, half child. It looks past you, as if it were expecting more guests."
+	scene The prince of the sea   once, talk to PHIONE#door, if sea legend read and not manaphy met and BUIZEL in the party and MANTYKE in the party and OVERQWIL in the party
+		"The PHIONE counts. One that buzzes. One that flies. One that is all thorns. It claps its hands."
+		black
+		MANAPHY appears at @11,14
+		wait 1
+		light
+		cry MANAPHY
+		"The light under the water rises. It has got big eyes, two long feelers, and it beams as if you had been gone for a long time and had come back at last."
+		"It touches your forehead. For a moment you are very small and have gills, and you are having a WONDERFUL time."
+		battle wild MANAPHY, boss, no catching
+			gone: "It claps, and every lamp in the sea claps too. Then it yawns. Princes go to bed early."
+			ran: "It splashes you. It is your turn." ; black ; MANAPHY vanishes ; light ; end for now
+		give Heart Scale 5 ; give Star Piece 3
+		set manaphy met
+		black
+		PHIONE vanishes
+		MANAPHY vanishes
+		light
+	read @13,15 "Quiet water, and a light deep down in it. It goes out and on again, as slowly as a breath."
+	standing OCTILLERY#octillery @4,10
+		"An OCTILLERY shakes itself dry, and you wet."
+		fight

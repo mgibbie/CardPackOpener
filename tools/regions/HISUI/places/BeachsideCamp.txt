@@ -1,0 +1,76 @@
+place Beachside Camp   kind route, ground LAYOUT_HISUI_BEACHSIDE_CAMP, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Deadwood Haunt, offset 0
+	north -> Sand's Reach, offset 8
+	north-2 -> Tranquility Cove, offset -76
+	door @tent-door -> room Tent
+	sign @camp-post "BEACHSIDE CAMP. BUILT ON SAND." "WE KNOW."
+	person ENJU pearl-f#stall @12,14, faces down
+		if electrode calm: "ENJU. Everything we have is salted. You did not want salted balls? They fly very well." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "ENJU. Everything we have is salted. You did not want salted balls? They fly very well." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "ENJU. Everything we have is salted. You did not want salted balls? They fly very well." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person GULLY builder#parrot @14,16, faces right
+		before parrot sent: "GULLY. My mate YORRICH and I were to build a camp here. Then a CHATOT moved in. It repeats EVERYTHING we say. We have not been able to say anything to each other for a week." "It is sitting on the ridge of the tent and listening. Right NOW."
+		then: "Peace and quiet. YORRICH and I talked through the whole night. It turned out that we do not like each other."
+	person CHATOT CHATOT#ridge @17,16, faces left, here if coast open and not parrot sent
+		"PASS ME THE HAMMER! NO, THE OTHER HAMMER! YOU HAVE NOT GOT A CLUE, YORRICH!"
+	scene The one who repeats everything   once, talk to CHATOT#ridge, if coast open and not parrot sent
+		"HELLO, says the CHATOT. THIS CAMP IS MINE. PASS ME THE HAMMER."
+		battle wild CHATOT, no catching
+			gone: "I WANT TO GO HOME TO MY MOTHER, says the CHATOT, in YORRICH's voice, and flies off."
+			ran: "YOU RUN LIKE GULLY, says the CHATOT." ; end for now
+		give Great Ball 10
+		set parrot sent
+		black
+		CHATOT vanishes
+		light
+	person HIKO pearl-m#sand @hiko, faces left
+		before aipom caught: "HIKO. Two AIPOM have got my fishing line. They run left, they run right, and when I go left they go right. One would have to know BEFOREHAND where they are going."
+		then: "I have got my line back, and two new friends. They fish better than I do. They use all three hands."
+	quiz @20,19 "The two AIPOM sit in the sand. One looks left and bends its right leg. Where will it run?" *To the right, To the left, Straight at you
+		right: "You are already standing there! They run into you, sit down and look at each other. Then they hand over the fishing line." ; set aipom caught
+		wrong: "Gone! They fooled you. From behind a dune you hear a giggle, twice."
+	trainer SHUN pearl-m @27,7, faces down, sees 4
+		STARAVIA, CHANSEY
+		meet "Three islands on a string! Whoever gets to the last one has won! I have started already!"
+		beaten "And still I am second."
+		talk "At high water the sand goes under, and whoever is out there stays out there. I have spent my holidays like that. Twice."
+	person GAERIC gaeric#beach @crowd, faces up, here if dawn three and not dawn four
+		"THIRTY-EIGHT! THIRTY-NINE! FORTY! HA!"
+	scene Forty of them in the surf   once, talk to GAERIC#beach, if dawn three and not dawn four
+		GAERIC "MAI has sent you! LOOK at that! WALREIN, SPHEAL, whole families! They come out of the sea at first light and run up the beach, eastwards, ALWAYS eastwards! Magnificent!"
+		GAERIC "I ran with them. Of course I ran with them! One of the big fathers took it badly. He is standing over there and will not let me by. I call that CHARACTER!"
+		battle wild WALREIN, no catching
+			gone: GAERIC "He nodded to you! I had to wrestle for a whole WINTER before one of them nodded to me!"
+			ran: GAERIC "Up you get! Water off, chest out, once more!" ; end for now
+		GAERIC "AKARI was here as well, with her book. She writes that they have all got the same look in their eyes. As if somebody had promised them something."
+		give Ultra Ball 5 ; give Never Melt Ice
+		set dawn four
+		black
+		GAERIC vanishes
+		light
+	item Pearl @24,30
+	item Super Potion @36,36
+	item Poke Ball @40,2
+	item Rare Candy @46,28
+	hidden Stardust @28,33
+	hidden Big Pearl @44,23
+	use fire(@camp-fire)
+	fly @fly-landing
+	standing CHANSEY#alpha @alpha-chansey
+		"It guards one egg on the farthest beach. It has never lost the egg, and never an argument."
+		fight, boss
+	use wisp-coasts(beachside-camp-one, @wisp-1)
+	standing STARLY#starly @starly
+		"A STARLY tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing HAPPINY#happiny @happiny
+		"A HAPPINY scratches its ear and keeps one eye on your bag."
+		fight
+	standing CHANSEY#chansey @chansey
+		"A CHANSEY stands up on its hind legs to see you better."
+		fight
+	standing GRAVELER#graveler @graveler
+		"A GRAVELER. You had nearly sat down on it."
+		fight
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

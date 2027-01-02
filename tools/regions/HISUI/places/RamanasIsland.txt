@@ -1,0 +1,84 @@
+place Ramanas Island   kind route, ground LAYOUT_HISUI_RAMANAS_ISLAND, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	east -> Tidewater Dam, offset 0
+	west -> Sandgem Flats, offset -14
+	person LANDORUS LANDORUS#field @landorus, faces down, here if genies told and not landorus seen
+		"A man of earth, as broad as a barn, sits cross-legged in the wood. Wherever he puts his hand down, something sprouts."
+	scene The one who ploughs   once, talk to LANDORUS#field, if genies told and not landorus seen
+		cry LANDORUS
+		"LANDORUS looks at your boots. Mud from every corner of HISUI. He seems to approve."
+		"Then he stands up. It takes a while. There is a lot of him."
+		battle wild LANDORUS, boss, no catching
+			gone: "He laughs, so that the whole island shakes, and claps you on the shoulder. You are now a bit shorter than before."
+			ran: "He sits down again and waits. Fields have patience." ; end for now
+		"You draw him into your book, three pages wide. He looks at it, adds a moustache to himself, and rides off on a cloud, towards other fields."
+		set landorus seen
+		black
+		LANDORUS vanishes
+		light
+	mould crowd(TAG, AT)
+		person ZORUA ZORUA_HISUI#TAG AT, faces right, here if dawn one and not dawn two
+			"A ZORUA. It sits there quite still and looks east."
+	use crowd(one, @zorua-1)
+	use crowd(three, @zorua-3)
+	use crowd(four, @zorua-4)
+	use crowd(five, @zorua-5)
+	person MOTHER ZORUA_HISUI#elder @zorua-2, faces right, here if dawn one and not dawn two
+		"The largest of them. It has seen you long ago."
+	scene A whole crowd of ZORUA   once, talk to MOTHER#elder, if dawn one and not dawn two
+		"Five ZORUA side by side. ZORUA, who cannot stand anybody, least of all one another."
+		"The eldest gets up and stands in front of the rest."
+		battle wild ZORUA_HISUI, boss, no catching
+			gone: "It sniffs at you. You are not a danger. You are only curious. It knows that feeling."
+			ran: "It has sat down again and looks past you, towards the east." ; end for now
+		"All five get up, as if somebody had called. They swim across the river, one behind the other, always towards the mountain."
+		give Ultra Ball 10
+		set dawn two
+		black
+		ZORUA vanishes
+		MOTHER vanishes
+		light
+	trainer KEN farmer @13,21, faces right, sees 1
+		AIPOM, QWILFISH_HISUI, MONFERNO
+		meet "I came here for the fruit and stayed for the quiet. You are NOT quiet."
+		beaten "Now it is quiet again."
+		talk "One tree here bears three kinds of fruit. I grafted it myself. In the evening I read to it."
+	item Rare Candy @9,23
+	item Big Mushroom @12,20
+	item Star Piece @23,28
+	item Dive Ball @36,34
+	item Mystic Water @17,35
+	hidden Big Pearl @21,3
+	hidden Heart Scale @35,14
+	hidden Tiny Mushroom @28,21
+	standing INFERNAPE#alpha @alpha-infernape
+		"The fire on its head burns a good yard high. It has been waiting for somebody strong."
+		fight, boss
+	read @verse-17 "An old verse, in red clay:" "FIRST THERE WAS NOTHING. THEN THERE WAS AN EGG. THEN THERE WAS A GREAT DEAL OF TIDYING UP."
+	use wisp-fields(ramanas-island-one, @wisp-1)
+	standing SHELLOS#shellos @shellos
+		"A SHELLOS blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing GASTRODON#gastrodon @gastrodon
+		"A GASTRODON blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing AIPOM#aipom @aipom
+		"An AIPOM stands up on its hind legs to see you better."
+		fight
+	standing CHIMCHAR#chimchar @chimchar
+		"A CHIMCHAR has burnt itself a comfortable bed in the grass."
+		fight
+	standing MONFERNO#monferno @monferno
+		"A MONFERNO cracks its knuckles, one after the other. It has many."
+		fight
+	standing QWILFISH_HISUI#qwilfish @6,28
+		"A QWILFISH grins. It had been following you for a while."
+		fight
+	standing GRAVELER#graveler @graveler
+		"A GRAVELER. You had nearly sat down on it."
+		fight
+	standing DRIFLOON#drifloon @drifloon
+		"A DRIFLOON hops two steps away, and one step back. It is curious."
+		fight
+	standing STARLY#starly @starly
+		"A STARLY stands up on its hind legs to see you better."
+		fight

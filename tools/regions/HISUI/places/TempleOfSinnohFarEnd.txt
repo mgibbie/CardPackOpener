@@ -1,0 +1,122 @@
+place Temple of Sinnoh Far End   kind route, ground LAYOUT_HISUI_TEMPLE_OF_SINNOH_FAR_END, music sinnoh_MUS_DPP_VICTORY_ROAD, weather sunny
+	south -> Temple of Sinnoh, offset 0
+	door @light-stair -> Hall of Origin@light-stair   closed until flute woken "The floor stops here. After that there is only sky."
+	read @wheel
+		before sky healed: "A golden wheel in the floor. It turns, one tooth at a time, and grinds."
+		then: "A golden wheel in the floor. It stands still, and there is a flower pot on it. That was IRIDA."
+	person PALKIA PALKIA#second @22,11, faces down, here if origin ball made and adaman chosen and not sky healed
+		"PALKIA, as it was at the very beginning. Too many shoulders, too much distance. It hurts to look at it from in front."
+	person DIALGA DIALGA#second @22,11, faces down, here if origin ball made and irida chosen and not sky healed
+		"DIALGA, as it was at the very beginning. Long and hollow and full of light. It is so old that it has forgotten what a face is for."
+	scene The second of the two in pearl   once, talk to PALKIA#second, if origin ball made and adaman chosen and not sky healed
+		you walk to @wheel
+		cry PALKIA
+		choose "PALKIA breathes in, and the edge of the floor comes closer, from all sides." Run to the edge, Run to PALKIA, Lie on the wheel
+			Run to the edge: "The edge comes to meet you. You had not reckoned with that." ; ask again
+			Run to PALKIA: "Where everything shrinks, the middle is the last to go. You are standing under its chin and throwing balm into all its shoulders."
+			Lie on the wheel: "The wheel turns you round once, politely, and puts you down again." ; ask again
+			leave: "The sky puts you out of the door." ; end for now
+		battle wild PALKIA, boss, no catching
+			gone: "It falters. Now! You throw the ORIGIN BALL!"
+			ran: "The floor unfolds again. It is waiting for you, in every direction at once." ; end for now
+		"The BALL hums, red, like the vein in the GROTTO. It does not shut. It only holds PALKIA, as one holds somebody who has had a bad dream, until it knows again where it ends and where the world begins."
+		"Then it is quite small in all that sky. It looks at you. And beside it, suddenly, stands DIALGA."
+		DIALGA appears at @24,11
+		cry DIALGA
+		"They look at each other for a long time. Then each of them takes one side of the tear, and they pull it SHUT."
+		set sky healed
+		black
+		ADAMAN appears at @20,12
+		IRIDA appears at @24,12
+		light
+		"Blue. There is no other word for it."
+		ADAMAN "So that one is hers. And the other one is mine. And in the old song there is only ONE. We have been quarrelling for three hundred years about which HALF is the whole one."
+		IRIDA "ADAMAN. How much time have we got now?"
+		ADAMAN "...All of it, I think."
+		"Down in the valley, quite faintly, the village bell is ringing. Somebody is ringing it who has never done it before. That must be KAMADO."
+		hall of fame
+		black
+		PALKIA vanishes
+		DIALGA vanishes
+		ADAMAN vanishes
+		IRIDA vanishes
+		warp to Jubilife Village@fly-landing
+	scene The second of the two in steel   once, talk to DIALGA#second, if origin ball made and irida chosen and not sky healed
+		you walk to @wheel
+		cry DIALGA
+		choose "DIALGA roars. You see yourself coming in through the door, one minute ago." Warn yourself, Wave, Throw at once
+			Warn yourself: "You call out to yourself. You do not listen. You never listen." ; ask again
+			Wave: "You wave. You wave back. It is nice, but it does not help." ; ask again
+			Throw at once: "You throw, and the you from one minute ago throws as well. Two bags of balm, from two sides. It had not counted on that."
+			leave: "The minute runs backwards, and you are outside." ; end for now
+		battle wild DIALGA, boss, no catching
+			gone: "It falters. Now! You throw the ORIGIN BALL!"
+			ran: "The minute runs backwards. It has not begun yet." ; end for now
+		"The BALL hums, red, like the vein in the GROTTO. It does not shut. It only holds DIALGA, as one holds somebody who has had a bad dream, until it knows again what is before and what is after."
+		"Then it is quite small in all that sky. It looks at you. And beside it, suddenly, stands PALKIA."
+		PALKIA appears at @24,11
+		cry PALKIA
+		"They look at each other for a long time. Then each of them takes one side of the tear, and they pull it SHUT."
+		set sky healed
+		black
+		ADAMAN appears at @20,12
+		IRIDA appears at @24,12
+		light
+		"Blue. There is no other word for it."
+		IRIDA "So that one is his. And the other one is mine. And in the old song there is only ONE. We have been quarrelling for three hundred years about which HALF is the whole one."
+		ADAMAN "IRIDA. I am sorry. I should have said that a long time ago."
+		IRIDA "You are EARLY, for once. By about a hundred years."
+		"Down in the valley, quite faintly, the village bell is ringing. Somebody is ringing it who has never done it before. That must be KAMADO."
+		hall of fame
+		black
+		DIALGA vanishes
+		PALKIA vanishes
+		ADAMAN vanishes
+		IRIDA vanishes
+		warp to Jubilife Village@fly-landing
+	person VOLO volo-true#end @22,8, faces down, here if sky healed and cogita tested and not true face
+		"He is not wearing the cap. He is not wearing the big bag. He has his back to you, and he is humming."
+	scene Who it was   once, talk to VOLO#end, if sky healed and cogita tested and not true face
+		you walk to @22,10
+		VOLO faces you
+		VOLO "There you are! I had counted on noon. You are always so punctual. You have brought soup? For ME? ...That is so like you."
+		VOLO "Seventeen plates! You have really found all of them! Do you know how long I had been looking? I had TWO. And then you come off a ship and simply pick them up, like mushrooms."
+		VOLO "Yes. I tore the hole. I found somebody in the dark who was just as angry as I was, and we pulled, he from that side and I from this one. I am not even ashamed of it. I did look, to see whether I was."
+		VOLO "My people prayed to HIM. To the one who made everything. When I was small I lay awake and asked him one single question. Why does it have to hurt? He did not answer. So I thought: then I shall fetch him down."
+		VOLO "And when I have got him I shall make the world over again. Properly this time. Without all... this."
+		VOLO "But he has given the flute to YOU. I have walked beside you the whole way, {player}, and watched, and tried to find out what you have got that I have not. I still do not know. So I must TAKE it from you."
+		battle VOLO#end (SPIRITOMB, ROSERADE, TOGEKISS, ARCANINE_HISUI, LUCARIO, GARCHOMP)
+			beaten "No. No. I have prepared this for my whole LIFE. You only came to VISIT!"
+		VOLO "...Then you. You, in the dark! You promised me! Strike them DOWN!"
+		"His shadow gets longer. It gets longer than he is. It has got six wings."
+		cry GIRATINA
+		set true face
+		black
+		VOLO vanishes
+		light
+	person GIRATINA GIRATINA#end @22,8, faces down, here if sky healed and true face and not flute woken
+		"GIRATINA. It came out of his shadow. It is not going to wait until you have got your breath."
+	person VOLO volo-true#watching @18,10, faces right, here if sky healed and true face and not flute woken
+		"Strike! What are you waiting for? STRIKE!"
+	scene The one in his shadow   once, talk to GIRATINA#end, if sky healed and true face and not flute woken
+		you walk to @22,10
+		cry GIRATINA
+		battle wild GIRATINA, boss, no catching
+			gone: "It falls. It falls through the floor, as if the floor were water. Then the sky darkens from below."
+			ran: "VOLO laughs. It sounds as if it hurt him." ; end for now
+		"It comes back. It has thrown off its legs like a coat. It is long, and black, and it winds itself once round the whole mountain."
+		battle wild GIRATINA_ORIGIN, boss, no catching
+			gone: "It looks at you. Then it looks at VOLO. And then, quite slowly, it turns away, and the dark goes with it."
+			ran: "VOLO laughs. It sounds as if it hurt him." ; end for now
+		VOLO "WAIT! You cannot... We had an AGREEMENT! Do not leave me alone here! Not you as well!"
+		"The CELESTICA FLUTE has become warm in your hand. It is blue now, and as light as nothing. It has never been anything else. It had only been asleep."
+		VOLO "...The AZURE FLUTE. And it wakes up for YOU. Of course it does."
+		VOLO "Here. This was the one I had kept. I have carried it on my heart since I was a boy. Take it. Without the others it is only a stone."
+		give Spooky Plate
+		VOLO "Do not think that I am cured, {player}. I shall go on looking for him. If it takes a hundred years, then a hundred. If I have to learn to grow old, I shall learn that too. Curiosity is the only thing he ever gave me."
+		"He goes a few steps. Then he comes back and takes the soup."
+		set flute woken
+		black
+		VOLO vanishes
+		GIRATINA vanishes
+		light

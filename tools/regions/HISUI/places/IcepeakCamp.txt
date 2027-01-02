@@ -1,0 +1,40 @@
+place Icepeak Camp   kind route, ground LAYOUT_HISUI_ICEPEAK_CAMP, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	south -> Arena's Approach, offset -2
+	north -> Icepeak Arena, offset 0
+	door @tent-door -> room Tent
+	sign @icepeak-post "ICEPEAK CAMP." "LAST FIRE. REALLY. TAKE SOME ALONG."
+	person EBBA team-f#stall @22,15, faces down
+		if electrode calm: "EBBA. Soup, balls, blankets. The blankets are not for sale. I am wearing them." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "EBBA. Soup, balls, blankets. The blankets are not for sale. I am wearing them." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "EBBA. Soup, balls, blankets. The blankets are not for sale. I am wearing them." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person BRICE builder#peak @brice, faces down
+		before craig found: "BRICE. I am putting up a camp. My brother CRAIG was only going to fetch the poles. He went to the ICEBOUND FALLS. That was on Thursday. I am holding the tent up with my HEAD."
+		then: "CRAIG has brought poles of ICE! I yelled at him for ten minutes, and then we lit the FIRE, and now I am holding the tent up with my head again."
+	person CRAIG builder#pole @17,15, faces left, from craig found
+		"It is greenish when one looks through it. Do you see? ...Yes, BRICE! I AM holding it!"
+	shut @choke-ice, back down, until ice brought by GAERIC "HALT! You go in there like that and you come out as an ICICLE!"
+	person GAERIC gaeric#stair @15,2, faces down, here if valley open and not ice brought
+		before braviary won: "HALT! You go in there like that and you come out as an ICICLE! The ETERNAL ICE, {player}! On AVALUGG'S LEGACY! And for that you need wings. SABI is in the SNOWPOINT TEMPLE, north of our settlement!"
+		then: "You have got WINGS now! What are you still standing here for? East, across the WASTES, to AVALUGG'S LEGACY! BRAVIARY picks you up where the wall leans out!"
+	person VOLO volo#stair @17,7, faces left, here if valley open and not ice brought
+		"One more, {player}! The LAST one! You will laugh, I can hardly sleep for excitement. ...I mean, for cold. One says cold, does one not?"
+	trainer FOLKE guard @19,20, faces left, sees 2
+		BERGMITE, SNEASEL_HISUI
+		meet "I keep the fire. The fire keeps me. That is fair. YOU I do not know yet."
+		beaten "You may sit by the fire."
+		talk "At night one hears him up there. He does not roar. He GRINDS. Like somebody who cannot sleep."
+	item Ice Heal @4,10
+	item Revive @32,22
+	hidden Nugget @26,15
+	use fire(@camp-fire)
+	fly @fly-landing
+	standing BUNEARY#buneary @buneary
+		"A BUNEARY stands up on its hind legs to see you better."
+		fight
+	standing SNOVER#snover @snover
+		"A SNOVER has turned its leaves to the light. You are standing in the light."
+		fight
+	use wisp-ices(icepeak-camp-one, @32,15)
+	wild grass: BERGMITE 20, MISDREAVUS 19, COLARVA 6
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

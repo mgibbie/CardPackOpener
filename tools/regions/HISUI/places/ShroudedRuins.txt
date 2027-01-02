@@ -1,0 +1,94 @@
+place Shrouded Ruins   kind route, ground LAYOUT_HISUI_SHROUDED_RUINS, music sinnoh_MUS_DPP_OLD_CHATEAU, weather sunny
+	west -> Brava Arena, offset -6
+	south -> Diamond Heath, offset 0
+	north -> Coastlands Camp, offset 0
+	door @south-arch -> room Inner Room@south-arch   closed until claw held "A slab of white stone, without a gap. Three small hollows are in it: a claw, a fang and a plume."
+	stairs @west-arch <-> Inner Room@west-arch
+	stairs @north-arch <-> Inner Room@north-arch
+	stairs @east-arch <-> Inner Room@east-arch
+	shut @choke-acuity-west, back left, until claw held "A slab of white stone. On it, hardly to be seen: two great figures, back to back."
+	shut @choke-acuity-north, back up, until claw held "A slab of white stone. It is colder than the fog."
+	shut @choke-acuity-east, back right, until claw held "A slab of white stone. Something behind it hums."
+	shut @0,10..@0,12, back right, until lilligant calm "Thorns from one edge of the height to the other, and behind them somebody is dancing. Not from this side, and not today."
+	sign @ruins-post "SHROUDED RUINS." "(UNDERNEATH, SCRATCHED IN: WHO IS WHISPERING?)"
+	shut @choke-lilligant, back down, until lilligant calm "A hedge of thorns, as high as a house, and every thorn has a flower. It sways in time. Somebody is dancing, and the hedge dances along."
+	read @cairn-stone "A heap of stones. Everybody who goes past puts one on top. Yours is a good one."
+	read @keystone
+		before stone of souls given: "A dark rock, like a cracked keystone. There is a round hole in the middle of it. If you put your ear to it, somebody is counting."
+		before spiritomb met: "The cracked rock. The stone in your pocket pulls towards it like a dog on a lead."
+		then: "The cracked rock. It is quite silent. You could say it is asleep."
+	person ECHO wisp#key @35,14, faces right, here if stone of souls given and not spiritomb met
+		"A violet shimmer before the cracked rock. It is counting."
+	scene One hundred and eight voices   once, talk to ECHO#key, if stone of souls given and not spiritomb met
+		"The stone jumps out of your pocket and fits itself into the hole. It CLICKS."
+		"One. Two. Three... one hundred and five. One hundred and six. One hundred and seven."
+		"And one, says VESSA's voice, very close to your ear."
+		cry SPIRITOMB
+		battle wild SPIRITOMB, boss
+			gone: "The violet whirl draws itself in and looks at you out of the stone. It is not angry. It is COMPLETE."
+			caught: "The BALL rolls over by itself. In there somebody is counting, quietly and very contentedly."
+			ran: "One hundred and eight voices say: ONCE MORE." ; end for now
+		give Spell Tag ; give Rare Candy 5
+		set spiritomb met
+		ECHO vanishes
+	trainer PEREN diamond-m @27,29, faces up, sees 4
+		RHYHORN, KIRLIA
+		meet "Fog! Columns! Whispering! And still they send ME to fetch the water from here!"
+		beaten "Nobody told me that the fog can FIGHT."
+		talk "My grandmother calls it the temple of the two. I asked: which two? She put a dumpling in my mouth."
+	trainer NAGI pearl-f @29,17, faces right, sees 3
+		RALTS, GASTLY, HAUNTER
+		meet "There are more of us here than you think. I am one of them."
+		beaten "And now there is one less."
+		talk "At night they sit on the steps, the GASTLY, and face the door. As if something were going to begin."
+	item Spell Tag @37,14
+	item Super Potion @6,6
+	item Water Stone @35,24
+	hidden Nugget @24,6
+	hidden Stardust @21,20
+	standing LICKILICKY#alpha @alpha-lickilicky
+		"You are licked before you can say a word. Now it knows what you taste like."
+		fight, boss
+	use unown(k, a K, @unown-k)
+	use wisp-mires(shrouded-ruins-one, @wisp-1)
+	standing RHYHORN#rhyhorn @rhyhorn
+		"A RHYHORN looks like the other stones. The other stones do not look back."
+		fight
+	standing RALTS#ralts @ralts
+		"A RALTS beams at you. It beams at everybody, but at you as well."
+		fight
+	standing GASTLY#gastly @gastly
+		"A GASTLY watches you with its mouth open. Something drips."
+		fight
+	room Inner Room   ground LAYOUT_HISUI_SHROUDED_RUINS_INNER_ROOM, kind cave
+		read @10,10
+			before red chain made: "A great tablet with traces of gold and sky blue. Two giants, and between them, small, somebody with outstretched arms."
+			then: "The small figure on the tablet wears a cap. You could swear that it did not before."
+		person VOLO volo#chain @14,8, faces left, here if claw held and not red chain made
+			"Isn't it wonderful? I have only ever seen it from OUTSIDE."
+		scene The red chain   once, talk to VOLO#chain, if claw held and not red chain made
+			you walk to @14,9
+			VOLO faces you
+			VOLO "Plume, fang and claw. You have got all three. In three days! I could not have... that is to say, NOBODY could have."
+			VOLO "Put them on the blocks. Heart to the left, will to the right, and the head in the middle. I have read about it. I read a lot."
+			black
+			MESPRIT appears at @8,7
+			UXIE appears at @11,7
+			AZELF appears at @13,7
+			light
+			cry UXIE
+			"Three lights rise over three stones. What you carried becomes thin and long and red, and closes into a ring."
+			sound fanfare badge
+			"You have got the RED CHAIN. It weighs nothing. It pulls upwards."
+			VOLO "...Beautiful. With that one could bind a GOD. Hm? I was only thinking aloud."
+			black
+			MESPRIT vanishes
+			UXIE vanishes
+			AZELF vanishes
+			light
+			VOLO "But listen. KAMADO has lost patience. He is marching up MOUNT CORONET with everybody who can hold a spear. He means to fight the SKY."
+			VOLO "The road up goes through CLOUDCAP PASS and the STONE PORTAL. If he gets there before you, there will be nobody left to forgive you. Hurry!"
+			set red chain made
+			black
+			VOLO vanishes
+			light

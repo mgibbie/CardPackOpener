@@ -1,0 +1,85 @@
+place Moonview Arena   kind route, ground LAYOUT_HISUI_MOONVIEW_ARENA, music emerald_MUS_SEALED_CHAMBER, weather sunny
+	east -> Sacred Plaza, offset -2
+	badge HOLLOW STAR
+	person ADAMAN adaman#arena @11,9, faces down, here if stairs free and not electrode calm
+		before hollow talk: "You took your time. I had EXPECTED you to. I am learning."
+		then: "He sparks, and then he stops for a breath. That is the whole rhythm. One, two, NOW."
+	person MELLI melli#arena @14,9, faces down, here if stairs free and not electrode calm
+		before hollow talk: "I am not crying. It is the ozone."
+		then: "Tell him that I am here. Or do not tell him. Tell him!"
+	scene The balm that hums   once, talk to ADAMAN#arena, if stairs free and not hollow talk
+		you walk to @12,9
+		ADAMAN "MOUNTAIN BALM. MELLI told me how. Resin from the old oaks, a pinch of thunder, and apples. He told me EVERYTHING. I have never heard him talk about somebody else for so long."
+		MELLI "He likes the sour ones. The ones nobody wants. I have been carrying them up to him every morning. He throws them back at me. But he bites into them FIRST."
+		ADAMAN "You have got to throw in the pauses. Not before, and not after. I have waited for the right moment all my life, and I can tell you: it is always NOW."
+		"You have got a bag full of MOUNTAIN BALM. It smells of apples and makes your teeth tingle."
+		give Full Restore 2
+		set hollow talk
+	person ELECTRODE ELECTRODE_HISUI#arena @electrode, faces down, here if not electrode calm
+		"A ball of wood and gold as big as a house, and it grins. Lightning runs round and round it like a dog on a chain."
+	scene The lord of the hollow   once, talk to ELECTRODE#arena, if hollow talk and not electrode calm
+		you walk to @player
+		ELECTRODE !
+		choose "Small balls of light come out of the cracks in the floor and roll towards you, quite slowly." Kick one, Lead them round, Stand still
+			Kick one: "Your boot smokes. Your hair smokes. He finds it very funny. Again." ; ask again
+			Lead them round: "You run in a circle, and they run after you, until they bump into one another. Bang! Bang! Bang! And there is the pause. You throw."
+			Stand still: "They roll against your feet, one after the other. It tickles. Then it no longer tickles. Again." ; ask again
+			leave: "You go back to the gate. Behind you it crackles with disappointment." ; end for now
+		choose "The hair on your arms stands up. He sucks the lightning in. ALL of it. One... two..." Throw now, Throw on three, Lie down
+			Throw now: "Too early! The balm turns to popcorn in the air. It is not even bad popcorn. Again." ; ask again
+			Throw on three: "You lie flat, it thunders over you, and into the quiet after it you throw everything you have got."
+			Lie down: "It thunders over you. You are quite proud of yourself, and forget to throw. Again." ; ask again
+			leave: "You go back to the gate. Behind you it crackles with disappointment." ; end for now
+		"He smells the apples. His grin becomes a little narrower. It is, for the first time, a mouth."
+		battle wild ELECTRODE_HISUI, boss, no catching
+			gone: "All the lightning goes out at once. What is left is a big wooden ball with a surprised face."
+			ran: "He rumbles, and the sparks start to run round him again. Get your breath." ; end for now
+		black
+		MELLI vanishes
+		ADAMAN vanishes
+		MELLI appears at @12,18
+		ADAMAN appears at @14,18
+		ADAMAN faces left
+		light
+		"It is quiet up here. And then, very deep, hardly to be heard, something begins to hum."
+		MELLI "He is HUMMING! Did you hear? That is the winter one! That is MY one!"
+		"MELLI holds out both hands, as one does at a stove."
+		ADAMAN "I have never said this to anybody, MELLI: take your time."
+		MELLI "The lord wants you to have this. It was under him. I had been looking for it for ages. And this star has fallen off my hat. I do not NEED it any more, that is all. Do not look at me like that."
+		give Zap Plate
+		badge
+		give TM Thunderbolt
+		ADAMAN "Four. And the fifth is the biggest. He is up in the ALABASTER ICELANDS, and he belongs to the PEARL CLAN. There is a cloud hanging over the way there. I think it has just gone."
+		ADAMAN "Go home first. AKARI has been standing at your gate with her new coat on for an hour. I have got a feeling about that."
+		set electrode calm
+		black
+		MELLI vanishes
+		ADAMAN vanishes
+		ELECTRODE vanishes
+		light
+	person MELLI melli#moon @14,9, faces down, here if electrode calm and heatran calm
+		before cresselia calm: "My lord has made room, of his own accord! For a LADY! She glows. And whoever goes towards her ends up somewhere else. I have been home twice already."
+		then: "I have slept like a stone. I dreamed that everybody clapped. And then I woke up, and it was the shutter."
+	person CALABA calaba#moon @10,9, faces down, here if heatran calm and not cresselia calm
+		"I am too old to walk up stairs, so my BIBAREL walked. That is her, child. The one who brings the good dreams. My mother had a feather of hers. Go LEFT if you want to go right. My mother told me that too."
+	person CRESSELIA CRESSELIA#moon @cresselia, faces down, here if heatran calm and not cresselia calm
+		"A crescent moon has come down and is floating over the stone. It is so beautiful that you have forgotten what you wanted."
+	scene The one who turns your steps   once, talk to CRESSELIA#moon, if heatran calm and not cresselia calm
+		cry CRESSELIA
+		"You take a step towards her. You are standing at the gate. You had been quite sure which way was forward."
+		choose "She glows, kindly. You want to go to her. Where do you put your foot?" Forwards, Backwards, Nowhere
+			Forwards: "You are standing at the gate. MELLI waves at you." ; ask again
+			Backwards: "You turn your back on her and walk away. With every step it gets lighter. Then your heels bump into something soft."
+			Nowhere: "You stand still, and your feet walk off by themselves. In a circle. It is a fine evening for it." ; ask again
+			leave: "You want to go in to her, and so you find yourself outside. That was easy." ; end for now
+		battle wild CRESSELIA, boss, no catching
+			gone: "She bows her head, and for a moment you smell the kitchen at home, on a Sunday, early."
+			ran: "She has sent you away like a child who ought to be asleep." ; end for now
+		"She breathes out, and something dark falls from under her wings, a plate like a piece of night. She has been sitting on the bad dreams, so that they could not get out."
+		give Dread Plate
+		set cresselia calm
+		black
+		CRESSELIA vanishes
+		CALABA vanishes
+		light
+	hidden Nugget @6,8

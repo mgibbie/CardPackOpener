@@ -1,0 +1,29 @@
+place Lake Valor   kind route, ground LAYOUT_HISUI_LAKE_VALOR, music sinnoh_MUS_DPP_LAKE, weather sunny
+	west -> Diamond Settlement, offset 8
+	south -> Bolderoll Slope, offset -36
+	door @cavern-mouth -> Valor Cavern@mat   closed until plume held "A smooth wall of rock. Something behind it is standing quite straight and waiting for you to be worth it."
+	sign @lake-post "LAKE VALOR." "THE FISHING IS GOOD. THE GETTING BACK UP IS NOT."
+	read @three-trees "Three old pines on a flat rock. A bench would be nice here. One day, you feel, somebody will have the same idea."
+	trainer TSUYOSHI diamond-m @9,22, faces up, sees 4
+		ONIX, WHISCASH
+		meet "So you came over the cliff! On SNEASLER? Then you belong to the clan! In the clan we greet one another like THIS!"
+		beaten "A hearty greeting."
+		talk "My father says the lake was made by somebody who set down his fist here, and then was sorry about it."
+	item Max Potion @43,26
+	item Hyper Potion @6,8
+	item Elixer @33,34
+	hidden Nugget @29,21
+	hidden Pearl @43,17
+	standing WHISCASH#alpha @32,29
+		"The bottom of the lake comes up to see who is walking on its ceiling."
+		fight, boss
+	use wisp-mires(lake-valor-one, @41,10)
+	standing ONIX#onix @42,29
+		"An ONIX. You had nearly sat down on it."
+		fight
+	standing COMBEE#combee @combee
+		"A COMBEE hops two steps away, and one step back. It is curious."
+		fight
+	wild grass: ONIX 20, GRAVELER 8, COMBEE 6, VESPIQUEN 6, SWIRLPOOL 4
+	wild water: BARBOACH 20, WHISCASH 20, SWIRLPOOL 8, PSYDUCK 20
+	wild rods: BARBOACH 20, WHISCASH 20, SWIRLPOOL 8, PSYDUCK 20

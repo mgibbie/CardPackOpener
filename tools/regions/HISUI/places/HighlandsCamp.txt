@@ -1,0 +1,52 @@
+place Highlands Camp   kind route, ground LAYOUT_HISUI_HIGHLANDS_CAMP, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	west -> Heavenward Lookout, offset 0
+	door @tent-door -> room Tent
+	sign @camp-post "HIGHLANDS CAMP." "WHAT ROLLS, ROLLS DOWN. TIE IT TO SOMETHING."
+	person HATSU team-f#stall @29,10, faces down
+		if electrode calm: "HATSU. Everything on this table is nailed down. I am nailed down as well." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "HATSU. Everything on this table is nailed down. I am nailed down as well." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "HATSU. Everything on this table is nailed down. I am nailed down as well." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person LAVENTON laventon#ledge @laventon, faces left, here if arcanine calm and not electrode calm
+		"Thin air! Marvellous! One sees little stars without having done anything for it! Kindly do not let me near the edge."
+	person GULLY builder#ledge @gully, faces right
+		before nosepass shown: "Me again. GULLY. I build camps on my own now. It is quieter. YORRICH used to do the knots." "I need to know where NORTH is, or the tent falls over. There is a stone with a nose in the WAYWARD CAVE that always knows. Bring me a NOSEPASS, would you?"
+		then: "North is THERE. The tent is standing. I have written to YORRICH. He writes that he has also written to me. The letters must have met."
+	scene A stone with a nose   once, talk to GULLY#ledge, if NOSEPASS in the party and not nosepass shown
+		"The NOSEPASS turns, slowly, with a grinding noise. GULLY turns with it. Then the tent is turned. Then it stands."
+		GULLY "I dug this up where the third peg went in. Black, sharp, and no good for a tent. A SCYTHER would know what to do with it."
+		give Metal Coat
+		set nosepass shown
+	person SABI sabi#dream @20,13, faces down, here if dawn five and not dawn six
+		"SABI has seen you coming. SABI saw it on Tuesday."
+	scene What SABI dreamed twice   once, talk to SABI#dream, if dawn five and not dawn six
+		SABI "You stand there, and then the ground goes RUMBLE, and then there is a bear. That is the dream. Now you are standing there."
+		"The ground goes rumble."
+		SABI "There! Was that not good?"
+		battle wild URSARING, no catching
+			gone: SABI "In the dream it fell over the other way. SABI must practise."
+			ran: SABI "In the dream you did not do that!" ; end for now
+		SABI "They have all gone past. Bears, sparks, stones with noses. All of them down the mountain, and all of them to the left, where the sun comes up."
+		SABI "And then in the dream it was dark, and everybody was sitting there. Everybody. And nobody was cross. SABI did not want to wake up."
+		give Never Melt Ice ; give Rare Candy 2
+		set dawn six
+		black
+		SABI vanishes
+		light
+	trainer TETSU guard @13,11, faces right, sees 4
+		MACHOKE, GRAVELER
+		meet "I guard the rope. The rope guards the tent. Who guards ME?"
+		beaten "Nobody. I thought so."
+		talk "At night the wind plays on the rope. Always the same four notes. I have thought of words for it. I am not telling you them."
+	item Ether @3,19
+	hidden Stardust @15,14
+	use fire(@camp-fire)
+	fly @fly-landing
+	use wisp-heights(highlands-camp-one, @wisp-1)
+	standing LUXIO#luxio @luxio
+		"A LUXIO jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing PARASECT#parasect @parasect
+		"A PARASECT rubs its feet together. It has a plan, or an itch."
+		fight
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

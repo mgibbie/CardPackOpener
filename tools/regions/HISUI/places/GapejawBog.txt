@@ -1,0 +1,58 @@
+place Gapejaw Bog   kind route, ground LAYOUT_HISUI_GAPEJAW_BOG, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	north -> Golden Lowlands, offset -22
+	east -> Scarlet Bog, offset -6
+	south -> Holm of Trials, offset 28
+	sign @bog-post "GAPEJAW BOG. WEST BANK." "THE HOUSES ARE NOT TO LET."
+	read @yojiro-charm
+		before charm found: "Something small lies in the moss between the stones. A bell on a red string. You shake it. It does not ring. It must be the right one." ; set charm found
+		then: "Moss, and a small round dent where a bell lay."
+	trainer HAKARU builder @14,31, faces down, sees 4
+		BIDOOF, CROAGUNK
+		meet "I am to measure how fast these houses are sinking. Stand still! Not YOU. The house."
+		beaten "I have sunk as well, a bit."
+		talk "One finger a year. In two thousand years it will only be a chimney. I have written: NOT URGENT."
+	trainer ITCHO team-m @6,5, faces right, sees 4
+		TANGELA, GEODUDE
+		meet "I have been standing here since this morning. I am not ON the spot, I am IN it. But my arms are free!"
+		beaten "Would you give me a hand? No, a RHYHORN."
+		talk "My boots are down there. And those of the man before me. I can feel them."
+	trainer SACHI town-f @31,15, faces left, sees 3
+		RALTS, ROSELIA
+		meet "I come here to be sad. It is the best place for it. And now you come, so CHEERFUL!"
+		beaten "...I feel better. How annoying."
+		talk "The RALTS has been sitting with me for a week. It says nothing. It is the best conversation I have ever had."
+	trainer MESSIS diamond-f @33,53, faces up, sees 4
+		BUDEW, YANMA, BIBAREL
+		meet "That stair with the arch goes down to nowhere. We used to dare each other, as children. I DARE you!"
+		beaten "I take the dare back."
+		talk "There is writing on the last step, under the water. One can only read it at low water, and there has been no low water for nine hundred years."
+	item Super Potion @13,36
+	item Thunder Stone @38,19
+	item Revive @4,43
+	item Potion @21,16
+	hidden Big Mushroom @16,14
+	hidden Nugget @34,31
+	read @old-verse-1 "An old verse, cut into the stone:" "TEN CAME UP THE HILL, AND NOBODY HAD SENT FOR THEM."
+	standing PACHIRISU#alpha @alpha-pachirisu
+		"It is a PACHIRISU, only large. That does not make it less sweet. It makes it more dangerous."
+		fight, boss
+	standing URSARING#alpha @alpha-ursaring
+		"It has scratched its mark into nine trees and is looking for a tenth. You are about the right height."
+		fight, boss
+	use wisp-mires(gapejaw-bog-one, @wisp-1)
+	use wisp-mires(gapejaw-bog-two, @wisp-2)
+	standing TANGELA#tangela @tangela
+		"A TANGELA smells of fresh earth and a little of trouble."
+		fight
+	standing CROAGUNK#croagunk @croagunk
+		"A CROAGUNK is doing its exercises. It adds you to them."
+		fight
+	standing RALTS#ralts @ralts
+		"A RALTS already knows your name. It is trying out how it sounds."
+		fight
+	standing YANMA#yanma @12,7
+		"A YANMA rubs its feet together. It has a plan, or an itch."
+		fight
+	wild grass: BIDOOF 20, BIBAREL 19, CROAGUNK 18, TANGELA 17, BUDEW 16, ROSELIA 15, RALTS 14, PSYDUCK 13, HIPPOPOTAS 12, GEODUDE 11, GRAVELER 10, GASTLY 4, HAUNTER 4, GOLDUCK 4, CARNIVINE 10, YANMA 10, BURMY 8, PACHIRISU 8, CHERUBI 6, CHERRIM 6, NAWDILE 6
+	wild water: BARBOACH 20, WHISCASH 20, PSYDUCK 20
+	wild rods: BARBOACH 20, WHISCASH 20, PSYDUCK 20

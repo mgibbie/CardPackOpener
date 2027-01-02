@@ -1,0 +1,61 @@
+place Clamberclaw Cliffs   kind route, ground LAYOUT_HISUI_CLAMBERCLAW_CLIFFS, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	south -> Sonorous Path, offset 4
+	west -> Celestica Ruins, offset -16
+	south-2 -> Celestica Trail, offset -44
+	sign @cliffs-post "CLAMBERCLAW CLIFFS." "THE STAIRS ARE AT THE OTHER END. THEY ALWAYS ARE."
+	read @sea-view "Between two trees there is the sea, a very long way down. A boat is standing on it as if somebody had drawn it there."
+	person SNEASLER SNEASLER#nest @21,12, faces down, from sneasler won
+		"She is combing her two kits. When she sees you she takes the basket down from its hook. You say: not now. She hangs it up again. She seems a little disappointed."
+	person CAEL pearl-m#cliffs @cael, faces left, here if cael asked and not darkrai met
+		"There it is! ...Do you see it? I have only got to shut my eyes, and it is standing THERE."
+	person DARKRAI DARKRAI#cliffs @darkrai, faces right, here if cael asked and not darkrai met
+		"A shadow without anybody in front of it. It has one blue eye, and it looks tired."
+	scene The one nobody wants to dream of   once, talk to DARKRAI#cliffs, if cael asked and not darkrai met
+		cry DARKRAI
+		"All at once you are at home. In your bed. You hear somebody calling you down to breakfast."
+		choose "It smells of toast. You need not do anything. You only have to stay lying here." Stay in bed, Go downstairs, Pinch yourself
+			Stay in bed: "You lie there. The voice downstairs calls again. It calls a name that is not yours. You had better try something else." ; ask again
+			Go downstairs: "The stairs go down, and down, and down. After an hour you are back in bed." ; ask again
+			Pinch yourself: "Ow. Wind. Grass. Night. CAEL is standing beside you and is pinching himself too."
+			leave: "You turn round under the blanket. When you wake you are standing at the stairs of the cliff. It was merciful." ; end for now
+		battle wild DARKRAI, boss, no catching
+			gone: "The shadow sits down on a stone. Now that it is sitting, it is no bigger than you."
+			ran: "You start up out of sleep. It is still standing there. It has not slept either." ; end for now
+		CAEL "It is not doing it on PURPOSE. Look at it. It only goes for a walk, and everybody has bad dreams. I should go and live on a cliff too."
+		CAEL "...You know what? I shall come up in the evenings. I do not sleep anyway. Then at least there will be two of us."
+		give Black Glasses ; give Rare Candy 3
+		set darkrai met
+		black
+		DARKRAI vanishes
+		CAEL vanishes
+		light
+	trainer JORUN pearl-f @12,18, faces right, sees 4
+		GABITE, GLIGAR
+		meet "I climbed up here with my HANDS! For three hours! And you were sitting in a BASKET!"
+		beaten "My arms are shaking. That is the only reason."
+		talk "The kits have drawn my face on the rock with their claws. It is quite a good likeness. I am hanging in it."
+	trainer PALLE diamond-m @33,27, faces left, sees 4
+		MAGNEZONE, GRAVELER
+		meet "My compass points at my POKéMON. Everywhere I go I have already ARRIVED!"
+		beaten "Now it is pointing at you."
+		talk "The whole mountain pulls. On some days my belt buckle goes ahead."
+	item Dawn Stone @44,29
+	item Ether @22,16
+	item Super Potion @2,25
+	hidden Nugget @38,18
+	standing GABITE#alpha @alpha-gabite
+		"It has a heap of shining stones behind it, and it thinks you have come for them."
+		fight, boss
+	standing GLIGAR#alpha @alpha-gligar
+		"It drops from above without a sound and lands on both feet, in front of your face."
+		fight, boss
+	standing GLIGAR#gligar @gligar
+		"A GLIGAR hops two steps away, and one step back. It is curious."
+		fight
+	standing GIBLE#gible @gible
+		"A GIBLE looks up out of its hole as if you had rung."
+		fight
+	standing GEODUDE#geodude @22,38
+		"A GEODUDE. You had nearly sat down on it."
+		fight
+	use wisp-heights(clamberclaw-cliffs-one, @wisp-1)

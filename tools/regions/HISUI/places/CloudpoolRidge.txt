@@ -1,0 +1,46 @@
+place Cloudpool Ridge   kind route, ground LAYOUT_HISUI_CLOUDPOOL_RIDGE, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	south -> Golden Lowlands, offset -52
+	east -> Diamond Heath, offset 6
+	north -> Brava Arena, offset 0
+	sign @ridge-post "CLOUDPOOL RIDGE." "UP THE TORCHES: BRAVA ARENA. THE LADY IS NOT RECEIVING."
+	shut @choke-ursaluna, back down, until arezu found by NONES "The Lady of the Ridge is dancing. She has been dancing for six days. AREZU is her warden and AREZU is missing. Without AREZU nobody goes up. We have sent a letter. To AREZU."
+	person NONES diamond-m#gate @19,1, faces left, until arezu found
+		"The Lady of the Ridge is dancing. She has been dancing for six days. AREZU is her warden and AREZU is missing. Without AREZU nobody goes up. We have sent a letter. To AREZU."
+	person diamond-f#n15-2 @15,2, faces right, until arezu found
+		"She went south for herbs, to SCARLET BOG. AREZU is never late. She is always early. Today she has been not-early for two days."
+	person diamond-m#n14-5 @14,5, faces down, from arezu found
+		before lilligant calm: "AREZU came past here covered in mud up to her hair. I said, is that the new fashion? She said: on YOU it would be."
+		then: "The Lady dances only on feast days again. I carried the water up. She dropped me a curtsy. ME."
+	trainer AETAS diamond-m @22,17, faces left, sees 4
+		KRICKETUNE, MURKROW
+		meet "The mist in the hollows is young in the morning and old in the evening. Like me. En garde!"
+		beaten "I feel evening coming on."
+		talk "Count the torches on the way up. There are always twelve. On the way down there are thirteen. I do not go down alone."
+	trainer CHIYO girl @11,19, faces down, sees 4
+		COMBEE, PARASECT
+		meet "Is this the way to the bees? I am following the bees!"
+		beaten "Now they have gone without me!"
+		talk "If you follow a COMBEE for long enough you get to honey. Or to a lot of COMBEE. Both is fine."
+	item Super Potion @8,11
+	item Revive @28,10
+	hidden Nugget @3,17
+	standing ROSERADE#alpha @alpha-roserade
+		"A bouquet as tall as a door. Each rose has a different poison, and it likes to explain them."
+		fight, boss
+	standing HONCHKROW#alpha @alpha-honchkrow
+		"It has a hat. It has a beard. It has a dozen MURKROW who laugh when it laughs."
+		fight, boss
+	use wisp-mires(cloudpool-ridge-one, @29,14)
+	standing COMBEE#combee @combee
+		"A COMBEE is climbing a stalk, and the stalk is losing."
+		fight
+	standing KRICKETUNE#kricketune @kricketune
+		"A KRICKETUNE rubs its feet together. It has a plan, or an itch."
+		fight
+	standing PARASECT#parasect @parasect
+		"A PARASECT is climbing a stalk, and the stalk is losing."
+		fight
+	standing MURKROW#murkrow @murkrow
+		"A MURKROW grins. It had been following you for a while."
+		fight
+	wild grass: COMBEE 20, ROSELIA 19, KRICKETOT 18, KRICKETUNE 17, PARAS 16, PARASECT 15, ZUBAT 4, GOLBAT 4, MURKROW 4, BONSLY 4, SUDOWOODO 4, CARNIVINE 10, BURMY 8, GEODUDE 8, GRAVELER 8, SKOWL 6

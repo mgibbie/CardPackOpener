@@ -1,0 +1,66 @@
+place Ginkgo Landing   kind route, ground LAYOUT_HISUI_GINKGO_LANDING, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Crossing Slope, offset 16
+	south -> Aipom Hill, offset 0
+	north -> Castaway Shore, offset 0
+	east -> Tranquility Cove, offset -24
+	sign @landing-post "GINKGO LANDING. GOODS FROM EVERYWHERE." "WHAT IS UNDER THE CLOTH COSTS EXTRA. ASKING COSTS EXTRA TOO."
+	person GINTER ginter#landing @ginter, faces down
+		"GINTER once more! I have a cart here and a cart there. The GUILD sleeps in both of them." ; sells Hyper Potion, Max Potion, Revive, Full Heal, Ultra Ball, Dive Ball, Net Ball, Max Repel, Metal Coat 9800, Kings Rock 9800, Dragon Scale 9800, Upgrade 9800
+	person VOLO volo#landing @volo, faces left, here if iscan asked and not arcanine calm
+		"Ten heroes, ten lords. A deer, a bear, a fish that is many, one that climbs, one that flies. And five with a throne of their own." "And the one they all followed had a cap, the tale says. A CAP! Nobody in HISUI wears a cap. Apart from me." "...And apart from you. How funny."
+	person ISCAN iscan#landing @35,14, faces down, here if ghost seen and not basculegion won
+		"Is it... was it..."
+	scene Many in one   once, talk to ISCAN#landing, if ghost seen and not basculegion won
+		you walk to @34,14
+		ISCAN "Well? WAS it one? ...A DUSCLOPS? With a lamp? For the BOATS?"
+		ISCAN "All those years. It was being NICE to me. And I hung seven charms against it. I shall have to bring it soup."
+		ISCAN "All right. Stand back. I am going to call him. One does it with the flute, and then with respect."
+		"ISCAN takes your CELESTICA FLUTE and blows. It sounds like a goose. Out at sea something answers, in many voices."
+		cry BASCULEGION
+		ISCAN "There he is. He wants to see whether you can take the whole shoal of them at once. He asks everybody that."
+		battle wild BASCULEGION, boss, no catching
+			gone: ISCAN "He has LAUGHED! You did not hear it? It was more of a bubbling."
+			ran: ISCAN "He goes round once more and then he comes again. Dry your hair." ; end for now
+		ISCAN "From now on he comes when you call. Up rivers, over the sea, even up a waterfall. All the water in HISUI is yours. Only do not ask him to hurry past a river mouth. He always looks up it."
+		give Splash Plate
+		ISCAN "The island that is on fire is FIRESPIT. Out from SEAGRASS HAVEN, and then always towards the smoke. PALINA has gone ahead. And some women were asking for the way there. Three of them. I did not like their bags."
+		set basculegion won
+		black
+		ISCAN vanishes
+		light
+	person ISCAN iscan#soup @35,14, faces right, from basculegion won
+		before sky healed: "I have taken it soup. It had nowhere to put it. But it was pleased."
+		then: "We light the lamp together now, in the evening. I hold it, he holds the matches. Or the other way round, when he is showing off."
+	trainer YUI town-f @20,16, faces right, sees 3
+		SPHEAL, BUIZEL
+		meet "I load ships. You are in the way. Everybody is in the way. En garde!"
+		beaten "I shall load round you."
+		talk "Yesterday a crate arrived from a land that is called GALAR. In it was one single tea cup. Wrapped in four hundred pages of newspaper."
+	person town-m#n15-12 @15,12, faces down
+		"Our ship goes out with herbs and comes back with onions. Who eats all those herbs over there? And why have they got so many onions?"
+	trainer DORIAN boy @11,24, faces down, sees 4
+		BUIZEL, SKORUPI, FLOATZEL
+		meet "I am looking for an otter as long as a man! DORIAN's the name! You have got a BUIZEL? Hold it against me! No? Then FIGHT!"
+		beaten "It was not even as long as my arm!"
+		talk "Everybody at home says there is no such thing. Let them. I have seen its TAIL."
+	item Pearl @7,28
+	item Super Potion @20,4
+	item Leaf Stone @28,37
+	hidden Big Pearl @24,28
+	hidden Stardust @2,26
+	standing WALREIN#alpha @alpha-walrein
+		"Its tusks have broken ice, boats and once a pier. It yawns at you."
+		fight, boss
+	standing DRAPION#alpha @alpha-drapion
+		"It can turn its head all the way round, and does, so that you need not feel left out."
+		fight, boss
+	standing MACHOKE#alpha @alpha-machoke
+		"It lifts a rock, looks at you, puts the rock down and lifts a bigger one."
+		fight, boss
+	use wisp-coasts(ginkgo-landing-one, @wisp-1)
+	standing SKORUPI#skorupi @skorupi
+		"A SKORUPI bubbles quietly. Best not to ask with what."
+		fight
+	standing BUIZEL#buizel @buizel
+		"A BUIZEL has dug itself a puddle and is proud of it."
+		fight

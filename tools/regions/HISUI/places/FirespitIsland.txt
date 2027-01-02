@@ -1,0 +1,76 @@
+place Firespit Island   kind route, ground LAYOUT_HISUI_FIRESPIT_ISLAND, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	north -> Molten Arena, offset 6
+	south -> Seagrass Haven, offset -74
+	shut @choke-misfortunes, back down, until bandits gone by CLOVER "Toll! ...CHARM, how much is the toll?"
+	person CLOVER clover#path @misfortunes, faces down, until bandits gone
+		"Toll! ...CHARM, how much is the toll?"
+	person COIN coin#path @coin, faces down, until bandits gone
+		"Oh no. That is the one. With the nine people."
+	person CHARM charm#path @charm, faces down, until bandits gone
+		"Three MISS FORTUNES on one path. Today is not your day."
+	scene Three MISS FORTUNES   once, step on @22,5..@24,5, if not bandits gone
+		you walk to @23,5
+		CHARM "Stop. Here it is hot, here it is narrow, and here we are. We take what you have on you, and then we take your boat."
+		COIN "CHARM... that is the one from the MIRELANDS."
+		CHARM "The one with the NINE people? I see ONE."
+		CLOVER "Nobody asks where WE come from. From both clans, and nobody wanted us back. So now we take, instead of asking. I go first!"
+		battle CLOVER#path (ABOMASNOW)
+			beaten "My poor ABOMASNOW! In this HEAT! What was I THINKING?"
+		COIN "I did not want to! I never want to! But if I have to..."
+		battle COIN#path (SKORUPI, TOXICROAK)
+			beaten "I SAID so! I SAID that is the one!"
+		CHARM "Out of my way, both of you. I do this every day before breakfast."
+		battle CHARM#path (RHYDON, GENGAR)
+			beaten "...Hm. I ought to have had breakfast."
+		CHARM "All right. Well fought. I do not say that often, and I shall not say it again."
+		CLOVER "CHARM, that little fire dog up there. He is burning. He HOWLS. Shall we not..."
+		CHARM "We are BANDITS, CLOVER. Bandits do not go and comfort anybody. ...The one there can do that."
+		"Something heavy falls into the sand. By the time you look up, all three are gone."
+		give Nugget ; give Star Piece
+		set bandits gone
+		black
+		CLOVER vanishes
+		COIN vanishes
+		CHARM vanishes
+		light
+	trainer AKAME pearl-f @13,36, faces right, sees 4
+		MAGBY, GRAVELER
+		meet "The ground is warm! My feet are warm! For the first time in my life my feet are WARM! You will not take that away from me!"
+		beaten "Now I have got cold feet."
+		talk "I shall live here. One puts a pot of rice on the ground, and in an hour it is done. So is the pot."
+	person town-m#nballoon-man @balloon-man, faces right
+		daily: "You again! Or someone who looks like you! I tied balloons to the volcano. They went up VERY well. All at once. Have what was left." ; give one of Nugget, Ultra Ball, Fire Stone, Star Piece, Max Repel
+		then: "No more today. I smell of rubber."
+	item Fire Stone @47,30
+	item Rare Candy @19,20
+	item Super Potion @25,41
+	item Poke Ball @7,28
+	hidden Nugget @46,12
+	hidden Star Piece @16,20
+	standing CYNDAQUIL#cyndaquil @cyndaquil
+		"A CYNDAQUIL sneezes a small flame and looks round to see who did it."
+		fight
+	read @old-verse-4 "An old verse, in tidy letters:" "WHAT YOU GIVE A NAME DOES NOT BITE SO HARD."
+	standing NINETALES#alpha @alpha-ninetales
+		"Nine white tails, and round each of them the air trembles. It is older than the village."
+		fight, boss
+	standing MAGBY#magby @magby
+		"A MAGBY warms its back at its own fire."
+		fight
+	standing MAGMAR#magmar @magmar
+		"A MAGMAR sneezes a small flame and looks round to see who did it."
+		fight
+	standing GRAVELER#graveler @graveler
+		"A GRAVELER has sand in its eyes and does not mind."
+		fight
+	standing VULPIX#vulpix @vulpix
+		"A VULPIX sneezes a small flame and looks round to see who did it."
+		fight
+	use wisp-coasts(firespit-island-one, @wisp-1)
+	standing TYPHLOSION_HISUI#typhlosion-home @typhlosion-home, from sky healed
+		"A TYPHLOSION floats through a stone, looks at you, and floats back."
+		fight
+	use unown(b, a B, @unown-b)
+	wild grass: MAGBY 20, MAGMAR 19, GRAVELER 18, FLAREON 4, MAGMORTAR 4, TYPHLOSION_HISUI 4, VOLKRITTER 4
+	wild water: VOLKRITTER 8, REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 5, OCTILLERY 3
+	wild rods: VOLKRITTER 8, REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 5

@@ -269,10 +269,11 @@ await startDrive({
 				return;
 			}
 			if (onFoot) {
-				if (river.wet(onFoot.x, onFoot.z)) { if (dryFoot) onFoot.put(dryFoot.x, dryFoot.z, onFoot.yaw); if (performance.now() - waded > 2500) { waded = performance.now(); pop('Beeps does not swim'); sfx.play('cancel', 0.8, 0.6); } }
+				if (river.wet(onFoot.x, onFoot.z)) { const back = dryFoot || dry; onFoot.put(back.x, back.z, onFoot.yaw); if (performance.now() - waded > 2500) { waded = performance.now(); pop('Beeps does not swim'); sfx.play('cancel', 0.8, 0.6); } }
 				else dryFoot = { x: onFoot.x, z: onFoot.z };
 				return;
 			}
+			dryFoot = null;   // (a bank from an earlier walk may be across town: until he has stood on dry ground again, it is where the car last did)
 			const p = car.body.translation();
 			if (car.st.grounded >= 1 && river.wet(p.x, p.z)) {
 				const v = car.body.linvel(), lost = O.spill();

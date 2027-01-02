@@ -1,0 +1,66 @@
+place Solaceon Ruins   kind route, ground LAYOUT_HISUI_SOLACEON_RUINS, music emerald_MUS_SEALED_CHAMBER, weather sunny
+	west -> Golden Lowlands, offset 0
+	east -> Diamond Heath, offset -18
+	south -> Scarlet Bog, offset 0
+	door @shaft-mouth -> room Shaft
+	read @hanging-column "A broken column. Its lower half stands on the ground, its upper half hangs in the air above. Between them, nothing. It has been like that for so long that a bird nests in the gap."
+	person CALABA calaba#ruins @calaba, faces left, until wall returned
+		before kleavor calm: "You are standing in my light."
+		before calaba asked: "..."
+		then: "North of the MIRELANDS CAMP, along the river, past the little wood. A torn tent. I can wait. I am very good at it."
+	scene A piece of wall   once, talk to CALABA#ruins, if kleavor calm and not calaba asked
+		you walk to @12,16
+		CALABA faces you
+		CALABA "No."
+		CALABA "You wanted to ask something. They all do. No. I am CALABA of the PEARL CLAN, I am eighty-four, and I am in a temper."
+		CALABA "Somebody has broken a piece out of the wall down there. That wall is older than speech. There are letters on it that LOOK at you. And some young thing breaks a bit out and runs off upriver with it!"
+		CALABA "You want the bear. Everybody wants the bear. Bring me back my piece of wall, and we shall talk about bears."
+		set calaba asked
+	person VOLO volo#ruins @volo-battle, faces down, here if calaba asked and not ruins talk
+		"Ah! I thought I recognised that hat."
+	scene A merchant among columns   once, talk to VOLO#ruins, if calaba asked and not ruins talk
+		you walk to @9,9
+		VOLO "So we meet again! What a place, is it not? They say that the old people stood in this square and could HEAR somebody. Somebody who had made everything."
+		VOLO "I would give a great deal to have been there. Would you not want to ask him something? WHY it all hurts, for instance? ...Forgive me. One gets like that among columns."
+		VOLO "My little one has grown. Would you like to see?"
+		battle VOLO#ruins (TOGETIC, GIBLE)
+			beaten "Ha! And again! You never let me down."
+		VOLO "You are looking for a stolen stone? I saw a girl with blue hair run up the river. She had it under her arm like a loaf of bread. I did not ask. A merchant never asks. He remembers."
+		give Hyper Potion 3
+		set ruins talk
+		black
+		VOLO vanishes
+		light
+	item Revive @5,20
+	hidden Nugget @6,8
+	use wisp-mires(solaceon-ruins-one, @wisp-1)
+	standing PARAS#paras @paras
+		"A PARAS pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing RHYHORN#rhyhorn @rhyhorn
+		"A RHYHORN stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing GASTLY#gastly @gastly
+		"A GASTLY giggles. It is not a giggle that wants company."
+		fight
+	wild grass: RHYHORN 20, GEODUDE 20, RALTS 15, BRONZOR 8, GASTLY 15, UNOWN 4, SOLMEC 6
+	room Shaft   ground LAYOUT_HISUI_SOLACEON_RUINS_SHAFT, kind cave
+		door @foot -> room Chamber
+		read @stair-top "The stair goes down and down. You drop a pebble. You wait. You go on waiting."
+		read @stair-foot "When you look up, the door is a star."
+		item Escape Rope @12,32
+	room Chamber   ground LAYOUT_HISUI_SOLACEON_RUINS_CHAMBER, kind cave
+		read @sign-wall
+			before wall returned: "Rows and rows of signs, and every one of them has an eye. In the middle a piece has been broken out. The signs round the hole look offended."
+			before letters gathered: "You have put the stolen piece back. The signs on it turn round, until they are comfortable. Now the wall reads: ...you cannot read it. But it is a whole sentence."
+			before wall read: "The twenty-eight that you have drawn in your book come off the page, one after the other, and settle on the wall." "And now you can read it. It says: FRIENDS ALL OF US." ; give Rare Candy 5 ; give PP Max ; set wall read
+			then: "FRIENDS ALL OF US. Twenty-eight eyes look at you. All of them are smiling, as far as eyes can."
+		read @ten-shapes "Ten figures have been worked into the floor, in a ring. A deer, a bear, a fish, a bird, one that climbs, and five more. They all look towards the middle. That is where you are standing."
+		item Ether @30,14
+		hidden Star Piece @5,17
+		standing ZUBAT#zubat @zubat
+			"A ZUBAT hops two steps away, and one step back. It is curious."
+			fight
+		standing GOLBAT#golbat @golbat
+			"A GOLBAT has sat down on the only dry spot, and now it is not a good spot any more."
+			fight

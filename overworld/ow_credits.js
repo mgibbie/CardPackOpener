@@ -14,8 +14,13 @@ export const CREDITS = [
 		['Tools and help', ['Rangi (Polished Map, Tilemap Studio)', 'FIQ', 'Luna', 'Bloodless']],
 		['Built on', ['pokecrystal, by the pret community']],
 	] },
-	{ title: 'PEOPLE OF JOHTO, UNOVA, KALOS, ALOLA AND GALAR', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
+	{ title: 'PEOPLE OF JOHTO, UNOVA, KALOS, ALOLA, GALAR AND HISUI', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
 		['Pictures of people', ['Reinhartmax and the FIRE ASH team']],
+	] },
+	{ title: 'POKeMON ON THE MAP', from: 'PMD SpriteCollab', lines: [
+		['Where it is', ['sprites.pmdcollab.org']],
+		['Pictures of POKeMON', ['the artists of PMD SpriteCollab']],
+		['Licence', ['CC BY-NC 4.0']],
 	] },
 ];
 

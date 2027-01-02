@@ -1,0 +1,48 @@
+place Holm of Trials   kind route, ground LAYOUT_HISUI_HOLM_OF_TRIALS, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	north -> Gapejaw Bog, offset -28
+	north-2 -> Sludge Mound, offset 16
+	east -> Ursa's Ring, offset -20
+	sign @holm-post "HOLM OF TRIALS." "HERE THE YOUNG OF BOTH CLANS USED TO SHOW WHAT THEY COULD DO. MIND THE REST."
+	trainer ALMAN diamond-m @32,9, faces left, sees 4
+		TOXICROAK, GOLDUCK
+		meet "My grandfather took his trial here. My father also. I have been putting it off for six years. All right. NOW."
+		beaten "I have passed! No? I have been through it, anyway."
+		talk "Nobody ever said that one has to WIN the trial. Grandfather told me so later. Much later."
+	trainer RAIRA pearl-f @12,9, faces down, sees 4
+		PETILIL, GOOMY
+		meet "The pools here are all perfectly round. I have walked round each of them. Forty-one. You are my forty-second."
+		beaten "You are not round at all."
+		talk "Somebody must have set these pools down like coins. I should like to know what he was paying for."
+	trainer SOLIS diamond-f @51,17, faces right, sees 4
+		PSYDUCK, SLIGGOO_HISUI, CARNIVINE
+		meet "Half the strong ones of the whole marsh live on this island. They tolerate me. They will not tolerate you!"
+		beaten "They tolerate you."
+		talk "The big TORTERRA has a tree on its back in which something is nesting. It walks very slowly in spring."
+	item Hyper Potion @23,19
+	item Big Mushroom @57,11
+	item Elixer @11,17
+	item Revive @43,19
+	hidden Nugget @30,14
+	hidden Pearl @64,14
+	standing TOXICROAK#alpha @alpha-toxicroak
+		"It croaks once for each bone you have. It is good at counting."
+		fight, boss
+	standing SLIGGOO_HISUI#alpha @alpha-sliggoo
+		"It leaves a track as broad as a road. The grass in it does not get up again."
+		fight, boss
+	standing TORTERRA#alpha @alpha-torterra
+		"The little wood with the three bushes has legs, and one of them has just moved."
+		fight, boss
+	use wisp-mires(holm-of-trials-one, @wisp-1)
+	standing PSYDUCK#psyduck @psyduck
+		"A PSYDUCK shakes itself dry, and you wet."
+		fight
+	standing PETILIL#petilil @petilil
+		"A PETILIL smells of fresh earth and a little of trouble."
+		fight
+	standing GOOMY#goomy @goomy
+		"A GOOMY sniffs at you. It is a deep sniff, with an opinion in it."
+		fight
+	wild grass: PSYDUCK 20, GOLDUCK 19, CROAGUNK 18, PETILIL 17, TOXICROAK 16, GOOMY 15, GASTLY 4, HAUNTER 4, CARNIVINE 10, BURMY 8, PACHIRISU 8, GRAVELER 8, KITLING 6
+	wild water: BARBOACH 40, PSYDUCK 20, WHISCASH 10
+	wild rods: BARBOACH 40, PSYDUCK 20, WHISCASH 10

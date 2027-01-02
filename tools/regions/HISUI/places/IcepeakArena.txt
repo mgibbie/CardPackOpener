@@ -1,0 +1,65 @@
+place Icepeak Arena   kind route, ground LAYOUT_HISUI_ICEPEAK_ARENA, music emerald_MUS_SEALED_CHAMBER, weather sunny
+	south -> Icepeak Camp, offset 0
+	east -> Snowfall Hot Spring, offset 0
+	badge TUNDRA STAR
+	shut @choke-avalugg-glaze, back left, until avalugg calm "The wind of the bowl has glazed the rock. You slide back, politely but firmly."
+	read @ice-altar
+		before avalugg calm: "An altar of stone, and on it ten hollows for ten bowls. Nine are full of snow. In the tenth is a fresh log."
+		then: "An altar with ten bowls. In the biggest lies a log with a ribbon round it."
+	person GAERIC gaeric#altar @18,25, faces down, here if ice brought and not avalugg calm
+		before ice talk: "Is it COLD? Let me feel! HAAA! THAT is cold!"
+		then: "Do not stand still up there! If you stand still, you are LANDSCAPE!"
+	person SABI sabi#altar @21,25, faces down, here if ice brought and not avalugg calm
+		"SABI has dreamed how it ends. SABI will not tell. ...It ends well. And then it ends badly. And then it ends well."
+	scene The balm that does not melt   once, talk to GAERIC#altar, if ice brought and not ice talk
+		you walk to @19,26
+		GAERIC "I have carried him a log every evening for eleven years! He eats the bark, and I eat my bread. We do not talk. It is the best part of the day!"
+		GAERIC "So: bark, bread, and your ICE, so that it does not melt before it arrives. SNOW BALM! I made it myself. I may have cried into it. It is frozen in. You will not NOTICE."
+		"You have got a bag full of SNOW BALM. It smells of resin and of supper."
+		give Full Restore 3
+		set ice talk
+	person AVALUGG AVALUGG_HISUI#arena @14,17, faces down, here if not avalugg calm
+		"What you had taken for the hill opens its eyes."
+	scene The lord of the tundra   once, talk to AVALUGG#arena, if ice talk and not avalugg calm
+		AVALUGG !
+		choose "The ground buckles. A wave of ice comes towards you, as tall as a house." Run sideways, Dig yourself in, Jump on it
+			Run sideways: "It is WIDER than you are fast. You find yourself at the altar, in a very uncomfortable pose. Again." ; ask again
+			Dig yourself in: "Now you are under the ice. It is quiet here. And blue. GAERIC pulls you out by your feet. Again." ; ask again
+			Jump on it: "You jump, and you are on top, and it carries you right up to him. You throw the balm from above, like somebody feeding ducks."
+			leave: "You slide back to the altar on your behind." ; end for now
+		choose "He opens his mouth. Deep inside it a light goes on, white, and gets brighter." Stand before him, Crawl under him, Cover your eyes
+			Stand before him: "You have seen it now. It was VERY bright. GAERIC rubs your ears warm. Again." ; ask again
+			Crawl under him: "The light goes out over you, across the land, all the way to the sea. Under his belly it is quite cosy. You throw everything you have got left."
+			Cover your eyes: "It is just as cold with one's eyes shut. Again." ; ask again
+			leave: "You slide back to the altar on your behind." ; end for now
+		"He stops chewing. He has found something in the snow that tastes of bark."
+		battle wild AVALUGG_HISUI, boss, no catching
+			gone: "The gold runs off him like water off a roof. He looks round. He looks DOWN. And for the first time he notices that somebody is standing there."
+			ran: "He grinds his teeth, and the storm begins again. Get your breath." ; end for now
+		black
+		GAERIC vanishes
+		SABI vanishes
+		GAERIC appears at @12,18
+		SABI appears at @16,18
+		light
+		GAERIC "My lord! It is ME! With the log!"
+		"AVALUGG lowers his head, very slowly, until his nose is lying in the snow in front of GAERIC. Then he breathes out. It is warm."
+		GAERIC "He... he has NOTICED me. {player}, I am not crying. That is MELTWATER."
+		GAERIC "He has been lying on this. It has been pressed quite flat. And the star is from our children. They made it out of ice, so you will have to keep it COLD!"
+		give Icicle Plate
+		badge
+		give TM Blizzard
+		SABI "...Now the other bit comes."
+		"The light changes. You look up. Out of the hole over the mountain something runs across the sky, like ink in water, until there is no blue left anywhere."
+		"The sky is RED."
+		GAERIC "That was all FIVE of them. It ought to be OVER now. Why is it not over?"
+		SABI "Go home, {player}. And do not be sad about what he says. He is only frightened."
+		set avalugg calm
+		black
+		GAERIC vanishes
+		SABI vanishes
+		AVALUGG vanishes
+		light
+	person AVALUGG AVALUGG_HISUI#calm @14,17, faces down, from avalugg calm
+		"The LORD OF THE TUNDRA is asleep. On his back stands a small table with two chairs. GAERIC has moved in."
+	hidden Never Melt Ice @7,12

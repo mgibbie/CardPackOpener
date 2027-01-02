@@ -1,0 +1,243 @@
+place Galaxy Hall   kind building, section Jubilife Village, music sinnoh_MUS_DPP_LAB
+	floor 1F   ground LAYOUT_HISUI_GALAXY_HALL_1F
+	floor 2F   ground LAYOUT_HISUI_GALAXY_HALL_2F
+	floor 3F   ground LAYOUT_HISUI_GALAXY_HALL_3F
+	floor B1   ground LAYOUT_HISUI_GALAXY_HALL_B1
+	floor Roof   ground LAYOUT_HISUI_GALAXY_HALL_ROOF
+	on 1F:
+		door @stairs-down -> floor B1@stairs
+		door @stairs-up -> floor 2F@stairs-down
+		door @mat -> Jubilife Village@galaxy-hall-door
+		person CYLLENE cyllene#desk @cyllene, faces down, here if not (avalugg calm and not commander yielded)
+			before three caught: "Name. Purpose. ...You have no appointment. Nobody has an appointment. That is what is wrong with this place."
+			before starter chosen: "The professor is in the study on the left. Three came back with you. One of them will stay with you."
+			before kamado met: "The east gate. Then up to the third floor. The COMMANDER looks at every new one himself. He does not blink. Do not try to win."
+			before bridge free: "AKARI waits outside in the square. She is loud. She is also very good. Do not tell her the second part. I have not."
+			before uniform given: "You have no coat. People in this office have a coat." "It is blue. It is warm. I did not sew it. I know who did, and she has pricked herself eleven times." ; give Exp Share ; give Potion 5 ; set uniform given
+			before kleavor calm: "The DIAMOND CLAN's warden in the wood has asked for help. She has never asked for anything. I find that worrying. Go."
+			before lilligant calm: "One lord. I have put a star in the book beside your name. The book had no column for stars. I have drawn one."
+			before arcanine calm: "Two. AREZU has offered to cut my hair. I said that my hair is a matter of record."
+			before electrode calm: "Three. People have begun to say GOOD MORNING to me. I blame you."
+			before avalugg calm: "Four. Dress warmly. That is not an order. ...Yes. It is an order."
+			before sky healed: "I walked you to the gate once and did not say what I thought. I thought: come back. You are late, but you came back. Good."
+			before dawn seen: "You may sit. There is a chair. I have had it brought in. It is for you. Nobody else has used it."
+			then: "My ABRA smiled today. I have written down the time."
+		scene The captain's desk   once, talk to CYLLENE#desk, if three caught and not cyllene met
+			you walk to @18,9
+			CYLLENE faces you
+			CYLLENE "You caught three POKéMON with your bare hands. The professor has told it four times. In the fourth telling there are nine."
+			CYLLENE "I am CYLLENE, Captain of the SURVEY CORPS. We go out, we look, we write it down. We have been doing it for two years, and we have eleven pages."
+			CYLLENE "You come from the sea with strong POKéMON on your belt, on the day the hole in the sky is bigger than it ever was. That is either very good or very bad. I do not guess."
+			CYLLENE "So you are on trial. Not because you are weak. Because you are not."
+			CYLLENE "There is a small house for you, left of this door. And the professor wants you to choose one of his three. They know this land as little as you do."
+			CYLLENE "Choose. Then go to the east gate. If you are still alive this evening, there will be potato."
+			set cyllene met
+		person LAVENTON laventon#study @7,4, faces down, here if cyllene met and not (avalugg calm and not ore taken)
+			before starter chosen: "Come in, come in! Mind the crate! They are all three in it, and they are all three LOOKING at you!"
+			before bridge free: "Page twelve! You will fill page twelve! I have sharpened a pencil for it. I have sharpened it all the way down."
+			before kleavor calm: "AKARI brings drawings. I bring tea. You bring POKéMON that are not trying to kill me. It is a wonderful arrangement."
+			before electrode calm: "Do you know why the lords have gone mad? It is always after the lightning. The lightning falls out of the hole. And the hole is not weather. I wish it were weather."
+			before avalugg calm: "Forty-one pages! I have had to ask for a second cover!"
+			before sky healed: "It is finished! It is the best ball anybody has made, and I made it! Well, ANVIN made it. I held the lamp!"
+			if flute woken and not giratina asked: "There is one page left at the back. It was never numbered. I found it yesterday, and it already had a picture on it. I did not draw it." "A shadow with six wings. And under it, in no hand I know: WHERE THE SPRING COMES BACK TO ITSELF." "There is a SPRING PATH above the coast, with two broken pillars. They say one always comes back out of there. Would you look? I would not ask if I could sleep." ; set giratina asked
+			if giratina asked and not giratina met: "The SPRING PATH, above the coast. Between the pillars. And if you come back before you have gone in, do tell me. It would be a FIRST."
+			after giratina met: "You have SEEN it? And it only looked at you, and went? ...Then it is not wicked. It is only alone. I shall write that on the last page. Just that."
+			then: "The first POKéDEX there ever was, and my thumb is on only four of the pages! I shall send one home to GALAR. They will not believe a word of it."
+		scene One of three   once, talk to LAVENTON#study, if cyllene met and not starter chosen
+			you walk to @7,6
+			LAVENTON faces you
+			LAVENTON "So she is letting you stay! That is what ON TRIAL means. She has said it to all of us. I have been on trial for two years."
+			LAVENTON "These three came over the sea with me. They are as strange here as you and I. One of them should go with somebody who is not afraid."
+			choose "The crate is open. Three heads look over the edge." ROWLET, CYNDAQUIL, OSHAWOTT
+				ROWLET:
+					ask "ROWLET. It has looked you over from above, from below and from behind, without moving its feet. This one?"
+						yes: set rowlet chosen ; give pokemon ROWLET
+						no: ask again
+				CYNDAQUIL:
+					ask "CYNDAQUIL. It looks at you, and a small, hopeful flame goes up. This one?"
+						yes: set cyndaquil chosen ; give pokemon CYNDAQUIL
+						no: ask again
+				OSHAWOTT:
+					ask "OSHAWOTT. It holds out its shell to you, and pulls it back, and holds it out again. This one?"
+						yes: set oshawott chosen ; give pokemon OSHAWOTT
+						no: ask again
+				leave: LAVENTON "Take your time. They are still looking." ; ask again
+			LAVENTON "Oh, well chosen! Well chosen on both sides! I have to blow my nose."
+			LAVENTON "They grow differently here. In this land the same POKéMON becomes another one. I have no idea why. Is that not MARVELLOUS?"
+			give Poke Ball 20
+			LAVENTON "ANVIN makes those. He counts them. And now the east gate! A merchant is standing there who wants to meet you. Terribly nice man. Terribly curious."
+			set starter chosen
+		scene The ball that is not like the others   once, talk to LAVENTON#study, if ore taken and not origin ball made
+			you walk to @7,6
+			LAVENTON faces you
+			LAVENTON "Is that it? It is HUMMING. Oh, it is humming the same note as the hole in the sky!"
+			LAVENTON "I have thought about it for three nights. Whatever is up there is larger than its own skin. No ball holds it. But that stone comes from where IT comes from."
+			LAVENTON "ANVIN! ANVIN, the small hammer! No, the SMALL one!"
+			black
+			sound fanfare badge
+			wait 1
+			light
+			LAVENTON "There. ANVIN has burnt both his eyebrows. He says it was worth it. One ball. One. It cannot hold the great one for ever, but it can hold it STILL."
+			"You have got the ORIGIN BALL. It is heavier than it looks, and it always rolls uphill."
+			LAVENTON "To the top of the mountain! Past the pillars, to the far end! And, {player}... I have left the last page empty. Do come back and tell me what goes on it."
+			set origin ball made
+		person AKARI akari#hall @rei-or-akari, faces right, here if cyllene met and not kamado met
+			before starter chosen: "You are the one from the sea! I am AKARI! I write down everything. What is that on your head? ...H, A, T. Done."
+			then: "The COMMANDER is upstairs. Two stairs up. When he talks, look at his moustache. It is much friendlier than the rest of him."
+		person AKARI akari#desk @14,10, faces right, here if kamado met and bridge free and not (avalugg calm and not commander yielded) and not (electrode calm and not akari ready)
+			before kricketune calm: "MAI lives up the track beyond the bridge. I wrote: GRUMPY, BUT HAS A POINT. She has read it over my shoulder. She agreed."
+			before kleavor calm: "I have drawn a KLEAVOR from the tales. Arms like axes. CYLLENE says I have given it too many teeth. Did you count them?"
+			before arcanine calm: "I have fallen into every bog in the MIRELANDS. I know them by taste now."
+			before sky healed: "I am to guard the chair. Nobody may sit on the chair. I have sat on the chair."
+			then: "Two hundred pages! And on the first one the professor has written: FOR AKARI AND {player}, WHO WENT AND LOOKED. I have read it nineteen times."
+		person KOCHIKA team-f#office @kochika, faces left
+			if sky healed and not onix told: "KOCHIKA. In the OREBURROW TUNNEL something has come out of the wall in the big hall. The miners say the wall came WITH it." "It is an ONIX. A very large one. If you could talk to it? With your fists? Thank you." ; set onix told
+			before kamado met: "KOCHIKA. I write the minutes. Today: a stranger. Yesterday: nothing. The day before: nothing, but louder."
+			then: "I write the minutes. They used to be short. Since you came they have chapters."
+		person BAGIN town-m2#bags @bagin, faces down
+			if money 3000 and not bagin paid: "BAGIN. Your bag is a disgrace. Everything in it lies on everything else. For 3000 I will show you how to fold a shirt."
+			before bagin paid: "BAGIN. I sell ROOM. In your bag. No, I do not sell bags. Room. You need money for that, and you have not got any."
+			then: "Somebody has folded your shirts beautifully. Oh. That was me."
+		scene The art of folding   once, talk to BAGIN#bags, if money 3000 and not bagin paid
+			ask "BAGIN rolls up his sleeves. Pay 3000 and learn to fold?"
+				yes: take money 3000 ; BAGIN "So. And SO. And the socks in the kettle. There! Look what was at the bottom the whole time!" ; give PP Up ; set bagin paid
+				no: BAGIN "The next one costs more. It always costs more. Ask anybody." ; end for now
+		person nurse#pesselle @pesselle, faces down
+			heal ; "PESSELLE. Sit. Tongue out. Not you. IT."
+		person ANISE town-old#ward @anise, faces left
+			before anise shown: "ANISE. With a PETILIL's top leaves one can make a tea that puts a whole ward on its feet. I have only ever seen one in a book. Upside down."
+			then: "It gives me one leaf a week, of its own free will. I have drunk the tea myself. I am eighty. Watch THIS."
+		scene A leaf from the top   once, talk to ANISE#ward, if PETILIL in the party and not anise shown
+			ANISE "Is that... May I? It only hurts if one pulls. One must ASK."
+			"ANISE bows to the PETILIL. The PETILIL bows back, and a leaf comes off and floats into the cup."
+			give Full Restore 3
+			set anise shown
+		person medic#ncea @cea, faces left
+			before lilligant calm: "CEA. Eleven beds. Nine are BOG. That is not an illness, but tell that to a boot."
+			before sky healed: "CEA. Now they come in with frostbite AND sunburn. HISUI does not do things by halves."
+			then: "CEA. Nine beds empty. I have begun to grow leeks in them."
+		person girl#nfujie @fujie, faces right
+			"FUJIE. I had a bite from a SHINX. It said sorry. It brought me a beetle. It comes every day at three."
+		person medic#npana @pana, faces up
+			"PANA. I boil bandages. People think the MEDICAL CORPS is about courage. It is about hot water."
+		person TOMMA town-old#patient @tomma, faces right
+			before psyduck told: "TOMMA. I make the headache powder. It is for people. But if you ever meet somebody with a PSYDUCK, give them this. Those poor creatures." ; give Full Heal 2 ; set psyduck told
+			then: "MARTIA has a PSYDUCK, out at the camp in the bog. It has had a headache since it was an egg."
+		person KEW team-m#books @survey-man, faces right
+			if avalugg calm and not sea legend read: "KEW. I am copying an old tale before the mice have it. Do you want to hear the end?" "AND THE SEA'S PRINCE OPENS HIS DOOR TO HIM WHO COMES WITH A SWIMMER THAT BUZZES, A SAILOR THAT FLIES AND A FISH THAT IS ALL THORNS." "A BUIZEL, I think. A MANTYKE. And an OVERQWIL. Past the arch of SEAGRASS HAVEN. It is only a tale. It is a very exact one, though." ; set sea legend read
+			before sea legend read: "KEW. I copy the old books, before the mice have them. The mice are on page ninety. I am on page seventy."
+			then: "A BUIZEL, a MANTYKE and an OVERQWIL, past the arch of SEAGRASS HAVEN. If the prince is at home, give him my regards."
+		read @request-board
+			before bridge free: "THE BOARD OF REQUESTS." "LOST: ONE SHOE. FOUND: ONE FOOT OF SNOW. WANTED: ANYBODY WHO GOES OUTSIDE."
+			before avalugg calm: "THE BOARD OF REQUESTS." "WANTED: A DIGGER (THE FARM). A FINNEON (NETTA). MY WIFE (ZEKE). THREE BIDOOF (TSUMUGI, FURIOUS)."
+			then: "THE BOARD OF REQUESTS." "MY WIFE AGAIN (ZEKE). FOUR BELLS (IDA). QUIET (THE WHOLE STREET, CONCERNING IDA'S BELLS)."
+		read @blackboard
+			before sky healed: "POKéMON: HOW MANY KINDS? 11. Crossed out. 23. Crossed out. 41. Crossed out. MANY."
+			then: "POKéMON: HOW MANY KINDS? It only says: YES."
+		read @ward-shelf "LEEKS. LEEKS, DRIED. LEEKS, BOILED. BISCUITS (LEEK)."
+		standing ABRA#abra @abra
+			"An ABRA already knows your name. It is trying out how it sounds."
+			fight
+	on 2F:
+		door @stairs-up -> floor 3F@stairs
+		person GORO guard#stairs @stairs-guard, faces down
+			before east gate open: "Halt. Third floor only for those who have been outside. You have only been on the beach. That is outside, but it does not count."
+			before sky healed: "You may go up. He is in. He is always in."
+			then: "You may go up. He has started to hum. Please do not mention it. He thinks nobody hears."
+		shut @4,3, back down, until east gate open by GORO "Third floor only for those who have been outside the gate."
+		read @sanqua "SANQUA's desk. A plan for forty houses, a plan for a bridge, and a note: AM AT HOME. THERE ARE NOISES."
+		read @zisu "ZISU's desk. It has never been sat at. In the middle there is a neat dent, the size of an elbow."
+		read @colza "COLZA's desk. Somebody has planted it. The radishes are coming up in rows."
+		person builder#nbuilder @builder, faces down
+			before sky healed: "SANQUA has drawn a second floor for every house. I said: we have no stairs. She said: YET."
+			then: "We are building a school. Who is to teach? I said: whoever comes back with the most mud on."
+		person guard#nsecurity-man @security-man, faces right
+			"ZISU says that paper makes one soft. So I do the paper. I am extremely soft."
+		person FLOARO farmer#muffins @field-hand, faces left
+			before kleavor calm: "FLOARO. I bake. With barley it is bread, with honey it is cake, and with everything at once it is a MUFFIN. I am not there yet."
+			before muffin baked: "FLOARO. I HAVE it! The JUBILIFE MUFFIN! Here, one for you, and one for whoever looks hungry. There is somebody in this corridor with very hungry eyes." ; give Lava Cookie ; set muffin baked
+			before muffin given: "The other one is for the one in the corridor. It only sits there and looks. It is black, and it has rings. I have not dared."
+			then: "It ate the paper as well. I take that as praise."
+		person town-m#nmap-reader @map-reader, faces down
+			"I am reading the map. I have been reading it since noon. I think I am in it."
+		person UMBREON UMBREON#corridor @umbreon, faces up, until muffin given
+			"Two red eyes, and yellow rings that glow a little. It looks at your hands."
+		scene The one in the corridor   once, talk to UMBREON#corridor, if muffin baked and not muffin given
+			"You put the muffin down on the floor and take two steps back. That is how it is done."
+			"The UMBREON looks at the muffin. It looks at you. It eats the muffin, and the paper, and then it puts a paw on your boot."
+			"Where it sat all this time there lies something that it has been guarding."
+			give Moon Stone ; give Rare Candy
+			set muffin given
+			UMBREON vanishes
+	on 3F:
+		door @balcony-door -> floor Roof@balcony-door
+		person KAMADO kamado#desk @kamado, faces down, here if not (red chain made and not commander yielded) and not (regigigas calm and not pier match done)
+			before east gate open: "..."
+			before kamado met: "So. The one from the sea."
+			before kricketune calm: "You have my leave to go out. You have not got my trust. They are two different drawers."
+			before clans agreed: "Two clan leaders are shouting at each other on my square. I can hear it through brick. Come down with me."
+			before lilligant calm: "One of the lords is quiet again. I slept four hours. Do not let it go to your head."
+			before avalugg calm: "The hole does not grow when a lord grows calm. But it does not shrink, either. I look at it every evening, and it looks at me."
+			before cast out: "Close the door."
+			before commander yielded: "I have said what I had to say."
+			before sky healed: "I have given you my word and ten of my best balls. Go up there, and bring me back my sky."
+			before regigigas calm: "I built a wall against you, and you walked round it and mended the sky from the other side. I have had the east gate taken off its hinges. It can go and be a table."
+			then: "I go down to the pier in the evenings. One sees the whole village from there. It is bigger than I thought."
+		scene The one who does not blink   once, talk to KAMADO#desk, if east gate open and not kamado met
+			you walk to @11,7
+			KAMADO faces you
+			KAMADO "I am KAMADO. Whatever goes wrong in this village is my fault. So I look at everything that comes in."
+			KAMADO "..."
+			KAMADO "..."
+			KAMADO "You do not look away. Good. Do you know how to wrestle? No? A pity. One learns more about a person in the ring than in ten letters."
+			KAMADO "You call yourself a CHAMPION. Of POKéMON. Where I come from they burned down a whole valley. I was young, and I ran. I do not run any more."
+			KAMADO "You may go out with the SURVEY CORPS. The girl AKARI goes with you as far as the bridge. Show her that you can look after yourself. And if one of yours hurts one of mine, you take the next ship."
+			set kamado met
+		scene The red day   once, talk to KAMADO#desk, if avalugg calm and not cast out
+			you walk to @11,7
+			KAMADO faces you
+			KAMADO "Look out of that window. Tell me what colour the sky is."
+			KAMADO "RED. Five lords are calm, and the sky is red. You came on the day the hole grew. You were there each time. And each time it grew worse."
+			KAMADO "I do not say that you meant it. I say that I have four hundred people behind this wall, and one of you."
+			black
+			CYLLENE appears at @13,7
+			light
+			CYLLENE "Commander. That is not proof. That is a list."
+			KAMADO "It is enough for me. {player}, from today this village is closed to you. You have until the lamps are lit. CYLLENE will walk you to the gate."
+			CYLLENE "..."
+			set cast out
+			black
+			CYLLENE "I am to say nothing to you. So I shall speak to the gate. GATE: there is a merchant who knows somebody. He waits by the windbreak in the COASTLANDS, in the thickets."
+			CYLLENE "GATE: I have not struck the name out of the book. I seem to have mislaid my pen."
+			warp to Jubilife Village@70,21
+		person team-m#writer @clerk, faces right, until cast out
+			"I write down what the COMMANDER says. So far I have needed very little ink."
+		person team-m#writer-again @7,13, faces right, here if cast out and sky healed
+			"He said THANK YOU today. To the soup. I have written it down with the date."
+		read @armour
+			before sky healed: "A suit of armour. You could swear that it had its head the other way round a moment ago."
+			then: "A suit of armour. Somebody has put a flower in its glove."
+		read @window-to-the-mountain
+			before avalugg calm: "MOUNT CORONET, and above it the hole in the sky. The chair has been pushed so that one always has to look at it."
+			before sky healed: "The mountain, the hole, and everything red. The chair lies on its side."
+			then: "MOUNT CORONET, and above it nothing at all. It is a very beautiful nothing."
+		read @scrolls "Names. Hundreds of names, all from one village, in one hand. At the end stands: I COUNTED."
+	on B1:
+		person TAO team-f#counter @tao-hua, faces down
+			before kleavor calm: "TAO HUA, SUPPLY CORPS. Everything the village owns stands on these shelves. I know it by heart. We own four hundred and six things." ; sells Potion, Super Potion, Antidote, Repel, Escape Rope 1000
+			then: "TAO HUA. Since you clear the roads I have had to put up a NEW shelf. I have cried a little. It is a beautiful shelf." ; sells Protein 9800, Iron 9800, Calcium 9800, Zinc 9800, Carbos 9800, HP Up 9800, X Attack, X Defend, X Speed
+		person boy#nboy @boy, faces left
+			"I am a box. Do not tell TAO HUA. She has already counted me twice."
+		person team-m#nshelf-man @shelf-man, faces right
+			"Top shelf: jars. Middle shelf: jars. Bottom shelf: jars. One of them is BISCUITS. I have been looking since spring."
+		person town-m#ncustomer @customer, faces up
+			"I only want one nail. One. She is writing it up."
+		read @jars "SALT. SALT. SALT. NOT SALT. SALT."
+	on Roof:
+		read @left-magikarp "A MAGIKARP of stone. It looks out over the village as if it had laid it."
+		read @right-magikarp "The other MAGIKARP. They are supposed to keep off fire. So far the village has burned only twice."
+		read @view-north
+			before avalugg calm: "The whole village lies under you like a toy. Beyond it the forest. Beyond that the mountain. And over that, the hole."
+			before sky healed: "Red to the edge of the world. The smoke from the chimneys goes straight up into it."
+			then: "Chimneys, washing, smoke, children. Somebody down there has seen you and is waving a radish."
+		use unown(w, a W, @unown-w)

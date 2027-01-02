@@ -32,6 +32,18 @@ Short answers to what a builder has to know first. The reasons are in the sectio
 
 ---
 
+## What stands
+The people, trainers and story are written: `tools/regions/HISUI` (111 places, 168 maps, 41 story steps). The region is open to everyone who has won SINNOH's League.
+`hisui_story_test`, `hisui_ground_test`, `hisui_legends_test` and the eight `hisui_walk_*` hold it. Where these notes left a choice open:
+
+- **Journey.** You come by ship to PRELUDE BEACH with your own team, and choose one of LAVENTON's three on top of it. The five lords' STARS stand in the badge case; the second dragon of the TEMPLE is the crown.
+- **Lords.** A lord asks where you jump (only one answer goes on), then one battle. Losing costs nothing but the walk back.
+- **Rides.** WYRDEER, URSALUNA, BASCULEGION, SNEASLER and BRAVIARY open the field moves one after the other, as in "Choke points".
+- **Clans.** ADAMAN or IRIDA goes to the lakes with you, as you choose; the one you choose meets the dragon of their own clan first.
+- **Legends.** ENAMORUS comes along whether caught or beaten. All the others are met, fought and drawn into the book.
+- **Healing.** The tents of the camps heal and have a box; so does the GALAXY HALL.
+- **Side stories.** The four winds, the good and the bad dream, WANDA and ZEKE, the sea's prince, BIDOOF, CHIMECHO, SPHEAL, 28 UNOWN and the 107 wisps of VESSA.
+
 ## Who draws what
 
 Agreed 2026-12-31. Two sessions draw the ground of HISUI at the same time, on two branches that are joined at the end.

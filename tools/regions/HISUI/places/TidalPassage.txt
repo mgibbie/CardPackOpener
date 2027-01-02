@@ -1,0 +1,18 @@
+place Tidal Passage   kind cave, ground LAYOUT_HISUI_TIDAL_PASSAGE, music sinnoh_MUS_DPP_ROUTE213
+	door @south-mouth -> Castaway Shore@passage-mouth
+	door @north-mouth -> Islespy Shore@passage-mouth
+	read @sea-window "A hole in the rock, and behind it the open sea, green and right up to the edge. It stays outside. Nobody knows why."
+	trainer FUKU builder @21,6, faces up, sees 1
+		ZUBAT, GEODUDE, SEALEO
+		meet "Shh! If you shout, the sea comes in!"
+		beaten "I did not shout! I only LOST!"
+		talk "I sit here every day and hold the sea back. Well. I sit here, and it stays out. Somebody has to sit here. One never knows."
+	item Water Stone @30,11
+	item Super Potion @5,12
+	hidden Pearl @41,8
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT watches you with its mouth open. Something drips."
+		fight
+	wild floor: SPHEAL 20, SEALEO 19, HAPPINY 18, CHANSEY 17, AIPOM 16, MURKROW 4, AMBIPOM 4, ZUBAT 35, GEODUDE 25, SHELLOS 15, CAWPTAIN 6
+	wild water: REMORAID 20, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3
+	wild rods: REMORAID 20, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3

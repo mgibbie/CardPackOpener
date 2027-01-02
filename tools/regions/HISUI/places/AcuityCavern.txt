@@ -1,0 +1,36 @@
+place Acuity Cavern   kind cave, ground LAYOUT_HISUI_ACUITY_CAVERN, music sinnoh_MUS_DPP_LAKE
+	door @mat -> Lake Acuity@cavern-mouth
+	person UXIE UXIE#first @uxie, faces down, here if fang held and not claw held
+		"Something yellow floats over the water. Its eyes are shut. It knows the colour of your socks."
+	scene The one who gave them wisdom   once, talk to UXIE#first, if fang held and not claw held
+		you walk to @11,16
+		if adaman chosen: "ADAMAN takes out a slip of paper. He has written down everything that he knows, he says. It is a small slip."
+		if irida chosen: "IRIDA has sat down on the ground. From down here one thinks better, she says. One cannot fall any further."
+		cry UXIE
+		"You hear a question, in the middle of your head, in your own voice. HOW MANY EYES HAVE THEY? COMBEE. ZUBAT. UNOWN. MAGNETON. DUSCLOPS."
+		choose "One figure for each, one after the other. What do you say?" 20111, 60131, 62331
+			20111: "You have looked at them, but you have not COUNTED. A COMBEE is three at once. Once more, says your own voice." ; ask again
+			60131: "Six, nought, one, three, one. It is quiet in your head. Then somebody in there claps, very softly."
+			62331: "A ZUBAT has got no eyes at all. It gets about very well without them. Once more." ; ask again
+			leave: "You go outside to count on your fingers. Nobody is watching." ; end for now
+		"UXIE does not open its eyes. It puts its hand to its forehead, and then the hand on yours. For one moment you know EVERYTHING. Then you know only where you have left your umbrella."
+		give Rare Candy 2
+		"You have got UXIE's CLAW. In your bag the three lie side by side, and have begun to hum. They want to go to the SHROUDED RUINS."
+		set claw held
+		black
+		UXIE vanishes
+		light
+	person UXIE UXIE#again @uxie, faces down, here if claw held and azelf again and not lakes again
+		"It has put its two friends to the left and the right of it, as a pair of drawings in the clay. It is a good likeness."
+	scene UXIE once more   once, talk to UXIE#again, if claw held and azelf again and not lakes again
+		you walk to @11,16
+		"It knows how this will end. It wants to do it all the same. That, it seems to think, is the cleverest thing about it."
+		battle wild UXIE, boss, no catching
+			gone: "It nods. That is exactly how it had worked it out. Except for the last bit. It thinks about the last bit."
+			ran: "It had worked that out as well. And it has worked out that you will come back." ; end for now
+		"The three pieces snap together in your hand, as if they had never been apart. On the stone is a dragon, asleep."
+		give Draco Plate
+		set lakes again
+		black
+		UXIE vanishes
+		light

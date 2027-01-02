@@ -1,0 +1,31 @@
+place Stonetooth Rows   kind route, ground LAYOUT_HISUI_STONETOOTH_ROWS, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	north -> Sacred Plaza, offset -4
+	south -> Bolderoll Ravine, offset 4
+	sign @rows-post "STONETOOTH ROWS." "DO NOT COUNT THEM ALOUD. SOMETIMES ONE ANSWERS."
+	trainer GRO town-old @21,13, faces right, sees 4
+		BRONZONG, MISDREAVUS
+		meet "Four hundred and eleven stones. Yesterday there were four hundred and TEN. Who are YOU?"
+		beaten "Not a stone. I shall strike you off."
+		talk "They say the mountain has laid its teeth here, for the night. I should not like to be here when it is hungry in the morning."
+	trainer FINNA pearl-f @8,14, faces right, sees 2
+		ROTOM, GRAVELER
+		meet "Ssss! Ssss! That is not me, that is the ROTOM! It has got into my KETTLE!"
+		beaten "Now it has got into my POCKET."
+		talk "It boils water on its own now. In return I have to tell it stories. It only likes the ones with lightning."
+	item Revive @5,17
+	item Super Potion @31,4
+	hidden Stardust @18,12
+	standing ROTOM#rotom @12,12
+		"A ROTOM crackles. All the hair on your arms stands up politely."
+		fight
+	standing MISMAGIUS#alpha @alpha-mismagius
+		"Somebody is calling you by name, very kindly, out of the stones."
+		fight, boss
+	standing BRONZOR#bronzor @8,4
+		"A BRONZOR already knows your name. It is trying out how it sounds."
+		fight
+	use wisp-heights(stonetooth-rows-one, @wisp-1)
+	standing BRONZOR#bronzor-2 @bronzor-2
+		"A BRONZOR already knows your name. It is trying out how it sounds."
+		fight
+	wild grass: BRONZOR 20, BRONZONG 19, ROTOM 18, MISDREAVUS 5, GRAVELER 8, GEOMOSS 6

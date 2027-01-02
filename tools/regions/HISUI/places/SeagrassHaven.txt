@@ -1,0 +1,43 @@
+place Seagrass Haven   kind route, ground LAYOUT_HISUI_SEAGRASS_HAVEN, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	east -> Lunker's Lair, offset 28
+	west -> Islespy Shore, offset 16
+	north -> Firespit Island, offset 74
+	door @hollow-mouth -> Seaside Hollow@mat   closed until avalugg calm "A tide of cold weed fills the mouth of the cave. It smells of ice. Something up in the north has to thaw first."
+	person BOSLEY builder#muscles @bosley, faces down
+		before machoke seen: "BOSLEY. I want arms like a MACHOKE. What does a MACHOKE EAT? If you have one with you, bring it here. I only want to ask it something."
+		then: "It said: GRRRMACHO. I have written it down. I am now eating GRRRMACHO three times a day."
+	scene Arms like that   once, talk to BOSLEY#muscles, if MACHOKE in the party and not machoke seen or MACHAMP in the party and not machoke seen
+		"BOSLEY and the POKéMON look at each other's arms for a long time. Then they arm-wrestle. BOSLEY lands in the sea. He is beaming."
+		give Protein 2
+		set machoke seen
+	item Pearl @22,10
+	item Big Pearl @52,12
+	item Super Potion @75,14
+	item Water Stone @97,16
+	hidden Stardust @16,16
+	hidden Nugget @68,16
+	standing GASTRODON#alpha @alpha-gastrodon
+		"Something soft and enormous comes up the beach, leaving, on the whole, less beach."
+		fight, boss
+	standing LUMINEON#alpha @83,20
+		"Two lights in the deep, a boat's length apart. They belong to the same fish."
+		fight, boss
+	standing QWILFISH_HISUI#alpha @12,16
+		"It swells. It goes on swelling. You step back, and then again."
+		fight, boss
+	use wisp-coasts(seagrass-haven-one, @wisp-1)
+	standing SHELLOS#shellos @shellos
+		"A SHELLOS shakes itself dry, and you wet."
+		fight
+	standing GASTRODON#gastrodon @gastrodon
+		"A GASTRODON has dug itself a puddle and is proud of it."
+		fight
+	standing FINNEON#finneon @30,15
+		"A FINNEON blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing TENTACOOL#tentacool @54,13
+		"A TENTACOOL has sat down on the only dry spot, and now it is not a good spot any more."
+		fight
+	wild grass: SHELLOS 20, GASTRODON 19, AQUALISK 4
+	wild water: FINNEON 20, TENTACOOL 20, TENTACRUEL 20, DRIFLOON 8, DRIFBLIM 8, AQUALISK 8, REMORAID 15, MANTYKE 5, OCTILLERY 3
+	wild rods: FINNEON 20, TENTACOOL 20, TENTACRUEL 20, DRIFLOON 8, DRIFBLIM 8

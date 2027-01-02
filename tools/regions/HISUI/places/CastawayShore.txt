@@ -1,0 +1,46 @@
+place Castaway Shore   kind route, ground LAYOUT_HISUI_CASTAWAY_SHORE, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	south -> Ginkgo Landing, offset 0
+	north -> Veilstone Cape, offset -44
+	east -> Tranquility Cove, offset 8
+	door @passage-mouth -> Tidal Passage@south-mouth
+	sign @shore-post "CASTAWAY SHORE." "IF IT WAS YOURS, IT IS OURS. IF IT IS A BOOT, YOU MAY HAVE IT BACK."
+	person MARIS pearl-f#penguin @maris, faces left
+		before piplup fed: "MARIS. There is a PIPLUP living on the SPRING PATH, all by itself. It will not take anything from anybody. It is too proud. And it is so THIN." "I have a bean cake here. It would have to look as if you had LOST it."
+		then: "You dropped it and looked the other way? That is exactly right! That is how one feeds a prince."
+	person WANDA team-f#shore @wanda, faces right, here if wanda one and coast open and not wanda two
+		"That wreck there is not on my map. And the map is not on my map."
+	scene WANDA on the shingle   once, talk to WANDA#shore, if wanda one and coast open and not wanda two
+		WANDA "Oh, it is YOU! How is the soup? ...Cold. He always makes it cold for me. That is love."
+		WANDA "I have drawn the whole coast. It looks like a dog lying down. Or the map is upside down. Then it looks like a dog that has fallen over."
+		WANDA "I have to go up the mountain next. There is a spring there that nobody has ever found. I am very good at places nobody has ever found. I am usually standing in them."
+		give Star Piece 2
+		set wanda two
+		black
+		WANDA vanishes
+		light
+	trainer RIHACHI builder @13,12, faces down, sees 4
+		MACHOP, SKORUPI
+		meet "Good oak, this wreck! If you want it, you will have to go past me and my MACHOP!"
+		beaten "We were only going to take a PLANK."
+		talk "It is a ship from far away. In the cabin hung a picture of a city with towers. It must have been a mad painter."
+	item Super Potion @31,6
+	item Pearl @23,30
+	item Poke Ball @11,30
+	hidden Star Piece @26,23
+	hidden Big Pearl @22,9
+	standing OCTILLERY#alpha @32,12
+		"The biggest OCTILLERY you have ever seen has glued itself to a rock. The rock looks worried."
+		fight, boss
+	use wisp-coasts(castaway-shore-one, @wisp-1)
+	standing MACHOP#machop @machop
+		"A MACHOP cracks its knuckles, one after the other. It has many."
+		fight
+	standing MACHOKE#machoke @machoke
+		"A MACHOKE is doing its exercises. It adds you to them."
+		fight
+	standing SKORUPI#skorupi @skorupi
+		"A SKORUPI is climbing a stalk, and the stalk is losing."
+		fight
+	wild grass: MACHOP 20, MACHOKE 19, SKORUPI 18, MURKROW 5, BURMY 8, WORMADAM 8, RIPWRECK 4
+	wild water: REMORAID 20, RIPWRECK 8, TENTACOOL 25, FINNEON 15, MANTYKE 5, OCTILLERY 3
+	wild rods: REMORAID 20, RIPWRECK 8, TENTACOOL 25, FINNEON 15, MANTYKE 5

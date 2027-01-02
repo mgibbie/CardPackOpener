@@ -1,0 +1,19 @@
+place Crevasse Passage   kind cave, ground LAYOUT_HISUI_CREVASSE_PASSAGE, music sinnoh_MUS_DPP_ROUTE216
+	door @south-mouth -> Whiteout Valley@crevasse-mouth
+	door @north-mouth -> Bonechill Wastes@crevasse-mouth
+	trainer TYRA diamond-f @24,13, faces left, sees 2
+		BERGMITE, GOLBAT
+		meet "There is a crack in the ceiling, and through it falls exactly ONE flake at a time. I have waited for THIS one. And you have STEPPED on it!"
+		beaten "Here comes the next one."
+		talk "I am from the south. Where I come from, snow is something that happens to other people."
+	item Never Melt Ice @4,20
+	item Ice Heal @31,15
+	hidden Shiny Stone @20,6
+	standing BERGMITE#bergmite @21,15
+		"A BERGMITE sits in the snow as others sit in the sun."
+		fight
+	standing BERGMITE#bergmite-2 @bergmite-2
+		"A BERGMITE sits in the snow as others sit in the sun."
+		fight
+	use wisp-ices(crevasse-passage-one, @wisp-1)
+	wild floor: BERGMITE 20, SYCLAR 6

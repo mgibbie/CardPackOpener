@@ -1,0 +1,35 @@
+place Stone Portal   kind cave, ground LAYOUT_HISUI_STONE_PORTAL, music sinnoh_MUS_DPP_VICTORY_ROAD
+	door @upper-mouth -> Peak Path@portal-mouth
+	door @foot -> Cloudcap Pass@portal-mouth
+	shut @choke-beni, back down, until portal open by BENI "Nobody gets past me. Not even on a full stomach."
+	person BENI beni#portal @14,8, faces down, here if not portal open
+		"Nobody gets past me. Not even on a full stomach."
+	read @hall "Slabs as tall as houses, with great beasts on them. A deer, a bear, a fish, a climber, a bird. Five others. And all of them look up, to the same place."
+	scene The cook of GALAXY HALL   once, talk to BENI#portal, if red chain made and not portal open
+		you walk to @14,10
+		BENI "{player}. You have got thinner. Did they give you nothing to eat?"
+		BENI "I was not always a cook. KAMADO and I come from the same valley. When it burned he carried me out on his back. I was the last. He went back in, and there was nobody left to carry."
+		BENI "He has not slept since that night. He thinks that if he stands guard, it will not happen again. He is up there, alone, in his grandfather's armour, and wants to fight the SKY."
+		BENI "And I promised him I would let nobody by. I always keep my promises. So you have to MAKE me. Please. Make me."
+		battle BENI#portal (MISMAGIUS, SNEASLER, GARDEVOIR, GALLADE)
+			beaten "Good. That was no politeness. I should have noticed."
+		BENI "I have put dumplings in your bag. Potato. Give him one. He will say he is not hungry. He always says that."
+		give Max Revive 2 ; give Full Restore 2
+		set portal open
+		black
+		BENI vanishes
+		light
+	trainer ARNE guard @10,28, faces right, sees 4
+		GRAVELER, STARAPTOR, MACHAMP
+		meet "The COMMANDER said: HOLD. So I am holding! I am holding on to the WALL, if I am honest!"
+		beaten "Let go... I am letting go."
+		talk "My grandmother told me about this passage. She said that at the end there is light. She did not say what COLOUR."
+	trainer ELIN team-f @21,35, faces left, sees 4
+		LUXRAY, MAGNEZONE, CHIMECHO
+		meet "I know you! You found my mother's goat! And now I have to STOP you! I HATE this job!"
+		beaten "Oh, thank goodness."
+		talk "Go on up. And {player}? The goat is well."
+	item Revive @6,39
+	hidden Nugget @19,56
+	use wisp-heights(stone-portal-one, @25,38)
+	wild floor: BRONZOR 30, CHINGLING 25, GOLBAT 20, NOSEPASS 10, CLEFAIRY 6, GARGLIZER 6

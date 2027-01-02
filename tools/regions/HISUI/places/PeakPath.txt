@@ -1,0 +1,19 @@
+place Peak Path   kind route, ground LAYOUT_HISUI_PEAK_PATH, music sinnoh_MUS_DPP_VICTORY_ROAD, weather sunny
+	north -> Temple of Sinnoh, offset -4
+	door @portal-mouth -> Stone Portal@upper-mouth
+	sign @peak-post "(THE SIGN IS VERY OLD. SOMEBODY HAS CUT INTO IT, WITH A CHILD'S KNIFE: I WAS HERE. V.)"
+	person ADAMAN adaman#peak @18,14, faces down, here if portal open and not commander yielded
+		"One word, {player}. I have spent my whole life saying that we must not waste time. I should like to waste some now. Just a minute. Look how far one can see."
+	person IRIDA irida#peak @20,14, faces down, here if portal open and not commander yielded
+		"All of HISUI. His side and my side. From up here there is not even a LINE. Somebody might have told us."
+	person ADAMAN adaman#peak-after @18,14, faces right, here if commander yielded and not sky healed
+		"IRIDA says that we are going to stand here TOGETHER until you come back. She has drawn a line on the ground. I am standing on both sides of it."
+	person IRIDA irida#peak-after @20,14, faces left, here if commander yielded and not sky healed
+		"Whatever comes out of there, {player}: one of them is his, and the other one is mine. Bring both of them home."
+	trainer TROND guard @12,17, faces right, sees 4
+		STARAPTOR, GOLEM, LUXRAY
+		meet "I am the last one! After me there is only the COMMANDER! So lose NOW, it only gets harder!"
+		beaten "I said so. It gets harder."
+		talk "He told us all to stay behind. One after the other. He did not want anybody to see it if he got frightened."
+	hidden Star Piece @14,7
+	use wisp-heights(peak-path-one, @wisp-1)

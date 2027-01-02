@@ -1,0 +1,39 @@
+place Heart's Crag   kind route, ground LAYOUT_HISUI_HEARTS_CRAG, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	west -> Pearl Settlement, offset -6
+	sign @crag-post "HEART'S CRAG." "IF YOU SEE A HEART IN IT, SIT DOWN FOR A MOMENT."
+	person MOREL town-old#snow @16,20, faces right
+		before avalugg calm: "MOREL! You know me. I am the one with the mushrooms. There are THREE under this snow, and a SWINUB knows where, and it is not TELLING me."
+		then: "Two. I have got two of them. The third one the SWINUB is keeping. We have shaken hands on it. Well. Hand and nose."
+	person GALLADE GALLADE#bow @gallade, faces right
+		"A GALLADE bows, lays one arm across its chest and steps aside for you. It does it for everybody. It does it very well."
+	trainer TUVA pearl-f @34,35, faces left, sees 3
+		KIRLIA, RUFFLET
+		meet "He said he would meet me by the heart! And now YOU come! Are you HIM?"
+		beaten "No. You are definitely not him."
+		talk "He is standing on the OTHER side of the lake. I can see him. He can see me. Neither of us can swim. It is very romantic."
+	trainer EINAR pearl-m @11,29, faces left, sees 4
+		AMBIPOM, DRIFBLIM, GARDEVOIR
+		meet "She is waiting over THERE! And I am standing over HERE! I have got to let it out on SOMEBODY!"
+		beaten "Better now."
+		talk "You can go over the WATER? Would you tell her... no. I shall walk round. It is a long way round. I ought to have thought of it in spring."
+	item Rare Candy @36,7
+	item Dusk Stone @44,15
+	item Revive @12,42
+	hidden Nugget @18,4
+	standing GARDEVOIR#alpha @alpha-gardevoir
+		"It stands between you and something you have not even seen. It will not step aside."
+		fight, boss
+	standing RALTS#ralts @ralts
+		"A RALTS looks at you with its eyes shut."
+		fight
+	standing KIRLIA#kirlia @kirlia
+		"A KIRLIA looks at you with its eyes shut."
+		fight
+	standing RUFFLET#rufflet @rufflet
+		"A RUFFLET spreads its wings so that you can see how big it nearly is."
+		fight
+	use wisp-ices(hearts-crag-one, @wisp-1)
+	use unown(u, a U, @unown-u)
+	wild grass: RALTS 20, KIRLIA 19, AIPOM 18, AMBIPOM 17, DRIFLOON 4, DRIFBLIM 4, RUFFLET 10, ESPEON 4, UMBREON 4, PUFLUFF 6
+	wild water: BASCULIN 20, SPHEAL 20, SEALEO 8
+	wild rods: BASCULIN 20, SPHEAL 20, SEALEO 8

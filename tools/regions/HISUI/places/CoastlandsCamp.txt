@@ -1,0 +1,57 @@
+place Coastlands Camp   kind route, ground LAYOUT_HISUI_COASTLANDS_CAMP, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	east -> Crossing Slope, offset 0
+	north -> Windbreak Stand, offset -8
+	south -> Shrouded Ruins, offset 0
+	door @tent-door -> room Tent
+	sign @camp-post "COASTLANDS CAMP." "NORTH: TREES. EAST: SEA. SOUTH: MUD. YOU WILL WANT EAST."
+	person RIN team-m#stall @20,11, faces left
+		if electrode calm: "RIN. Smell that? That is the sea. I am selling everything except the smell." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "RIN. Smell that? That is the sea. I am selling everything except the smell." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "RIN. Smell that? That is the sea. I am selling everything except the smell." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person LAVENTON laventon#sea @laventon, faces down, here if coast open and not arcanine calm
+		"Salt! In everything! In my pencils, in my tea! I have never been so happy. Did you know that the SHELLOS here are another colour? I have used up all my blue."
+	shut @choke-irida-slope, back left, until coast open by OTSU "This way to the sea. Not before IRIDA has said so. She is standing right over there on the north road."
+	person OTSU pearl-m#slope @37,18, faces down, until coast open
+		"This way to the sea. Not before IRIDA has said so. She is standing right over there on the north road."
+	shut @choke-irida, back down, until coast open by IRIDA "Wait! First a word with you."
+	person IRIDA irida#fork @irida, faces down, until coast open
+		"The wind comes from the sea today. He used to love that."
+	scene The leader of the PEARL CLAN   once, talk to IRIDA#fork, if not coast open
+		you walk to @15,4
+		IRIDA faces you
+		IRIDA "You brought the Lady back to the DIAMOND CLAN. ADAMAN has told me himself. He came to us on FOOT, and he was not even in a hurry. I nearly fell over."
+		IRIDA "This coast is ours. Its lord was called ARCANINE, and he was the kindest of them all. He threw himself between the sea and a child. That was two winters ago. He did not come back."
+		IRIDA "He has left a young one. And since the lightning the islands have been burning. So it is the YOUNG one. He is not even grown up. And already he has to be a lord, and already he is ill."
+		IRIDA "I do not know whether I can ask it of you a third time. Show me that I can. Show me that I am not just being tired."
+		battle IRIDA#fork (EEVEE, GLACEON)
+			beaten "No. I am not just tired. You really are like that."
+		IRIDA "PALINA is his warden. She stands by the old lord's grave, out on the VEILSTONE ARCHES, at the end of the cape. She will say that nothing is wrong. Do not believe her. Be kind to her."
+		give Fire Stone ; give Full Heal 3
+		set coast open
+		black
+		IRIDA vanishes
+		light
+	trainer ISO builder @12,27, faces right, sees 2
+		GLAMEOW, STARAVIA
+		meet "Halt! Two roads, and I have got to guard BOTH! Which one are you?"
+		beaten "Then you are the third one."
+		talk "I asked IRIDA which road is the more important. She said: the one somebody is walking on. I have been thinking about that since noon."
+	item Super Potion @9,29
+	item Poke Ball @22,10
+	item Revive @31,34
+	hidden Nugget @8,11
+	hidden Potion @34,23
+	use fire(@camp-fire)
+	fly @fly-landing
+	use wisp-coasts(coastlands-camp-one, @wisp-1)
+	standing GLAMEOW#glameow @glameow
+		"A GLAMEOW stands up on its hind legs to see you better."
+		fight
+	standing STARLY#starly @starly
+		"A STARLY spreads its wings so that you can see how big it nearly is."
+		fight
+	wild grass: GLAMEOW 20, PURUGLY 19, MURKROW 6, TANGELA 4, STARLY 10, STARAVIA 10, DRIFLOON 8, DRIFBLIM 8, BONAFANT 6
+	wild water: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3
+	wild rods: REMORAID 30, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

@@ -1,0 +1,44 @@
+place Heavenward Lookout   kind route, ground LAYOUT_HISUI_HEAVENWARD_LOOKOUT, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	south -> Mirelands River Valley, offset 8
+	east -> Highlands Camp, offset 0
+	north -> Lonely Spring, offset 8
+	door @lower-mouth -> Wayward Cave@lower-mouth
+	sign @lookout-post "HEAVENWARD LOOKOUT." "PLEASE DO NOT FEED THE ABYSS."
+	read @lookout
+		before avalugg calm: "MOUNT CORONET, all of it. Halfway up there are pillars. At the very top there is the hole, and round it the sky is creased, like cloth."
+		before sky healed: "The mountain is black, and everything over it is red. Small lights are going up in a row. That is the SECURITY CORPS."
+		then: "MOUNT CORONET, all of it, and nothing above it except weather. People come up here with sandwiches now."
+	shut @choke-adaman, back down, until cave open by INGO "Halt. This line is closed. I do not know what a line is. But it is closed until ADAMAN has spoken to you in your village."
+	person INGO ingo#gate @7,7, faces down, until cave open
+		"Halt. This line is closed. I do not know what a line is. But it is closed until ADAMAN has spoken to you in your village."
+	trainer KENZO diamond-m @19,20, faces left, sees 4
+		LUXIO, GOLBAT
+		meet "I have been told to enjoy the view for an hour. ADAMAN says it does one good. I have got four minutes left. HURRY!"
+		beaten "Two minutes left. I shall spend them lying down."
+		talk "It is a big sky. I had always been looking at the time."
+	trainer NORA town-f @31,16, faces right, sees 1
+		PARASECT, YANMEGA
+		meet "I paint the mountain. It does not keep still. YOU do not keep still either!"
+		beaten "Now you are in the picture. Upside down."
+		talk "I have painted it forty times. On thirty-nine there is a hole. I am keeping the one without."
+	person pearl-m#n24-27 @24,27, faces left
+		"There are boots at the foot of this climb. Only LEFT ones. I have been thinking about it since this morning."
+	item Super Potion @35,20
+	item Ether @26,10
+	hidden Stardust @16,21
+	use wisp-heights(heavenward-lookout-one, @wisp-1)
+	standing LUXIO#luxio @luxio
+		"A LUXIO crackles. All the hair on your arms stands up politely."
+		fight
+	standing LUXRAY#luxray @luxray
+		"A LUXRAY has just had its nap and is full to the brim."
+		fight
+	standing PARAS#paras @paras
+		"A PARAS pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing YANMA#yanma @yanma
+		"A YANMA rubs its feet together. It has a plan, or an itch."
+		fight
+	wild grass: LUXIO 20, LUXRAY 19, PARAS 18, PARASECT 17, ZUBAT 4, GOLBAT 4, YANMA 10, YANMEGA 10, GRAVELER 8, CAWDET 6
+	wild water: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8
+	wild rods: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8

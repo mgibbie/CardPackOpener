@@ -1,0 +1,69 @@
+place Sandgem Flats   kind route, ground LAYOUT_HISUI_SANDGEM_FLATS, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	east -> Windswept Run, offset -10
+	east-2 -> Ramanas Island, offset 14
+	north -> Lake Verity, offset 0
+	trainer OTOHA pearl-f @20,16, faces right, sees 4
+		SHELLOS, MIMEJR
+		meet "You came across the WATER? On a LORD? Then you can show me what else you can do!"
+		beaten "Oh, that too."
+		talk "Pink SHELLOS live to the west, blue ones to the east. In the middle they meet on this beach and are polite to one another. We could learn from that."
+	trainer BUNTA team-m @27,25, faces up, sees 4
+		GASTRODON, KADABRA, LUXIO
+		meet "SURVEY CORPS! I have been drawing these sandbanks for a year. They MOVE!"
+		beaten "Now I have moved as well."
+		talk "There is a hill in the north-west with somebody on it who knows what I am going to draw. Before I do. It is very bad for the morale."
+	item Big Pearl @40,33
+	item Twisted Spoon @10,7
+	item Oran Berry @16,11
+	item Net Ball @9,40
+	item Stardust @48,17
+	item Super Potion @4,14
+	hidden Heart Scale @33,34
+	hidden Soft Sand @46,34
+	hidden Pearl @42,12
+	standing ALAKAZAM#alpha @alpha-alakazam
+		"It knew you would come. It also knows how this ends, and it does not say."
+		fight, boss
+	use wisp-fields(sandgem-flats-one, @wisp-1)
+	standing SHELLOS#shellos @shellos
+		"A SHELLOS blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing GASTRODON#gastrodon @gastrodon
+		"A GASTRODON blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing ABRA#abra @abra
+		"An ABRA floats a hand above the ground and finds that quite normal."
+		fight
+	standing KADABRA#kadabra @kadabra
+		"A KADABRA floats a hand above the ground and finds that quite normal."
+		fight
+	standing MIMEJR#mime-jr @mime-jr
+		"A MIME JR. is dancing by itself. It holds out a hand."
+		fight
+	standing MRMIME#mr-mime @mr-mime
+		"A MR. MIME is dancing by itself. It holds out a hand."
+		fight
+	standing LUXIO#luxio @luxio
+		"A LUXIO jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing LUXRAY#luxray @luxray
+		"A LUXRAY has just had its nap and is full to the brim."
+		fight
+	standing DRIFBLIM#drifblim @drifblim
+		"A DRIFBLIM hops two steps away, and one step back. It is curious."
+		fight
+	standing SNORLAX#snorlax @snorlax
+		"A SNORLAX scratches its ear and keeps one eye on your bag."
+		fight
+	standing STARAVIA#staravia @staravia
+		"A STARAVIA tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing WORMADAM#wormadam @wormadam
+		"A WORMADAM has turned its leaves to the light. You are standing in the light."
+		fight
+	standing GRAVELER#graveler @graveler
+		"A GRAVELER has sand in its eyes and does not mind."
+		fight
+	wild grass: MIMEJR 20, MRMIME 19, ABRA 18, KADABRA 17, LUXIO 16, LUXRAY 15, SHELLOS 14, GASTRODON 13, DRIFBLIM 4, SNORLAX 4, STARAVIA 10, WORMADAM 8, GRAVELER 8, SANDRAY 4
+	wild water: MAGIKARP 20, SANDRAY 8, BUIZEL 20, PSYDUCK 20, GYARADOS 3
+	wild rods: MAGIKARP 20, SANDRAY 8, BUIZEL 20, PSYDUCK 20, GYARADOS 3

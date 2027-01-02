@@ -1,0 +1,53 @@
+place Windbreak Stand   kind route, ground LAYOUT_HISUI_WINDBREAK_STAND, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	south -> Coastlands Camp, offset 8
+	east -> Veilstone Cape, offset -18
+	north -> Spring Path, offset 0
+	west -> Ancient Retreat, offset 8
+	sign @stand-post "WINDBREAK STAND." "WEST: NOTHING. REALLY. A THICKET. DO GO ON."
+	read @knoll-find "From up here one sees both seas at once, and in the south the smoke of the camp. Somebody has scratched into the rock: I WAS TALL ONCE."
+	shut @choke-avalugg, back down, until thicket open "Thorns, trunks and rock. You could swear that somebody has planted them in a row."
+	person VOLO volo#thicket @4,24, faces right, here if cast out and not thicket open
+		"Over here! Softly!"
+	scene Somebody who knows somebody   once, talk to VOLO#thicket, if cast out and not thicket open
+		VOLO "So they have sent you away. After ALL that! You catch their lords for them, and they show you the door. People are like that. I have given up being surprised."
+		VOLO "But you are not alone, {player}. I know a lady who is older than every wall in this land. She lives behind this thicket. Nobody finds her whom she does not want to be found by."
+		"VOLO pulls a branch aside. Behind it there is a second one. Behind that, quite simply, a garden path."
+		VOLO "One has to know where the gap is. That is the whole of magic. After you!"
+		set thicket open
+		black
+		VOLO vanishes
+		light
+	trainer WAKA pearl-f @18,24, faces left, sees 4
+		PARASECT, STANTLER
+		meet "Do you hear the wind? No? That is because of ME! ...Because of the trees. I planted one."
+		beaten "You came through like a gale."
+		talk "My grandfather planted the first row, and his grandfather said that it was pointless. Now it is a forest. So much for grandfathers."
+	trainer BUCK team-m @11,41, faces left, sees 4
+		GROWLITHE_HISUI, MACHOKE
+		meet "I got lost at the third tree. They all look alike! You look different! FIGHT!"
+		beaten "You are NOT a tree."
+		talk "I have tied ribbons to the trees, so as to find my way out. Something has collected all my ribbons and is wearing them."
+	trainer OSCAR builder @25,12, faces up, sees 4
+		PARASECT, GEODUDE, STANTLER
+		meet "Timber, as far as the eye can see, and I may not touch one single trunk. I have GOT to do something with my hands!"
+		beaten "I have done enough with them."
+		talk "The PEARL CLAN asks a tree before it fells it. I asked one. It did not say no. But I had a feeling."
+	person builder#n27-54 @27,54, faces up
+		"A STANTLER looked me in the eyes and I walked backwards into a pond. Do not look at the antlers. Look at the KNEES."
+	item Full Heal @10,24
+	item Super Potion @5,54
+	item Leaf Stone @35,42
+	item Revive @9,10
+	hidden Nugget @36,53
+	hidden Honey @4,33
+	use wisp-coasts(windbreak-stand-one, @wisp-1)
+	standing PARASECT#parasect @parasect
+		"A PARASECT sits so still that a smaller bug has sat down on it."
+		fight
+	standing STANTLER#stantler @stantler
+		"A STANTLER scratches its ear and keeps one eye on your bag."
+		fight
+	standing GROWLITHE_HISUI#growlithe @growlithe
+		"A GROWLITHE rolls half a turn towards you and waits."
+		fight
+	wild grass: PARASECT 20, STANTLER 19, GROWLITHE_HISUI 18, WORMADAM 8, GRAVELER 8, ARCANINE_HISUI 4, EMBIRCH 6

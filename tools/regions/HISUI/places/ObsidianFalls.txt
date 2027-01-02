@@ -1,0 +1,59 @@
+place Obsidian Falls   kind route, ground LAYOUT_HISUI_OBSIDIAN_FALLS, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Worn Bridge, offset 0
+	door @tunnel-mouth -> Oreburrow Tunnel@north-mouth
+	person diamond-m#n29-10 @29,10, faces left
+		before kleavor calm: "The river falls for eleven seconds. I have timed it. I do not know what to do with that now."
+		then: "It still falls for eleven seconds. I find that a comfort. So much else has changed."
+	person NOBU town-m2#riddle @riddle-isle, faces down
+		before riddle solved: "So somebody CAN come across! Guess my riddle, or swim home!"
+		daily: "Another one? Every day one visitor, every day one shard. I have no other appointments." ; give one of Red Shard, Blue Shard, Green Shard, Yellow Shard
+		then: "No more riddles today. I have to think of one first. It is very quiet work."
+	scene A riddle on the isle   once, talk to NOBU#riddle, if not riddle solved
+		choose "NOBU hides both fists behind his back. I have a mouth and never eat, a bed and never sleep. What am I?" A river, A BIDOOF, You
+			A river: NOBU "A river! Yes! I have sat in the middle of one for two years so that somebody would say that!"
+			A BIDOOF: NOBU "A BIDOOF eats EVERYTHING. Think of a fence." ; ask again
+			You: NOBU "...That hurts, because it is true. But it is not the answer." ; ask again
+			leave: NOBU "I shall be here. Where else?" ; end for now
+		give Star Piece
+		set riddle solved
+	trainer ISAO builder @34,18, faces left, sees 2
+		MACHOP, GRAVELER
+		meet "Black glass, sharp as a knife! The whole cliff! I am fetching some, and nobody is going to stop me!"
+		beaten "I have been stopped."
+		talk "With one splinter of that you can shave. I do not recommend it. I speak from experience. Look."
+	item Hyper Potion @20,7
+	item Rare Candy @40,31
+	item Oran Berry @36,21
+	hidden Heart Scale @14,32
+	hidden Big Mushroom @20,41
+	read @verse-15 "An old verse, in a child's hand:" "IF IT WAS HE WHO MADE EVERYTHING, WHO MADE HIM SOUP?"
+	standing BLISSEY#alpha @alpha-blissey
+		"An enormous, friendly BLISSEY. It is only friendly to eggs."
+		fight, boss
+	standing MAGIKARP#alpha @5,30
+		"A MAGIKARP as long as a boat. It splashes. For once, that is a threat."
+		fight, boss
+	standing MAGIKARP#magikarp @14,23
+		"A MAGIKARP has dug itself a puddle and is proud of it."
+		fight
+	standing MACHOP#machop @machop
+		"A MACHOP bows, as one should before a match."
+		fight
+	standing MACHOKE#machoke @machoke
+		"A MACHOKE is doing its exercises. It adds you to them."
+		fight
+	standing HAPPINY#happiny @happiny
+		"A HAPPINY stands up on its hind legs to see you better."
+		fight
+	standing CHANSEY#chansey @chansey
+		"A CHANSEY scratches its ear and keeps one eye on your bag."
+		fight
+	standing BURMY#burmy @burmy
+		"A BURMY rubs its feet together. It has a plan, or an itch."
+		fight
+	use wisp-fields(obsidian-falls-one, @wisp-1)
+	use wisp-fields(obsidian-falls-two, @wisp-2)
+	use unown(g, a G, @4,29)
+	wild grass: MACHOP 20, MACHOKE 19, HAPPINY 18, CHANSEY 17, GYARADOS 10, BURMY 8, FINJOY 4
+	wild water: MAGIKARP 20, FINJOY 8, BUIZEL 20, PSYDUCK 20, GYARADOS 3
+	wild rods: MAGIKARP 20, FINJOY 8, BUIZEL 20, PSYDUCK 20, GYARADOS 3

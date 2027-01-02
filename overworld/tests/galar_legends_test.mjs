@@ -66,7 +66,7 @@ const meet = async (at, result) => { next.result = result; if (see(at)) { await 
 	A(ALL.length === 7 && !bad.length, 'every map, gift and event in the table is one that the scripts know', bad);
 	A(!ALL.includes('zamazenta') && !/"species":\s*"SPECIES_ZAMAZENTA"/.test(text), 'ZAMAZENTA is not given in GALAR, and not in the table: its ring keeps it');
 	const rings = Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), rows = Object.values(POSTGAME_LEGENDS).flat();
-	A(!rings.some(r => ALL.includes(r)) && rows.length === 32 && rings.filter(r => r === 'zamazenta').length === 1, 'none of the seven stands in a ring any more; the other 32 rings stay, ZAMAZENTA\'s too', [rows.length, rings.filter(r => ALL.includes(r))]);
+	A(!rings.some(r => ALL.includes(r)) && rows.length === 31 && rings.filter(r => r === 'zamazenta').length === 1, 'none of the seven stands in a ring any more; the other 31 rings stay, ZAMAZENTA\'s too', [rows.length, rings.filter(r => ALL.includes(r))]);
 	galar(); const n = legendsCaught(); Story.setFlag(CAUGHT('eternatus')); A(legendsCaught() === n + 1, 'one caught in a ring before still counts');
 	const roster = Postgame.legendRoster(); A(ALL.every(s => roster.filter(r => r === s).length === 1), 'the roster has each of them once');
 	A(AT && Object.values(AT).every(at => !at || idOf(at)), 'everybody this test talks to is on the maps', Object.values(AT).filter(at => at && !idOf(at)));

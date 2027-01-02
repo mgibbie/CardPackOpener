@@ -1,0 +1,48 @@
+place Icebound Falls   kind route, ground LAYOUT_HISUI_ICEBOUND_FALLS, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	north -> Arena's Approach, offset -22
+	door @hibernal-mouth -> Hibernal Cave@west-mouth
+	read @20,22 "A waterfall that stopped in the middle of falling. If you put your ear to it you hear it. It is only very, very slow."
+	person CRAIG builder#ice @19,23, faces up, here if valley open and not craig found
+		"A man sits before the frozen fall, in a hat of snow. He blinks. So he is alive."
+	scene He only wanted to look   once, talk to CRAIG#ice, if valley open and not craig found
+		CRAIG "Hm? ...What day is it? I only wanted to look for a moment. Then the sun shone into it, and it was green inside. Then blue. Then it was Thursday."
+		CRAIG "My brother? BRICE? He is building a camp on the ICEPEAK, and I was to fetch the POLES. Oh dear. Oh dear, oh dear. The poles."
+		"He looks at the frozen fall once more. Then he pulls two long icicles out of it and puts them under his arm."
+		CRAIG "Those will do. Please tell him I am COMING. And please do not tell him about Thursday."
+		give Ice Heal 3 ; give Star Piece
+		set craig found
+		black
+		CRAIG vanishes
+		light
+	trainer TORVALD pearl-m @14,16, faces up, sees 4
+		MACHOKE, RIOLU
+		meet "I train against the FALL! I punch it a hundred times a day! And it has not even MOVED!"
+		beaten "You are harder than the fall."
+		talk "GAERIC says one day it will come loose, and then I shall have WON. I should like to be standing somewhere else then."
+	trainer BIRGIT town-f @9,38, faces right, sees 4
+		ELECTABUZZ, CROBAT
+		meet "I am here for the echo! HALLO! ...It says: FIGHT!"
+		beaten "It says: OUCH."
+		talk "It is a polite echo. It always waits until one has finished."
+	item Dusk Stone @2,28
+	item Revive @17,10
+	item Ice Heal @29,39
+	hidden Stardust @21,35
+	standing ELECTABUZZ#alpha @alpha-electabuzz
+		"It stands in the falling snow, and the snow turns to steam before it lands."
+		fight, boss
+	standing LUCARIO#alpha @alpha-lucario
+		"It has known for an hour that you were coming. Its eyes are shut."
+		fight, boss
+	standing MACHOP#machop @machop
+		"A MACHOP is doing its exercises. It adds you to them."
+		fight
+	standing RIOLU#riolu @riolu
+		"A RIOLU bows, as one should before a match."
+		fight
+	standing ELEKID#elekid @elekid
+		"An ELEKID jumps from stone to stone, and a small spark jumps after it."
+		fight
+	use wisp-ices(icebound-falls-one, @wisp-1)
+	use unown(y, a Y, @unown-y)
+	wild grass: MACHOP 20, MACHOKE 19, RIOLU 18, LUCARIO 17, ELEKID 16, ELECTABUZZ 15, CROBAT 10, GLASLUG 4
