@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
-const BF = await imp('tools/sprites/backface.mjs'), LV = await imp('tools/sprites/liven.mjs'), ST = await imp('tools/sprites/pmdstyle.mjs'), { BACKS } = await imp('tools/sprites/backs.mjs');
+const BF = await imp('tools/sprites/backface.mjs'), LV = await imp('tools/sprites/liven.mjs'), ST = await imp('tools/sprites/pmdstyle.mjs'), { BACKS } = await imp('tools/sprites/backs.mjs'), { MENDS } = await imp('tools/sprites/mends.mjs');
 const { readPng, blank } = await imp('tools/sprites/png.mjs'), { mirror } = await imp('tools/sprites/pack.mjs');
 let pass = 0, fail = 0;
 const A = (c, m, x) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (x !== undefined ? '  ' + JSON.stringify(x).slice(0, 400) : '')); } };
@@ -39,27 +39,32 @@ const turned = (frames) => [1, 2, 3].flatMap((r) => frames[r].slice(1).filter((f
 const mean = (v) => v.reduce((x, y) => x + y, 0) / v.length;
 // everything measured of one livened creature
 function measure(num, m, src) {
-	const a = m.a.Walk, s0 = readPng(path.join(SETS, m.from, num, 'Walk.png')), s1 = readPng(path.join(SETS, 'lively', num, 'Walk.png'));
+	const a = m.a.Walk, s0 = readPng(path.join(SETS, m.from, num, 'Walk.png')), s1 = readPng(path.join(SETS, HOME(num), num, 'Walk.png'));
 	const row = (s, q, r) => Array.from({ length: q.n }, (_, c) => ST.frameOf(s, q.w, q.h, c, r)), old = [0, 1, 2, 3, 4].map((r) => row(s0, src.a.Walk, r)), now = [0, 1, 2, 3, 4, 5, 6, 7].map((r) => row(s1, a, r)), five = now.slice(0, 5);
-	let cut = 0; for (const [k, q] of Object.entries(m.a)) { const s = readPng(path.join(SETS, 'lively', num, k + '.png')); if (s.w !== q.w * q.n || s.h !== q.h * 8) cut += 1000; for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (s.d[(y * s.w + x) * 4 + 3] && (x % q.w === 0 || x % q.w === q.w - 1 || y % q.h === 0 || y % q.h === q.h - 1)) cut++; }
+	let cut = 0; for (const [k, q] of Object.entries(m.a)) { const s = readPng(path.join(SETS, HOME(num), num, k + '.png')); if (s.w !== q.w * q.n || s.h !== q.h * 8) cut += 1000; for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (s.d[(y * s.w + x) * 4 + 3] && (x % q.w === 0 || x % q.w === q.w - 1 || y % q.h === 0 || y % q.h === q.h - 1)) cut++; }
 	const before = new Set([0]); for (const k of Object.keys(src.a)) colours(readPng(path.join(SETS, m.from, num, k + '.png')), before);
 	return {
 		num, was: mean(old.map(ST.churn)), is: mean(five.map(ST.churn)), bobs: five.map(ST.bob), cut, turned: turned(five),
 		newColour: ![...colours(s1)].every((c) => before.has(c)), mirrored: [1, 2, 3].every((r) => now[r].every((f, c) => same(mirror(f), now[8 - r][c]))),
-		steps: five.every((f, r) => !same(f[1], f[3]) && ((BACKS[num] && r === 4) || same(f[0], f[2]))),
-		faces: BF.checkCreature(path.join(SETS, 'lively', num), m).filter((r) => r.flagged).map((r) => `${num} ${r.anim} ${r.dir}`),
+		steps: five.every((f, r) => !same(f[1], f[3]) && ((BACKS[num] && !(MENDS[num] && MENDS[num].drawnBack) && r === 4) || same(f[0], f[2]))),
+		faces: BF.checkCreature(path.join(SETS, HOME(num), num), m).filter((r) => r.flagged).map((r) => `${num} ${r.anim} ${r.dir}`),
 	};
 }
-if (!isMainThread) { const L = metaOf('lively'), S = {}; for (const n of workerData) parentPort.postMessage(measure(n, L[n], (S[L[n].from] = S[L[n].from] || metaOf(L[n].from))[n])); process.exit(0); }
-const L = metaOf('lively'), nums = Object.keys(L), got = [];
+// (the walks of the mended creatures that no game uses yet are in a set of their own)
+const LIVE = metaOf('lively'), HOME = (num) => (LIVE[num] ? 'lively' : 'mended'), BOTH = { ...metaOf('mended'), ...LIVE };
+if (!isMainThread) { const L = BOTH, S = {}; for (const n of workerData) parentPort.postMessage(measure(n, L[n], (S[L[n].from] = S[L[n].from] || metaOf(L[n].from))[n])); process.exit(0); }
+const L = BOTH, nums = Object.keys(L), got = [];
 await Promise.all([0, 1, 2, 3].map((k) => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url), { workerData: nums.filter((_, i) => i % 4 === k) }); w.on('message', (r) => got.push(r)); w.on('error', no); w.on('exit', ok); })));
 
 // ---------- the face check
 {
-	const old = BF.checkCreature(path.join(SETS, 'gemini-b2-polished/-127'), metaOf('gemini-b2-polished')['-127']);
-	A(old.some((r) => r.anim === 'Walk' && r.dir === 'Up' && r.flagged), 'the old Feliger sheet: a face in its Up walk is flagged', old);
+	// (its sheet as it was before it was mended, kept here: fixtures/feliger_old_walk.png)
+	const old = BF.checkBacks(readPng(path.join(ROOT, 'overworld/tests/fixtures/feliger_old_walk.png')), { w: 48, h: 48, n: 4 });
+	A(old.some((r) => r.dir === 'Up' && r.flagged), 'the old Feliger sheet: a face in its Up walk is flagged', old);
 	A(old.filter((r) => r.dir === 'UpRight').every((r) => !r.flagged), 'and its three-quarter back, which is right, is not');
-	const LOOKED = ['-68 Walk UpRight'];   // (flagged, looked at and right: a camel with its head turned away)
+	// (flagged, looked at and right: a camel with its head turned away; a duck with a gold swirl on the back of its head; a head that
+	// is an open loop, the same from behind; a train curled in a ring; a brain over a pale body)
+	const LOOKED = ['-68 Walk UpRight', '-30 Idle UpRight', '-70 Idle UpRight', '-75 Idle UpRight', '-133 Idle Up'];
 	const bad = got.flatMap((g) => g.faces).filter((f) => !LOOKED.includes(f));
 	A(got.length === nums.length && nums.length > 170 && bad.length === 0, `the ${nums.length} livened creatures: no face in a back row`, { measured: got.length, bad });
 	const dir = path.join(ROOT, 'micasurvivor/assets/pokemon'), M = ST.realMeta();
@@ -79,7 +84,7 @@ await Promise.all([0, 1, 2, 3].map((k) => new Promise((ok, no) => { const w = ne
 	none('no frame is cut off at its edge, and every sheet is the size its meta says', who((g) => g.cut));
 	none('no new colour', who((g) => g.newColour));
 	none('the left rows mirror the right ones', who((g) => !g.mirrored));
-	none('stand, step, stand, the other step, for all that walk on legs', who((g) => !LV.GAITS[g.num] && !g.steps));
+	none('stand, step, stand, the other step, for all that walk on legs', who((g) => !LV.GAITS[g.num] && !(MENDS[g.num] && MENDS[g.num].gait) && !g.steps));
 	none('no frame of a side row is turned round', who((g) => g.turned.length));
 	const med = (k) => got.map((g) => g[k]).sort((x, y) => x - y)[got.length >> 1];
 	A(med('is') >= R.churn.p10 && med('is') > med('was') * 1.5, `their median (${(100 * med('is')).toFixed(0)}% a frame, was ${(100 * med('was')).toFixed(0)}%) is inside the real sheets' range (from ${(100 * R.churn.p10).toFixed(0)}%)`);

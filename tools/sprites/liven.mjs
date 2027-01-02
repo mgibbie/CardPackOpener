@@ -22,6 +22,7 @@ import { crop, bbox, mirror, outline, VEC } from './pack.mjs';
 import { cleanCell } from './polish.mjs';
 import { stampOf } from './repack.mjs';
 import { BACKS } from './backs.mjs';
+import { MENDS } from './mends.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const at = (img, x, y) => (y * img.w + x) * 4;
@@ -182,6 +183,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	if (src === dst) { console.log('never over the set it came from: give another --out'); process.exit(1); }
 	const all = JSON.parse(fs.readFileSync(path.join(src, 'meta.json'), 'utf8')), meta = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : {};
 	for (const num of nums) {
+		if (MENDS[num]) { console.log(num, 'mended by hand: node tools/sprites/mend.mjs --nums', num, '--lively'); continue; }
 		const sheets = {}; for (const k of Object.keys(all[num].a)) sheets[k] = readPng(path.join(src, num, k + '.png'));
 		const r = livenCreature(sheets, all[num], { gait: gaits[num] || 'legs', back: BACKS[num] || null, use: FRAMES[num] || {} });
 		fs.mkdirSync(path.join(dst, num), { recursive: true });
