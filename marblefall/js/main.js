@@ -9,6 +9,7 @@
 //
 // The table renders ONLY from engine view() objects, so the player, a spectator and a replay draw the same thing.
 import * as E from './engine.js';
+import * as B from './board.js';
 import * as SV from './save.js';
 import * as net from './net.js';
 import * as Stars from '/site/stars.js';
@@ -34,7 +35,7 @@ const multText = (m) => String(Math.round(m * 100) / 100);
 let S = null;            // the run on this device (normal), or the replay's run at its current step
 let V = null;            // the view on the table
 let screen = 'menu';     // 'menu' | 'game'
-let anim = null;         // the drop being shown: {last, d, t, end, fired, floats, flash}
+let anim = null;         // the drop being shown: {last, d, t, end, fired, floats, lit, sparks, binFlash}
 let publisher = null, spec = null, specMeta = null, specStatus = 'connecting', inp = null;
 let paid = false;        // this run's stars are in the wallet
 let overShown = false;
@@ -267,41 +268,49 @@ function wireCanvas() {
 		else if (ui.place) { const i = pegAt(p); if (i == null) return; ui.place.at = i; if (ev.pointerType === 'mouse') confirmPlace(); else sfx.select(); }
 	});
 }
+// The pictures of the board (board.js), made once for a canvas size, a level and a board; then only what moves is drawn.
+const ART = { k: 0, key: '', still: null, rim: null, drop: null, balls: [], pegs: {} };
+function artFor(level, board) {
+	if (ART.k !== el.k) { ART.k = el.k; ART.key = ''; ART.pegs = {}; ART.rim = B.bake(B.rim(), el.k); ART.drop = B.bake(B.dropper(), el.k); ART.balls = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => B.bake(B.marble(i), el.k)); }
+	const key = level + ':' + (Array.isArray(board) ? board.join('') : board);
+	if (ART.key !== key) { ART.key = key; ART.still = B.bake(B.still(level, board, E.PEGS), el.k); }
+}
+const pegArt = (kd, lit) => ART.pegs[kd + lit] || (ART.pegs[kd + lit] = B.bake(B.peg(kd, lit), el.k));
+const put = (g, c, x, y) => g.drawImage(c, x, y, c.width / el.k, c.height / el.k);
 function draw(now) {
 	const cv = el.cv;
 	if (!cv || screen !== 'game' || !V || !cv.width) return;
 	stats.frames++;
-	const g = cv.getContext('2d'), k = el.k;
+	const g = cv.getContext('2d'), k = el.k, board = boardNow(), H = hud();
+	artFor(H.level, board);
+	g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(ART.still, 0, 0, cv.width, cv.height);
 	g.setTransform(k, 0, 0, k, 0, 0);
-	g.fillStyle = '#1f2a2c'; g.fillRect(0, 0, F.W, F.H);
 	g.textAlign = 'center'; g.textBaseline = 'middle';
-	// the bins
+	// the pockets: their words, and the one a marble fell in lights up
 	const bw = F.W / 5;
 	for (let i = 0; i < 5; i++) {
-		const B = E.BINS[i], lit = anim && anim.binFlash && anim.binFlash[i] > now;
-		g.fillStyle = lit ? '#fff' : B.k === 'mult' ? '#c0453d' : B.k === 'chips' ? '#0076c2' : '#b48f34';
-		g.fillRect(i * bw + 2, F.BIN_Y + 2, bw - 4, F.H - F.BIN_Y - 4);
-		g.fillStyle = lit ? '#1f2a2c' : '#fff'; g.font = '13px m6x11, monospace';
-		g.fillText(B.k === 'mult' && V.charms.includes('edge') ? 'x3 Mult' : B.text, i * bw + bw / 2, F.BIN_Y + 13);
-		if (i) { g.fillStyle = '#46595d'; g.fillRect(i * bw - 2, F.BIN_Y - 14, 4, F.H - F.BIN_Y + 14); }
+		const Bn = E.BINS[i], lit = anim && anim.binFlash[i] > now ? (anim.binFlash[i] - now) / 260 : 0, x = i * bw + bw / 2;
+		if (lit) {
+			g.globalAlpha = lit; g.fillStyle = '#fff'; g.fillRect(i * bw + 4, F.BIN_Y + 1, bw - 8, 22);
+			g.globalAlpha = lit * 0.3; g.fillStyle = B.binColor(i); g.fillRect(i * bw + 4, F.BIN_Y - 12 - 30 * lit, bw - 8, 12 + 30 * lit); g.globalAlpha = 1;
+		}
+		g.font = '13px m6x11, monospace'; const t = Bn.k === 'mult' && V.charms.includes('edge') ? 'x3 Mult' : Bn.text;
+		g.fillStyle = 'rgba(0,0,0,.55)'; g.fillText(t, x + 1, F.BIN_Y + 12); g.fillStyle = lit > 0.5 ? '#1f2a2c' : '#fff'; g.fillText(t, x, F.BIN_Y + 11);
 	}
-	// the pegs
-	const board = boardNow(), H = hud();
-	for (const p of E.PEGS) {
-		let kd = board[p.i];
-		const placing = ui.place && ui.place.at === p.i && V.offers[ui.place.i];
-		if (placing) kd = V.offers[ui.place.i].id;
-		const K = E.KINDS[kd], fl = anim && anim.flash[p.i] > now ? (anim.flash[p.i] - now) / 220 : 0;
-		g.beginPath(); g.arc(p.x, p.y, F.PEG_R + fl * 4, 0, 6.2832); g.fillStyle = fl > 0 ? '#fff' : K.color; g.fill();
-		g.lineWidth = 1.5; g.strokeStyle = kd === 'o' ? '#fe5f55' : 'rgba(0,0,0,.45)'; g.stroke();
-		if (GLYPH[kd]) { g.fillStyle = kd === 'o' ? '#fe5f55' : '#1f2a2c'; g.font = '10px m6x11, monospace'; g.fillText(GLYPH[kd], p.x, p.y + 0.5); }
-		if (placing) { g.beginPath(); g.arc(p.x, p.y, F.PEG_R + 6 + Math.abs((now % 800) / 400 - 1) * 3, 0, 6.2832); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); }
+	// a peg touched in this drop glows until the drop is over
+	if (anim) for (const i of anim.lit) { const p = E.PEGS[i]; put(g, pegArt(board[i], true), p.x - 10.5, p.y - 10.5); }
+	// the peg you are placing
+	if (ui.place && V.offers[ui.place.i]) {
+		const p = E.PEGS[ui.place.at];
+		put(g, pegArt(V.offers[ui.place.i].id, false), p.x - 10.5, p.y - 10.5);
+		g.beginPath(); g.arc(p.x, p.y, F.PEG_R + 6 + Math.abs((now % 800) / 400 - 1) * 3, 0, 6.2832); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
 	}
-	// the marble waiting at the top (your aim)
-	if (!anim && H.phase === 'play' && MODE === 'normal') {
-		const x = E.slotX(ui.aim);
-		g.setLineDash([3, 5]); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, F.DROP_Y + 10); g.lineTo(x, F.ROW_Y - 12); g.stroke(); g.setLineDash([]);
-		marble(g, x, F.DROP_Y, 1);
+	// the dropper on its rail, and the marble it holds (your aim)
+	const aiming = !anim && H.phase === 'play' && MODE === 'normal';
+	if (aiming || anim) {
+		const x = E.slotX(anim ? anim.last.slot : ui.aim);
+		if (aiming) { g.fillStyle = 'rgba(255,255,255,.5)'; for (let y = F.DROP_Y + 14 + ((now / 60) % 8); y < F.ROW_Y - 10; y += 8) g.fillRect(x - 1, y, 2, 3); marble(g, x, F.DROP_Y, 0); }
+		put(g, ART.drop, x - B.DROPPER.w / 2, B.DROPPER.y);
 	}
 	// the drop in the air
 	if (anim) {
@@ -309,11 +318,21 @@ function draw(now) {
 			const i = Math.floor(anim.t - b.t0);
 			if (i < 0) continue;
 			const n = b.path.length / 2, j = Math.min(n - 1, i);
-			for (let q = 1; q <= 5; q++) { const z = j - q * 2; if (z >= 0 && i < n + 10) { g.globalAlpha = 0.16 - q * 0.025; marble(g, b.path[z * 2], b.path[z * 2 + 1], 1); } }
+			g.fillStyle = '#56b6ff';
+			for (let q = 6; q >= 1; q--) { const z = j - q * 2; if (z >= 0 && i < n + 10) { g.globalAlpha = 0.5 - q * 0.07; g.beginPath(); g.arc(b.path[z * 2], b.path[z * 2 + 1], F.BALL_R * (1 - q * 0.12), 0, 6.2832); g.fill(); } }
 			g.globalAlpha = i >= n ? Math.max(0, 1 - (i - n) / 12) : 1;
-			marble(g, b.path[j * 2], b.path[j * 2 + 1], 1);
+			marble(g, b.path[j * 2], b.path[j * 2 + 1], Math.floor(j / 4));
 			g.globalAlpha = 1;
 		}
+		for (const s of anim.sparks) {   // chips of light thrown off a peg or out of a pocket: big at once, then smaller
+			const a = (now - s.at) / 380; if (a > 1) continue;
+			const far = s.r * (1 - (1 - a) * (1 - a)), z = Math.max(1, Math.round(4 * (1 - a)));
+			g.fillStyle = a < 0.25 ? '#fff' : s.color;
+			for (let q = 0; q < s.n; q++) { const t = s.up ? -Math.PI * (q + 0.5) / s.n : s.turn + (q / s.n) * 6.2832; g.fillRect(Math.round(s.x + Math.cos(t) * far - z / 2), Math.round(s.y + Math.sin(t) * far - z / 2), z, z); }
+		}
+	}
+	g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(ART.rim, 0, 0, cv.width, cv.height); g.setTransform(k, 0, 0, k, 0, 0);
+	if (anim) {
 		g.font = '14px m6x11, monospace';
 		for (const f of anim.floats) {
 			const age = (now - f.at) / 700;
@@ -322,17 +341,13 @@ function draw(now) {
 		}
 	}
 }
-function marble(g, x, y, s) {
-	const r = F.BALL_R * s, gr = g.createRadialGradient(x - r * 0.35, y - r * 0.4, 1, x, y, r);
-	gr.addColorStop(0, '#fff'); gr.addColorStop(0.45, '#7fd0ff'); gr.addColorStop(1, '#0076c2');
-	g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fillStyle = gr; g.fill();
-}
+const marble = (g, x, y, turn) => put(g, ART.balls[((turn % 8) + 8) % 8], x - 9.5, y - 9.5);
 
 // ------------------------------------------------------------------ a drop, shown
 function startAnim(last, d) {
 	d = d || E.simulate(last.board, last.charms, last.slot, last.ds, { first: last.first, last: last.last });
 	const end = Math.max(...d.balls.map((b) => b.t0 + b.path.length / 2)) + 14;
-	anim = { last, d, t: 0, end, fired: 0, floats: [], flash: {}, binFlash: {}, lastSound: 0 };
+	anim = { last, d, t: 0, end, fired: 0, floats: [], lit: new Set(), sparks: [], binFlash: {}, lastSound: 0 };
 	stats.drops++;
 }
 function stepAnim(now, dt) {
@@ -342,11 +357,12 @@ function stepAnim(now, dt) {
 	while (anim.fired < st.length && st[anim.fired].t <= anim.t) {
 		const s = st[anim.fired++];
 		if (el.chips) { el.chips.textContent = E.fmt(s.chips); el.mult.textContent = multText(s.mult); const e = /Mult|x/.test(s.text) ? el.mult : el.chips; e.classList.remove('mf-bump'); void e.offsetWidth; e.classList.add('mf-bump'); }
-		if (s.peg != null) { const p = E.PEGS[s.peg]; anim.flash[s.peg] = now + 220; anim.floats.push({ x: p.x, y: p.y - 12, text: s.text, at: now, color: /Mult|x/.test(s.text) ? '#fe5f55' : /coin/.test(s.text) ? '#f3b958' : '#7fd0ff' }); }
-		else { anim.binFlash[s.bin] = now + 260; anim.floats.push({ x: s.bin * (F.W / 5) + F.W / 10, y: F.BIN_Y - 8, text: s.text, at: now, color: '#fff' }); }
+		if (s.peg != null) { const p = E.PEGS[s.peg]; anim.lit.add(s.peg); anim.sparks.push({ x: p.x, y: p.y, r: 24, n: 8, turn: anim.fired * 0.4, at: now, color: E.KINDS[anim.last.board[s.peg]].color }); anim.floats.push({ x: p.x, y: p.y - 12, text: s.text, at: now, color: /Mult|x/.test(s.text) ? '#fe5f55' : /coin/.test(s.text) ? '#f3b958' : '#7fd0ff' }); }
+		else { anim.binFlash[s.bin] = now + 260; anim.sparks.push({ x: s.bin * (F.W / 5) + F.W / 10, y: F.BIN_Y, r: 46, n: 9, up: true, at: now, color: '#f3cf7a' }); anim.floats.push({ x: s.bin * (F.W / 5) + F.W / 10, y: F.BIN_Y - 8, text: s.text, at: now, color: '#fff' }); }
 		if (now - anim.lastSound > 45) { anim.lastSound = now; if (/coin/.test(s.text)) sfx.coin(); else sfx.play('chips1', 0.9 + Math.min(0.8, anim.fired * 0.03), 0.5); }
 	}
 	if (anim.floats.length > 60) anim.floats.splice(0, anim.floats.length - 60);
+	if (anim.sparks.length > 40) anim.sparks.splice(0, anim.sparks.length - 40);
 	if (anim.t >= anim.end) finishAnim();
 }
 function finishAnim() {
@@ -584,7 +600,7 @@ function frame(now) {
 window.__marblefall = {
 	ready: false, E, mode: MODE, stats, ui, RP,
 	get S() { return S; }, view: () => V, hud: () => hud(), act: (a) => act(a), newRun: (seed) => newRun(seed), toMenu, refresh: () => { if (S) V = E.view(S); render(); },
-	anim: () => !!anim, skip: () => finishAnim(), wallet: () => Stars.stars(), replayTo: (k) => replayGo(k, true), replayAt: () => RP.k, get replayTotal() { return RP.total; },
+	anim: () => !!anim, touched: () => (anim ? [...anim.lit] : []), skip: () => finishAnim(), wallet: () => Stars.stars(), replayTo: (k) => replayGo(k, true), replayAt: () => RP.k, get replayTotal() { return RP.total; },
 	action: (a, info) => onAction(a, info),
 };
 async function boot() {
